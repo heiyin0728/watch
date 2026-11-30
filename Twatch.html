@@ -146,7 +146,7 @@
     .w-lbl { font-size: clamp(10px, 5.2vw, 11px); font-weight: 800; color: #A1A1AA; line-height: 1; }
     .w-val { font-size: clamp(14px, 7.6vw, 18px); font-weight: 900; line-height: 1.05; white-space: nowrap; }
 
-    /* ================= QR Code 卡片：自動偵測並輸出完整 1:1 正方形 ================= */
+    /* ================= QR Code 卡片 ================= */
     .qr-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-items: center; }
     .qr-card {
       background: #FFFFFF; color: #000000; border-radius: 12px; padding: 6px 4px;
@@ -154,38 +154,18 @@
       height: 100%; max-height: 265px; overflow: hidden;
     }
     .qr-crop-square {
-      width: 92%;
-      max-width: 124px;
-      aspect-ratio: 1 / 1;
-      background: #FFFFFF;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 92%; max-width: 124px; aspect-ratio: 1 / 1;
+      background: #FFFFFF; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
     }
-    .qr-crop-square img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      image-rendering: pixelated;
-    }
+    .qr-crop-square img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
     .qr-zoom-box {
-      width: 82%;
-      max-width: 225px;
-      aspect-ratio: 1 / 1;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 82%; max-width: 225px; aspect-ratio: 1 / 1;
+      background: #FFFFFF; display: flex; align-items: center; justify-content: center;
     }
-    .qr-zoom-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      image-rendering: pixelated;
-    }
+    .qr-zoom-box img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
 
-    /* 行事曆網格（滿版月曆） */
+    /* 行事曆網格 */
     .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 14px; font-weight: 900; color: #D4D4D8; line-height: 1.1; margin-bottom: 2px; flex-shrink: 0; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; flex: 1; }
     .cal-cell { background: #141416; border-radius: 6px; padding: 2px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; border: 1.5px solid transparent; }
@@ -202,9 +182,7 @@
       padding: 2px 8px; border-radius: 99px; border: 1px solid #3F3F46;
       max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .news-list {
-      flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px;
-    }
+    .news-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
     .news-item {
       background: #121214; border: 1px solid #27272A; border-radius: 9px;
       padding: 5px 6px; display: flex; flex-direction: column; gap: 2px;
@@ -222,7 +200,7 @@
     /* ================= 更表名單：無限往下滑動 A -> P -> N -> A -> P -> N ================= */
     .duty-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; flex-shrink: 0; }
     .duty-subbar {
-      display: flex; justify-content: space-between; font-size: clamp(14px, 8vw, 17px); font-weight: 900;
+      display: flex; justify-content: space-between; font-size: clamp(13px, 7.5vw, 16px); font-weight: 900;
       color: #FFFFFF; background: #141416; border-radius: 8px; padding: 2px 6px; margin-bottom: 3px; line-height: 1.1; flex-shrink: 0;
     }
     .staff-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
@@ -371,7 +349,7 @@
               </div>
             </div>
 
-            <!-- Slide 2 (向下滑動): 月曆獨立頁（點擊日期高亮並跳轉至行程頁） -->
+            <!-- Slide 2 (向下滑動): 月曆獨立頁（已內建連接 老婆 / B / Mics 三個 Google 日曆） -->
             <div class="v-sec">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;flex-shrink:0;">
                 <div style="display:flex;align-items:center;gap:2px;">
@@ -380,6 +358,7 @@
                   <button onclick="changeCalendarMonth(1)" class="btn" style="background:#1C1C1E;color:#FFF;border:none;border-radius:6px;padding:1px 6px;font-size:15px;font-weight:900;">▶</button>
                 </div>
                 <div style="display:flex;align-items:center;gap:3px;">
+                  <button onclick="syncAllGoogleCalendars(true)" id="gcal-sync-btn" class="btn" style="font-size:13px;font-weight:900;color:#64D2FF;background:rgba(100,210,255,0.2);border:1px solid #64D2FF;padding:1px 6px;border-radius:99px;">↻G曆</button>
                   <label for="ios-ics-input" class="btn" style="font-size:13px;font-weight:900;color:#FFD60A;background:rgba(255,214,10,0.2);border:1px solid #FFD60A;padding:1px 6px;border-radius:99px;">+曆</label>
                   <input type="file" id="ios-ics-input" accept=".ics,text/calendar" style="display:none;" onchange="handleIcsFileImport(event)" />
                   <button onclick="resetCalendarToToday()" class="btn" style="font-size:13px;font-weight:900;color:#30D158;background:rgba(48,209,88,0.2);border:none;padding:1px 6px;border-radius:99px;">今</button>
@@ -392,11 +371,15 @@
               <div id="hub-calendar-grid" class="cal-grid"></div>
             </div>
 
-            <!-- Slide 3: 選定日期的當日行程頁（向上滑回月曆頁即取消高亮） -->
+            <!-- Slide 3: 選定日期的當日所有活動頁（支援 全部 / 老婆 / B / Mics 切換） -->
             <div class="v-sec">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-shrink:0;">
-                <span id="cal-selected-duty" style="font-size:16px;font-weight:900;color:#30D158;">11-28 更：--</span>
-                <button onclick="scrollHubSlide(2)" class="btn" style="background:#1C1C1E;color:#64D2FF;border:1px solid #3F3F46;border-radius:99px;padding:1px 8px;font-size:13px;font-weight:900;">▲月曆</button>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-shrink:0;gap:2px;">
+                <span id="cal-selected-duty" style="font-size:15px;font-weight:900;color:#30D158;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">11-30 · Ed</span>
+                <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;">
+                  <button onclick="cycleCalSourceFilter(1)" id="cal-source-filter-btn" class="btn" style="background:#1C1C1E;color:#FFD60A;border:1px solid #3F3F46;border-radius:99px;padding:1px 6px;font-size:13px;font-weight:900;">‹全部›</button>
+                  <button onclick="syncAllGoogleCalendars(true)" class="btn" style="background:#1C1C1E;color:#64D2FF;border:1px solid #3F3F46;border-radius:99px;padding:1px 6px;font-size:13px;font-weight:900;">↻</button>
+                  <button onclick="scrollHubSlide(2)" class="btn" style="background:#1C1C1E;color:#FFFFFF;border:1px solid #3F3F46;border-radius:99px;padding:1px 6px;font-size:13px;font-weight:900;">▲</button>
+                </div>
               </div>
               <div class="oled-box no-scrollbar" style="flex:1;padding:6px;overflow-y:auto;">
                 <div id="cal-day-events" style="display:flex;flex-direction:column;gap:5px;font-size:15px;"></div>
@@ -798,12 +781,40 @@
     });
   </script>
 
-  <!-- 完整 21 人更表引擎（無限 A->P->N 向下滑動）+ 中控主頁 + 行事曆分頁 + 香港即時新聞 -->
+  <!-- 完整 21 人更表引擎 + 3 個 Google 日曆即時同步引擎 -->
   <script>
     const ANCHOR_BASE_MONDAY = '2026-11-16';
     const MAIN_STORAGE_KEY = 'qeh_aed_duty_v26';
     const CLOUD_DB_ENDPOINT = '/api/duty-db';
-    const IOS_CAL_STORAGE_KEY = 'qeh_watch_ios_cal_events_v1';
+    const IOS_CAL_STORAGE_KEY = 'qeh_watch_ios_cal_events_v2';
+
+    /* 內建已連接的三個 Google 日曆（老婆 / B / Mics） */
+    const GOOGLE_CALENDARS = [
+      {
+        id: 'WIFE',
+        label: '老婆',
+        color: '#FF6482',
+        bg: 'rgba(255,100,130,0.22)',
+        url: 'https://calendar.google.com/calendar/ical/3jgb7poes11bn1gt8cl16ld9j8%40group.calendar.google.com/private-e6ee3b4497be995c593ee236f4a9a05b/basic.ics'
+      },
+      {
+        id: 'B',
+        label: 'B',
+        color: '#64D2FF',
+        bg: 'rgba(100,210,255,0.22)',
+        url: 'https://calendar.google.com/calendar/ical/bcb879c4892150d1a8e8851e693036cb2c9ed9931d4e238040f744da5538fa3f%40group.calendar.google.com/private-32b233eb6f406887e3762c2555b4686d/basic.ics'
+      },
+      {
+        id: 'MICS',
+        label: 'Mics',
+        color: '#DA8FFF',
+        bg: 'rgba(218,143,255,0.22)',
+        url: 'https://calendar.google.com/calendar/ical/mfmcung97mvbehtii8qcdsrc3o%40group.calendar.google.com/private-c61fe2481600f209928a4f98b436899e/basic.ics'
+      }
+    ];
+
+    const CAL_FILTER_MODES = ['ALL', '老婆', 'B', 'Mics'];
+    let activeCalFilterIdx = 0;
 
     const QR_PAYLOADS = {
       MAIL: {
@@ -821,9 +832,9 @@
     };
 
     const SHIFT_META = {
-      A: { code: 'A', label: 'A更', time: '07:00-15:48', next: 'P', color: '#FFD60A' },
-      P: { code: 'P', label: 'P更', time: '13:45-23:03', next: 'N', color: '#30D158' },
-      N: { code: 'N', label: 'N更', time: '22:30-07:18', next: 'A', color: '#64D2FF' }
+      A: { code: 'A', label: 'A Duty', time: '07:00-15:48', next: 'P', color: '#FFD60A' },
+      P: { code: 'P', label: 'P Duty', time: '13:45-23:03', next: 'N', color: '#30D158' },
+      N: { code: 'N', label: 'N Duty', time: '前夜22:30-今朝07:18', next: 'A', color: '#64D2FF' }
     };
 
     const POST_ORDERS = {
@@ -1007,12 +1018,13 @@
     let manualShiftOverride = 'AUTO';
     let targetDateStr = formatLocalDate(new Date());
     let calendarViewDate = new Date();
-    let calendarHighlightedDate = ''; /* 空字串表示月曆目前無高亮日期 */
+    let calendarHighlightedDate = '';
     let currentHorizontalPage = 1;
     let currentVerticalSlide = 0;
     let currentHubSlide = 1;
     let renderedDutyCardsCount = 0;
     let iosCalendarEvents = {};
+    let isSyncingGcal = false;
 
     function parseLocalDate(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
@@ -1286,7 +1298,216 @@
     }
     function closeQrZoom() { document.getElementById('qr-zoom-modal').classList.remove('show'); }
 
-    /* ================= 行事曆正式行程載入與解析 ================= */
+    /* ================= 三個 Google 日曆（老婆 / B / Mics）同步與進階 ICS 解析 ================= */
+    function parseIcsDateTimeToHK(val) {
+      const clean = String(val || '').trim();
+      const dateOnly = clean.match(/^(\d{4})(\d{2})(\d{2})$/);
+      if (dateOnly) {
+        return {
+          dateStr: `${dateOnly[1]}-${dateOnly[2]}-${dateOnly[3]}`,
+          timeStr: '全日',
+          isAllDay: true,
+          dateObj: new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+        };
+      }
+      const dtMatch = clean.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z?)$/);
+      if (!dtMatch) return null;
+
+      const [, y, m, d, hh, mm, ss = '00', isUtc] = dtMatch;
+      if (isUtc === 'Z') {
+        const utcDate = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm), Number(ss)));
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Hong_Kong',
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        }).formatToParts(utcDate);
+        const pMap = {};
+        parts.forEach(p => { pMap[p.type] = p.value; });
+        const hkHour = String(parseInt(pMap.hour, 10) % 24).padStart(2, '0');
+        return {
+          dateStr: `${pMap.year}-${pMap.month}-${pMap.day}`,
+          timeStr: `${hkHour}:${pMap.minute}`,
+          isAllDay: false,
+          dateObj: new Date(Number(pMap.year), Number(pMap.month) - 1, Number(pMap.day), Number(hkHour), Number(pMap.minute))
+        };
+      }
+      return {
+        dateStr: `${y}-${m}-${d}`,
+        timeStr: `${hh}:${mm}`,
+        isAllDay: false,
+        dateObj: new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm))
+      };
+    }
+
+    function parseIcsContent(icsText, calMeta = { label: '日曆', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' }) {
+      const unfolded = icsText.replace(/\r?\n[ \t]/g, '');
+      const lines = unfolded.split(/\r?\n/);
+      const map = {};
+      let inEvent = false, startInfo = null, endInfo = null, curSummary = '', curLocation = '', rrule = '';
+
+      const addEventToMap = (dKey, timeLabel, titleText) => {
+        if (!map[dKey]) map[dKey] = [];
+        if (!map[dKey].some(x => x.time === timeLabel && x.title === titleText && x.source === calMeta.label)) {
+          map[dKey].push({
+            time: timeLabel,
+            title: titleText,
+            source: calMeta.label,
+            color: calMeta.color,
+            bg: calMeta.bg
+          });
+        }
+      };
+
+      for (const line of lines) {
+        if (line === 'BEGIN:VEVENT') {
+          inEvent = true; startInfo = null; endInfo = null; curSummary = ''; curLocation = ''; rrule = '';
+        } else if (line === 'END:VEVENT') {
+          if (inEvent && startInfo && curSummary) {
+            const fullTitle = curLocation ? `${curSummary} · ${curLocation}` : curSummary;
+            const timeLabel = startInfo.isAllDay
+              ? '全日'
+              : (endInfo && !endInfo.isAllDay && endInfo.timeStr !== startInfo.timeStr ? `${startInfo.timeStr}-${endInfo.timeStr}` : startInfo.timeStr);
+
+            if (rrule) {
+              const freqMatch = rrule.match(/FREQ=(DAILY|WEEKLY|MONTHLY|YEARLY)/);
+              const untilMatch = rrule.match(/UNTIL=(\d{8})/);
+              const countMatch = rrule.match(/COUNT=(\d+)/);
+              const intervalMatch = rrule.match(/INTERVAL=(\d+)/);
+              const freq = freqMatch ? freqMatch[1] : '';
+              const interval = intervalMatch ? parseInt(intervalMatch[1], 10) : 1;
+              const maxCount = countMatch ? Math.min(parseInt(countMatch[1], 10), 120) : 60;
+              const untilDate = untilMatch ? `${untilMatch[1].slice(0,4)}-${untilMatch[1].slice(4,6)}-${untilMatch[1].slice(6,8)}` : '2027-12-31';
+
+              let curD = new Date(startInfo.dateObj.getTime());
+              for (let c = 0; c < maxCount; c++) {
+                const dStr = formatLocalDate(curD);
+                if (dStr > untilDate) break;
+                addEventToMap(dStr, timeLabel, fullTitle);
+                if (freq === 'DAILY') curD.setDate(curD.getDate() + interval);
+                else if (freq === 'WEEKLY') curD.setDate(curD.getDate() + 7 * interval);
+                else if (freq === 'MONTHLY') curD.setMonth(curD.getMonth() + interval);
+                else if (freq === 'YEARLY') curD.setFullYear(curD.getFullYear() + interval);
+                else break;
+              }
+            } else {
+              addEventToMap(startInfo.dateStr, timeLabel, fullTitle);
+              if (startInfo.isAllDay && endInfo && endInfo.isAllDay) {
+                let dCur = addDays(startInfo.dateStr, 1);
+                let guard = 0;
+                while (dCur < endInfo.dateStr && guard < 30) {
+                  addEventToMap(dCur, '全日', fullTitle);
+                  dCur = addDays(dCur, 1);
+                  guard++;
+                }
+              }
+            }
+          }
+          inEvent = false;
+        } else if (inEvent) {
+          if (line.startsWith('DTSTART')) {
+            const val = line.split(':').slice(1).join(':').trim();
+            startInfo = parseIcsDateTimeToHK(val);
+          } else if (line.startsWith('DTEND')) {
+            const val = line.split(':').slice(1).join(':').trim();
+            endInfo = parseIcsDateTimeToHK(val);
+          } else if (line.startsWith('SUMMARY')) {
+            curSummary = line.split(':').slice(1).join(':').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/g, ' ').trim();
+          } else if (line.startsWith('LOCATION')) {
+            curLocation = line.split(':').slice(1).join(':').replace(/\\,/g, ',').replace(/\\n/g, ' ').trim();
+          } else if (line.startsWith('RRULE')) {
+            rrule = line.split(':').slice(1).join(':').trim();
+          }
+        }
+      }
+      return map;
+    }
+
+    async function fetchSingleGoogleCalendar(calMeta) {
+      const proxies = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(calMeta.url)}`,
+        `https://corsproxy.io/?${encodeURIComponent(calMeta.url)}`
+      ];
+      for (const pUrl of proxies) {
+        try {
+          const res = await fetch(pUrl, { cache: 'no-store' });
+          if (res.ok) {
+            const txt = await res.text();
+            if (txt.includes('BEGIN:VCALENDAR')) {
+              return parseIcsContent(txt, calMeta);
+            }
+          }
+        } catch {}
+      }
+      return null;
+    }
+
+    async function syncAllGoogleCalendars(manual = false) {
+      if (isSyncingGcal) return;
+      isSyncingGcal = true;
+      const btn = document.getElementById('gcal-sync-btn');
+      if (btn) btn.textContent = '⏳同步';
+
+      try {
+        const results = await Promise.all(GOOGLE_CALENDARS.map(cal => fetchSingleGoogleCalendar(cal)));
+        const validMaps = results.filter(Boolean);
+
+        if (validMaps.length === 0) {
+          if (manual) showToast('G日曆連線失敗');
+          return;
+        }
+
+        const merged = {};
+        const gcalLabels = new Set(GOOGLE_CALENDARS.map(c => c.label));
+
+        Object.keys(iosCalendarEvents).forEach(dKey => {
+          const kept = (iosCalendarEvents[dKey] || []).filter(ev => !gcalLabels.has(ev.source));
+          if (kept.length > 0) merged[dKey] = kept;
+        });
+
+        validMaps.forEach(calMap => {
+          Object.keys(calMap).forEach(dKey => {
+            if (!merged[dKey]) merged[dKey] = [];
+            calMap[dKey].forEach(ev => {
+              if (!merged[dKey].some(x => x.time === ev.time && x.title === ev.title && x.source === ev.source)) {
+                merged[dKey].push(ev);
+              }
+            });
+          });
+        });
+
+        Object.keys(merged).forEach(dKey => {
+          merged[dKey].sort((a, b) => {
+            if (a.time === '全日' && b.time !== '全日') return -1;
+            if (a.time !== '全日' && b.time === '全日') return 1;
+            return a.time.localeCompare(b.time);
+          });
+        });
+
+        iosCalendarEvents = merged;
+        localStorage.setItem(IOS_CAL_STORAGE_KEY, JSON.stringify(iosCalendarEvents));
+        if (window.saveCalendarEventsToCloud) {
+          window.saveCalendarEventsToCloud(iosCalendarEvents);
+        }
+        renderHubCalendar();
+        if (manual) showToast(`✅已同步 ${validMaps.length}/3 日曆`);
+      } finally {
+        isSyncingGcal = false;
+        if (btn) btn.textContent = '↻G曆';
+      }
+    }
+
+    function cycleCalSourceFilter(step = 1) {
+      activeCalFilterIdx = (activeCalFilterIdx + step + CAL_FILTER_MODES.length) % CAL_FILTER_MODES.length;
+      const mode = CAL_FILTER_MODES[activeCalFilterIdx];
+      const btn = document.getElementById('cal-source-filter-btn');
+      if (btn) {
+        btn.textContent = `‹${mode}›`;
+        const matchedCal = GOOGLE_CALENDARS.find(c => c.label === mode);
+        btn.style.color = matchedCal ? matchedCal.color : '#FFD60A';
+      }
+      renderHubCalendar();
+    }
+
     function normalizeDateKey(rawDate) {
       const m = String(rawDate || '').trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
       if (!m) return '';
@@ -1298,7 +1519,8 @@
         const trimmed = item.trim();
         if (!trimmed) return null;
         const m = trimmed.match(/^(\d{1,2}:\d{2}(?:\s*-\s*\d{1,2}:\d{2})?)\s+(.+)$/);
-        return m ? { time: m[1].replace(/\s+/g, ''), title: m[2] } : { time: '全日', title: trimmed };
+        return m ? { time: m[1].replace(/\s+/g, ''), title: m[2], source: '自訂', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' }
+                 : { time: '全日', title: trimmed, source: '自訂', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' };
       }).filter(Boolean);
     }
 
@@ -1307,16 +1529,6 @@
         const raw = localStorage.getItem(IOS_CAL_STORAGE_KEY);
         if (raw) iosCalendarEvents = JSON.parse(raw) || {};
       } catch { iosCalendarEvents = {}; }
-
-      if (!iosCalendarEvents['2026-12-14']) {
-        iosCalendarEvents['2026-12-14'] = [
-          { time: '全日', title: 'B 萬人行補假' },
-          { time: '全日', title: '會所興趣班交錢' },
-          { time: '09:30', title: '【公立覆診】產前輔導 · TMH' },
-          { time: '10:00', title: '【公立覆診】多胎超聲波檢查 · TMH' },
-          { time: '14:00', title: '【公立覆診】助產士新症診所 · TMH' }
-        ];
-      }
 
       const params = new URLSearchParams(window.location.search);
       const urlEvents = params.get('calEvents') || params.get('events');
@@ -1338,46 +1550,18 @@
       renderHubCalendar();
     };
 
-    function parseIcsContent(icsText) {
-      const unfolded = icsText.replace(/\r?\n[ \t]/g, '');
-      const lines = unfolded.split(/\r?\n/);
-      const map = {};
-      let inEvent = false, curDate = '', curTime = '全日', curSummary = '';
-
-      for (const line of lines) {
-        if (line === 'BEGIN:VEVENT') { inEvent = true; curDate = ''; curTime = '全日'; curSummary = ''; }
-        else if (line === 'END:VEVENT') {
-          if (inEvent && curDate && curSummary) {
-            if (!map[curDate]) map[curDate] = [];
-            map[curDate].push({ time: curTime, title: curSummary });
-          }
-          inEvent = false;
-        } else if (inEvent) {
-          if (line.startsWith('DTSTART')) {
-            const val = line.split(':').slice(1).join(':').trim();
-            const m = val.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/);
-            if (m) {
-              curDate = `${m[1]}-${m[2]}-${m[3]}`;
-              curTime = (m[4] && m[5]) ? `${m[4]}:${m[5]}` : '全日';
-            }
-          } else if (line.startsWith('SUMMARY')) {
-            curSummary = line.split(':').slice(1).join(':').replace(/\\,/g, ',').replace(/\\n/g, ' ').trim();
-          }
-        }
-      }
-      Object.keys(map).forEach(d => map[d].sort((a, b) => a.time.localeCompare(b.time)));
-      return map;
-    }
-
     function handleIcsFileImport(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        const imported = parseIcsContent(String(ev.target.result || ''));
+        const imported = parseIcsContent(String(ev.target.result || ''), { label: '匯入', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' });
         const daysCount = Object.keys(imported).length;
         if (daysCount === 0) { showToast('無日曆資料'); return; }
-        iosCalendarEvents = { ...iosCalendarEvents, ...imported };
+        Object.keys(imported).forEach(dKey => {
+          if (!iosCalendarEvents[dKey]) iosCalendarEvents[dKey] = [];
+          iosCalendarEvents[dKey] = [...iosCalendarEvents[dKey], ...imported[dKey]];
+        });
         localStorage.setItem(IOS_CAL_STORAGE_KEY, JSON.stringify(iosCalendarEvents));
         if (window.saveCalendarEventsToCloud) window.saveCalendarEventsToCloud(iosCalendarEvents);
         renderHubCalendar();
@@ -1401,6 +1585,7 @@
       const firstDayWeek = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const todayStr = formatLocalDate(new Date());
+      const activeMode = CAL_FILTER_MODES[activeCalFilterIdx];
 
       const cells = [];
       for (let i = 0; i < firstDayWeek; i++) cells.push(`<div></div>`);
@@ -1410,7 +1595,9 @@
         const isToday = dStr === todayStr;
         const isSelected = Boolean(calendarHighlightedDate) && dStr === calendarHighlightedDate;
         const duty = getMyDutyCodeForDate(dStr);
-        const hasEvent = Array.isArray(iosCalendarEvents[dStr]) && iosCalendarEvents[dStr].length > 0;
+        const allEvs = iosCalendarEvents[dStr] || [];
+        const filteredEvs = activeMode === 'ALL' ? allEvs : allEvs.filter(ev => ev.source === activeMode);
+        const hasEvent = filteredEvs.length > 0;
         const isOff = duty === 'O' || duty === 'WO' || duty === 'AL' || duty === 'SH';
 
         let cls = 'cal-cell btn';
@@ -1432,21 +1619,28 @@
 
       const activeEventDate = calendarHighlightedDate || targetDateStr;
       const selDuty = getMyDutyCodeForDate(activeEventDate);
-      document.getElementById('cal-selected-duty').textContent = `${activeEventDate.slice(5)} 更：${selDuty || '無'}`;
+      const rawDayEvents = iosCalendarEvents[activeEventDate] || [];
+      const dayEvents = activeMode === 'ALL' ? rawDayEvents : rawDayEvents.filter(ev => ev.source === activeMode);
+
+      document.getElementById('cal-selected-duty').textContent = `${activeEventDate.slice(5)}(${dayEvents.length})·${selDuty || '-'}`;
 
       const eventsBox = document.getElementById('cal-day-events');
-      const dayEvents = iosCalendarEvents[activeEventDate] || [];
       if (dayEvents.length === 0) {
-        eventsBox.innerHTML = `<div style="color:#A1A1AA;font-size:15px;font-weight:800;text-align:center;padding:24px 0;">當日無行程</div>`;
+        eventsBox.innerHTML = `<div style="color:#A1A1AA;font-size:15px;font-weight:800;text-align:center;padding:24px 0;">當日無活動</div>`;
       } else {
         eventsBox.innerHTML = dayEvents.map(ev => {
           const isAllDay = ev.time === '全日';
-          const borderCol = isAllDay ? '#0A84FF' : '#FF453A';
+          const borderCol = ev.color || (isAllDay ? '#0A84FF' : '#FF453A');
           const timeCol = isAllDay ? '#64D2FF' : '#FFD60A';
+          const srcLabel = ev.source || '日曆';
+          const srcBg = ev.bg || 'rgba(255,214,10,0.2)';
           return `
-            <div style="display:flex;align-items:center;gap:5px;background:#000;border-radius:7px;padding:5px 6px;border-left:3px solid ${borderCol};">
-              <span class="tabular" style="font-size:14px;font-weight:900;color:${timeCol};flex-shrink:0;">${escapeHtmlDuty(ev.time)}</span>
-              <span style="font-size:15px;font-weight:900;color:#FFF;line-height:1.25;">${escapeHtmlDuty(ev.title)}</span>
+            <div style="display:flex;flex-direction:column;gap:2px;background:#000;border-radius:7px;padding:5px 6px;border-left:3px solid ${borderCol};">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                <span class="tabular" style="font-size:13px;font-weight:900;color:${timeCol};">${escapeHtmlDuty(ev.time)}</span>
+                <span style="font-size:11px;font-weight:900;color:${borderCol};background:${srcBg};padding:0 5px;border-radius:4px;">${escapeHtmlDuty(srcLabel)}</span>
+              </div>
+              <div style="font-size:15px;font-weight:900;color:#FFF;line-height:1.25;word-break:break-word;">${escapeHtmlDuty(ev.title)}</div>
             </div>
           `;
         }).join('');
@@ -1474,7 +1668,6 @@
       updateHubClockAndDate();
       renderDutyViews();
       renderHubCalendar();
-      /* 點擊日期後自動切換至當日行程頁 (Slide 3) */
       scrollHubSlide(3, true);
     }
 
@@ -1686,7 +1879,7 @@
       `).join('');
     }
 
-    /* ================= 更表同步與無限向下滑動 (9-6 及 11-8 同時列入 A 更與 P 更) ================= */
+    /* ================= 更表同步與無限向下滑動 ================= */
     async function syncFromMainDutySystem(showFeedback = false) {
       let sourceLabel = '內置循環';
       try {
@@ -1701,8 +1894,9 @@
         const res = await fetch(CLOUD_DB_ENDPOINT, { cache: 'no-store' });
         if (res.ok) {
           const remote = await res.json();
-          if (remote && remote.weeks) {
-            syncedWeeks = { ...syncedWeeks, ...remote.weeks };
+          const remoteWeeks = remote?.dutyList || remote?.weeks;
+          if (remoteWeeks) {
+            syncedWeeks = { ...syncedWeeks, ...remoteWeeks };
             sourceLabel = '☁雲端最新';
             document.getElementById('sync-dot').style.background = '#30D158';
           }
@@ -1716,6 +1910,58 @@
       renderDutyViews();
       renderHubCalendar();
       if (showFeedback) showToast('已同步更表');
+    }
+
+    function unwrapBracketDuty(code) {
+      const c = String(code || '').trim();
+      if (c.startsWith('[') && c.endsWith(']') && c.length >= 3) {
+        return c.slice(1, -1).trim();
+      }
+      return c;
+    }
+
+    function isLeaveOrOffCode(code) {
+      if (!code) return true;
+      const c = unwrapBracketDuty(code).toUpperCase();
+      return ['O', 'WO', 'OW', 'AL', 'SL', 'SH', 'PH', 'CL', 'ML', 'VL'].includes(c);
+    }
+
+    function isMidShiftCode(code) {
+      const c = unwrapBracketDuty(code).trim();
+      return c === '11-8' || c === '11/8' || c === '9-6' || c === '9/5' || c.endsWith('/11-8') || c.endsWith('/11/8');
+    }
+
+    function isMorningACode(code) {
+      const c = unwrapBracketDuty(code);
+      if (!c || isLeaveOrOffCode(c) || isMidShiftCode(c)) return false;
+      const upper = c.toUpperCase();
+      if (['AA', 'AC', 'AD', 'AE', 'A'].includes(upper)) return true;
+      if (c.includes('/')) {
+        return c.split('/').map(s => s.trim().toUpperCase()).some(p => ['AA', 'AC', 'AD', 'AE', 'A'].includes(p));
+      }
+      return false;
+    }
+
+    function isAfternoonPCode(code) {
+      const c = unwrapBracketDuty(code);
+      if (!c || isLeaveOrOffCode(c) || isMidShiftCode(c)) return false;
+      const upper = c.toUpperCase();
+      if (['PA', 'PE', 'PU', 'EC', 'ED', 'P'].includes(upper)) return true;
+      if (c.includes('/')) {
+        return c.split('/').map(s => s.trim().toUpperCase()).some(p => ['PA', 'PE', 'PU', 'EC', 'ED', 'P'].includes(p));
+      }
+      return false;
+    }
+
+    function isNightNCode(code) {
+      const c = unwrapBracketDuty(code);
+      if (!c || isLeaveOrOffCode(c) || isMidShiftCode(c)) return false;
+      const upper = c.toUpperCase();
+      if (['NA', 'NE', 'N'].includes(upper)) return true;
+      if (c.includes('/')) {
+        return c.split('/').map(s => s.trim().toUpperCase()).some(p => ['NA', 'NE', 'N'].includes(p));
+      }
+      return false;
     }
 
     function getRosterForDate(dateStr) {
@@ -1760,11 +2006,12 @@
       for (const item of list) {
         const raw = item.code;
         if (raw.startsWith('[') && raw.endsWith(']')) continue;
-        /* 9-6 與 11-8 同時在 A 更及 P 更顯示 */
-        if (shiftCode === 'A' && ['Aa','Ac','Ad','Ae','9-6','9/5','11-8','11/8'].includes(raw)) {
-          result.push({ name: item.name, code: raw, order: POST_ORDERS[raw] || 99 });
-        } else if (shiftCode === 'P' && ['Pa','Ec','Pe','Ed','Pu','9-6','9/5','11-8','11/8'].includes(raw)) {
-          result.push({ name: item.name, code: raw, order: POST_ORDERS[raw] || 99 });
+        const cleanCode = unwrapBracketDuty(raw);
+
+        if (shiftCode === 'A' && (isMorningACode(cleanCode) || isMidShiftCode(cleanCode))) {
+          result.push({ name: item.name, code: cleanCode, order: POST_ORDERS[cleanCode] || 99 });
+        } else if (shiftCode === 'P' && (isAfternoonPCode(cleanCode) || isMidShiftCode(cleanCode))) {
+          result.push({ name: item.name, code: cleanCode, order: POST_ORDERS[cleanCode] || 99 });
         }
       }
       return result.sort((a, b) => a.order - b.order);
@@ -1774,8 +2021,11 @@
       if (shiftCode === 'N') {
         const nextDay = addDays(dateStr, 1);
         return getRosterForDate(nextDay)
-          .filter(x => !x.code.startsWith('[') && (x.code === 'Na' || x.code === 'Ne'))
-          .map(x => ({ name: x.name, code: x.code, order: POST_ORDERS[x.code] || 99 }))
+          .filter(x => !(x.code.startsWith('[') && x.code.endsWith(']')) && isNightNCode(x.code))
+          .map(x => {
+            const cleanCode = unwrapBracketDuty(x.code);
+            return { name: x.name, code: cleanCode, order: POST_ORDERS[cleanCode] || 99 };
+          })
           .sort((a, b) => a.order - b.order);
       }
       return classifyStaffByShift(dateStr, shiftCode);
@@ -1796,11 +2046,11 @@
 
     function buildStaffCardsHtml(staffArray) {
       if (!staffArray.length) {
-        return `<div style="text-align:center;color:#A1A1AA;font-size:18px;font-weight:900;padding:24px 0;">無資料</div>`;
+        return `<div style="text-align:center;color:#A1A1AA;font-size:18px;font-weight:900;padding:24px 0;">無當值人員</div>`;
       }
       return staffArray.map(person => {
         const isMe = person.name.includes('陳曦彥');
-        const isMid = person.code === '11-8' || person.code === '9-6';
+        const isMid = isMidShiftCode(person.code);
         const cardCls = isMe ? 'staff-card me' : 'staff-card';
         const badgeCls = isMe ? 'post-badge me' : (isMid ? 'post-badge mid' : 'post-badge');
         const badgeTxt = isMe ? `我·${escapeHtmlDuty(person.code)}` : escapeHtmlDuty(person.code);
@@ -1847,9 +2097,9 @@
       return `
         <div class="v-sec" data-duty-idx="${index}">
           <div class="duty-header">
-            <div style="display:flex;align-items:center;gap:3px;font-size:clamp(16px,9vw,19px);font-weight:900;">
+            <div style="display:flex;align-items:center;gap:3px;font-size:clamp(15px,8.5vw,18px);font-weight:900;">
               ${headerLeft}
-              <span style="font-size:15px;padding:1px 5px;border-radius:6px;border:1px solid ${meta.color};color:${meta.color};background:${meta.color}26;">${meta.label}</span>
+              <span style="font-size:14px;padding:1px 5px;border-radius:6px;border:1px solid ${meta.color};color:${meta.color};background:${meta.color}26;">${meta.label}</span>
             </div>
             ${headerRight}
           </div>
@@ -1927,7 +2177,7 @@
         topLabel.textContent = '更表';
         scrollToShift(0, false);
       } else if (pageIndex === 1) {
-        const labels = ['QR碼', '主頁', '月曆', '行程', '新聞'];
+        const labels = ['QR碼', '主頁', '月曆', '活動', '新聞'];
         topLabel.textContent = labels[currentHubSlide] || '主頁';
       } else {
         topLabel.textContent = '巴士';
@@ -1961,7 +2211,7 @@
         if (el) el.className = i === slideIdx ? 'v-dot on-blue' : 'v-dot';
       });
       if (currentHorizontalPage === 1) {
-        const labels = ['QR碼', '主頁', '月曆', '行程', '新聞'];
+        const labels = ['QR碼', '主頁', '月曆', '活動', '新聞'];
         document.getElementById('top-page-label').textContent = labels[slideIdx] || '主頁';
       }
     }
@@ -1980,13 +2230,11 @@
         prevHubSlide = currentHubSlide;
         currentHubSlide = idx;
 
-        /* 規則：從行程頁 (3) 滑回月曆頁 (2) 時，取消月曆高亮 */
         if (prevHubSlide === 3 && idx === 2 && calendarHighlightedDate) {
           calendarHighlightedDate = '';
           renderHubCalendar();
         }
 
-        /* 規則：在月曆頁 (2) 沒有高亮任何日期時，繼續向下滑動直接跳過行程頁進入新聞頁 (4) */
         if (prevHubSlide === 2 && idx === 3 && !calendarHighlightedDate) {
           scrollHubSlide(4, true);
           return;
@@ -2023,7 +2271,7 @@
 
     function openSettingsModal() { document.getElementById('settings-modal').classList.add('show'); updateShiftOverrideButtons(); }
     function closeSettingsModal() { document.getElementById('settings-modal').classList.remove('show'); }
-    function setManualShift(code) { manualShiftOverride = code; updateShiftOverrideButtons(); renderDutyViews(); showToast(code === 'AUTO' ? '自動更次' : `${code}更`); }
+    function setManualShift(code) { manualShiftOverride = code; updateShiftOverrideButtons(); renderDutyViews(); showToast(code === 'AUTO' ? '自動更次' : `${code} Duty`); }
     function updateShiftOverrideButtons() {
       ['AUTO','A','P','N'].forEach(c => {
         const btn = document.getElementById(`btn-shift-${c}`);
@@ -2048,6 +2296,8 @@
       setInterval(() => fetchHkoWeatherWarnings(), 300000);
       renderLoginQrCodes();
       renderHubCalendar();
+      syncAllGoogleCalendars(false);
+      setInterval(() => syncAllGoogleCalendars(false), 600000);
       fetchAllHongKongNews(false);
       setInterval(() => fetchAllHongKongNews(false), 300000);
       requestAnimationFrame(() => scrollHubSlide(1, false));
