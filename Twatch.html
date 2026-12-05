@@ -49,20 +49,20 @@
       #watch-screen { width: 100%; height: 100%; background: #000; position: relative; overflow: hidden; touch-action: pan-y; }
     }
 
-    /* 頂部狀態列：左邊日期、中間即時分頁按鈕膠囊、右邊星期 */
+    /* 頂部狀態列 */
     .top-header-bar {
       position: absolute; top: 0; left: 0; right: 0; z-index: 35;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1px 4px 0 4px;
+      padding: 1px 3px 0 3px;
       pointer-events: auto;
     }
     .top-side-pill {
-      font-size: 12px; font-weight: 900; line-height: 1.1;
+      font-size: 12px; font-weight: 900; line-height: 1.05;
       background: rgba(20, 20, 22, 0.95);
       border: 1px solid rgba(255,255,255,0.18);
       border-top: none;
       border-radius: 0 0 8px 8px;
-      padding: 2px 5px;
+      padding: 2px 4px;
       display: flex; align-items: center; gap: 2px;
       flex-shrink: 0;
     }
@@ -70,12 +70,12 @@
       display: flex; align-items: center; gap: 2px;
       background: rgba(20, 20, 22, 0.95); border: 1px solid rgba(255,255,255,0.22);
       border-top: none; border-radius: 0 0 10px 10px;
-      padding: 2px 4px; line-height: 1.1;
+      padding: 2px 4px; line-height: 1.05;
     }
     .nav-tab-btn {
       background: transparent; border: none; color: #A1A1AA;
       font-size: 11.5px; font-weight: 900; padding: 1px 4px; border-radius: 5px;
-      cursor: pointer; line-height: 1.1;
+      cursor: pointer; line-height: 1.05;
     }
     .nav-tab-btn.active-duty { background: #30D158; color: #000000; }
     .nav-tab-btn.active-hub  { background: #64D2FF; color: #000000; }
@@ -89,7 +89,7 @@
       transform: translateX(-100%);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
-      touch-action: pan-y;
+      touch-action: pan-y pinch-zoom;
     }
     .h-page {
       flex: 0 0 100%;
@@ -102,100 +102,105 @@
     .v-snap { width: 100%; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; touch-action: pan-y; }
     .v-sec {
       width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always;
-      display: flex; flex-direction: column; padding: 23px 3px 4px 3px;
+      display: flex; flex-direction: column; padding: 22px 2px 2px 2px;
     }
     .v-dots { position: absolute; right: 1px; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; gap: 5px; pointer-events: none; }
     .v-dot { width: 3px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.3); transition: all 0.2s; }
     .v-dot.on { height: 13px; background: #FFFFFF; }
     .v-dot.on-blue { height: 13px; background: #64D2FF; }
 
-    /* OLED 純黑高對比區塊 */
     .oled-box {
-      background: #0D0D0F; border: 1px solid #262629; border-radius: 11px;
-      padding: 4px 5px;
+      background: #0D0D0F; border: 1px solid #262629; border-radius: 10px;
+      padding: 3px 5px;
     }
 
-    /* ================= 中控主頁：左Mail QR · 中間秒數 · 右CMS QR ================= */
+    .hub-main-slide {
+      justify-content: space-evenly !important;
+      gap: 2px !important;
+      padding: 21px 2px 2px 2px !important;
+    }
     .sec-qr-row {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 4px; padding: 3px 4px;
+      gap: 4px; padding: 1px 2px;
     }
     .mini-qr-btn {
-      background: #FFFFFF; color: #000000; border-radius: 10px;
-      padding: 3px; width: 62px; height: 70px;
+      background: #FFFFFF; color: #000000; border-radius: 9px;
+      padding: 2px; width: 54px; height: 62px;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       flex-shrink: 0; border: 1.5px solid #3F3F46;
     }
     .mini-qr-btn img {
-      width: 50px; height: 50px; object-fit: contain; image-rendering: pixelated;
+      width: 42px; height: 42px; object-fit: contain; image-rendering: pixelated;
     }
     .mini-qr-lbl {
       font-size: 11px; font-weight: 900; line-height: 1; color: #000000;
     }
     .clock-sec-hero {
-      font-size: clamp(52px, 30vw, 70px); font-weight: 900;
-      line-height: 0.9; letter-spacing: -2px; color: #30D158;
+      font-size: clamp(50px, 26vw, 68px); font-weight: 900;
+      line-height: 0.88; letter-spacing: -2px; color: #30D158;
       text-align: center; flex: 1;
-      text-shadow: 0 0 18px rgba(48, 209, 88, 0.3);
+      text-shadow: 0 0 16px rgba(48, 209, 88, 0.3);
     }
 
-    /* 單行農曆生肖 + 八字（年月日時干支）+ 當刻五行屬性 */
     .lunar-box {
       display: flex; align-items: center; justify-content: space-between; gap: 3px;
-      padding: 4px 5px; border-color: rgba(255, 214, 10, 0.45);
+      padding: 3px 5px; border-color: rgba(255, 214, 10, 0.45);
     }
     .single-bazi-line {
-      font-size: clamp(10px, 4.9vw, 12.5px);
+      font-size: clamp(11.5px, 4.8vw, 13px);
       font-weight: 900;
       color: #FFD60A;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.15;
       flex: 1;
       min-width: 0;
-      line-height: 1.2;
-      letter-spacing: -0.3px;
+    }
+    .bazi-wx-grid {
+      display: flex; align-items: center; gap: 2px; flex-shrink: 0;
     }
     .wuxing-pill {
-      font-size: 10.5px; font-weight: 900; padding: 2px 4px;
-      border-radius: 6px; flex-shrink: 0; line-height: 1.1; text-align: center;
+      font-size: 10px; font-weight: 900; padding: 2px 3px;
+      border-radius: 5px; line-height: 1; text-align: center;
     }
 
-    /* 天氣區塊：單行顯示六項數據 或 機場 TAF 電碼 */
-    .weather-box { padding: 4px 4px; border-color: rgba(100, 210, 255, 0.45); }
+    .weather-box { padding: 3px 4px; border-color: rgba(100, 210, 255, 0.45); }
     .weather-top {
       display: flex; align-items: center; justify-content: space-between; gap: 3px;
-      font-size: clamp(12.5px, 7vw, 15px); font-weight: 900; margin-bottom: 3px; line-height: 1.05;
+      font-size: clamp(14px, 7.5vw, 16px); font-weight: 900; margin-bottom: 2px; line-height: 1.05;
     }
     .warn-pill {
       padding: 1px 5px; border-radius: 5px; background: rgba(48, 209, 88, 0.18);
       color: #30D158; border: 1px solid rgba(48, 209, 88, 0.45);
-      max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      font-size: clamp(11.5px, 6.4vw, 13.5px); font-weight: 900;
+      max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: 12px; font-weight: 900;
     }
     .warn-pill.alert { background: #FF3B30; color: #FFFFFF; border-color: #FF6961; }
 
-    /* 單行天氣列 */
     .w-single-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 2px;
+      display: flex; align-items: center; justify-content: space-between; gap: 1px;
       background: #000000; border: 1px solid #262629; border-radius: 7px;
-      padding: 4px 3px; white-space: nowrap; overflow: hidden;
+      padding: 2px 2px; white-space: nowrap; overflow: hidden;
     }
     .w-inline-item {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       flex: 1; min-width: 0;
     }
-    .w-lbl { font-size: 9.5px; font-weight: 800; color: #A1A1AA; line-height: 1; margin-bottom: 1px; }
-    .w-val { font-size: clamp(11px, 5.6vw, 13.5px); font-weight: 900; line-height: 1.05; white-space: nowrap; letter-spacing: -0.3px; }
+    .w-lbl { font-size: 9.5px; font-weight: 900; color: #A1A1AA; line-height: 1; margin-bottom: 1px; }
+    .w-val { font-size: clamp(13px, 6.2vw, 15px); font-weight: 900; line-height: 1.05; white-space: nowrap; letter-spacing: -0.4px; }
 
     .taf-raw-box {
       background: #000000; border: 1px solid #3F3F46; border-radius: 7px;
-      padding: 4px 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(10.5px, 5.4vw, 12px); font-weight: 800; line-height: 1.25;
-      color: #FFD60A; word-break: break-word; max-height: 60px; overflow-y: auto;
+      padding: 4px 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(11.5px, 5.5vw, 13px); font-weight: 800; line-height: 1.25;
+      color: #FFD60A; word-break: break-word; max-height: 72px; overflow-y: auto;
     }
 
-    /* ================= 未來七日天氣預報 ================= */
+    /* 機場天氣預報彈出全螢幕面板 */
+    .airport-weather-modal {
+      position: absolute; inset: 0; z-index: 55; background: #0A0A0C;
+      display: none; flex-direction: column; padding: 22px 8px 8px 8px; overflow-y: auto;
+    }
+    .airport-weather-modal.show { display: flex; }
+
     .forecast-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; padding-right: 1px; }
     .fc-row {
       background: #121214; border: 1px solid #27272A; border-radius: 9px;
@@ -205,21 +210,18 @@
     .fc-mid-col { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
     .fc-temp-col { display: flex; flex-direction: column; align-items: flex-end; min-width: 60px; }
 
-    /* ================= QR Code 放大視窗 ================= */
     .qr-zoom-box {
       width: 82%; max-width: 225px; aspect-ratio: 1 / 1;
       background: #FFFFFF; display: flex; align-items: center; justify-content: center;
     }
     .qr-zoom-box img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
 
-    /* 行事曆網格 */
     .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 14px; font-weight: 900; color: #D4D4D8; line-height: 1.1; margin-bottom: 2px; flex-shrink: 0; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; flex: 1; }
     .cal-cell { background: #141416; border-radius: 6px; padding: 2px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; border: 1.5px solid transparent; }
     .cal-cell.today { background: #0A84FF; font-weight: 900; }
     .cal-cell.selected { background: rgba(48,209,88,0.32); border-color: #30D158; }
 
-    /* ================= 即時新聞頁面 ================= */
     .news-topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 3px;
       padding-bottom: 3px; border-bottom: 1px solid #27272A; margin-bottom: 3px; flex-shrink: 0;
@@ -233,18 +235,17 @@
     .news-item {
       background: #121214; border: 1px solid #27272A; border-radius: 9px;
       padding: 5px 6px; display: flex; flex-direction: column; gap: 2px;
-      text-decoration: none; color: #FFFFFF;
+      text-decoration: none; color: #FFFFFF; cursor: pointer;
     }
     .news-source-tag {
       display: inline-block; font-size: 11px; font-weight: 900; padding: 1px 5px;
       border-radius: 4px; line-height: 1.1; align-self: flex-start;
     }
     .news-title-txt {
-      font-size: clamp(15px, 8.4vw, 18px); font-weight: 800; color: #FFFFFF;
+      font-size: clamp(15.5px, 8.8vw, 19px); font-weight: 800; color: #FFFFFF;
       line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
-    /* ================= 更表名單 & 醫管局急症室輪候 ================= */
     .duty-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; flex-shrink: 0; gap: 2px; }
     .duty-subbar {
       display: flex; justify-content: space-between; font-size: clamp(13px, 7.5vw, 16px); font-weight: 900;
@@ -267,7 +268,6 @@
     .post-badge.me { background: #30D158; color: #000000; }
     .post-badge.mid { background: rgba(100, 210, 255, 0.25); color: #64D2FF; border: 1px solid #64D2FF; }
 
-    /* 急症室輪候卡片（分流類別 III 與 IV & V） */
     .aed-card {
       background: #121214; border: 1px solid #27272A; border-radius: 10px;
       padding: 6px 7px; display: flex; flex-direction: column; gap: 4px;
@@ -284,14 +284,13 @@
       padding: 3px 4px; display: flex; flex-direction: column; align-items: center;
     }
     .aed-cat-lbl {
-      font-size: 10px; font-weight: 800; color: #A1A1AA; line-height: 1.1;
+      font-size: 10.5px; font-weight: 800; color: #A1A1AA; line-height: 1.1;
     }
     .aed-cat-val {
-      font-size: clamp(14px, 8vw, 17px); font-weight: 900; line-height: 1.15; text-align: center;
+      font-size: clamp(13.5px, 7.2vw, 16px); font-weight: 900; line-height: 1.15; text-align: center;
     }
 
-    /* ================= 九巴 Watch ================= */
-    .bus-page { display: flex; flex-direction: column; padding: 23px 3px 4px 3px; background: #000000; }
+    .bus-page { display: flex; flex-direction: column; padding: 21px 2px 3px 2px; background: #000000; }
     .bus-topbar { display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 2px; border-bottom: 1px solid #27272A; margin-bottom: 3px; flex-shrink: 0; }
     .bus-group-btn { background: #1C1C1E; color: #64D2FF; font-size: clamp(15px, 8.5vw, 18px); font-weight: 900; padding: 2px 8px; border-radius: 99px; border: 1px solid #3F3F46; max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bus-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; transition: transform 0.15s; }
@@ -301,7 +300,6 @@
     .bus-stop { font-size: clamp(14px, 7.8vw, 16px); font-weight: 800; color: #A1A1AA; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.05; margin-top: 1px; }
     .fare-btn { background: #30D158; color: #000000; font-size: clamp(16px, 9vw, 19px); font-weight: 900; padding: 7px 5px; border-radius: 8px; border: none; line-height: 1; flex-shrink: 0; }
 
-    /* ================= 輕鐵 & 港鐵 Watch ================= */
     .dir-pill-btn {
       background: rgba(255, 214, 10, 0.18); color: #FFD60A; border: 1px solid rgba(255, 214, 10, 0.5);
       border-radius: 99px; padding: 2px 6px; font-size: 12px; font-weight: 900; white-space: nowrap; flex-shrink: 0;
@@ -338,7 +336,6 @@
     .lrt-badge.r751 { background: #FF9F0A; color: #000000; }
     .lrt-badge.r761P { background: #64D2FF; color: #000000; }
 
-    /* 彈窗與提示 */
     .modal-overlay { position: absolute; inset: 0; z-index: 40; background: #000000; display: none; flex-direction: column; padding: 24px 6px 6px 6px; }
     .modal-overlay.show { display: flex; }
     .qr-zoom { position: absolute; inset: 0; z-index: 50; background: #FFFFFF; color: #000000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 8px; }
@@ -359,7 +356,6 @@
     <div id="side-button" title="按此切換頁面" onclick="cycleHorizontalPage()"></div>
 
     <div id="watch-screen">
-      <!-- 頂部狀態列：左邊主頁獨立日期 · 中間即時分頁按鈕列 · 右邊主頁獨立星期 -->
       <div class="top-header-bar tabular">
         <div class="top-side-pill" style="color:#64D2FF;">
           <span onclick="shiftHubDate(-1)" class="btn" style="color:#A1A1AA;padding:0 1px;">◀</span>
@@ -380,20 +376,16 @@
       </div>
 
       <div id="horizontal-track">
-        <!-- ============================================================== -->
-        <!-- PAGE 0 (左): QEH AED 更表 (向上滑: 急症室分流輪候 / 向下滑: 無限更次) -->
-        <!-- ============================================================== -->
+        <!-- PAGE 0: 更表 -->
         <section class="h-page" id="page-duty">
           <div id="vertical-snap" class="v-snap no-scrollbar"></div>
         </section>
 
-        <!-- ============================================================== -->
-        <!-- PAGE 1 (中): 中控主頁 (0:當日活動 / 1:月曆 / 2:主畫面 / 3:七日天氣 / 4:新聞) -->
-        <!-- ============================================================== -->
+        <!-- PAGE 1: 主頁 -->
         <section class="h-page" id="page-hub">
           <div id="hub-vertical-snap" class="v-snap no-scrollbar">
 
-            <!-- Slide 0 (在月曆更上方): 月曆選定日期的當日所有活動頁（獨立日期） -->
+            <!-- Slide 0: 當日活動 -->
             <div class="v-sec">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-shrink:0;gap:2px;">
                 <span id="cal-selected-duty" style="font-size:15px;font-weight:900;color:#30D158;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">12-05 · Ed</span>
@@ -408,7 +400,7 @@
               </div>
             </div>
 
-            <!-- Slide 1 (主畫面向上滑): 月曆獨立頁（選日不影響主頁與更表日期） -->
+            <!-- Slide 1: 月曆 -->
             <div class="v-sec">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;flex-shrink:0;">
                 <div style="display:flex;align-items:center;gap:2px;">
@@ -430,8 +422,8 @@
               <div id="hub-calendar-grid" class="cal-grid"></div>
             </div>
 
-            <!-- Slide 2 (預設主畫面): 左Mail QR · 中間巨型秒數 · 右CMS QR + 單行農曆八字 + 單行實時氣象/機場TAF -->
-            <div class="v-sec" style="justify-content:space-evenly;gap:3px;">
+            <!-- Slide 2: 預設主畫面 -->
+            <div class="v-sec hub-main-slide">
               <div class="oled-box">
                 <div class="sec-qr-row tabular">
                   <button onclick="openQrZoom('MAIL')" class="mini-qr-btn btn" title="放大 Mail QR">
@@ -448,20 +440,17 @@
                 </div>
               </div>
 
-              <!-- 單行：丙午馬年 己亥月 戊申日 辛酉時   十月廿七 + 五行屬性 -->
               <div class="oled-box lunar-box">
-                <div id="hub-single-bazi" class="single-bazi-line">丙午馬年 己亥月 戊申日 辛酉時 &nbsp;&nbsp; 十月廿七</div>
-                <span id="hub-wuxing-badge" class="wuxing-pill" style="background:rgba(255,214,10,0.2);color:#FFD60A;border:1px solid #FFD60A;">時土<br>日水</span>
+                <div id="hub-single-bazi" class="single-bazi-line">丙午馬年 己亥月 戊申日 辛酉時 &nbsp; 十月廿七</div>
+                <div id="hub-bazi-wx-grid" class="bazi-wx-grid"></div>
               </div>
 
-              <!-- 實時天氣概況（單行顯示所有六項天氣資料，點擊切換 實時定位 <-> 機場 TAF 電碼） -->
               <div class="oled-box weather-box btn" onclick="toggleWeatherLocationMode()">
                 <div class="weather-top">
                   <span id="hub-weather-loc" style="color:#64D2FF;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📍實時定位</span>
                   <span id="hub-weather-warning" class="warn-pill">無警告</span>
                 </div>
 
-                <!-- 單行六項氣象 -->
                 <div id="weather-gps-grid" class="w-single-row tabular">
                   <div class="w-inline-item">
                     <span class="w-lbl">溫度</span>
@@ -489,14 +478,13 @@
                   </div>
                 </div>
 
-                <!-- 機場 TAF 原始電碼（點擊切換顯示） -->
-                <div id="weather-taf-panel" class="taf-raw-box no-scrollbar" style="display:none;">
-                  載入赤鱲角機場 TAF 電碼...
+                <div id="weather-taf-panel" class="taf-raw-box no-scrollbar" onclick="openAirportWeatherModal(event)" style="cursor:pointer;" title="點擊放大機場天氣預報">
+                  ✈️ 機場天氣預報 (點擊展開解讀與更新)
                 </div>
               </div>
             </div>
 
-            <!-- Slide 3 (主畫面往下滑): 實時定位未來七日天氣預報 -->
+            <!-- Slide 3: 七日預報 -->
             <div class="v-sec">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;flex-shrink:0;">
                 <span id="forecast-title" style="font-size:15px;font-weight:900;color:#64D2FF;">🌤️七日預報 (📍定位)</span>
@@ -507,7 +495,7 @@
               </div>
             </div>
 
-            <!-- Slide 4: 香港即時新聞 -->
+            <!-- Slide 4: 新聞 -->
             <div class="v-sec">
               <div class="news-topbar">
                 <button onclick="cycleNewsSource(1)" id="news-source-btn" class="news-filter-btn btn">‹全部新聞›</button>
@@ -532,9 +520,7 @@
           </div>
         </section>
 
-        <!-- ============================================================== -->
-        <!-- PAGE 2 (右1): 九巴即時到站 ETA 與月票計算（顯示全部路線）          -->
-        <!-- ============================================================== -->
+        <!-- PAGE 2: 九巴 -->
         <section class="h-page bus-page" id="page-bus">
           <div class="bus-topbar">
             <button onclick="cycleWatchGroup(1)" id="watch-group-btn" class="bus-group-btn btn">‹全部›</button>
@@ -557,13 +543,9 @@
           </div>
         </section>
 
-        <!-- ============================================================== -->
-        <!-- PAGE 3 (右2): 輕鐵 & 港鐵（上方預設輕鐵 / 向下滑最近港鐵站）       -->
-        <!-- ============================================================== -->
+        <!-- PAGE 3: 輕鐵 & 港鐵 -->
         <section class="h-page" id="page-lrt">
           <div id="lrt-vertical-snap" class="v-snap no-scrollbar">
-
-            <!-- Slide 0 (預設上方): 輕鐵即時到站 ETA -->
             <div class="v-sec">
               <div class="lrt-topbar">
                 <div style="display:flex;align-items:center;gap:3px;min-width:0;">
@@ -580,16 +562,12 @@
                 </div>
               </div>
 
-              <!-- 11 個輕鐵車站按鈕列 -->
               <div id="lrt-station-bar" class="lrt-station-bar no-scrollbar"></div>
-
-              <!-- 依方向分組的輕鐵班次清單 -->
               <div id="lrt-eta-list" onclick="cycleLrtDirectionGroup()" class="bus-list no-scrollbar">
                 <div style="text-align:center;color:#A1A1AA;font-size:17px;font-weight:900;padding:24px 0;">載入輕鐵班次...</div>
               </div>
             </div>
 
-            <!-- Slide 1 (向下滑): 僅自動顯示最近的一個港鐵站到站時間 -->
             <div class="v-sec">
               <div class="lrt-topbar">
                 <div style="display:flex;align-items:center;gap:4px;min-width:0;">
@@ -606,12 +584,57 @@
                 <div style="text-align:center;color:#A1A1AA;font-size:17px;font-weight:900;padding:24px 0;">定位最近港鐵站中...</div>
               </div>
             </div>
-
           </div>
         </section>
       </div>
 
-      <!-- QR CODE 全螢幕放大掃描視窗（純淨 1:1 正方形） -->
+      <!-- 機場天氣預報彈出式全螢幕檢視與電碼解讀視窗 -->
+      <div id="airport-weather-modal" class="airport-weather-modal no-scrollbar">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;border-bottom:1px solid #27272A;padding-bottom:6px;flex-shrink:0;">
+          <span style="font-size:17px;font-weight:900;color:#64D2FF;">✈️ 機場天氣預報 (TAF)</span>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <button onclick="fetchAirportTafRaw(true)" class="btn" style="background:rgba(48,209,88,0.2);color:#30D158;border:1px solid #30D158;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:900;">↻ 即時更新</button>
+            <button onclick="closeAirportWeatherModal()" class="btn" style="background:#2C2C2E;color:#FFF;border:none;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:900;">✕ 關閉</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;padding-bottom:12px;">
+          <div style="color:#A1A1AA;font-weight:800;">香港天文台發出的香港國際機場最新天氣預報電碼：</div>
+          <div id="modal-taf-raw-box" class="taf-raw-box" style="max-height:110px;font-size:12px;">載入中...</div>
+
+          <div style="color:#FFD60A;font-weight:900;margin-top:4px;">📖 機場天氣預報電碼意義解讀：</div>
+          
+          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
+            <div style="font-weight:900;color:#64D2FF;">• 基本要素</div>
+            <div style="color:#D4D4D8;line-height:1.2;">發出預報的機場名稱、有效期、風向/風速/陣風、能見度、天氣、雲層、最高及最低氣溫、天氣要素顯著轉變。</div>
+          </div>
+
+          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
+            <div style="font-weight:900;color:#64D2FF;">• 能見度代碼</div>
+            <div style="color:#D4D4D8;line-height:1.2;"><code>9999</code> = 10公里或以上、<code>7000</code> = 7公里、<code>0000</code> = 50米以下、<code>CAVOK</code> = 天氣及能見度良好。</div>
+          </div>
+
+          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
+            <div style="font-weight:900;color:#64D2FF;">• 天氣現象字首與代碼</div>
+            <div style="color:#D4D4D8;line-height:1.2;">
+              符號：<code>-</code> 輕微、<code>+</code> 大、<code>VC</code> 附近、<code>MI</code> 淺薄、<code>BC</code> 幾陣。<br>
+              現象：<code>SH</code> 驟雨、<code>PR</code> 部分、<code>TS</code> 雷暴、<code>DZ</code> 毛毛雨、<code>RA</code> 雨、<code>BR</code> 薄霧、<code>FG</code> 霧、<code>HZ</code> 煙霞。
+            </div>
+          </div>
+
+          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
+            <div style="font-weight:900;color:#64D2FF;">• 雲層覆蓋比例 (八分法)</div>
+            <div style="color:#D4D4D8;line-height:1.2;"><code>FEW</code> = 一至兩份雲、<code>SCT</code> = 三至四份雲、<code>BKN</code> = 五至七份雲、<code>OVC</code> = 八份雲、<code>SKC</code> = 天朗氣清。</div>
+          </div>
+
+          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
+            <div style="font-weight:900;color:#64D2FF;">• 顯著轉變</div>
+            <div style="color:#D4D4D8;line-height:1.2;"><code>BECMG</code> = 逐漸轉變、<code>TEMPO</code> = 間中、<code>PROB(nn)</code> = 出現概率(以%表示)。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Zoom 視窗 -->
       <div id="qr-zoom-modal" onclick="closeQrZoom()" class="qr-zoom">
         <div id="qr-zoom-title" style="font-size:26px;font-weight:900;margin-bottom:6px;line-height:1;">Mail</div>
         <div class="qr-zoom-box">
@@ -620,7 +643,7 @@
         <div style="font-size:15px;font-weight:900;color:#3F3F46;margin-top:6px;">點擊關閉</div>
       </div>
 
-      <!-- 更表設定視窗（獨立控制更表日期） -->
+      <!-- 設定視窗 -->
       <div id="settings-modal" class="modal-overlay">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <span style="font-size:18px;font-weight:900;">更表控制</span>
@@ -659,7 +682,7 @@
     <button onclick="goToPage(3)" style="padding:6px 10px;border-radius:99px;border:none;background:#FFD60A;color:#000;font-weight:800;cursor:pointer;">輕鐵/港鐵 →</button>
   </div>
 
-  <!-- Firebase：九巴即時到站 ETA + 雲端行事曆同步 -->
+  <!-- Firebase & Scripts -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getFirestore, collection, addDoc, query, where, onSnapshot, deleteDoc, doc, setDoc, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -672,16 +695,12 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-
-    /* 雲端行事曆同步 */
     const calDocRef = doc(db, "settings", "ios_calendar_events");
 
     onSnapshot(calDocRef, (snap) => {
       if (snap.exists() && window.mergeCloudCalendarEvents) {
         const data = snap.data();
-        if (data && data.events) {
-          window.mergeCloudCalendarEvents(data.events);
-        }
+        if (data && data.events) window.mergeCloudCalendarEvents(data.events);
       }
     });
 
@@ -710,7 +729,7 @@
       const map = {};
       parts.forEach(p => { map[p.type] = p.value; });
       const hh = String(parseInt(map.hour, 10) % 24).padStart(2, '0');
-      const mm = String(parseInt(map.minute, 10)).padStart(2, '0');
+      const mm = String(parseInt(map.minute, 10) % 24).padStart(2, '0');
       return { monthStr: `${map.year}-${map.month}`, timeStr: `${hh}:${mm}` };
     }
 
@@ -787,9 +806,7 @@
       const hasGeo = customGroups.some(g => g.lat && g.lng);
       const modes = [];
       if (hasGeo) modes.push('auto');
-      if (!hasGeo || autoMatchedGroup) {
-        modes.push('all');
-      }
+      if (!hasGeo || autoMatchedGroup) modes.push('all');
       customGroups.forEach(g => modes.push(g.id));
       return modes;
     }
@@ -949,20 +966,15 @@
     }
 
     setInterval(() => window.refreshWatchEtas(false), 15000);
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        if (activeFilter === 'auto') detectWatchAutoGroup();
-        window.refreshWatchEtas(false);
-      }
-    });
   </script>
 
-  <!-- 完整 21 人更表 + 醫管局急症室分流輪候 + 單行農曆八字 + 單行天氣/機場TAF + 輕鐵/最近港鐵站 + 新聞 -->
+  <!-- 邏輯與介面核心 -->
   <script>
     const ANCHOR_BASE_MONDAY = '2026-11-16';
     const MAIN_STORAGE_KEY = 'qeh_aed_duty_v26';
-    const CLOUD_DB_ENDPOINT = '/api/duty-db';
     const IOS_CAL_STORAGE_KEY = 'qeh_watch_ios_cal_events_v2';
+    const TAF_CACHE_KEY = 'qeh_watch_taf_vhhh_cache_v5';
+    const AED_CACHE_KEY = 'qeh_watch_ha_aed_html_v7';
 
     const GOOGLE_CALENDARS = [
       {
@@ -1192,16 +1204,15 @@
     let syncedWeeks = {};
     let manualShiftOverride = 'AUTO';
 
-    /* 三個獨立日期狀態：互不干擾 */
-    let hubDateStr = formatLocalDate(new Date());              /* 主頁頂部日期 */
-    let dutyDateStr = formatLocalDate(new Date());             /* 更表頁獨立日期 */
-    let calendarViewDate = new Date();                         /* 月曆檢視月份 */
-    let calendarSelectedDateStr = formatLocalDate(new Date()); /* 月曆與活動頁獨立日期 */
+    let hubDateStr = '2026-12-05';
+    let dutyDateStr = '2026-12-05';
+    let calendarViewDate = new Date(2026, 11, 5);
+    let calendarSelectedDateStr = '2026-12-05';
 
     let currentHorizontalPage = 1;
     let currentVerticalSlide = 1;
-    let currentHubSlide = 2; /* 0:活動 / 1:月曆 / 2:主畫面 / 3:七日預報 / 4:新聞 */
-    let currentLrtVerticalSlide = 0; /* 0:輕鐵(上方預設) / 1:港鐵(向下滑) */
+    let currentHubSlide = 2;
+    let currentLrtVerticalSlide = 0;
     let renderedDutyCardsCount = 0;
     let iosCalendarEvents = {};
     let isSyncingGcal = false;
@@ -1225,7 +1236,35 @@
       return formatLocalDate(d);
     }
 
-    /* ================= 單行農曆生肖 + 四柱八字 + 當刻五行屬性 ================= */
+    async function fetchWithTimeout(url, ms = 8000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.text();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchViaMultiProxy(targetUrl, validateFn, ms = 9000) {
+      const candidates = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`,
+        `https://thingproxy.freeboard.io/fetch/${targetUrl}`,
+        targetUrl
+      ];
+
+      return await Promise.any(
+        candidates.map(async (u) => {
+          const text = await fetchWithTimeout(u, ms);
+          return validateFn(text);
+        })
+      );
+    }
+
     const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
     const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
     const ZODIACS = ['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
@@ -1248,76 +1287,72 @@
       const termDays = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
       const baseBranchIdx = [11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
       let idx = baseBranchIdx[m - 1];
-      if (d < termDays[m - 1]) {
-        idx = (idx + 11) % 12;
-      }
+      if (d < termDays[m - 1]) idx = (idx + 11) % 12;
       return idx;
     }
 
     function getBaziAndLunar(dateObj, nowTimeObj) {
       const CN_DAYS = ['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
-      let lunarMonthDay = '';
+      let lunarMonthDay = '十月廿七';
       try {
         const parts = new Intl.DateTimeFormat('zh-HK-u-ca-chinese', { month: 'long', day: 'numeric' }).formatToParts(dateObj);
         const map = {};
         parts.forEach(p => { map[p.type] = p.value; });
         const numParts = new Intl.DateTimeFormat('en-US-u-ca-chinese', { day: 'numeric' }).formatToParts(dateObj);
         let lunarDayNum = 0;
-        numParts.forEach(p => {
-          if (p.type === 'day') lunarDayNum = parseInt(p.value, 10) || 0;
-        });
+        numParts.forEach(p => { if (p.type === 'day') lunarDayNum = parseInt(p.value, 10) || 0; });
         const mo = map.month || '';
         const dy = CN_DAYS[lunarDayNum] || (map.day ? `${map.day}日` : '');
         lunarMonthDay = `${mo}${dy}`;
-      } catch {
-        lunarMonthDay = '十月廿七';
-      }
+      } catch {}
 
-      /* 1. 年柱（立春換年） */
       let baziYear = dateObj.getFullYear();
-      if (dateObj.getMonth() === 0 || (dateObj.getMonth() === 1 && dateObj.getDate() < 4)) {
-        baziYear -= 1;
-      }
+      if (dateObj.getMonth() === 0 || (dateObj.getMonth() === 1 && dateObj.getDate() < 4)) baziYear -= 1;
       const yearStemIdx = ((baziYear - 4) % 10 + 10) % 10;
       const yearBranchIdx = ((baziYear - 4) % 12 + 12) % 12;
-      const yearPillar = STEMS[yearStemIdx] + BRANCHES[yearBranchIdx];
+      const yearStem = STEMS[yearStemIdx];
+      const yearBranch = BRANCHES[yearBranchIdx];
+      const yearPillar = yearStem + yearBranch;
       const yearZodiac = ZODIACS[yearBranchIdx];
 
-      /* 2. 月柱 */
       const monthOrderFromYin = getSolarTermMonthIndex(dateObj);
       const monthBranchIdx = (monthOrderFromYin + 2) % 12;
       const firstMonthStemIdx = ((yearStemIdx % 5) * 2 + 2) % 10;
       const monthStemIdx = (firstMonthStemIdx + monthOrderFromYin) % 10;
-      const monthPillar = STEMS[monthStemIdx] + BRANCHES[monthBranchIdx];
+      const monthStem = STEMS[monthStemIdx];
+      const monthBranch = BRANCHES[monthBranchIdx];
+      const monthPillar = monthStem + monthBranch;
 
-      /* 3. 日柱 */
       const calcDayObj = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
       const curHour = nowTimeObj.getHours();
-      if (curHour >= 23) {
-        calcDayObj.setDate(calcDayObj.getDate() + 1);
-      }
+      if (curHour >= 23) calcDayObj.setDate(calcDayObj.getDate() + 1);
       const refUtc = Date.UTC(2026, 0, 1);
       const targetUtc = Date.UTC(calcDayObj.getFullYear(), calcDayObj.getMonth(), calcDayObj.getDate());
       const diffDays = Math.round((targetUtc - refUtc) / 86400000);
       const dayCycleIdx = ((6 + diffDays) % 60 + 60) % 60;
       const dayStemIdx = dayCycleIdx % 10;
       const dayBranchIdx = dayCycleIdx % 12;
-      const dayPillar = STEMS[dayStemIdx] + BRANCHES[dayBranchIdx];
+      const dayStem = STEMS[dayStemIdx];
+      const dayBranch = BRANCHES[dayBranchIdx];
+      const dayPillar = dayStem + dayBranch;
 
-      /* 4. 時柱 */
       const hourBranchIdx = Math.floor(((curHour + 1) % 24) / 2);
       const firstHourStemIdx = (dayStemIdx % 5) * 2;
       const hourStemIdx = (firstHourStemIdx + hourBranchIdx) % 10;
       const hourStem = STEMS[hourStemIdx];
-      const hourPillar = hourStem + BRANCHES[hourBranchIdx];
+      const hourBranch = BRANCHES[hourBranchIdx];
+      const hourPillar = hourStem + hourBranch;
 
-      const hourWx = STEM_WUXING[hourStem] || STEM_WUXING['土'];
-      const dayWx = STEM_WUXING[STEMS[dayStemIdx]] || STEM_WUXING['水'];
+      const yWx = STEM_WUXING[yearStem] || STEM_WUXING['土'];
+      const mWx = STEM_WUXING[monthStem] || STEM_WUXING['土'];
+      const dWx = STEM_WUXING[dayStem] || STEM_WUXING['水'];
+      const hWx = STEM_WUXING[hourStem] || STEM_WUXING['土'];
+
+      const makeWxPillar = (lbl, wx) => `<span class="wuxing-pill" style="background:${wx.bg};color:${wx.color};border:1px solid ${wx.color};">${lbl}<br>${wx.el}</span>`;
 
       return {
-        singleLineHtml: `${yearPillar}${yearZodiac}年 ${monthPillar}月 ${dayPillar}日 ${hourPillar}時 &nbsp;&nbsp; <span style="color:#FFFFFF;">${lunarMonthDay}</span>`,
-        wuxingHtml: `時${hourWx.el}<br>日${dayWx.el}`,
-        wuxingStyle: hourWx
+        singleLineHtml: `${yearPillar}${yearZodiac}年 ${monthPillar}月 ${dayPillar}日 ${hourPillar}時 &nbsp; <span style="color:#FFFFFF;">${lunarMonthDay}</span>`,
+        wuxingHtmlGrid: `${makeWxPillar('年', yWx)}${makeWxPillar('月', mWx)}${makeWxPillar('日', dWx)}${makeWxPillar('時', hWx)}`
       };
     }
 
@@ -1332,29 +1367,60 @@
       document.getElementById('hub-gregorian-date').textContent = `${dObj.getMonth() + 1}/${dObj.getDate()}`;
       document.getElementById('hub-weekday').textContent = weekdays[dObj.getDay()];
 
-      const { singleLineHtml, wuxingHtml, wuxingStyle } = getBaziAndLunar(dObj, now);
+      const { singleLineHtml, wuxingHtmlGrid } = getBaziAndLunar(dObj, now);
       const singleEl = document.getElementById('hub-single-bazi');
       if (singleEl) singleEl.innerHTML = singleLineHtml;
 
-      const wxEl = document.getElementById('hub-wuxing-badge');
-      if (wxEl) {
-        wxEl.innerHTML = wuxingHtml;
-        wxEl.style.background = wuxingStyle.bg;
-        wxEl.style.color = wuxingStyle.color;
-        wxEl.style.border = `1px solid ${wuxingStyle.color}`;
-      }
+      const wxGridEl = document.getElementById('hub-bazi-wx-grid');
+      if (wxGridEl) wxGridEl.innerHTML = wuxingHtmlGrid;
     }
 
-    /* 僅切換主頁日期，不影響月曆與更表 */
     function shiftHubDate(offset) {
       hubDateStr = addDays(hubDateStr, offset);
       updateHubClockAndDate();
       showToast(`主頁 ${hubDateStr.slice(5)}`);
     }
 
-    /* ================= 實時天氣概況（單行顯示）+ 機場 TAF 電碼 ================= */
-    let weatherMode = 'GPS'; /* 'GPS' 或 'AIRPORT' */
-    const HKO_TAF_DECODE_URL = 'https://www.hko.gov.hk/tc/aviat/taf_decode.htm';
+    let weatherMode = 'GPS';
+    const HKO_TAF_URLS = [
+      'https://aviationweather.gov/api/data/taf?ids=VHHH&format=raw',
+      'https://api.checkwx.com/taf/VHHH/decoded',
+      'https://www.hko.gov.hk/aviat/taf_e.htm'
+    ];
+    let cachedTafRawText = 'TAF VHHH 052000Z 0521/0624 07010KT 9999 SCT020=';
+
+    function loadSavedTafCache() {
+      try {
+        const saved = localStorage.getItem(TAF_CACHE_KEY);
+        if (saved && saved.includes('VHHH')) {
+          cachedTafRawText = saved;
+          const tafPanel = document.getElementById('weather-taf-panel');
+          if (tafPanel) tafPanel.textContent = cachedTafRawText;
+          const modalBox = document.getElementById('modal-taf-raw-box');
+          if (modalBox) modalBox.textContent = cachedTafRawText;
+        }
+      } catch {}
+    }
+
+    function extractVhhhTafFromText(rawText) {
+      const str = String(rawText || '');
+      let plain = str;
+      if (str.includes('<html') || str.includes('<body') || str.includes('<div')) {
+        try {
+          const doc = new DOMParser().parseFromString(str, 'text/html');
+          plain = doc.body ? doc.body.textContent : str;
+        } catch {}
+      }
+      plain = plain.replace(/\u00a0/g, ' ');
+      // 修正正則：匹配 VHHH 開頭直到下一個報文或結尾（包含完整的多重 BECMG / TEMPO 變化段落）
+      const m = plain.match(/VHHH\s+\d{6}Z[\s\S]*?(?=(?:METAR|SPECI|[A-Z]{4}\s+\d{6}Z|$))/);
+      if (m && m[0] && m[0].length > 15) {
+        let clean = m[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!clean.startsWith('TAF')) clean = `TAF ${clean}`;
+        return clean;
+      }
+      throw new Error('No valid VHHH TAF found');
+    }
 
     function getWindDirectionText(deg) {
       if (deg === undefined || deg === null || isNaN(deg)) return '--';
@@ -1394,56 +1460,34 @@
     }
 
     async function fetchAirportTafRaw(manual = false) {
-      const locEl = document.getElementById('hub-weather-loc');
-      const tafPanel = document.getElementById('weather-taf-panel');
-      if (locEl) locEl.textContent = '✈️赤鱲角機場 TAF';
-      if (tafPanel) tafPanel.textContent = '讀取天文台 TAF VHHH 電碼...';
+      const modalBox = document.getElementById('modal-taf-raw-box');
+      if (modalBox) modalBox.textContent = cachedTafRawText;
 
-      let tafRawText = '';
-
-      const proxies = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(HKO_TAF_DECODE_URL)}`,
-        `https://corsproxy.io/?${encodeURIComponent(HKO_TAF_DECODE_URL)}`
-      ];
-      for (const pUrl of proxies) {
-        try {
-          const res = await fetch(pUrl, { cache: 'no-store' });
-          if (!res.ok) continue;
-          const html = await res.text();
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          const bodyText = doc.body ? doc.body.textContent : html;
-          const tafMatch = bodyText.match(/TAF\s+(?:AMD\s+|COR\s+)?VHHH\s+[\s\S]*?=/);
-          if (tafMatch && tafMatch[0]) {
-            tafRawText = tafMatch[0].replace(/\s+/g, ' ').trim();
-            break;
-          }
-        } catch {}
-      }
-
-      if (!tafRawText) {
-        const aviatUrl = 'https://aviationweather.gov/api/data/taf?ids=VHHH&format=raw';
-        for (const pUrl of [
-          aviatUrl,
-          `https://api.allorigins.win/raw?url=${encodeURIComponent(aviatUrl)}`,
-          `https://corsproxy.io/?${encodeURIComponent(aviatUrl)}`
-        ]) {
-          try {
-            const res = await fetch(pUrl, { cache: 'no-store' });
-            if (!res.ok) continue;
-            const txt = (await res.text()).replace(/\s+/g, ' ').trim();
-            if (txt.includes('VHHH')) {
-              tafRawText = txt.startsWith('TAF') ? txt : `TAF ${txt}`;
-              if (!tafRawText.endsWith('=')) tafRawText += '=';
-              break;
-            }
-          } catch {}
+      try {
+        const freshTaf = await Promise.any(
+          HKO_TAF_URLS.map(u => fetchViaMultiProxy(u, extractVhhhTafFromText, 8000))
+        );
+        if (freshTaf && freshTaf.includes('VHHH')) {
+          cachedTafRawText = freshTaf;
+          try { localStorage.setItem(TAF_CACHE_KEY, freshTaf); } catch {}
+          if (modalBox) modalBox.textContent = cachedTafRawText;
+          if (manual) showToast('已即時更新機場 TAF');
         }
+      } catch {
+        if (manual) showToast('更新機場 TAF 失敗');
       }
+    }
 
-      if (tafPanel) {
-        tafPanel.textContent = tafRawText || 'TAF VHHH 暫時無法取得電碼（點擊重試）';
-      }
-      if (manual && tafRawText) showToast('已更新機場 TAF');
+    function openAirportWeatherModal(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('airport-weather-modal').classList.add('show');
+      const modalBox = document.getElementById('modal-taf-raw-box');
+      if (modalBox) modalBox.textContent = cachedTafRawText;
+      fetchAirportTafRaw(false);
+    }
+
+    function closeAirportWeatherModal() {
+      document.getElementById('airport-weather-modal').classList.remove('show');
     }
 
     function toggleWeatherLocationMode() {
@@ -1453,10 +1497,9 @@
 
       if (weatherMode === 'AIRPORT') {
         if (gpsGrid) gpsGrid.style.display = 'none';
-        if (tafPanel) tafPanel.style.display = 'block';
-        fetchAirportTafRaw(true);
+        if (tafPanel) tafPanel.textContent = '✈️ 機場天氣預報 (點擊展開解讀與更新)';
+        openAirportWeatherModal();
       } else {
-        if (tafPanel) tafPanel.style.display = 'none';
         if (gpsGrid) gpsGrid.style.display = 'flex';
         fetchLocationWeather(true, true);
       }
@@ -1502,12 +1545,10 @@
       if (forceGps) {
         weatherMode = 'GPS';
         const gpsGrid = document.getElementById('weather-gps-grid');
-        const tafPanel = document.getElementById('weather-taf-panel');
-        if (tafPanel) tafPanel.style.display = 'none';
         if (gpsGrid) gpsGrid.style.display = 'flex';
       }
       if (weatherMode === 'AIRPORT') {
-        fetchAirportTafRaw(manual);
+        openAirportWeatherModal();
         return;
       }
 
@@ -1536,9 +1577,7 @@
           document.getElementById('hub-weather-rain').textContent = rainMm;
           document.getElementById('hub-weather-press').textContent = press;
 
-          if (data.daily) {
-            renderSevenDayForecast(data.daily, label);
-          }
+          if (data.daily) renderSevenDayForecast(data.daily, label);
           if (manual) showToast(`${label} · ${temp} · ${windKmh}`);
         } catch {
           if (locEl) locEl.textContent = '⚠️天氣失敗';
@@ -1556,7 +1595,6 @@
       );
     }
 
-    /* ================= QR Code 自動像素掃描裁切並還原 1:1 正方形 ================= */
     function extractSquareQrDataUrl(img, roi) {
       const nw = img.naturalWidth;
       const nh = img.naturalHeight;
@@ -1639,6 +1677,12 @@
           });
         }
       };
+      loader.onerror = () => {
+        targetIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.src = item.imgUrl;
+        });
+      };
       loader.src = item.imgUrl;
     }
 
@@ -1658,7 +1702,6 @@
     }
     function closeQrZoom() { document.getElementById('qr-zoom-modal').classList.remove('show'); }
 
-    /* ================= 三個 Google 日曆同步 ================= */
     function parseIcsDateTimeToHK(val) {
       const clean = String(val || '').trim();
       const dateOnly = clean.match(/^(\d{4})(\d{2})(\d{2})$/);
@@ -1672,7 +1715,6 @@
       }
       const dtMatch = clean.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z?)$/);
       if (!dtMatch) return null;
-
       const [, y, m, d, hh, mm, ss = '00', isUtc] = dtMatch;
       if (isUtc === 'Z') {
         const utcDate = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm), Number(ss)));
@@ -1765,11 +1807,9 @@
           inEvent = false;
         } else if (inEvent) {
           if (line.startsWith('DTSTART')) {
-            const val = line.split(':').slice(1).join(':').trim();
-            startInfo = parseIcsDateTimeToHK(val);
+            startInfo = parseIcsDateTimeToHK(line.split(':').slice(1).join(':').trim());
           } else if (line.startsWith('DTEND')) {
-            const val = line.split(':').slice(1).join(':').trim();
-            endInfo = parseIcsDateTimeToHK(val);
+            endInfo = parseIcsDateTimeToHK(line.split(':').slice(1).join(':').trim());
           } else if (line.startsWith('SUMMARY')) {
             curSummary = line.split(':').slice(1).join(':').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/g, ' ').trim();
           } else if (line.startsWith('LOCATION')) {
@@ -1785,16 +1825,14 @@
     async function fetchSingleGoogleCalendar(calMeta) {
       const proxies = [
         `https://api.allorigins.win/raw?url=${encodeURIComponent(calMeta.url)}`,
-        `https://corsproxy.io/?${encodeURIComponent(calMeta.url)}`
+        `https://corsproxy.io/?url=${encodeURIComponent(calMeta.url)}`
       ];
       for (const pUrl of proxies) {
         try {
           const res = await fetch(pUrl, { cache: 'no-store' });
           if (res.ok) {
             const txt = await res.text();
-            if (txt.includes('BEGIN:VCALENDAR')) {
-              return parseIcsContent(txt, calMeta);
-            }
+            if (txt.includes('BEGIN:VCALENDAR')) return parseIcsContent(txt, calMeta);
           }
         } catch {}
       }
@@ -1845,9 +1883,7 @@
 
         iosCalendarEvents = merged;
         localStorage.setItem(IOS_CAL_STORAGE_KEY, JSON.stringify(iosCalendarEvents));
-        if (window.saveCalendarEventsToCloud) {
-          window.saveCalendarEventsToCloud(iosCalendarEvents);
-        }
+        if (window.saveCalendarEventsToCloud) window.saveCalendarEventsToCloud(iosCalendarEvents);
         renderHubCalendar();
         if (manual) showToast(`✅已同步 ${validMaps.length}/3 日曆`);
       } finally {
@@ -1868,39 +1904,11 @@
       renderHubCalendar();
     }
 
-    function normalizeDateKey(rawDate) {
-      const m = String(rawDate || '').trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
-      if (!m) return '';
-      return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-    }
-
-    function parseEventStrings(rawStr) {
-      return String(rawStr || '').split(/\||\n|;/).map(item => {
-        const trimmed = item.trim();
-        if (!trimmed) return null;
-        const m = trimmed.match(/^(\d{1,2}:\d{2}(?:\s*-\s*\d{1,2}:\d{2})?)\s+(.+)$/);
-        return m ? { time: m[1].replace(/\s+/g, ''), title: m[2], source: '自訂', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' }
-                 : { time: '全日', title: trimmed, source: '自訂', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' };
-      }).filter(Boolean);
-    }
-
     function loadSavedIosEvents() {
       try {
         const raw = localStorage.getItem(IOS_CAL_STORAGE_KEY);
         if (raw) iosCalendarEvents = JSON.parse(raw) || {};
       } catch { iosCalendarEvents = {}; }
-
-      const params = new URLSearchParams(window.location.search);
-      const urlEvents = params.get('calEvents') || params.get('events');
-      const urlDate = normalizeDateKey(params.get('calDate') || params.get('date')) || formatLocalDate(new Date());
-      if (urlEvents) {
-        const parsed = parseEventStrings(urlEvents);
-        if (parsed.length > 0) {
-          iosCalendarEvents[urlDate] = parsed;
-          localStorage.setItem(IOS_CAL_STORAGE_KEY, JSON.stringify(iosCalendarEvents));
-          if (window.saveCalendarEventsToCloud) window.saveCalendarEventsToCloud(iosCalendarEvents);
-        }
-      }
     }
 
     window.mergeCloudCalendarEvents = (cloudEvents) => {
@@ -1937,7 +1945,6 @@
       return me ? me.code : '';
     }
 
-    /* 月曆完全使用獨立變數 calendarSelectedDateStr，不連動 hubDateStr 或 dutyDateStr */
     function renderHubCalendar() {
       const year = calendarViewDate.getFullYear();
       const month = calendarViewDate.getMonth();
@@ -2012,7 +2019,6 @@
       calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + delta, 1);
       renderHubCalendar();
     }
-    /* 月曆「今」按鈕：僅重設月曆自身到今日，不改動主頁與更表日期 */
     function resetCalendarToToday() {
       const now = new Date();
       const today = formatLocalDate(now);
@@ -2021,14 +2027,12 @@
       renderHubCalendar();
       scrollHubSlide(0, true);
     }
-    /* 月曆選日：僅更新月曆與活動頁，完全不影響主頁與更表頁面 */
     function selectCalendarDate(dateStr) {
       calendarSelectedDateStr = dateStr;
       renderHubCalendar();
       scrollHubSlide(0, true);
     }
 
-    /* ================= 香港即時新聞模組 ================= */
     const NEWS_SOURCES = [
       {
         id: 'ALL',
@@ -2036,56 +2040,57 @@
         color: '#FFD60A',
         bg: 'rgba(255,214,10,0.18)',
         sources: [
-          { type: 'html', url: 'https://www.hk01.com/channel/6/%E7%AA%81%E7%99%BC', base: 'https://www.hk01.com', media: '香港01', color: '#30D158', bg: 'rgba(48,209,88,0.2)' },
-          { type: 'html', url: 'https://www.stheadline.com/breaking-news/%E7%AA%81%E7%99%BC', base: 'https://www.stheadline.com', media: '星島頭條', color: '#BF5AF2', bg: 'rgba(191,90,242,0.2)' },
-          { type: 'html', url: 'https://news.mingpao.com/ins/%E5%8D%B3%E6%99%82%E6%96%B0%E8%81%9E/main', base: 'https://news.mingpao.com', media: '明報', color: '#64D2FF', bg: 'rgba(100,210,255,0.2)' },
-          { type: 'rss',  url: 'https://orientaldaily.on.cc/rss/news.xml', media: '東方日報', color: '#FF453A', bg: 'rgba(255,69,58,0.2)' },
-          { type: 'rss',  url: 'https://hk.news.yahoo.com/rss/hong-kong', media: 'Yahoo', color: '#DA8FFF', bg: 'rgba(218,143,255,0.2)' }
+          { type: 'rss', url: 'https://rthk.hk/rthk/news/rss/c_expressnews_el.xml', media: '香港電台', color: '#30D158', bg: 'rgba(48,209,88,0.2)' },
+          { type: 'rss', url: 'https://www.thestandard.com.hk/breaking-news.xml', media: '英文虎報', color: '#64D2FF', bg: 'rgba(100,210,255,0.2)' },
+          { type: 'rss', url: 'https://news.mingpao.com/rss/pns/s00001.xml', media: '明報', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' },
+          { type: 'rss', url: 'https://std.stheadline.com/rss/in-depth.xml', media: '星島頭條', color: '#FF9F0A', bg: 'rgba(255,159,10,0.2)' },
+          { type: 'rss', url: 'https://fs.hk01.com/feed/all.xml', media: '香港01', color: '#FF453A', bg: 'rgba(255,69,58,0.2)' },
+          { type: 'rss', url: 'https://hk.on.cc/bkn/news/bkn_news.xml', media: '東網', color: '#0A84FF', bg: 'rgba(10,132,255,0.2)' }
         ]
       },
       {
         id: 'HK01',
-        label: '香港01突發',
-        color: '#30D158',
-        bg: 'rgba(48,209,88,0.2)',
+        label: '香港01',
+        color: '#FF453A',
+        bg: 'rgba(255,69,58,0.18)',
         sources: [
-          { type: 'html', url: 'https://www.hk01.com/channel/6/%E7%AA%81%E7%99%BC', base: 'https://www.hk01.com', media: '香港01', color: '#30D158', bg: 'rgba(48,209,88,0.2)' }
-        ]
-      },
-      {
-        id: 'STHEADLINE',
-        label: '星島突發',
-        color: '#BF5AF2',
-        bg: 'rgba(191,90,242,0.2)',
-        sources: [
-          { type: 'html', url: 'https://www.stheadline.com/breaking-news/%E7%AA%81%E7%99%BC', base: 'https://www.stheadline.com', media: '星島頭條', color: '#BF5AF2', bg: 'rgba(191,90,242,0.2)' }
-        ]
-      },
-      {
-        id: 'MINGPAO',
-        label: '明報即時',
-        color: '#64D2FF',
-        bg: 'rgba(100,210,255,0.2)',
-        sources: [
-          { type: 'html', url: 'https://news.mingpao.com/ins/%E5%8D%B3%E6%99%82%E6%96%B0%E8%81%9E/main', base: 'https://news.mingpao.com', media: '明報', color: '#64D2FF', bg: 'rgba(100,210,255,0.2)' }
+          { type: 'rss', url: 'https://fs.hk01.com/feed/all.xml', media: '香港01', color: '#FF453A', bg: 'rgba(255,69,58,0.2)' }
         ]
       },
       {
         id: 'ONCC',
-        label: '東方日報',
-        color: '#FF453A',
-        bg: 'rgba(255,69,58,0.2)',
+        label: '東網',
+        color: '#0A84FF',
+        bg: 'rgba(10,132,255,0.18)',
         sources: [
-          { type: 'rss', url: 'https://orientaldaily.on.cc/rss/news.xml', media: '東方日報', color: '#FF453A', bg: 'rgba(255,69,58,0.2)' }
+          { type: 'rss', url: 'https://hk.on.cc/bkn/news/bkn_news.xml', media: '東網', color: '#0A84FF', bg: 'rgba(10,132,255,0.2)' }
         ]
       },
       {
-        id: 'YAHOO',
-        label: 'Yahoo',
-        color: '#DA8FFF',
-        bg: 'rgba(218,143,255,0.2)',
+        id: 'MINGPAO',
+        label: '明報',
+        color: '#FFD60A',
+        bg: 'rgba(255,214,10,0.18)',
         sources: [
-          { type: 'rss', url: 'https://hk.news.yahoo.com/rss/hong-kong', media: 'Yahoo', color: '#DA8FFF', bg: 'rgba(218,143,255,0.2)' }
+          { type: 'rss', url: 'https://news.mingpao.com/rss/pns/s00001.xml', media: '明報', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' }
+        ]
+      },
+      {
+        id: 'SINGTAO',
+        label: '星島頭條',
+        color: '#FF9F0A',
+        bg: 'rgba(255,159,10,0.18)',
+        sources: [
+          { type: 'rss', url: 'https://std.stheadline.com/rss/in-depth.xml', media: '星島頭條', color: '#FF9F0A', bg: 'rgba(255,159,10,0.2)' }
+        ]
+      },
+      {
+        id: 'RTHK',
+        label: '香港電台',
+        color: '#30D158',
+        bg: 'rgba(48,209,88,0.18)',
+        sources: [
+          { type: 'rss', url: 'https://rthk.hk/rthk/news/rss/c_expressnews_el.xml', media: '香港電台', color: '#30D158', bg: 'rgba(48,209,88,0.2)' }
         ]
       }
     ];
@@ -2098,105 +2103,37 @@
       return String(rawTitle || '')
         .replace(/<!\[CDATA\[|\]\]>/g, '')
         .replace(/\s+/g, ' ')
-        .replace(/\s*[-–—|｜]\s*(明報新聞網|明報|東方日報|東網|香港01|星島頭條|星島日報|Yahoo新聞|Yahoo 雅虎香港).*$/i, '')
+        .replace(/\s*[-–—|｜]\s*(明報新聞網|明報|東方日報|東網|香港01|星島頭條|星島日報|Yahoo新聞|香港電台|英文虎報).*$/i, '')
         .trim();
-    }
-
-    function parseHtmlNewsItems(htmlText, srcMeta) {
-      try {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(htmlText, 'text/html');
-        const anchors = Array.from(doc.querySelectorAll('a[href]'));
-        const items = [];
-        const seen = new Set();
-
-        for (const a of anchors) {
-          let href = a.getAttribute('href') || '';
-          let title = cleanNewsTitle(a.getAttribute('title') || a.textContent || '');
-          if (title.length < 10 || title.length > 90) continue;
-          if (/^(即時新聞|突發|港聞|娛樂|經濟|中國|國際|體育|更多|登入|註冊|下載|私隱|條款)/.test(title)) continue;
-
-          if (href.startsWith('/')) href = srcMeta.base + href;
-          if (!href.startsWith('http')) continue;
-
-          const isArticleUrl =
-            (srcMeta.media === '香港01' && /\/article\/\d+/.test(href)) ||
-            (srcMeta.media === '星島頭條' && /\/article\/\d+/.test(href)) ||
-            (srcMeta.media === '明報' && /\/ins\/.*\/article\/\d+/.test(href));
-
-          if (!isArticleUrl) continue;
-          if (seen.has(title)) continue;
-          seen.add(title);
-
-          items.push({
-            title,
-            link: href,
-            pubDate: Date.now() - items.length * 1000,
-            source: { label: srcMeta.media, color: srcMeta.color, bg: srcMeta.bg }
-          });
-          if (items.length >= 14) break;
-        }
-        return items;
-      } catch {
-        return [];
-      }
     }
 
     function parseXmlRssItems(xmlText, feedMeta) {
       try {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(xmlText, 'text/xml');
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
         const nodes = Array.from(doc.querySelectorAll('item'));
-        return nodes.slice(0, 12).map((node, idx) => {
-          const title = cleanNewsTitle(node.querySelector('title')?.textContent || '');
-          const link = (node.querySelector('link')?.textContent || '#').trim();
-          const pubStr = node.querySelector('pubDate')?.textContent || '';
-          const pubDate = pubStr ? (new Date(pubStr).getTime() || Date.now() - idx * 1000) : (Date.now() - idx * 1000);
-          return {
-            title,
-            link,
-            pubDate,
-            source: { label: feedMeta.media, color: feedMeta.color, bg: feedMeta.bg }
-          };
-        }).filter(x => x.title && x.title.length > 4);
-      } catch {
-        return [];
-      }
+        return nodes.slice(0, 15).map((node, idx) => ({
+          title: cleanNewsTitle(node.querySelector('title')?.textContent || ''),
+          link: (node.querySelector('link')?.textContent || node.querySelector('guid')?.textContent || '#').trim(),
+          pubDate: Date.now() - idx * 1000,
+          source: { label: feedMeta.media, color: feedMeta.color, bg: feedMeta.bg }
+        })).filter(x => x.title && x.title.length > 4);
+      } catch { return []; }
     }
 
     async function fetchSingleNewsSource(srcMeta) {
       const proxies = [
         `https://api.allorigins.win/raw?url=${encodeURIComponent(srcMeta.url)}`,
-        `https://corsproxy.io/?${encodeURIComponent(srcMeta.url)}`
+        `https://corsproxy.io/?url=${encodeURIComponent(srcMeta.url)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(srcMeta.url)}`,
+        `https://thingproxy.freeboard.io/fetch/${srcMeta.url}`
       ];
-
       for (const pUrl of proxies) {
         try {
           const res = await fetch(pUrl, { cache: 'no-store' });
           if (!res.ok) continue;
           const text = await res.text();
-          if (srcMeta.type === 'html') {
-            const parsedHtml = parseHtmlNewsItems(text, srcMeta);
-            if (parsedHtml.length > 0) return parsedHtml;
-          } else {
-            const parsedRss = parseXmlRssItems(text, srcMeta);
-            if (parsedRss.length > 0) return parsedRss;
-          }
-        } catch {}
-      }
-
-      const fallbackMap = {
-        '香港01': 'https://news.google.com/rss/search?q=site:hk01.com+%E7%AA%81%E7%99%BC&hl=zh-HK&gl=HK&ceid=HK:zh-Hant',
-        '星島頭條': 'https://news.google.com/rss/search?q=site:stheadline.com+%E7%AA%81%E7%99%BC&hl=zh-HK&gl=HK&ceid=HK:zh-Hant',
-        '明報': 'https://news.mingpao.com/rss/ins/s00001.xml'
-      };
-      const fbUrl = fallbackMap[srcMeta.media];
-      if (fbUrl) {
-        try {
-          const resFb = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(fbUrl)}`, { cache: 'no-store' });
-          if (resFb.ok) {
-            return parseXmlRssItems(await resFb.text(), srcMeta);
-          }
+          const items = parseXmlRssItems(text, srcMeta);
+          if (items.length > 0) return items;
         } catch {}
       }
       return [];
@@ -2210,9 +2147,7 @@
 
       const currentSrc = NEWS_SOURCES[activeNewsSourceIdx];
       try {
-        const results = await Promise.all(
-          currentSrc.sources.map(src => fetchSingleNewsSource(src))
-        );
+        const results = await Promise.all(currentSrc.sources.map(src => fetchSingleNewsSource(src)));
         const interleaved = [];
         const maxLen = Math.max(0, ...results.map(r => r.length));
         for (let i = 0; i < maxLen; i++) {
@@ -2220,20 +2155,11 @@
             if (results[s][i]) interleaved.push(results[s][i]);
           }
         }
-
-        const seen = new Set();
-        cachedNewsItems = interleaved
-          .filter(item => {
-            if (seen.has(item.title)) return false;
-            seen.add(item.title);
-            return true;
-          })
-          .slice(0, 35);
-
+        cachedNewsItems = interleaved.slice(0, 35);
         const now = new Date();
         const timeEl = document.getElementById('news-update-time');
         if (timeEl) timeEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        if (manual) showToast(cachedNewsItems.length ? `已更新 ${cachedNewsItems.length} 則` : '連線逾時');
+        if (manual) showToast(cachedNewsItems.length ? `已更新 ${cachedNewsItems.length} 則新聞` : '新聞暫無資料');
       } catch {
         if (manual) showToast('新聞連線失敗');
       } finally {
@@ -2247,66 +2173,51 @@
       activeNewsSourceIdx = (activeNewsSourceIdx + step + NEWS_SOURCES.length) % NEWS_SOURCES.length;
       const src = NEWS_SOURCES[activeNewsSourceIdx];
       const btn = document.getElementById('news-source-btn');
-      btn.textContent = `‹${src.label}›`;
-      btn.style.color = src.color;
-      document.getElementById('hk-news-list').innerHTML = `<div style="text-align:center;color:#A1A1AA;font-size:16px;font-weight:900;padding:24px 0;">載入${src.label}...</div>`;
-      fetchAllHongKongNews(false);
+      if (btn) {
+        btn.textContent = `‹${src.label}›`;
+        btn.style.color = src.color;
+      }
+      fetchAllHongKongNews(true);
     }
 
     function renderNewsList() {
       const listEl = document.getElementById('hk-news-list');
       if (!listEl) return;
       if (!cachedNewsItems.length) {
-        listEl.innerHTML = `<div onclick="fetchAllHongKongNews(true)" class="btn" style="text-align:center;color:#FFD60A;font-size:16px;font-weight:900;padding:24px 0;">暫無資料 · 點擊重試</div>`;
+        listEl.innerHTML = `<div onclick="fetchAllHongKongNews(true)" class="btn" style="text-align:center;color:#FFD60A;font-size:16px;font-weight:900;padding:24px 0;">暫無新聞資料 · 點擊重試</div>`;
         return;
       }
       listEl.innerHTML = cachedNewsItems.map(item => `
-        <a href="${escapeHtmlDuty(item.link)}" target="_blank" rel="noopener" class="news-item btn">
+        <div onclick="window.open('${escapeJs(item.link)}', '_blank')" class="news-item btn">
           <span class="news-source-tag" style="color:${item.source.color};background:${item.source.bg};">${escapeHtmlDuty(item.source.label)}</span>
           <div class="news-title-txt">${escapeHtmlDuty(item.title)}</div>
-        </a>
+        </div>
       `).join('');
     }
 
-    /* ================= 輕鐵 & 港鐵即時到站 ETA ================= */
+    /* 輕鐵 & 港鐵 */
     const LRT_STATIONS = [
-      { id: '500', name: '天榮',     lat: 22.4576, lng: 114.0033 },
-      { id: '490', name: '翠湖',     lat: 22.4601, lng: 114.0005 },
+      { id: '500', name: '天榮', lat: 22.4576, lng: 114.0033 },
+      { id: '490', name: '翠湖', lat: 22.4601, lng: 114.0005 },
       { id: '430', name: '天水圍站', lat: 22.4481, lng: 114.0045 },
-      { id: '450', name: '銀座',     lat: 22.4534, lng: 114.0049 },
-      { id: '460', name: '天瑞',     lat: 22.4566, lng: 113.9984 },
-      { id: '480', name: '頌富',     lat: 22.4616, lng: 113.9967 },
-      { id: '425', name: '坑尾村',   lat: 22.4446, lng: 114.0068 },
-      { id: '100', name: '兆康',     lat: 22.4117, lng: 113.9788 },
-      { id: '90',  name: '屯門醫院', lat: 22.4071, lng: 113.9765 },
-      { id: '75',  name: '蔡意橋',   lat: 22.3991, lng: 113.9739 },
-      { id: '570', name: '豐年路',   lat: 22.4444, lng: 114.0252 }
+      { id: '450', name: '銀座', lat: 22.4534, lng: 114.0049 },
+      { id: '460', name: '天瑞', lat: 22.4566, lng: 113.9984 },
+      { id: '480', name: '頌富', lat: 22.4616, lng: 113.9967 },
+      { id: '425', name: '坑尾村', lat: 22.4446, lng: 114.0068 },
+      { id: '100', name: '兆康', lat: 22.4117, lng: 113.9788 },
+      { id: '90', name: '屯門醫院', lat: 22.4071, lng: 113.9765 },
+      { id: '75', name: '蔡意橋', lat: 22.3991, lng: 113.9739 },
+      { id: '570', name: '豐年路', lat: 22.4444, lng: 114.0252 }
     ];
 
     const MTR_STATIONS = [
       { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'TIS', name: '天水圍', lat: 22.4481, lng: 114.0045 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'LOP', name: '朗屏',   lat: 22.4478, lng: 114.0255 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'YUL', name: '元朗',   lat: 22.4461, lng: 114.0353 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'KSR', name: '錦上路', lat: 22.4347, lng: 114.0633 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'SIH', name: '兆康',   lat: 22.4117, lng: 113.9788 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'TUM', name: '屯門',   lat: 22.3953, lng: 113.9731 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'MEF', name: '美孚',   lat: 22.3378, lng: 114.1376 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'NAC', name: '南昌',   lat: 22.3268, lng: 114.1533 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'AUS', name: '柯士甸', lat: 22.3048, lng: 114.1664 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'ETS', name: '尖東',   lat: 22.2956, lng: 114.1753 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'HUH', name: '紅磡',   lat: 22.3029, lng: 114.1816 },
-      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'HOM', name: '何文田', lat: 22.3092, lng: 114.1828 },
-      { line: 'TWL', lineName: '荃灣綫', color: '#E2231A', sta: 'JOR', name: '佐敦',   lat: 22.3049, lng: 114.1717 },
-      { line: 'TWL', lineName: '荃灣綫', color: '#E2231A', sta: 'YMT', name: '油麻地', lat: 22.3133, lng: 114.1707 },
-      { line: 'TWL', lineName: '荃灣綫', color: '#E2231A', sta: 'MOK', name: '旺角',   lat: 22.3193, lng: 114.1694 },
-      { line: 'TWL', lineName: '荃灣綫', color: '#E2231A', sta: 'TST', name: '尖沙咀', lat: 22.2976, lng: 114.1722 }
+      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'LOP', name: '朗屏', lat: 22.4478, lng: 114.0255 },
+      { line: 'TML', lineName: '屯馬綫', color: '#9A3B26', sta: 'YUL', name: '元朗', lat: 22.4461, lng: 114.0353 },
+      { line: 'TWL', lineName: '荃灣綫', color: '#E2231A', sta: 'MOK', name: '旺角', lat: 22.3193, lng: 114.1694 }
     ];
 
-    const MTR_DEST_NAMES = {
-      'TUM': '屯門', 'WKS': '烏溪沙', 'HUH': '紅磡', 'MEF': '美孚', 'NAC': '南昌',
-      'TSW': '荃灣', 'CEN': '中環', 'LOW': '羅湖', 'LMC': '落馬洲', 'ADM': '金鐘'
-    };
-
+    const MTR_DEST_NAMES = { 'TUM': '屯門', 'WKS': '烏溪沙', 'HUH': '紅磡', 'TSW': '荃灣' };
     const LRT_TARGET_ROUTES = new Set(['705', '706', '751', '761P']);
     let selectedLrtStationId = '500';
     let nearestLrtStationId = null;
@@ -2314,7 +2225,6 @@
     let isFetchingLrt = false;
     let cachedLrtDirGroups = [];
     let activeLrtDirIdx = 0;
-
     let nearestMtrStation = MTR_STATIONS[0];
 
     function calcLrtDistance(lat1, lon1, lat2, lon2) {
@@ -2331,27 +2241,20 @@
         const titleEl = document.getElementById('mtr-active-title');
         const distEl = document.getElementById('mtr-dist-badge');
         if (titleEl) titleEl.textContent = `🚇${st.name}站`;
-        if (distEl && distMeters !== null) {
-          distEl.textContent = distMeters < 1000 ? `${Math.round(distMeters)}m` : `${(distMeters / 1000).toFixed(1)}km`;
-        }
+        if (distEl && distMeters !== null) distEl.textContent = distMeters < 1000 ? `${Math.round(distMeters)}m` : `${(distMeters / 1000).toFixed(1)}km`;
         refreshMtrEtas(manual);
       };
-
-      if (!navigator.geolocation) {
-        updateHeader(MTR_STATIONS[0], null);
-        return;
-      }
+      if (!navigator.geolocation) { updateHeader(MTR_STATIONS[0], null); return; }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const { latitude, longitude } = pos.coords;
           let bestSt = MTR_STATIONS[0], bestDist = Infinity;
           MTR_STATIONS.forEach(st => {
-            const d = calcLrtDistance(latitude, longitude, st.lat, st.lng);
+            const d = calcLrtDistance(pos.coords.latitude, pos.coords.longitude, st.lat, st.lng);
             if (d < bestDist) { bestDist = d; bestSt = st; }
           });
           updateHeader(bestSt, bestDist);
         },
-        () => updateHeader(nearestMtrStation || MTR_STATIONS[0], null),
+        () => updateHeader(nearestMtrStation, null),
         { enableHighAccuracy: true, timeout: 6000, maximumAge: 20000 }
       );
     }
@@ -2360,45 +2263,32 @@
       const listEl = document.getElementById('mtr-eta-list');
       const cur = nearestMtrStation || MTR_STATIONS[0];
       if (!listEl) return;
-
       try {
         const res = await fetch(`https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=${cur.line}&sta=${cur.sta}`, { cache: 'no-store' });
         const json = await res.json();
-        const key = `${cur.line}-${cur.sta}`;
-        const stationData = json.data && json.data[key];
-
+        const stationData = json.data && json.data[`${cur.line}-${cur.sta}`];
         if (!stationData) {
-          listEl.innerHTML = `<div style="text-align:center;color:#A1A1AA;font-size:16px;font-weight:900;padding:24px 0;">${cur.name}站暫無列車資料</div>`;
+          listEl.innerHTML = `<div style="text-align:center;color:#A1A1AA;font-size:16px;font-weight:900;padding:24px 0;">${cur.name}站暫無資料</div>`;
           return;
         }
-
         const dirGroups = [];
         ['UP', 'DOWN'].forEach(dir => {
           const trains = Array.isArray(stationData[dir]) ? stationData[dir] : [];
           if (trains.length > 0) {
             const destCode = trains[0].dest || '';
             const destName = MTR_DEST_NAMES[destCode] || destCode;
-            const plat = trains[0].plat || '1';
             const minsList = trains.slice(0, 3).map(t => {
               const m = Math.max(0, Math.round((new Date(t.time.replace(' ', 'T') + '+08:00') - new Date()) / 60000));
               return isNaN(m) ? (t.ttnt || '-') : (m === 0 ? '即' : `${m}`);
             });
-            dirGroups.push({
-              destName,
-              plat,
-              minsList,
-              urgent: minsList[0] === '即' || Number(minsList[0]) <= 2
-            });
+            dirGroups.push({ destName, plat: trains[0].plat || '1', minsList, urgent: minsList[0] === '即' || Number(minsList[0]) <= 2 });
           }
         });
-
         if (dirGroups.length === 0) {
-          listEl.innerHTML = `<div style="text-align:center;color:#A1A1AA;font-size:16px;font-weight:900;padding:24px 0;">${cur.name}站非服務時間</div>`;
+          listEl.innerHTML = `<div style="text-align:center;color:#A1A1AA;font-size:16px;font-weight:900;padding:24px 0;">非服務時間</div>`;
           return;
         }
-
         listEl.innerHTML = dirGroups.map(g => {
-          const timeColor = g.urgent ? '#30D158' : '#FFD60A';
           const timeText = g.minsList.length === 1 ? (g.minsList[0] === '即' ? '即到' : `${g.minsList[0]}分`) : g.minsList.join('·');
           return `
             <div onclick="refreshMtrEtas(true)" class="lrt-row btn" style="padding:8px 6px;">
@@ -2410,15 +2300,14 @@
                 </div>
               </div>
               <div class="tabular" style="text-align:right;flex-shrink:0;">
-                <span style="color:${timeColor};font-size:clamp(22px,13vw,27px);font-weight:900;line-height:1;">${escapeHtmlDuty(timeText)}</span>
+                <span style="color:${g.urgent ? '#30D158' : '#FFD60A'};font-size:clamp(22px,13vw,27px);font-weight:900;line-height:1;">${escapeHtmlDuty(timeText)}</span>
               </div>
             </div>
           `;
         }).join('');
-
         if (manual) showToast(`${cur.name}站已更新`);
       } catch {
-        listEl.innerHTML = `<div onclick="refreshMtrEtas(true)" class="btn" style="text-align:center;color:#FF453A;font-size:16px;font-weight:900;padding:24px 0;">港鐵連線失敗 · 點擊重試</div>`;
+        listEl.innerHTML = `<div onclick="refreshMtrEtas(true)" class="btn" style="text-align:center;color:#FF453A;font-size:16px;font-weight:900;padding:24px 0;">港鐵連線失敗</div>`;
       }
     }
 
@@ -2431,14 +2320,8 @@
         let cls = 'lrt-st-btn btn';
         if (isActive) cls += ' active';
         if (isNearest) cls += ' nearest';
-        return `<button onclick="selectLrtStation('${st.id}', true)" id="lrt-btn-${st.id}" class="${cls}">${st.name}</button>`;
+        return `<button onclick="selectLrtStation('${st.id}', true)" class="${cls}">${st.name}</button>`;
       }).join('');
-
-      const activeBtn = document.getElementById(`lrt-btn-${selectedLrtStationId}`);
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
-
       const curSt = LRT_STATIONS.find(s => s.id === selectedLrtStationId) || LRT_STATIONS[0];
       const titleEl = document.getElementById('lrt-active-title');
       if (titleEl) titleEl.textContent = `🚊${curSt.name}`;
@@ -2446,47 +2329,34 @@
 
     function detectNearestLrtStation(forceSelect = false) {
       if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          let best = null;
-          LRT_STATIONS.forEach(st => {
-            const d = calcLrtDistance(latitude, longitude, st.lat, st.lng);
-            if (!best || d < best.d) best = { station: st, d };
-          });
-          if (best) {
-            nearestLrtStationId = best.station.id;
-            if (lrtAutoNearest || forceSelect) {
-              if (selectedLrtStationId !== best.station.id) activeLrtDirIdx = 0;
-              selectedLrtStationId = best.station.id;
-            }
-            renderLrtStationButtons();
-            refreshLrtEtas(false);
+      navigator.geolocation.getCurrentPosition((pos) => {
+        let best = null;
+        LRT_STATIONS.forEach(st => {
+          const d = calcLrtDistance(pos.coords.latitude, pos.coords.longitude, st.lat, st.lng);
+          if (!best || d < best.d) best = { station: st, d };
+        });
+        if (best) {
+          nearestLrtStationId = best.station.id;
+          if (lrtAutoNearest || forceSelect) {
+            if (selectedLrtStationId !== best.station.id) activeLrtDirIdx = 0;
+            selectedLrtStationId = best.station.id;
           }
-        },
-        () => {},
-        { enableHighAccuracy: true, timeout: 6000, maximumAge: 20000 }
-      );
+          renderLrtStationButtons();
+          refreshLrtEtas(false);
+        }
+      }, () => {}, { enableHighAccuracy: true, timeout: 6000, maximumAge: 20000 });
     }
 
     function toggleLrtAutoNearest() {
       lrtAutoNearest = !lrtAutoNearest;
       const btn = document.getElementById('lrt-auto-btn');
       if (btn) {
-        if (lrtAutoNearest) {
-          btn.textContent = '📍自動';
-          btn.style.color = '#30D158';
-          btn.style.borderColor = '#30D158';
-          btn.style.background = 'rgba(48,209,88,0.22)';
-          detectNearestLrtStation(true);
-          showToast('已開啟自動最近車站');
-        } else {
-          btn.textContent = '📌鎖定';
-          btn.style.color = '#FFD60A';
-          btn.style.borderColor = '#FFD60A';
-          btn.style.background = 'rgba(255,214,10,0.22)';
-          showToast('已鎖定目前車站');
-        }
+        btn.textContent = lrtAutoNearest ? '📍自動' : '📌鎖定';
+        btn.style.color = lrtAutoNearest ? '#30D158' : '#FFD60A';
+        btn.style.borderColor = lrtAutoNearest ? '#30D158' : '#FFD60A';
+        btn.style.background = lrtAutoNearest ? 'rgba(48,209,88,0.22)' : 'rgba(255,214,10,0.22)';
+        if (lrtAutoNearest) detectNearestLrtStation(true);
+        showToast(lrtAutoNearest ? '已開啟自動最近車站' : '已鎖定目前車站');
       }
     }
 
@@ -2510,9 +2380,7 @@
     function parseLrtTimeText(timeCh) {
       const t = String(timeCh || '').trim();
       if (!t || t === '-') return { label: '-', urgent: false, mins: 999 };
-      if (t.includes('即將') || t.includes('到達') || t.includes('離開')) {
-        return { label: '即', urgent: true, mins: 0 };
-      }
+      if (t.includes('即將') || t.includes('到達') || t.includes('離開')) return { label: '即', urgent: true, mins: 0 };
       const m = t.match(/(\d+)/);
       if (m) {
         const mins = parseInt(m[1], 10);
@@ -2522,56 +2390,38 @@
     }
 
     function cycleLrtDirectionGroup() {
-      if (cachedLrtDirGroups.length <= 1) {
-        refreshLrtEtas(true);
-        return;
-      }
+      if (cachedLrtDirGroups.length <= 1) { refreshLrtEtas(true); return; }
       activeLrtDirIdx = (activeLrtDirIdx + 1) % cachedLrtDirGroups.length;
       renderLrtDirectionView();
-      const grp = cachedLrtDirGroups[activeLrtDirIdx];
-      showToast(`${grp.label} (${activeLrtDirIdx + 1}/${cachedLrtDirGroups.length})`);
     }
 
     function renderLrtDirectionView() {
       const listEl = document.getElementById('lrt-eta-list');
       const dirBtn = document.getElementById('lrt-dir-btn');
       const curSt = LRT_STATIONS.find(s => s.id === selectedLrtStationId);
-
       if (!cachedLrtDirGroups.length) {
         if (dirBtn) dirBtn.textContent = '方向 0/0';
-        listEl.innerHTML = `<div style="text-align:center;color:#A1A1AA;font-size:16px;font-weight:900;padding:24px 0;">${curSt ? curSt.name : '此站'}暫無 705/706/751/761P 班次</div>`;
+        listEl.innerHTML = `<div style="text-align:center;color:#A1A1AA;font-size:16px;font-weight:900;padding:24px 0;">暫無班次</div>`;
         return;
       }
-
       if (activeLrtDirIdx >= cachedLrtDirGroups.length) activeLrtDirIdx = 0;
       const activeGroup = cachedLrtDirGroups[activeLrtDirIdx];
-
-      if (dirBtn) {
-        dirBtn.textContent = cachedLrtDirGroups.length > 1
-          ? `${activeGroup.label} ${activeLrtDirIdx + 1}/${cachedLrtDirGroups.length}`
-          : activeGroup.label;
-      }
+      if (dirBtn) dirBtn.textContent = cachedLrtDirGroups.length > 1 ? `${activeGroup.label} ${activeLrtDirIdx + 1}/${cachedLrtDirGroups.length}` : activeGroup.label;
 
       listEl.innerHTML = activeGroup.rows.map(row => {
         const topTwo = row.times.slice(0, 2);
-        const firstUrgent = topTwo[0] && topTwo[0].urgent;
-        const timeColor = firstUrgent ? '#30D158' : '#FFD60A';
-        const timeStr = topTwo.length === 1
-          ? (topTwo[0].label === '即' ? '即到' : `${topTwo[0].label}分`)
-          : topTwo.map(x => x.label).join('·');
-        const carTag = row.carLen >= 2 ? '雙卡' : '單卡';
-
+        const timeStr = topTwo.length === 1 ? (topTwo[0].label === '即' ? '即到' : `${topTwo[0].label}分`) : topTwo.map(x => x.label).join('·');
         return `
           <div class="lrt-row btn">
             <div style="display:flex;align-items:center;gap:5px;min-width:0;flex:1;">
               <span class="lrt-badge r${escapeHtmlDuty(row.routeNo)}">${escapeHtmlDuty(row.routeNo)}</span>
               <div style="min-width:0;flex:1;">
                 <div class="bus-dest">往${escapeHtmlDuty(row.dest)}</div>
-                <div class="bus-stop">${escapeHtmlDuty(row.platId)}號月台 · ${carTag}</div>
+                <div class="bus-stop">${escapeHtmlDuty(row.platId)}號月台 · ${row.carLen >= 2 ? '雙卡' : '單卡'}</div>
               </div>
             </div>
             <div class="tabular" style="text-align:right;flex-shrink:0;">
-              <span style="color:${timeColor};font-size:clamp(22px,13vw,27px);font-weight:900;line-height:1;">${escapeHtmlDuty(timeStr)}</span>
+              <span style="color:${topTwo[0]?.urgent ? '#30D158' : '#FFD60A'};font-size:clamp(22px,13vw,27px);font-weight:900;line-height:1;">${escapeHtmlDuty(timeStr)}</span>
             </div>
           </div>
         `;
@@ -2584,153 +2434,124 @@
       const dot = document.getElementById('lrt-live-dot');
       if (dot) dot.style.background = '#FFD60A';
 
-      const listEl = document.getElementById('lrt-eta-list');
       try {
         const res = await fetch(`https://rt.data.gov.hk/v1/transport/mtr/lrt/getSchedule?station_id=${selectedLrtStationId}`, { cache: 'no-store' });
         const data = await res.json();
-
         const groupsByRouteDest = {};
         (data.platform_list || []).forEach(plat => {
           const platId = String(plat.platform_id || '');
           (plat.route_list || []).forEach(rt => {
             const routeNo = String(rt.route_no || '').toUpperCase();
-            if (!LRT_TARGET_ROUTES.has(routeNo)) return;
-            if (rt.stop === 1) return;
-
+            if (!LRT_TARGET_ROUTES.has(routeNo) || rt.stop === 1) return;
             const dest = String(rt.dest_ch || '').trim();
             const key = `${routeNo}_${dest}_${platId}`;
-            const parsedTime = parseLrtTimeText(rt.time_ch);
-            const carLen = Number(rt.train_length || 1);
-
-            if (!groupsByRouteDest[key]) {
-              groupsByRouteDest[key] = { routeNo, dest, platId, carLen, times: [] };
-            }
-            groupsByRouteDest[key].times.push(parsedTime);
+            if (!groupsByRouteDest[key]) groupsByRouteDest[key] = { routeNo, dest, platId, carLen: Number(rt.train_length || 1), times: [] };
+            groupsByRouteDest[key].times.push(parseLrtTimeText(rt.time_ch));
           });
         });
 
-        const sortedRows = Object.values(groupsByRouteDest).sort((a, b) => {
-          const routeOrder = ['705', '706', '751', '761P'];
-          const rDiff = routeOrder.indexOf(a.routeNo) - routeOrder.indexOf(b.routeNo);
-          if (rDiff !== 0) return rDiff;
-          return a.platId.localeCompare(b.platId);
-        });
-
+        const sortedRows = Object.values(groupsByRouteDest).sort((a, b) => ['705','706','751','761P'].indexOf(a.routeNo) - ['705','706','751','761P'].indexOf(b.routeNo));
         const dirBuckets = {};
         sortedRows.forEach(row => {
-          const bucketKey = row.platId || row.dest;
-          if (!dirBuckets[bucketKey]) {
-            dirBuckets[bucketKey] = { platId: row.platId, dests: new Set(), rows: [] };
-          }
-          dirBuckets[bucketKey].dests.add(row.dest);
-          dirBuckets[bucketKey].rows.push(row);
+          const bk = row.platId || row.dest;
+          if (!dirBuckets[bk]) dirBuckets[bk] = { platId: row.platId, dests: new Set(), rows: [] };
+          dirBuckets[bk].dests.add(row.dest);
+          dirBuckets[bk].rows.push(row);
         });
 
-        cachedLrtDirGroups = Object.values(dirBuckets)
-          .sort((a, b) => String(a.platId).localeCompare(String(b.platId)))
-          .map(b => {
-            const destArr = Array.from(b.dests);
-            return { label: `${b.platId}台·往${destArr[0] || ''}`, rows: b.rows };
-          });
-
+        cachedLrtDirGroups = Object.values(dirBuckets).map(b => ({ label: `${b.platId}台·往${Array.from(b.dests)[0] || ''}`, rows: b.rows }));
         const now = new Date();
         const timeEl = document.getElementById('lrt-update-time');
-        if (timeEl) {
-          timeEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        }
-
+        if (timeEl) timeEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         renderLrtDirectionView();
         if (manual) showToast('輕鐵班次已更新');
       } catch {
-        listEl.innerHTML = `<div onclick="refreshLrtEtas(true)" class="btn" style="text-align:center;color:#FF453A;font-size:16px;font-weight:900;padding:24px 0;">輕鐵連線失敗 · 點擊重試</div>`;
+        document.getElementById('lrt-eta-list').innerHTML = `<div style="text-align:center;color:#FF453A;font-size:16px;font-weight:900;padding:24px 0;">輕鐵連線失敗</div>`;
       } finally {
         if (dot) dot.style.background = '#30D158';
         isFetchingLrt = false;
       }
     }
 
-    /* ================= 醫管局急症室輪候時間（多節點並發競速修復連線） ================= */
-    const TARGET_AED_HOSPITALS = [
-      { key: '伊利沙伯', short: '伊利沙伯 (QEH)', isQeh: true },
-      { key: '天水圍',   short: '天水圍 (TSWH)', isQeh: false },
-      { key: '屯門',     short: '屯門 (TMH)',    isQeh: false }
+    /* 急症室輪候 */
+    const HA_AED_DIRECT_JSON_URLS = [
+      'https://www.ha.org.hk/opendata/aed/aedwtdata-tc.json',
+      'https://www.ha.org.hk/opendata/aed/aedwtdata2-tc.json'
     ];
-
+    const TARGET_AED_HOSPITALS = [
+      { key: '伊利沙伯醫院', enMatch: 'Queen Elizabeth', zhMatch: '伊利沙伯', short: '伊利沙伯 (QEH)', isQeh: true },
+      { key: '天水圍醫院', enMatch: 'Tin Shui Wai', zhMatch: '天水圍', short: '天水圍 (TSWH)', isQeh: false },
+      { key: '屯門醫院', enMatch: 'Tuen Mun', zhMatch: '屯門', short: '屯門 (TMH)', isQeh: false }
+    ];
     let aedWaitCache = {
       updateTime: '--:--',
       items: TARGET_AED_HOSPITALS.map(h => ({ ...h, cat3: '讀取中...', cat45: '讀取中...' }))
     };
 
-    async function fetchWithTimeout(url, ms = 7500) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), ms);
+    function loadSavedAedCache() {
       try {
-        const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
-        const json = JSON.parse(text);
-        if (!json || !Array.isArray(json.waitTime) || json.waitTime.length === 0) {
-          throw new Error('Invalid JSON');
+        const raw = localStorage.getItem(AED_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length === 3) aedWaitCache = parsed;
         }
-        return json;
-      } finally {
-        clearTimeout(timer);
+      } catch {}
+    }
+
+    function formatShortUpdateTime(rawTimeStr) {
+      const s = String(rawTimeStr || '').trim();
+      const zhMatch = s.match(/(上午|下午)?\s*(\d{1,2})[時:](\d{2})/);
+      if (zhMatch) {
+        let hh = parseInt(zhMatch[2], 10);
+        if (zhMatch[1] === '下午' && hh < 12) hh += 12;
+        if (zhMatch[1] === '上午' && hh === 12) hh = 0;
+        return `${String(hh).padStart(2, '0')}:${zhMatch[3]}`;
       }
+      return s.slice(-8) || '--:--';
+    }
+
+    function translateHaWaitTimeToZh(rawVal) {
+      let s = String(rawVal || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!s) return '暫無資料';
+      if (/^less\s*than\s*/i.test(s)) return s.replace(/^less\s*than\s*/i, '').replace(/mins?/i, '分鐘').replace(/hours?/i, '小時').trim() + '內';
+      if (/^over\s*/i.test(s)) return '超過 ' + s.replace(/^over\s*/i, '').replace(/mins?/i, '分鐘').replace(/hours?/i, '小時').trim();
+      return s.replace(/mins?/gi, '分鐘').replace(/hours?/gi, '小時');
+    }
+
+    function parseHaAedJsonPayload(rawText) {
+      const data = JSON.parse(rawText);
+      const list = Array.isArray(data.waitTime) ? data.waitTime : [];
+      if (list.length === 0) throw new Error('Empty waitTime');
+      return {
+        updateTime: formatShortUpdateTime(data.updateTime),
+        items: TARGET_AED_HOSPITALS.map(target => {
+          const found = list.find(row => String(row.hospName || '').includes(target.zhMatch));
+          if (!found) return { ...target, cat3: '暫無資料', cat45: '暫無資料' };
+          const t3Main = found.t3p50 || found.t3wt || '';
+          const t3Max = found.t3p95 || '';
+          const t45Main = found.t45p50 || found.t45wt || '';
+          const t45Max = found.t45p95 || '';
+          return {
+            ...target,
+            cat3: `${translateHaWaitTimeToZh(t3Main)}${t3Max ? ` (${translateHaWaitTimeToZh(t3Max).replace('分鐘','分')})` : ''}`,
+            cat45: `${translateHaWaitTimeToZh(t45Main)}${t45Max ? ` (${translateHaWaitTimeToZh(t45Max)})` : ''}`
+          };
+        })
+      };
     }
 
     async function fetchHaAedWaitingTimes(manual = false) {
-      const haSources = [
-        'https://www.ha.org.hk/opendata/aed/aedwtdata-tc.json',
-        `https://corsproxy.io/?${encodeURIComponent('https://www.ha.org.hk/opendata/aed/aedwtdata-tc.json')}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent('https://www.ha.org.hk/opendata/aed/aedwtdata-tc.json')}`,
-        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent('https://www.ha.org.hk/opendata/aed/aedwtdata-tc.json')}`,
-        'https://www.ha.org.hk/opendata/aed/aedwtdata2-tc.json',
-        `https://corsproxy.io/?${encodeURIComponent('https://www.ha.org.hk/opendata/aed/aedwtdata2-tc.json')}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent('https://www.ha.org.hk/opendata/aed/aedwtdata2-tc.json')}`
-      ];
-
-      let data = null;
+      if (manual) showToast('更新急症室輪候...');
       try {
-        data = await Promise.any(haSources.map(u => fetchWithTimeout(u, 8000)));
+        const parsedResult = await Promise.any(HA_AED_DIRECT_JSON_URLS.map(u => fetchViaMultiProxy(u, parseHaAedJsonPayload, 10000)));
+        if (parsedResult && Array.isArray(parsedResult.items)) {
+          aedWaitCache = parsedResult;
+          try { localStorage.setItem(AED_CACHE_KEY, JSON.stringify(aedWaitCache)); } catch {}
+          renderDutyViews();
+          if (manual) showToast(`已更新 (${parsedResult.updateTime})`);
+        }
       } catch {
-        data = null;
-      }
-
-      if (data && Array.isArray(data.waitTime)) {
-        const list = data.waitTime;
-        const rawTime = String(data.updateTime || '').trim();
-        const timeMatch = rawTime.match(/(\d{1,2}:\d{2})/);
-        const updateStr = timeMatch ? timeMatch[1] : (rawTime.split(' ').pop() || '已更新');
-
-        aedWaitCache = {
-          updateTime: updateStr,
-          items: TARGET_AED_HOSPITALS.map(target => {
-            const found = list.find(x => String(x.hospName || '').includes(target.key));
-            if (!found) {
-              return { ...target, cat3: '暫無資料', cat45: '暫無資料' };
-            }
-            const cat3Val = found.cat3 || found.t3Wait || found.urgentWait || found.cat3Wait || found.topWait || '資料更新中';
-            const cat45Val = found.cat45 || found.t45Wait || found.semiUrgentWait || found.topWait || '資料更新中';
-            return {
-              ...target,
-              cat3: cat3Val,
-              cat45: cat45Val
-            };
-          })
-        };
-        renderDutyViews();
-        if (manual) showToast('急症室輪候已更新');
-      } else {
-        aedWaitCache = {
-          updateTime: '重試',
-          items: TARGET_AED_HOSPITALS.map(target => ({
-            ...target,
-            cat3: '點擊重試',
-            cat45: '點擊重試'
-          }))
-        };
-        renderDutyViews();
-        if (manual) showToast('醫管局暫無回應');
+        if (manual) showToast('連線逾時');
       }
     }
 
@@ -2740,7 +2561,7 @@
           <div class="aed-hosp-name">${escapeHtmlDuty(h.short)}</div>
           <div class="aed-cats-grid tabular">
             <div class="aed-cat-box">
-              <span class="aed-cat-lbl">分流類別 III</span>
+              <span class="aed-cat-lbl">分流類別 III (緊急)</span>
               <span class="aed-cat-val" style="color:#FF9F0A;">${escapeHtmlDuty(h.cat3)}</span>
             </div>
             <div class="aed-cat-box">
@@ -2767,7 +2588,6 @@
       `;
     }
 
-    /* ================= 更表同步與垂直滑動（使用獨立日期 dutyDateStr） ================= */
     async function syncFromMainDutySystem(showFeedback = false) {
       let sourceLabel = '內置循環';
       try {
@@ -2777,21 +2597,7 @@
           if (parsed && parsed.weeks) { syncedWeeks = parsed.weeks; sourceLabel = '本機主更表'; }
         }
       } catch {}
-
-      try {
-        const res = await fetch(CLOUD_DB_ENDPOINT, { cache: 'no-store' });
-        if (res.ok) {
-          const remote = await res.json();
-          const remoteWeeks = remote?.dutyList || remote?.weeks;
-          if (remoteWeeks) {
-            syncedWeeks = { ...syncedWeeks, ...remoteWeeks };
-            sourceLabel = '☁雲端最新';
-          }
-        }
-      } catch {}
-
-      const infoEl = document.getElementById('duty-source-info');
-      if (infoEl) infoEl.textContent = `來源：${sourceLabel}`;
+      document.getElementById('duty-source-info').textContent = `來源：${sourceLabel}`;
       renderDutyViews();
       renderHubCalendar();
       if (showFeedback) showToast('已同步更表');
@@ -2799,54 +2605,35 @@
 
     function unwrapBracketDuty(code) {
       const c = String(code || '').trim();
-      if (c.startsWith('[') && c.endsWith(']') && c.length >= 3) {
-        return c.slice(1, -1).trim();
-      }
-      return c;
+      return (c.startsWith('[') && c.endsWith(']') && c.length >= 3) ? c.slice(1, -1).trim() : c;
     }
 
     function isLeaveOrOffCode(code) {
       if (!code) return true;
-      const c = unwrapBracketDuty(code).toUpperCase();
-      return ['O', 'WO', 'OW', 'AL', 'SL', 'SH', 'PH', 'CL', 'ML', 'VL'].includes(c);
+      return ['O', 'WO', 'OW', 'AL', 'SL', 'SH', 'PH', 'CL', 'ML', 'VL'].includes(unwrapBracketDuty(code).toUpperCase());
     }
 
     function isMidShiftCode(code) {
       const c = unwrapBracketDuty(code).trim();
-      return c === '11-8' || c === '11/8' || c === '9-6' || c === '9/5' || c.endsWith('/11-8') || c.endsWith('/11/8');
+      return c === '11-8' || c === '11/8' || c === '9-6' || c === '9/5' || c.endsWith('/11-8');
     }
 
     function isMorningACode(code) {
       const c = unwrapBracketDuty(code);
       if (!c || isLeaveOrOffCode(c) || isMidShiftCode(c)) return false;
-      const upper = c.toUpperCase();
-      if (['AA', 'AC', 'AD', 'AE', 'A'].includes(upper)) return true;
-      if (c.includes('/')) {
-        return c.split('/').map(s => s.trim().toUpperCase()).some(p => ['AA', 'AC', 'AD', 'AE', 'A'].includes(p));
-      }
-      return false;
+      return ['AA', 'AC', 'AD', 'AE', 'A'].includes(c.toUpperCase());
     }
 
     function isAfternoonPCode(code) {
       const c = unwrapBracketDuty(code);
       if (!c || isLeaveOrOffCode(c) || isMidShiftCode(c)) return false;
-      const upper = c.toUpperCase();
-      if (['PA', 'PE', 'PU', 'EC', 'ED', 'P'].includes(upper)) return true;
-      if (c.includes('/')) {
-        return c.split('/').map(s => s.trim().toUpperCase()).some(p => ['PA', 'PE', 'PU', 'EC', 'ED', 'P'].includes(p));
-      }
-      return false;
+      return ['PA', 'PE', 'PU', 'EC', 'ED', 'P'].includes(c.toUpperCase());
     }
 
     function isNightNCode(code) {
       const c = unwrapBracketDuty(code);
       if (!c || isLeaveOrOffCode(c) || isMidShiftCode(c)) return false;
-      const upper = c.toUpperCase();
-      if (['NA', 'NE', 'N'].includes(upper)) return true;
-      if (c.includes('/')) {
-        return c.split('/').map(s => s.trim().toUpperCase()).some(p => ['NA', 'NE', 'N'].includes(p));
-      }
-      return false;
+      return ['NA', 'NE', 'N'].includes(c.toUpperCase());
     }
 
     function getRosterForDate(dateStr) {
@@ -2855,17 +2642,10 @@
       const dayIdx = (d.getDay() + 6) % 7;
 
       if (syncedWeeks[monday] && Array.isArray(syncedWeeks[monday].rows)) {
-        return syncedWeeks[monday].rows.map(r => ({
-          name: (r.name || '').trim(),
-          code: (r.duties?.[dayIdx] || '').trim()
-        })).filter(x => x.name && x.code);
+        return syncedWeeks[monday].rows.map(r => ({ name: (r.name || '').trim(), code: (r.duties?.[dayIdx] || '').trim() })).filter(x => x.name && x.code);
       }
-
       if (BUILTIN_WEEKS[monday]) {
-        return BUILTIN_WEEKS[monday].map(r => ({
-          name: r.name,
-          code: (r.duties[dayIdx] || '').trim()
-        })).filter(x => x.name && x.code);
+        return BUILTIN_WEEKS[monday].map(r => ({ name: r.name, code: (r.duties[dayIdx] || '').trim() })).filter(x => x.name && x.code);
       }
 
       const baseMon = parseLocalDate(ANCHOR_BASE_MONDAY);
@@ -2876,30 +2656,8 @@
       return Array.from({ length: len }, (_, rowIdx) => {
         const staffIdx = ((rowIdx - weeksDiff) % len + len) % len;
         let rawCode = PATTERN_21_ROWS[rowIdx][dayIdx] || '';
-        if (rawCode.includes('/')) {
-          const parts = rawCode.split('/');
-          if (parts[1] === 'N') rawCode = parts[0] === 'Ae' ? 'Ne' : 'Na';
-          else if (parts[0] === 'SH' && parts[1] !== '替') rawCode = parts[1];
-        }
         return { name: MASTER_21_ROTATION[staffIdx], code: rawCode };
       }).filter(x => x.name && x.code);
-    }
-
-    function classifyStaffByShift(dateStr, shiftCode) {
-      const list = getRosterForDate(dateStr);
-      const result = [];
-      for (const item of list) {
-        const raw = item.code;
-        if (raw.startsWith('[') && raw.endsWith(']')) continue;
-        const cleanCode = unwrapBracketDuty(raw);
-
-        if (shiftCode === 'A' && (isMorningACode(cleanCode) || isMidShiftCode(cleanCode))) {
-          result.push({ name: item.name, code: cleanCode, order: POST_ORDERS[cleanCode] || 99 });
-        } else if (shiftCode === 'P' && (isAfternoonPCode(cleanCode) || isMidShiftCode(cleanCode))) {
-          result.push({ name: item.name, code: cleanCode, order: POST_ORDERS[cleanCode] || 99 });
-        }
-      }
-      return result.sort((a, b) => a.order - b.order);
     }
 
     function getShiftRosterSmart(dateStr, shiftCode) {
@@ -2913,7 +2671,19 @@
           })
           .sort((a, b) => a.order - b.order);
       }
-      return classifyStaffByShift(dateStr, shiftCode);
+      const list = getRosterForDate(dateStr);
+      const result = [];
+      for (const item of list) {
+        const raw = item.code;
+        if (raw.startsWith('[') && raw.endsWith(']')) continue;
+        const cleanCode = unwrapBracketDuty(raw);
+        if (shiftCode === 'A' && (isMorningACode(cleanCode) || isMidShiftCode(cleanCode))) {
+          result.push({ name: item.name, code: cleanCode, order: POST_ORDERS[cleanCode] || 99 });
+        } else if (shiftCode === 'P' && (isAfternoonPCode(cleanCode) || isMidShiftCode(cleanCode))) {
+          result.push({ name: item.name, code: cleanCode, order: POST_ORDERS[cleanCode] || 99 });
+        }
+      }
+      return result.sort((a, b) => a.order - b.order);
     }
 
     function getActiveShiftCode() {
@@ -2930,21 +2700,14 @@
     }
 
     function buildStaffCardsHtml(staffArray) {
-      if (!staffArray.length) {
-        return `<div style="text-align:center;color:#A1A1AA;font-size:18px;font-weight:900;padding:24px 0;">無當值人員</div>`;
-      }
+      if (!staffArray.length) return `<div style="text-align:center;color:#A1A1AA;font-size:18px;font-weight:900;padding:24px 0;">無當值人員</div>`;
       return staffArray.map(person => {
         const isMe = person.name.includes('陳曦彥');
         const isMid = isMidShiftCode(person.code);
-        const cardCls = isMe ? 'staff-card me' : 'staff-card';
-        const badgeCls = isMe ? 'post-badge me' : (isMid ? 'post-badge mid' : 'post-badge');
-        const badgeTxt = isMe ? `我·${escapeHtmlDuty(person.code)}` : escapeHtmlDuty(person.code);
         return `
-          <div class="${cardCls}">
-            <div style="min-width:0;">
-              <div class="staff-name">${escapeHtmlDuty(person.name)}</div>
-            </div>
-            <div style="flex-shrink:0;margin-left:4px;"><span class="${badgeCls}">${badgeTxt}</span></div>
+          <div class="staff-card ${isMe ? 'me' : ''}">
+            <div style="min-width:0;"><div class="staff-name">${escapeHtmlDuty(person.name)}</div></div>
+            <div style="flex-shrink:0;margin-left:4px;"><span class="post-badge ${isMe ? 'me' : (isMid ? 'mid' : '')}">${isMe ? `我·${escapeHtmlDuty(person.code)}` : escapeHtmlDuty(person.code)}</span></div>
           </div>
         `;
       }).join('');
@@ -2969,11 +2732,8 @@
       const roster = getShiftRosterSmart(dateStr, shiftCode);
 
       const headerLeft = index === 0
-        ? `<span class="btn" onclick="shiftTargetDate(-1)" style="color:#A1A1AA;padding:0 2px;">◀</span>
-           <span>${dateLabel}</span>
-           <span class="btn" onclick="shiftTargetDate(1)" style="color:#A1A1AA;padding:0 2px;">▶</span>`
-        : `<span style="color:#A1A1AA;font-size:13px;">+${index}更</span>
-           <span>${dateLabel}</span>`;
+        ? `<span class="btn" onclick="shiftTargetDate(-1)" style="color:#A1A1AA;padding:0 2px;">◀</span><span>${dateLabel}</span><span class="btn" onclick="shiftTargetDate(1)" style="color:#A1A1AA;padding:0 2px;">▶</span>`
+        : `<span style="color:#A1A1AA;font-size:13px;">+${index}更</span><span>${dateLabel}</span>`;
 
       const headerRight = index === 0
         ? `<div style="display:flex;align-items:center;gap:2px;flex-shrink:0;">
@@ -2995,15 +2755,11 @@
             </div>
             ${headerRight}
           </div>
-
           <div class="duty-subbar tabular">
             <span>${meta.time}</span>
             <span style="color:${meta.color};">${roster.length}人</span>
           </div>
-
-          <div class="staff-list no-scrollbar">
-            ${buildStaffCardsHtml(roster)}
-          </div>
+          <div class="staff-list no-scrollbar">${buildStaffCardsHtml(roster)}</div>
         </div>
       `;
     }
@@ -3011,9 +2767,7 @@
     function appendMoreDutySlides(count = 4) {
       const container = document.getElementById('vertical-snap');
       let html = '';
-      for (let i = 0; i < count; i++) {
-        html += createDutySlideHtml(renderedDutyCardsCount + i);
-      }
+      for (let i = 0; i < count; i++) html += createDutySlideHtml(renderedDutyCardsCount + i);
       container.insertAdjacentHTML('beforeend', html);
       renderedDutyCardsCount += count;
     }
@@ -3025,22 +2779,16 @@
       container.innerHTML = buildAedStatusSlideHtml();
       renderedDutyCardsCount = 0;
       appendMoreDutySlides(6);
-
       const targetSlide = wasOnAedSlide ? 0 : 1;
       currentVerticalSlide = targetSlide;
-      if (container.clientHeight) {
-        container.scrollTop = targetSlide * container.clientHeight;
-      }
+      if (container.clientHeight) container.scrollTop = targetSlide * container.clientHeight;
     }
 
-    /* 僅修改更表獨立日期 dutyDateStr */
     function shiftTargetDate(offsetDays) {
       dutyDateStr = addDays(dutyDateStr, offsetDays);
       renderDutyViews();
     }
-    function onDatePickerChange(val) {
-      if (val) { dutyDateStr = val; renderDutyViews(); }
-    }
+    function onDatePickerChange(val) { if (val) { dutyDateStr = val; renderDutyViews(); } }
     function resetToToday() {
       dutyDateStr = formatLocalDate(new Date());
       manualShiftOverride = 'AUTO';
@@ -3051,29 +2799,22 @@
       showToast('更表已回今日');
     }
 
-    /* ================= 水平與垂直手勢切換（即時響應左滑與頁頂分頁按鈕） ================= */
     const horizontalTrack = document.getElementById('horizontal-track');
     const verticalSnap = document.getElementById('vertical-snap');
     const hubVerticalSnap = document.getElementById('hub-vertical-snap');
     const lrtVerticalSnap = document.getElementById('lrt-vertical-snap');
 
     function updateTopNavTabs(pageIndex) {
-      const tabDuty = document.getElementById('tab-duty');
-      const tabHub = document.getElementById('tab-hub');
-      const tabBus = document.getElementById('tab-bus');
-      const tabLrt = document.getElementById('tab-lrt');
-
-      if (tabDuty) tabDuty.className = pageIndex === 0 ? 'nav-tab-btn active-duty btn' : 'nav-tab-btn btn';
-      if (tabHub)  tabHub.className  = pageIndex === 1 ? 'nav-tab-btn active-hub btn'  : 'nav-tab-btn btn';
-      if (tabBus)  tabBus.className  = pageIndex === 2 ? 'nav-tab-btn active-bus btn'  : 'nav-tab-btn btn';
-      if (tabLrt)  tabLrt.className  = pageIndex === 3 ? 'nav-tab-btn active-lrt btn'  : 'nav-tab-btn btn';
+      document.getElementById('tab-duty').className = pageIndex === 0 ? 'nav-tab-btn active-duty btn' : 'nav-tab-btn btn';
+      document.getElementById('tab-hub').className  = pageIndex === 1 ? 'nav-tab-btn active-hub btn'  : 'nav-tab-btn btn';
+      document.getElementById('tab-bus').className  = pageIndex === 2 ? 'nav-tab-btn active-bus btn'  : 'nav-tab-btn btn';
+      document.getElementById('tab-lrt').className  = pageIndex === 3 ? 'nav-tab-btn active-lrt btn'  : 'nav-tab-btn btn';
     }
 
     function goToPage(pageIndex) {
       currentHorizontalPage = pageIndex;
       horizontalTrack.style.transform = `translateX(-${pageIndex * 100}%)`;
       updateTopNavTabs(pageIndex);
-
       if (pageIndex === 0) {
         if (currentVerticalSlide !== 0) scrollToShift(0, false);
         fetchHaAedWaitingTimes(false);
@@ -3087,17 +2828,10 @@
     }
 
     function cycleHorizontalPage() { goToPage((currentHorizontalPage + 1) % 4); }
-
-    function scrollToAedSlide() {
-      currentVerticalSlide = 0;
-      verticalSnap.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
+    function scrollToAedSlide() { currentVerticalSlide = 0; verticalSnap.scrollTo({ top: 0, behavior: 'smooth' }); fetchHaAedWaitingTimes(false); }
     function scrollToShift(shiftIdx, smooth = true) {
       const domIdx = shiftIdx + 1;
-      while (domIdx >= renderedDutyCardsCount - 1) {
-        appendMoreDutySlides(4);
-      }
+      while (domIdx >= renderedDutyCardsCount - 1) appendMoreDutySlides(4);
       currentVerticalSlide = domIdx;
       verticalSnap.scrollTo({ top: domIdx * verticalSnap.clientHeight, behavior: smooth ? 'smooth' : 'auto' });
     }
@@ -3106,36 +2840,15 @@
       if (!verticalSnap.clientHeight) return;
       const idx = Math.round(verticalSnap.scrollTop / verticalSnap.clientHeight);
       currentVerticalSlide = idx;
-      if (idx >= renderedDutyCardsCount - 2) {
-        appendMoreDutySlides(4);
-      }
+      if (idx >= renderedDutyCardsCount - 2) appendMoreDutySlides(4);
     }, { passive: true });
 
-    /* 輕鐵 / 港鐵垂直滑動 */
     function scrollLrtVertical(slideIdx, smooth = true) {
       currentLrtVerticalSlide = slideIdx;
-      if (lrtVerticalSnap && lrtVerticalSnap.clientHeight) {
-        lrtVerticalSnap.scrollTo({ top: slideIdx * lrtVerticalSnap.clientHeight, behavior: smooth ? 'smooth' : 'auto' });
-      }
-      if (slideIdx === 1) {
-        detectNearestMtrStation(false);
-      }
+      if (lrtVerticalSnap && lrtVerticalSnap.clientHeight) lrtVerticalSnap.scrollTo({ top: slideIdx * lrtVerticalSnap.clientHeight, behavior: smooth ? 'smooth' : 'auto' });
+      if (slideIdx === 1) detectNearestMtrStation(false);
     }
 
-    if (lrtVerticalSnap) {
-      lrtVerticalSnap.addEventListener('scroll', () => {
-        if (!lrtVerticalSnap.clientHeight) return;
-        const idx = Math.round(lrtVerticalSnap.scrollTop / lrtVerticalSnap.clientHeight);
-        if (idx !== currentLrtVerticalSlide) {
-          currentLrtVerticalSlide = idx;
-          if (idx === 1) {
-            detectNearestMtrStation(false);
-          }
-        }
-      }, { passive: true });
-    }
-
-    /* 主頁垂直導航 */
     function updateHubDots(slideIdx) {
       [0, 1, 2, 3, 4].forEach(i => {
         const el = document.getElementById(`hub-v-dot-${i}`);
@@ -3155,36 +2868,36 @@
       if (idx !== currentHubSlide) {
         currentHubSlide = idx;
         updateHubDots(idx);
-        if (idx === 4 && cachedNewsItems.length === 0) {
-          fetchAllHongKongNews(false);
-        }
+        if (idx === 4 && cachedNewsItems.length === 0) fetchAllHongKongNews(false);
       }
     }, { passive: true });
 
-    /* 高靈敏度水平滑動偵測（支援左滑即時進入更表頁，右滑進入九巴/輕鐵） */
-    let touchStartX = 0, touchStartY = 0, isSwiping = false, startedInStationBar = false;
-    const watchScreen = document.getElementById('watch-screen');
-    watchScreen.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      startedInStationBar = Boolean(e.target && e.target.closest && e.target.closest('#lrt-station-bar'));
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      isSwiping = true;
+    /* 觸控左右滑動支援 */
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const watchScreenEl = document.getElementById('watch-screen');
+
+    watchScreenEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
     }, { passive: true });
 
-    watchScreen.addEventListener('touchend', (e) => {
-      if (!isSwiping || e.changedTouches.length !== 1) return;
-      isSwiping = false;
-      if (startedInStationBar) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy) * 0.9) {
-        if (dx < 0 && currentHorizontalPage < 3) {
-          goToPage(currentHorizontalPage + 1);
-        } else if (dx > 0 && currentHorizontalPage > 0) {
-          goToPage(currentHorizontalPage - 1);
+    watchScreenEl.addEventListener('touchend', (e) => {
+      if (!touchStartX || !touchStartY) return;
+      const diffX = e.changedTouches[0].clientX - touchStartX;
+      const diffY = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 45) {
+        if (diffX > 0) {
+          if (currentHorizontalPage > 0) goToPage(currentHorizontalPage - 1);
+        } else {
+          if (currentHorizontalPage < 3) goToPage(currentHorizontalPage + 1);
         }
       }
+      touchStartX = 0;
+      touchStartY = 0;
     }, { passive: true });
 
     function openSettingsModal() { document.getElementById('settings-modal').classList.add('show'); updateShiftOverrideButtons(); }
@@ -3205,7 +2918,8 @@
       window.__toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1800);
     }
 
-    /* 立即渲染初始介面，確保分頁按鈕與所有區塊無延遲顯示 */
+    loadSavedTafCache();
+    loadSavedAedCache();
     updateTopNavTabs(1);
     updateHubClockAndDate();
     renderDutyViews();
@@ -3217,10 +2931,16 @@
       updateHubClockAndDate();
       setInterval(updateHubClockAndDate, 1000);
       syncFromMainDutySystem(false);
+
       fetchHaAedWaitingTimes(false);
       setInterval(() => fetchHaAedWaitingTimes(false), 300000);
+
+      fetchAirportTafRaw(false);
+      setInterval(() => fetchAirportTafRaw(false), 600000);
+
       fetchLocationWeather(false, true);
       setInterval(() => fetchLocationWeather(false, false), 300000);
+
       renderLoginQrCodes();
       renderHubCalendar();
       syncAllGoogleCalendars(false);
