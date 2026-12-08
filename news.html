@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>香港主流媒體即時新聞聚合</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090A0D; color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang HK", "Noto Sans TC", sans-serif;
+      padding: 12px; max-width: 760px; margin: 0 auto;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 10, 13, 0.92); backdrop-filter: blur(12px);
+      padding: 8px 0 10px 0; border-bottom: 1px solid #27272A;
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    h1 { font-size: 18px; font-weight: 900; color: #FFD60A; }
+    .refresh-btn {
+      background: #1C1C1E; color: #30D158; border: 1px solid #30D158;
+      border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .search-box {
+      width: 100%; background: #141416; border: 1px solid #27272A; border-radius: 10px;
+      padding: 8px 12px; color: #FFF; font-size: 14px; margin-bottom: 8px; outline: none;
+    }
+    .filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .chip {
+      background: #18181B; color: #A1A1AA; border: 1px solid #27272A;
+      border-radius: 99px; padding: 5px 11px; font-size: 13px; font-weight: 800;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
+    .news-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .card {
+      background: #121214; border: 1px solid #27272A; border-radius: 12px;
+      padding: 12px; text-decoration: none; color: inherit; display: block;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: #64D2FF; }
+    .meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; font-size: 12px; }
+    .badge { padding: 2px 8px; border-radius: 5px; font-weight: 900; }
+    .title { font-size: 16px; font-weight: 800; line-height: 1.4; color: #FFFFFF; }
+    .summary { font-size: 13px; color: #A1A1AA; margin-top: 5px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <h1>📰 香港主流媒體即時新聞</h1>
+      <button class="refresh-btn" onclick="loadNews(true)" id="update-btn">↻ 載入中</button>
+    </div>
+    <input type="search" id="search-input" class="search-box" placeholder="搜尋新聞關鍵字（例如：交通、天文台、醫管局）..." oninput="renderList()" />
+    <div class="filter-bar" id="filter-bar"></div>
+  </header>
+
+  <main class="news-list" id="news-list">
+    <div style="text-align:center;color:#A1A1AA;padding:40px 0;">正在讀取最新新聞...</div>
+  </main>
+
+  <script>
+    const FEED_URL = 'https://raw.githubusercontent.com/heiyin0728/watch/main/data/news.json';
+    const SOURCES = [
+      { id: 'ALL', label: '全部媒體' },
+      { id: 'hk01', label: '香港01' },
+      { id: 'oncc', label: '東網 on.cc' },
+      { id: 'stheadline', label: '星島日報' },
+      { id: 'headline', label: '頭條日報' },
+      { id: 'am730', label: 'am730' },
+      { id: 'rthk', label: '香港電台 RTHK' },
+      { id: 'hket', label: '經濟日報' },
+      { id: 'mingpao', label: '明報' }
+    ];
+
+    let allItems = [];
+    let selectedSource = 'ALL';
+
+    function renderFilters() {
+      const bar = document.getElementById('filter-bar');
+      bar.innerHTML = SOURCES.map(s => `
+        <button class="chip ${selectedSource === s.id ? 'active' : ''}" onclick="setSource('${s.id}')">${s.label}</button>
+      `).join('');
+    }
+
+    function setSource(id) {
+      selectedSource = id;
+      renderFilters();
+      renderList();
+    }
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderList() {
+      const kw = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = allItems.filter(it => {
+        if (selectedSource !== 'ALL' && it.sourceId !== selectedSource) return false;
+        if (kw && !it.title.toLowerCase().includes(kw) && !(it.summary || '').toLowerCase().includes(kw)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('news-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center;color:#A1A1AA;padding:40px 0;">暫無符合條件的新聞</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(it => `
+        <a class="card" href="${escapeHtml(it.link)}" target="_blank" rel="noopener noreferrer">
+          <div class="meta">
+            <span class="badge" style="background:${it.sourceColor}26;color:${it.sourceColor};border:1px solid ${it.sourceColor}66;">${escapeHtml(it.sourceName)}</span>
+            <span style="color:#A1A1AA;">${formatTime(it.pubDate)}</span>
+          </div>
+          <div class="title">${escapeHtml(it.title)}</div>
+          ${it.summary ? `<div class="summary">${escapeHtml(it.summary)}</div>` : ''}
+        </a>
+      `).join('');
+    }
+
+    async function loadNews(force = false) {
+      const btn = document.getElementById('update-btn');
+      btn.textContent = '⏳ 更新中';
+      try {
+        const res = await fetch(`${FEED_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
+        allItems = Array.isArray(data.items) ? data.items : [];
+        const upd = data.updatedAt ? formatTime(Date.parse(data.updatedAt)) : '--:--';
+        btn.textContent = `↻ ${upd}`;
+        renderList();
+      } catch {
+        btn.textContent = '↻ 重試';
+      }
+    }
+
+    renderFilters();
+    loadNews();
+    setInterval(() => loadNews(false), 300000);
+  </script>
+</body>
+</html>
