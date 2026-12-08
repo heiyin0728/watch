@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>香港即時天氣 · 七日 · 逐小時 · 機場 TAF</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090A0D; color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang HK", sans-serif;
+      padding: 12px; max-width: 760px; margin: 0 auto;
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 6px; }
+    h1 { font-size: 18px; font-weight: 900; color: #64D2FF; }
+    .btn {
+      background: #1C1C1E; color: #30D158; border: 1px solid #30D158;
+      border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .district-bar { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
+    .district-bar::-webkit-scrollbar { display: none; }
+    .d-chip {
+      background: #18181B; color: #A1A1AA; border: 1px solid #27272A;
+      border-radius: 99px; padding: 5px 11px; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer;
+    }
+    .d-chip.active { background: #64D2FF; color: #000; border-color: #64D2FF; }
+    .panel {
+      background: #121214; border: 1px solid #27272A; border-radius: 14px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .panel-title { font-size: 14px; font-weight: 900; color: #FFD60A; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .cur-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+    .metric { background: #090A0D; border: 1px solid #27272A; border-radius: 10px; padding: 8px 4px; }
+    .metric-val { font-size: 18px; font-weight: 900; }
+    .metric-lbl { font-size: 11px; color: #A1A1AA; margin-top: 2px; }
+    .day-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 10px; border-radius: 10px; background: #090A0D; border: 1px solid #27272A;
+      margin-bottom: 6px; cursor: pointer;
+    }
+    .day-row.selected { border-color: #64D2FF; background: rgba(100, 210, 255, 0.12); }
+    .hourly-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .hr-card {
+      min-width: 72px; background: #090A0D; border: 1px solid #27272A; border-radius: 10px;
+      padding: 8px 6px; text-align: center; flex-shrink: 0;
+    }
+    .taf-box {
+      background: #000; border: 1px solid #3F3F46; border-radius: 10px; padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px; font-weight: 800; line-height: 1.5; color: #FFD60A;
+      white-space: pre-wrap; word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1 id="page-title">🌤️ 香港天氣與機場 TAF</h1>
+    <div style="display:flex;gap:6px;">
+      <button class="btn" onclick="useGpsWeather()">📍GPS定位</button>
+      <button class="btn" onclick="loadCloudWeather()">↻ 刷新</button>
+    </div>
+  </div>
+
+  <div class="district-bar" id="district-bar"></div>
+
+  <!-- 1. 即時天氣概況 -->
+  <section class="panel">
+    <div class="panel-title">
+      <span>即時天氣概況</span>
+      <span id="warn-badge" style="color:#30D158;">無生效警告</span>
+    </div>
+    <div class="cur-grid" id="current-grid"></div>
+  </section>
+
+  <!-- 2. 每日每小時天氣預報 -->
+  <section class="panel">
+    <div class="panel-title">
+      <span id="hourly-title">🕒 逐小時天氣預報（今日）</span>
+      <span style="font-size:11px;color:#A1A1AA;">左右滑動查看</span>
+    </div>
+    <div class="hourly-scroll" id="hourly-list"></div>
+  </section>
+
+  <!-- 3. 未來七日天氣預報 -->
+  <section class="panel">
+    <div class="panel-title">
+      <span>📅 未來七日天氣預報</span>
+      <span style="font-size:11px;color:#64D2FF;">點擊日期切換逐小時</span>
+    </div>
+    <div id="daily-list"></div>
+  </section>
+
+  <!-- 4. 完整機場天氣預報 TAF -->
+  <section class="panel">
+    <div class="panel-title">
+      <span>✈️ 香港國際機場天氣預報 (VHHH TAF)</span>
+    </div>
+    <div class="taf-box" id="taf-box">載入中...</div>
+  </section>
+
+  <script>
+    const WEATHER_FEED_URL = 'https://raw.githubusercontent.com/heiyin0728/watch/main/data/weather.json';
+    const DISTRICTS = [
+      { id: 'tsw', name: '天水圍' },
+      { id: 'qeh', name: '油麻地/伊院' },
+      { id: 'tm',  name: '屯門' },
+      { id: 'yl',  name: '元朗' },
+      { id: 'tw',  name: '荃灣' },
+      { id: 'cen', name: '中環' }
+    ];
+
+    let feedCache = null;
+    let activeDistrictId = 'tsw';
+    let activeWeatherPayload = null;
+    let selectedDayStr = '';
+
+    function weatherMeta(code) {
+      const c = Number(code);
+      if (c === 0) return { icon: '☀️', text: '天晴' };
+      if (c === 1 || c === 2) return { icon: '🌤️', text: '晴間多雲' };
+      if (c === 3) return { icon: '☁️', text: '天陰' };
+      if (c === 45 || c === 48) return { icon: '🌫️', text: '有霧' };
+      if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return { icon: '🌧️', text: '有雨' };
+      if (c >= 95) return { icon: '⛈️', text: '雷暴' };
+      return { icon: '⛅', text: '多雲' };
+    }
+
+    function renderDistrictBar() {
+      const bar = document.getElementById('district-bar');
+      bar.innerHTML = DISTRICTS.map(d => `
+        <button class="d-chip ${activeDistrictId === d.id ? 'active' : ''}" onclick="selectDistrict('${d.id}')">${d.name}</button>
+      `).join('');
+    }
+
+    function selectDistrict(id) {
+      activeDistrictId = id;
+      renderDistrictBar();
+      if (feedCache && feedCache.districts && feedCache.districts[id]) {
+        activeWeatherPayload = feedCache.districts[id];
+        selectedDayStr = activeWeatherPayload.daily?.time?.[0] || '';
+        renderAllWeather();
+      }
+    }
+
+    function renderAllWeather() {
+      if (!activeWeatherPayload) return;
+      const cur = activeWeatherPayload.current || {};
+      const daily = activeWeatherPayload.daily || {};
+      const hourly = activeWeatherPayload.hourly || {};
+      const meta = weatherMeta(cur.weather_code);
+
+      document.getElementById('page-title').textContent = `🌤️ ${activeWeatherPayload.name || '香港'}天氣`;
+
+      // 1. 即時天氣概況
+      document.getElementById('current-grid').innerHTML = `
+        <div class="metric"><div class="metric-val" style="color:#FFF;">${Math.round(cur.temperature_2m ?? 0)}°C</div><div class="metric-lbl">${meta.icon} ${meta.text}</div></div>
+        <div class="metric"><div class="metric-val" style="color:#FFD60A;">${Math.round(cur.apparent_temperature ?? 0)}°C</div><div class="metric-lbl">體感溫度</div></div>
+        <div class="metric"><div class="metric-val" style="color:#64D2FF;">${Math.round(cur.relative_humidity_2m ?? 0)}%</div><div class="metric-lbl">相對濕度</div></div>
+        <div class="metric"><div class="metric-val" style="color:#30D158;">${Math.round(cur.wind_speed_10m ?? 0)}km/h</div><div class="metric-lbl">風向 ${cur.wind_direction_10m ?? '--'}°</div></div>
+        <div class="metric"><div class="metric-val" style="color:#64D2FF;">${cur.precipitation ?? 0}mm</div><div class="metric-lbl">實時雨量</div></div>
+        <div class="metric"><div class="metric-val" style="color:#FF9F0A;">${Math.round(cur.surface_pressure ?? 0)}</div><div class="metric-lbl">氣壓 hPa</div></div>
+        <div class="metric"><div class="metric-val" style="color:#FFF;">${Math.round(daily.temperature_2m_min?.[0] ?? 0)}°~${Math.round(daily.temperature_2m_max?.[0] ?? 0)}°</div><div class="metric-lbl">今日溫差</div></div>
+        <div class="metric"><div class="metric-val" style="color:#64D2FF;">${daily.precipitation_probability_max?.[0] ?? 0}%</div><div class="metric-lbl">降雨機率</div></div>
+      `;
+
+      // 2. 七日預報
+      const weekdays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      const days = daily.time || [];
+      if (!selectedDayStr && days.length) selectedDayStr = days[0];
+
+      document.getElementById('daily-list').innerHTML = days.slice(0, 7).map((dStr, i) => {
+        const [y, m, d] = dStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const label = i === 0 ? '今日' : weekdays[dt.getDay()];
+        const dm = weatherMeta(daily.weather_code?.[i]);
+        const isSel = dStr === selectedDayStr;
+        return `
+          <div class="day-row ${isSel ? 'selected' : ''}" onclick="selectForecastDay('${dStr}')">
+            <div style="font-weight:900;min-width:85px;">${m}/${d} ${label}</div>
+            <div style="color:#FFD60A;font-weight:800;">${dm.icon} ${dm.text}</div>
+            <div style="color:#64D2FF;font-size:12px;">💧${daily.precipitation_probability_max?.[i] ?? 0}%</div>
+            <div style="font-weight:900;">${Math.round(daily.temperature_2m_min?.[i] ?? 0)}° ~ ${Math.round(daily.temperature_2m_max?.[i] ?? 0)}°</div>
+          </div>
+        `;
+      }).join('');
+
+      // 3. 逐小時預報
+      document.getElementById('hourly-title').textContent = `🕒 ${selectedDayStr.slice(5)} 逐小時天氣預報`;
+      const hrCards = [];
+      (hourly.time || []).forEach((iso, idx) => {
+        if (!iso.startsWith(selectedDayStr)) return;
+        const hm = weatherMeta(hourly.weather_code?.[idx]);
+        hrCards.push(`
+          <div class="hr-card">
+            <div style="font-size:12px;color:#64D2FF;font-weight:900;">${iso.slice(11, 16)}</div>
+            <div style="font-size:18px;margin:4px 0;">${hm.icon}</div>
+            <div style="font-size:15px;font-weight:900;">${Math.round(hourly.temperature_2m?.[idx] ?? 0)}°</div>
+            <div style="font-size:11px;color:#A1A1AA;margin-top:2px;">💧${hourly.precipitation_probability?.[idx] ?? 0}%</div>
+            <div style="font-size:10px;color:#30D158;">${Math.round(hourly.wind_speed_10m?.[idx] ?? 0)}km</div>
+          </div>
+        `);
+      });
+      document.getElementById('hourly-list').innerHTML = hrCards.join('') || '<div style="color:#A1A1AA;font-size:13px;">暫無逐小時資料</div>';
+    }
+
+    function selectForecastDay(dStr) {
+      selectedDayStr = dStr;
+      renderAllWeather();
+    }
+
+    async function loadCloudWeather() {
+      try {
+        const res = await fetch(`${WEATHER_FEED_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        feedCache = await res.json();
+
+        const warnEl = document.getElementById('warn-badge');
+        if (Array.isArray(feedCache.warnings) && feedCache.warnings.length > 0) {
+          warnEl.textContent = feedCache.warnings.map(w => w.name).join(' · ');
+          warnEl.style.color = '#FF453A';
+        } else {
+          warnEl.textContent = '無生效警告';
+          warnEl.style.color = '#30D158';
+        }
+
+        document.getElementById('taf-box').textContent = feedCache.tafRaw || '暫無機場 TAF 資料';
+        selectDistrict(activeDistrictId);
+      } catch {
+        document.getElementById('taf-box').textContent = '讀取中繼天氣失敗，請點擊「📍GPS定位」直連抓取';
+      }
+    }
+
+    function useGpsWeather() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude.toFixed(4)}&longitude=${longitude.toFixed(4)}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant&timezone=Asia%2FHong_Kong`;
+        const res = await fetch(url);
+        const json = await res.json();
+        activeDistrictId = 'gps';
+        renderDistrictBar();
+        activeWeatherPayload = { name: `GPS (${latitude.toFixed(2)},${longitude.toFixed(2)})`, ...json };
+        selectedDayStr = json.daily?.time?.[0] || '';
+        renderAllWeather();
+      });
+    }
+
+    renderDistrictBar();
+    loadCloudWeather();
+  </script>
+</body>
+</html>
