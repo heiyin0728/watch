@@ -21,7 +21,6 @@
     .btn { transition: transform 0.1s ease, opacity 0.1s ease; cursor: pointer; touch-action: manipulation; }
     .btn:active { transform: scale(0.95); opacity: 0.8; }
 
-    /* 桌面預覽外框 */
     @media (min-width: 460px) {
       body {
         background: radial-gradient(circle at 50% 35%, #1c1e24 0%, #090a0d 100%);
@@ -49,7 +48,6 @@
       #watch-screen { width: 100%; height: 100%; background: #000; position: relative; overflow: hidden; touch-action: pan-y; }
     }
 
-    /* 頂部狀態列 */
     .top-header-bar {
       position: absolute; top: 0; left: 0; right: 0; z-index: 35;
       display: flex; align-items: center; justify-content: space-between;
@@ -82,7 +80,6 @@
     .nav-tab-btn.active-bus  { background: #FF453A; color: #FFFFFF; }
     .nav-tab-btn.active-lrt  { background: #FFD60A; color: #000000; }
 
-    /* 水平四頁軌道 */
     #horizontal-track {
       display: flex; flex-wrap: nowrap;
       width: 100%; height: 100%;
@@ -98,7 +95,6 @@
       touch-action: pan-y;
     }
 
-    /* 垂直滑動容器 */
     .v-snap { width: 100%; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; touch-action: pan-y; }
     .v-sec {
       width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always;
@@ -116,7 +112,7 @@
 
     .hub-main-slide {
       justify-content: space-evenly !important;
-      gap: 3px !important;
+      gap: 4px !important;
       padding: 21px 2px 2px 2px !important;
     }
     .sec-qr-row {
@@ -136,78 +132,108 @@
       font-size: 11px; font-weight: 900; line-height: 1; color: #000000;
     }
     .clock-sec-hero {
-      font-size: clamp(52px, 27vw, 70px); font-weight: 900;
+      font-size: clamp(54px, 28vw, 72px); font-weight: 900;
       line-height: 0.88; letter-spacing: -2px; color: #30D158;
       text-align: center; flex: 1;
       text-shadow: 0 0 16px rgba(48, 209, 88, 0.3);
     }
 
     .lunar-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 4px;
-      padding: 4px 8px; border-color: rgba(255, 214, 10, 0.45);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 6px 8px; border-color: rgba(255, 214, 10, 0.55);
     }
     .single-bazi-line {
-      font-size: clamp(14px, 5.5vw, 16px);
+      font-size: clamp(19px, 8.5vw, 24px);
       font-weight: 900;
       color: #FFD60A;
-      line-height: 1.2;
-      flex: 1;
-      min-width: 0;
+      line-height: 1.15;
       text-align: center;
     }
 
-    .weather-box { padding: 4px 6px; border-color: rgba(100, 210, 255, 0.45); }
+    .weather-box { padding: 5px 6px; border-color: rgba(100, 210, 255, 0.45); }
     .weather-top {
       display: flex; align-items: center; justify-content: space-between; gap: 3px;
-      font-size: clamp(13.5px, 7vw, 15px); font-weight: 900; margin-bottom: 2px; line-height: 1.05;
+      font-size: clamp(14px, 7.2vw, 16px); font-weight: 900; margin-bottom: 4px; line-height: 1.05;
     }
     .warn-pill {
       padding: 1px 5px; border-radius: 5px; background: rgba(48, 209, 88, 0.18);
       color: #30D158; border: 1px solid rgba(48, 209, 88, 0.45);
-      max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      font-size: 11.5px; font-weight: 900;
+      max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: 11px; font-weight: 900;
     }
-    .warn-pill.alert { background: #FF3B30; color: #FFFFFF; border-color: #FF6961; }
+    .airport-mini-btn {
+      background: rgba(255, 214, 10, 0.18);
+      color: #FFD60A;
+      border: 1px solid rgba(255, 214, 10, 0.6);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1.05;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .w-grid-box {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px;
-      background: #000000; border: 1px solid #262629; border-radius: 7px;
-      padding: 3px 1px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+      background: #000000; border: 1px solid #262629; border-radius: 8px;
+      padding: 5px 2px;
     }
     .w-inline-item {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       min-width: 0;
     }
-    .w-lbl { font-size: 8.5px; font-weight: 900; color: #A1A1AA; line-height: 1; margin-bottom: 1px; }
-    .w-val { font-size: clamp(10px, 4.2vw, 12px); font-weight: 900; line-height: 1.05; white-space: nowrap; letter-spacing: -0.5px; }
+    .w-val {
+      font-size: clamp(12.5px, 5.4vw, 15px);
+      font-weight: 900; line-height: 1.1; white-space: nowrap; letter-spacing: -0.4px;
+    }
 
-    .taf-raw-box {
-      background: #000000; border: 1px solid #3F3F46; border-radius: 7px;
-      padding: 3px 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(10.5px, 4.8vw, 12px); font-weight: 800; line-height: 1.15;
-      color: #FFD60A; word-break: break-word; max-height: 42px; overflow-y: auto;
+    .taf-4col-lines {
+      background: #000000; border: 1px solid #3F3F46; border-radius: 9px;
+      padding: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(13px, 5.8vw, 15px); font-weight: 900; line-height: 1.35;
+      color: #FFD60A; display: flex; flex-direction: column; gap: 3px;
+      overflow-y: auto; max-height: 165px;
+    }
+    .taf-4col-line {
+      white-space: nowrap; overflow-x: auto; padding-bottom: 1px;
     }
 
     .airport-weather-modal {
       position: absolute; inset: 0; z-index: 55; background: #0A0A0C;
-      display: none; flex-direction: column; padding: 22px 8px 12px 8px; overflow-y: auto;
+      display: none; flex-direction: column; padding: 22px 6px 8px 6px; overflow-y: auto;
     }
     .airport-weather-modal.show { display: flex; }
+
+    .lunar-center-modal {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
 
     .forecast-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 1px; }
     .fc-row {
       background: #121214; border: 1px solid #27272A; border-radius: 9px;
       padding: 5px 7px; display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      cursor: pointer;
     }
+    .fc-row:active { background: #1C1C22; border-color: #64D2FF; }
     .fc-day-col { display: flex; flex-direction: column; min-width: 62px; }
     .fc-mid-col { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
     .fc-temp-col { display: flex; flex-direction: column; align-items: flex-end; min-width: 64px; }
 
-    .qr-zoom-box {
-      width: 82%; max-width: 225px; aspect-ratio: 1 / 1;
-      background: #FFFFFF; display: flex; align-items: center; justify-content: center;
+    .hourly-row {
+      background: #121214; border: 1px solid #27272A; border-radius: 8px;
+      padding: 5px 7px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .qr-zoom-box img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+
+    .qr-zoom-box {
+      width: 78%; max-width: 215px; aspect-ratio: 1 / 1;
+      background: #FFFFFF; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .qr-zoom-box img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block; }
 
     .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 14px; font-weight: 900; color: #D4D4D8; line-height: 1.1; margin-bottom: 2px; flex-shrink: 0; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; flex: 1; }
@@ -229,6 +255,9 @@
       background: #121214; border: 1px solid #27272A; border-radius: 10px;
       padding: 6px 8px; display: flex; flex-direction: column; gap: 3px;
       text-decoration: none; color: #FFFFFF; cursor: pointer;
+    }
+    .news-meta-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
     }
     .news-source-tag {
       display: inline-block; font-size: 11.5px; font-weight: 900; padding: 1px 6px;
@@ -332,7 +361,7 @@
 
     .modal-overlay { position: absolute; inset: 0; z-index: 40; background: #000000; display: none; flex-direction: column; padding: 24px 6px 6px 6px; }
     .modal-overlay.show { display: flex; }
-    .qr-zoom { position: absolute; inset: 0; z-index: 50; background: #FFFFFF; color: #000000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 8px; }
+    .qr-zoom { position: absolute; inset: 0; z-index: 50; background: #FFFFFF; color: #000000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
     .qr-zoom.show { display: flex; }
     #watch-toast {
       position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 60;
@@ -353,7 +382,7 @@
       <div class="top-header-bar tabular">
         <div class="top-side-pill" style="color:#64D2FF;">
           <span onclick="shiftHubDate(-1)" class="btn" style="color:#A1A1AA;padding:0 1px;">◀</span>
-          <span id="hub-gregorian-date">12/6</span>
+          <span id="hub-gregorian-date">12/8</span>
         </div>
 
         <nav class="mini-nav" aria-label="頁面導航">
@@ -364,7 +393,7 @@
         </nav>
 
         <div class="top-side-pill" style="color:#FFD60A;">
-          <span id="hub-weekday">週日</span>
+          <span id="hub-weekday">週二</span>
           <span onclick="shiftHubDate(1)" class="btn" style="color:#A1A1AA;padding:0 1px;">▶</span>
         </div>
       </div>
@@ -382,7 +411,7 @@
             <!-- Slide 0: 當日活動 -->
             <div class="v-sec">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-shrink:0;gap:2px;">
-                <span id="cal-selected-duty" style="font-size:15px;font-weight:900;color:#30D158;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">12-06 · Ed</span>
+                <span id="cal-selected-duty" style="font-size:15px;font-weight:900;color:#30D158;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">12-08 · Ed</span>
                 <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;">
                   <button onclick="cycleCalSourceFilter(1)" id="cal-source-filter-btn" class="btn" style="background:#1C1C1E;color:#FFD60A;border:1px solid #3F3F46;border-radius:99px;padding:1px 6px;font-size:13px;font-weight:900;">‹全部›</button>
                   <button onclick="syncAllGoogleCalendars(true)" class="btn" style="background:#1C1C1E;color:#64D2FF;border:1px solid #3F3F46;border-radius:99px;padding:1px 6px;font-size:13px;font-weight:900;">↻</button>
@@ -434,61 +463,29 @@
                 </div>
               </div>
 
-              <!-- 農曆精簡顯示 -->
+              <!-- 農曆置中放大 -->
               <div class="oled-box lunar-box btn" onclick="openLunarModal()" title="點擊放大農曆與天干地支五行細節">
-                <div id="hub-single-bazi" class="single-bazi-line">十月廿七</div>
-                <div style="font-size:12px;font-weight:900;color:#FFD60A;flex-shrink:0;">📅詳情</div>
+                <div id="hub-single-bazi" class="single-bazi-line">十月廿九</div>
               </div>
 
               <!-- 天氣概況 -->
-              <div style="display:flex;flex-direction:column;gap:3px;">
-                <div class="oled-box weather-box btn" onclick="fetchLocationWeather(true, true)" title="點擊即時更新天氣概況">
-                  <div class="weather-top">
-                    <span id="hub-weather-loc" style="color:#64D2FF;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📍實時定位</span>
+              <div class="oled-box weather-box btn" onclick="fetchLocationWeather(true, true)" title="點擊即時更新天氣概況">
+                <div class="weather-top">
+                  <span id="hub-weather-loc" style="color:#64D2FF;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📍實時定位</span>
+                  <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;">
                     <span id="hub-weather-warning" class="warn-pill">無警告</span>
-                  </div>
-
-                  <div id="weather-gps-grid" class="w-grid-box tabular">
-                    <div class="w-inline-item">
-                      <span class="w-lbl">溫度</span>
-                      <span id="hub-weather-temp" class="w-val" style="color:#FFFFFF;">--°</span>
-                    </div>
-                    <div class="w-inline-item">
-                      <span class="w-lbl">體感</span>
-                      <span id="hub-weather-felt" class="w-val" style="color:#FFD60A;">--°</span>
-                    </div>
-                    <div class="w-inline-item">
-                      <span class="w-lbl">濕度</span>
-                      <span id="hub-weather-humid" class="w-val" style="color:#64D2FF;">--%</span>
-                    </div>
-                    <div class="w-inline-item">
-                      <span class="w-lbl">風速</span>
-                      <span id="hub-weather-wind" class="w-val" style="color:#30D158;">--km</span>
-                    </div>
-                    <div class="w-inline-item">
-                      <span class="w-lbl">風向</span>
-                      <span id="hub-weather-winddir" class="w-val" style="color:#E4E4E7;">--</span>
-                    </div>
-                    <div class="w-inline-item">
-                      <span class="w-lbl">雨量</span>
-                      <span id="hub-weather-rain" class="w-val" style="color:#64D2FF;">--mm</span>
-                    </div>
-                    <div class="w-inline-item">
-                      <span class="w-lbl">氣壓</span>
-                      <span id="hub-weather-press" class="w-val" style="color:#FF9F0A;">--hPa</span>
-                    </div>
+                    <button type="button" onclick="openAirportWeatherModal(event)" class="airport-mini-btn btn">✈️機場</button>
                   </div>
                 </div>
 
-                <!-- 機場天氣 -->
-                <div class="oled-box weather-box btn" onclick="openAirportWeatherModal(event)" title="點擊打開機場天氣預報詳情">
-                  <div class="weather-top">
-                    <span style="color:#FFD60A;font-size:13px;">✈️機場預報 <span id="airport-next-update" style="font-size:10px;color:#A1A1AA;font-weight:normal;">(下次更新: 13:00)</span></span>
-                    <span style="font-size:11px;color:#A1A1AA;">詳情▼</span>
-                  </div>
-                  <div id="weather-taf-preview" class="taf-raw-box no-scrollbar">
-                    TAF VHHH 060200Z 0603/0709 22010KT 9999 FEW015=
-                  </div>
+                <div id="weather-gps-grid" class="w-grid-box tabular">
+                  <div class="w-inline-item"><span id="hub-weather-temp" class="w-val" style="color:#FFFFFF;">--°</span></div>
+                  <div class="w-inline-item"><span id="hub-weather-felt" class="w-val" style="color:#FFD60A;">--°</span></div>
+                  <div class="w-inline-item"><span id="hub-weather-humid" class="w-val" style="color:#64D2FF;">--%</span></div>
+                  <div class="w-inline-item"><span id="hub-weather-wind" class="w-val" style="color:#30D158;">--km</span></div>
+                  <div class="w-inline-item"><span id="hub-weather-winddir" class="w-val" style="color:#E4E4E7;">--°</span></div>
+                  <div class="w-inline-item"><span id="hub-weather-rain" class="w-val" style="color:#64D2FF;">--mm</span></div>
+                  <div class="w-inline-item"><span id="hub-weather-press" class="w-val" style="color:#FF9F0A;">--</span></div>
                 </div>
               </div>
 
@@ -508,14 +505,14 @@
             <!-- Slide 4: 新聞 -->
             <div class="v-sec">
               <div class="news-topbar">
-                <button onclick="cycleNewsSource(1)" id="news-source-btn" class="news-filter-btn btn">‹全港新聞›</button>
+                <button onclick="cycleNewsSource(1)" id="news-source-btn" class="news-filter-btn btn">‹香港01·有線›</button>
                 <button onclick="fetchAllHongKongNews(true)" class="btn" style="display:flex;align-items:center;gap:3px;background:#1C1C1E;border:none;color:#FFFFFF;padding:2px 6px;border-radius:6px;font-size:13px;font-weight:900;">
                   <span id="news-live-dot" class="live-dot"></span>
                   <span id="news-update-time">--:--</span>
                 </button>
               </div>
               <div id="hk-news-list" class="news-list no-scrollbar">
-                <div onclick="fetchAllHongKongNews(true)" class="btn" style="text-align:center;color:#FFD60A;font-size:15px;font-weight:900;padding:24px 0;">載入即時新聞失敗或連線中...<br><span style="font-size:12px;color:#30D158;">點擊此處手動重試</span></div>
+                <div onclick="fetchAllHongKongNews(true)" class="btn" style="text-align:center;color:#FFD60A;font-size:16px;font-weight:900;padding:24px 0;">正在抓取香港01與有線新聞...<br><span style="font-size:12px;color:#30D158;">點擊此處手動重試</span></div>
               </div>
             </div>
 
@@ -597,85 +594,40 @@
         </section>
       </div>
 
+      <!-- 單日逐小時天氣分頁 -->
+      <div id="hourly-weather-modal" class="airport-weather-modal no-scrollbar">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;border-bottom:1px solid #27272A;padding-bottom:5px;flex-shrink:0;">
+          <span id="hourly-modal-title" style="font-size:15px;font-weight:900;color:#64D2FF;">🕒 逐小時天氣</span>
+          <button onclick="closeHourlyWeatherModal()" class="btn" style="background:#2C2C2E;color:#FFF;border:none;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:900;">✕關閉</button>
+        </div>
+        <div id="hourly-weather-list" class="forecast-list no-scrollbar" style="gap:4px;"></div>
+      </div>
+
       <!-- 農曆詳情視窗 -->
-      <div id="lunar-modal" class="airport-weather-modal no-scrollbar" onclick="closeLunarModal()">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;border-bottom:1px solid #27272A;padding-bottom:6px;flex-shrink:0;">
-          <span style="font-size:17px;font-weight:900;color:#FFD60A;">📅 農曆與干支五行詳情</span>
-          <span style="font-size:12px;font-weight:900;color:#A1A1AA;">點擊任意處關閉</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;padding-bottom:12px;">
-          <div class="oled-box" style="padding:8px;display:flex;flex-direction:column;gap:4px;">
-            <div style="font-weight:900;color:#64D2FF;font-size:14px;">• 農曆日期</div>
-            <div id="lunar-modal-date" style="font-size:16px;font-weight:900;color:#FFF;">--</div>
-          </div>
-          <div class="oled-box" style="padding:8px;display:flex;flex-direction:column;gap:4px;">
-            <div style="font-weight:900;color:#64D2FF;font-size:14px;">• 四柱干支</div>
-            <div id="lunar-modal-bazi" style="font-size:15px;font-weight:900;color:#FFD60A;">--</div>
-          </div>
-          <div class="oled-box" style="padding:8px;display:flex;flex-direction:column;gap:6px;">
-            <div style="font-weight:900;color:#64D2FF;font-size:14px;">• 五行配置</div>
-            <div id="lunar-modal-wx-grid" style="display:flex;gap:4px;">--</div>
-          </div>
-        </div>
+      <div id="lunar-modal" class="airport-weather-modal lunar-center-modal no-scrollbar" onclick="closeLunarModal()">
+        <div id="lunar-modal-date" style="font-size:clamp(30px,14vw,40px);font-weight:900;color:#30D158;line-height:1.15;">--</div>
+        <div id="lunar-modal-bazi" style="font-size:clamp(22px,10vw,28px);font-weight:900;color:#FFD60A;line-height:1.25;">--</div>
+        <div id="lunar-modal-wx-grid" style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;">--</div>
       </div>
 
-      <!-- 機場天氣預報彈出式全螢幕檢視與電碼解讀視窗 -->
+      <!-- 機場天氣預報全螢幕視窗 -->
       <div id="airport-weather-modal" class="airport-weather-modal no-scrollbar" onclick="closeAirportWeatherModal()">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;border-bottom:1px solid #27272A;padding-bottom:6px;flex-shrink:0;">
-          <span style="font-size:17px;font-weight:900;color:#64D2FF;">✈️ 機場天氣預報 (TAF)</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;border-bottom:1px solid #27272A;padding-bottom:5px;flex-shrink:0;">
+          <span style="font-size:16px;font-weight:900;color:#64D2FF;">✈️ 機場 TAF</span>
           <div style="display:flex;align-items:center;gap:4px;" onclick="event.stopPropagation()">
-            <button onclick="fetchAirportTafRaw(true)" class="btn" style="background:rgba(48,209,88,0.2);color:#30D158;border:1px solid #30D158;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:900;">↻ 即時更新</button>
-            <span style="font-size:12px;font-weight:900;color:#A1A1AA;margin-left:4px;">點擊背景關閉</span>
+            <button onclick="fetchAirportTafRaw(true)" class="btn" style="background:rgba(48,209,88,0.2);color:#30D158;border:1px solid #30D158;border-radius:99px;padding:2px 7px;font-size:12px;font-weight:900;">↻更新</button>
+            <button onclick="closeAirportWeatherModal()" class="btn" style="background:#2C2C2E;color:#FFF;border:none;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:900;">✕</button>
           </div>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;padding-bottom:24px;overflow-y:auto;" onclick="event.stopPropagation()">
-          <div style="display:flex;justify-content:space-between;align-items:center;background:#121214;padding:6px 8px;border-radius:8px;border:1px solid #27272A;">
-            <span id="modal-taf-update-info" style="color:#64D2FF;font-weight:900;font-size:13px;">發布時間：-- | 下次更新：--</span>
-            <span style="color:#30D158;font-size:11px;font-weight:900;">● 實時連線</span>
-          </div>
-          <div style="color:#A1A1AA;font-weight:800;">香港天文台發出的香港國際機場最新天氣預報電碼：</div>
-          <div id="modal-taf-raw-box" class="taf-raw-box" style="max-height:130px;font-size:12px;overflow-y:auto;">載入中...</div>
-
-          <div style="color:#FFD60A;font-weight:900;margin-top:4px;">📖 機場天氣預報電碼意義解讀：</div>
-          
-          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
-            <div style="font-weight:900;color:#64D2FF;">• 基本要素</div>
-            <div style="color:#D4D4D8;line-height:1.2;">發出預報的機場名稱、有效期、風向/風速/陣風、能見度、天氣、雲層、最高及最低氣溫、天氣要素顯著轉變。</div>
-          </div>
-
-          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
-            <div style="font-weight:900;color:#64D2FF;">• 能見度代碼</div>
-            <div style="color:#D4D4D8;line-height:1.2;"><code>9999</code> = 10公里或以上、<code>7000</code> = 7公里、<code>0000</code> = 50米以下、<code>CAVOK</code> = 天氣及能見度良好。</div>
-          </div>
-
-          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
-            <div style="font-weight:900;color:#64D2FF;">• 天氣現象字首與代碼</div>
-            <div style="color:#D4D4D8;line-height:1.2;">
-              符號：<code>-</code> 輕微、<code>+</code> 大、<code>VC</code> 附近、<code>MI</code> 淺薄、<code>BC</code> 幾陣。<br>
-              現象：<code>SH</code> 驟雨、<code>PR</code> 部分、<code>TS</code> 雷暴、<code>DZ</code> 毛毛雨、<code>RA</code> 雨、<code>BR</code> 薄霧、<code>FG</code> 霧、<code>HZ</code> 煙霞。
-            </div>
-          </div>
-
-          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
-            <div style="font-weight:900;color:#64D2FF;">• 雲層覆蓋比例 (八分法)</div>
-            <div style="color:#D4D4D8;line-height:1.2;"><code>FEW</code> = 一至兩份雲、<code>SCT</code> = 三至四份雲、<code>BKN</code> = 五至七份雲、<code>OVC</code> = 八份雲、<code>SKC</code> = 天朗氣清。</div>
-          </div>
-
-          <div class="oled-box" style="display:flex;flex-direction:column;gap:3px;padding:6px;font-size:12px;">
-            <div style="font-weight:900;color:#64D2FF;">• 顯著轉變</div>
-            <div style="color:#D4D4D8;line-height:1.2;"><code>BECMG</code> = 逐漸轉變、<code>TEMPO</code> = 間中、<code>PROB(nn)</code> = 出現概率(以%表示)。</div>
-          </div>
-        </div>
+        <div id="modal-taf-raw-box" class="taf-4col-lines no-scrollbar" onclick="event.stopPropagation()">載入中...</div>
       </div>
 
-      <!-- QR Zoom 視窗 -->
+      <!-- QR Zoom 視窗（只顯示純粹完整 QR Code） -->
       <div id="qr-zoom-modal" onclick="closeQrZoom()" class="qr-zoom">
-        <div id="qr-zoom-title" style="font-size:26px;font-weight:900;margin-bottom:6px;line-height:1;">Mail</div>
         <div class="qr-zoom-box">
           <img id="qr-zoom-img" alt="Zoom QR" />
         </div>
-        <div style="font-size:15px;font-weight:900;color:#3F3F46;margin-top:6px;">點擊關閉</div>
       </div>
 
       <!-- 設定視窗 -->
@@ -717,7 +669,7 @@
     <button onclick="goToPage(3)" style="padding:6px 10px;border-radius:99px;border:none;background:#FFD60A;color:#000;font-weight:800;cursor:pointer;">輕鐵/港鐵 →</button>
   </div>
 
-  <!-- Firebase & Scripts -->
+  <!-- Firebase & 九巴模組 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getFirestore, collection, addDoc, query, where, onSnapshot, deleteDoc, doc, setDoc, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -754,21 +706,41 @@
     let lastLoggedDocId = null;
     let toastTimer = null;
     let isFetchingEta = false;
+    let latestMonthFareSum = 0;
 
     function getHKInfo(dateObj = new Date()) {
       const parts = new Intl.DateTimeFormat('en-US', {
         timeZone: 'Asia/Hong_Kong',
         year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', hour12: false
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
       }).formatToParts(dateObj);
       const map = {};
       parts.forEach(p => { map[p.type] = p.value; });
-      const hh = String(parseInt(map.hour, 10) % 24).padStart(2, '0');
-      const mm = String(parseInt(map.minute, 10) % 24).padStart(2, '0');
-      return { monthStr: `${map.year}-${map.month}`, timeStr: `${hh}:${mm}`, dateStr: `${map.year}-${map.month}-${map.day}` };
+      const rawH = parseInt(map.hour, 10);
+      const hh = String(Number.isNaN(rawH) ? 0 : (rawH % 24)).padStart(2, '0');
+      const mm = String(parseInt(map.minute, 10) || 0).padStart(2, '0');
+      const ss = String(parseInt(map.second, 10) || 0).padStart(2, '0');
+      return {
+        monthStr: `${map.year}-${map.month}`,
+        timeStr: `${hh}:${mm}`,
+        fullTimeStr: `${hh}:${mm}:${ss}`,
+        dateStr: `${map.year}-${map.month}-${map.day}`
+      };
     }
 
-    const CURRENT_MONTH = getHKInfo().monthStr;
+    function renderFareTotalBadge(totalVal) {
+      const el = document.getElementById('watch-month-total');
+      if (!el) return;
+      const num = Number(totalVal || 0);
+      const formatted = Number.isInteger(num) ? `${num}` : num.toFixed(1).replace(/\.0$/, '');
+      if (num >= PASS_COST) {
+        el.innerText = `回本$${formatted}`;
+        el.style.color = '#30D158';
+      } else {
+        el.innerText = `$${formatted}/${PASS_COST}`;
+        el.style.color = '#FFD60A';
+      }
+    }
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -802,19 +774,25 @@
       window.refreshWatchEtas(false);
     });
 
-    const tripsQuery = query(collection(db, "trips"), where("month", "==", CURRENT_MONTH));
-    onSnapshot(tripsQuery, (snapshot) => {
-      let total = 0;
-      snapshot.forEach(d => { total += Number(d.data().fare || 0); });
-      const el = document.getElementById('watch-month-total');
-      if (total >= PASS_COST) {
-        el.innerText = `回本$${Math.round(total)}`;
-        el.style.color = '#30D158';
-      } else {
-        el.innerText = `$${Math.round(total)}/${PASS_COST}`;
-        el.style.color = '#FFD60A';
-      }
-    });
+    function bindMonthTripsListener() {
+      const activeMonth = getHKInfo().monthStr;
+      const tripsQuery = query(collection(db, "trips"), where("month", "==", activeMonth));
+      return onSnapshot(tripsQuery, (snapshot) => {
+        let centsSum = 0;
+        snapshot.forEach(d => {
+          const data = d.data() || {};
+          const rawFare = Number(data.fare);
+          if (!Number.isNaN(rawFare) && Number.isFinite(rawFare)) {
+            centsSum += Math.round(rawFare * 10);
+          }
+        });
+        latestMonthFareSum = centsSum / 10;
+        renderFareTotalBadge(latestMonthFareSum);
+      });
+    }
+
+    bindMonthTripsListener();
+    renderFareTotalBadge(0);
 
     function detectWatchAutoGroup() {
       const geoGroups = customGroups.filter(g => g.lat && g.lng);
@@ -875,6 +853,7 @@
     }
 
     function renderWatchUI() {
+      renderFareTotalBadge(latestMonthFareSum);
       const groupBtn = document.getElementById('watch-group-btn');
       const hasGeo = customGroups.some(g => g.lat && g.lng);
       if (customGroups.length === 0) groupBtn.innerText = `全部(${savedRoutes.length})`;
@@ -928,58 +907,73 @@
     }
 
     window.refreshWatchEtas = async (manual = false) => {
-      if (isFetchingEta || savedRoutes.length === 0) return;
+      const hkNow = getHKInfo();
+      const timeEl = document.getElementById('last-update-time');
+      if (timeEl) timeEl.innerText = hkNow.timeStr;
+
+      if (isFetchingEta) return;
       isFetchingEta = true;
       const indicator = document.getElementById('live-indicator');
       if (indicator) indicator.style.background = '#FFD60A';
 
-      const targetRoutes = getFilteredRoutes();
-      await Promise.all(targetRoutes.map(async (r) => {
-        if (!r.stopId) return;
-        const cacheKey = `${r.route}_${r.stopId}_${r.dir}`;
-        try {
-          const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 5000);
-          const res = await fetch(`https://data.etabus.gov.hk/v1/transport/kmb/eta/${r.stopId}/${r.route}/1`, { cache: 'no-store', signal: ctrl.signal });
-          clearTimeout(timer);
-          const json = await res.json();
-          const now = new Date();
-          const dirRows = (json.data || []).filter(d => d.dir === r.dir);
-          const foundDest = dirRows.find(d => d.dest_tc)?.dest_tc || '';
-          const minsList = dirRows.filter(d => d.eta).slice(0, 2).map(d => Math.max(0, Math.round((new Date(d.eta) - now) / 60000)));
+      try {
+        const targetRoutes = getFilteredRoutes();
+        if (targetRoutes.length > 0) {
+          await Promise.all(targetRoutes.map(async (r) => {
+            if (!r.stopId) return;
+            const cacheKey = `${r.route}_${r.stopId}_${r.dir}`;
+            try {
+              const ctrl = new AbortController();
+              const timer = setTimeout(() => ctrl.abort(), 5000);
+              const res = await fetch(`https://data.etabus.gov.hk/v1/transport/kmb/eta/${r.stopId}/${r.route}/1`, { cache: 'no-store', signal: ctrl.signal });
+              clearTimeout(timer);
+              const json = await res.json();
+              const now = new Date();
+              const dirRows = (json.data || []).filter(d => d.dir === r.dir);
+              const foundDest = dirRows.find(d => d.dest_tc)?.dest_tc || '';
+              const minsList = dirRows.filter(d => d.eta).slice(0, 2).map(d => Math.max(0, Math.round((new Date(d.eta) - now) / 60000)));
 
-          if (minsList.length === 0) {
-            etaMap[cacheKey] = { text: '暫無', isNoBus: true, urgent: false, dest: foundDest };
-          } else {
-            const first = minsList[0];
-            const labels = minsList.map(m => m === 0 ? '即' : `${m}`);
-            const text = minsList.length === 1 ? (first === 0 ? '即到' : `${first}分`) : `${labels.join('·')}`;
-            etaMap[cacheKey] = { text, isNoBus: false, urgent: first <= 3, dest: foundDest };
-          }
-        } catch {
-          if (!etaMap[cacheKey]) etaMap[cacheKey] = { text: '重試', isNoBus: true, urgent: false, dest: '' };
+              if (minsList.length === 0) {
+                etaMap[cacheKey] = { text: '暫無', isNoBus: true, urgent: false, dest: foundDest };
+              } else {
+                const first = minsList[0];
+                const labels = minsList.map(m => m === 0 ? '即' : `${m}`);
+                const text = minsList.length === 1 ? (first === 0 ? '即到' : `${first}分`) : `${labels.join('·')}`;
+                etaMap[cacheKey] = { text, isNoBus: false, urgent: first <= 3, dest: foundDest };
+              }
+            } catch {
+              if (!etaMap[cacheKey]) etaMap[cacheKey] = { text: '重試', isNoBus: true, urgent: false, dest: '' };
+            }
+          }));
         }
-      }));
 
-      const timeEl = document.getElementById('last-update-time');
-      if (timeEl) timeEl.innerText = getHKInfo().timeStr;
-      if (indicator) indicator.style.background = '#30D158';
-      isFetchingEta = false;
-      renderWatchUI();
-      if (manual) showToast('九巴班次已更新');
+        const updatedHk = getHKInfo();
+        if (timeEl) timeEl.innerText = updatedHk.timeStr;
+        if (indicator) indicator.style.background = '#30D158';
+        renderWatchUI();
+        if (manual) showToast(`已更新 ${updatedHk.fullTimeStr}`);
+      } finally {
+        isFetchingEta = false;
+      }
     };
 
     window.logTripFromWatch = async (route, fare, stopName) => {
+      const fareNum = Number(fare);
+      if (Number.isNaN(fareNum)) {
+        showBusWatchToast('❌車資無效', false);
+        return;
+      }
+      const activeMonth = getHKInfo().monthStr;
       try {
         const docRef = await addDoc(collection(db, "trips"), {
-          month: CURRENT_MONTH,
+          month: activeMonth,
           route: route.toUpperCase(),
-          fare: Number(fare),
+          fare: fareNum,
           stopName: stopName || '',
           createdAt: Timestamp.now()
         });
         lastLoggedDocId = docRef.id;
-        showBusWatchToast(`✅${route} +$${Number(fare).toFixed(1)}`);
+        showBusWatchToast(`✅${route} +$${fareNum.toFixed(1)}`);
       } catch (e) {
         showBusWatchToast(`❌失敗：${e.message}`, false);
       }
@@ -1007,13 +1001,14 @@
     setInterval(() => window.refreshWatchEtas(false), 15000);
   </script>
 
-  <!-- 邏輯與介面核心 -->
+  <!-- 核心邏輯 -->
   <script>
     const ANCHOR_BASE_MONDAY = '2026-11-16';
     const MAIN_STORAGE_KEY = 'qeh_aed_duty_v26';
     const IOS_CAL_STORAGE_KEY = 'qeh_watch_ios_cal_events_v2';
-    const TAF_CACHE_KEY = 'qeh_watch_taf_vhhh_cache_v5';
+    const TAF_CACHE_KEY = 'qeh_watch_taf_vhhh_cache_v6';
     const AED_CACHE_KEY = 'qeh_watch_ha_aed_html_v8';
+    const NEWS_CACHE_KEY = 'qeh_watch_hk01_icable_news_cache_v1';
 
     const GOOGLE_CALENDARS = [
       {
@@ -1243,10 +1238,14 @@
     let syncedWeeks = {};
     let manualShiftOverride = 'AUTO';
 
-    let hubDateStr = '2026-12-06';
-    let dutyDateStr = '2026-12-06';
-    let calendarViewDate = new Date(2026, 11, 6);
-    let calendarSelectedDateStr = '2026-12-06';
+    function getTodayDateStr() {
+      return formatLocalDate(new Date());
+    }
+
+    let hubDateStr = getTodayDateStr();
+    let dutyDateStr = getTodayDateStr();
+    let calendarViewDate = new Date();
+    let calendarSelectedDateStr = getTodayDateStr();
 
     let currentHorizontalPage = 1;
     let currentVerticalSlide = 1;
@@ -1255,6 +1254,26 @@
     let renderedDutyCardsCount = 0;
     let iosCalendarEvents = {};
     let isSyncingGcal = false;
+    let cachedHourlyWeather = null;
+    let cachedForecastLocation = '📍定位';
+    let clockIntervalId = null;
+
+    function resetHubAndDutyToToday() {
+      const today = getTodayDateStr();
+      let changed = false;
+      if (hubDateStr !== today) {
+        hubDateStr = today;
+        changed = true;
+      }
+      if (dutyDateStr !== today) {
+        dutyDateStr = today;
+        changed = true;
+      }
+      if (changed) {
+        updateHubClockAndDate();
+        renderDutyViews();
+      }
+    }
 
     function parseLocalDate(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
@@ -1307,16 +1326,16 @@
     const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
     const ZODIACS = ['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
     const STEM_WUXING = {
-      '甲': { el: '木', color: '#30D158', bg: 'rgba(48,209,88,0.2)' },
-      '乙': { el: '木', color: '#30D158', bg: 'rgba(48,209,88,0.2)' },
-      '丙': { el: '火', color: '#FF453A', bg: 'rgba(255,69,58,0.2)' },
-      '丁': { el: '火', color: '#FF453A', bg: 'rgba(255,69,58,0.2)' },
-      '戊': { el: '土', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' },
-      '己': { el: '土', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' },
-      '庚': { el: '金', color: '#E4E4E7', bg: 'rgba(228,228,231,0.22)' },
-      '辛': { el: '金', color: '#E4E4E7', bg: 'rgba(228,228,231,0.22)' },
-      '壬': { el: '水', color: '#64D2FF', bg: 'rgba(100,210,255,0.2)' },
-      '癸': { el: '水', color: '#64D2FF', bg: 'rgba(100,210,255,0.2)' }
+      '甲': { el: '木', color: '#30D158', bg: 'rgba(48,209,88,0.22)' },
+      '乙': { el: '木', color: '#30D158', bg: 'rgba(48,209,88,0.22)' },
+      '丙': { el: '火', color: '#FF453A', bg: 'rgba(255,69,58,0.22)' },
+      '丁': { el: '火', color: '#FF453A', bg: 'rgba(255,69,58,0.22)' },
+      '戊': { el: '土', color: '#FFD60A', bg: 'rgba(255,214,10,0.22)' },
+      '己': { el: '土', color: '#FFD60A', bg: 'rgba(255,214,10,0.22)' },
+      '庚': { el: '金', color: '#E4E4E7', bg: 'rgba(228,228,231,0.24)' },
+      '辛': { el: '金', color: '#E4E4E7', bg: 'rgba(228,228,231,0.24)' },
+      '壬': { el: '水', color: '#64D2FF', bg: 'rgba(100,210,255,0.22)' },
+      '癸': { el: '水', color: '#64D2FF', bg: 'rgba(100,210,255,0.22)' }
     };
 
     function getSolarTermMonthIndex(dateObj) {
@@ -1331,7 +1350,7 @@
 
     function getBaziAndLunar(dateObj, nowTimeObj) {
       const CN_DAYS = ['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
-      let lunarMonthDay = '十月廿七';
+      let lunarMonthDay = '十月廿九';
       try {
         const parts = new Intl.DateTimeFormat('zh-HK-u-ca-chinese', { month: 'long', day: 'numeric' }).formatToParts(dateObj);
         const map = {};
@@ -1386,7 +1405,7 @@
       const dWx = STEM_WUXING[dayStem] || STEM_WUXING['水'];
       const hWx = STEM_WUXING[hourStem] || STEM_WUXING['土'];
 
-      const makeWxPillar = (lbl, wx) => `<span class="wuxing-pill" style="background:${wx.bg};color:${wx.color};border:1px solid ${wx.color};padding:3px 6px;border-radius:6px;font-size:12px;font-weight:900;text-align:center;">${lbl}<br>${wx.el}</span>`;
+      const makeWxPillar = (lbl, wx) => `<span style="background:${wx.bg};color:${wx.color};border:1.5px solid ${wx.color};padding:5px 8px;border-radius:8px;font-size:20px;font-weight:900;text-align:center;line-height:1.15;">${lbl}${wx.el}</span>`;
 
       return {
         lunarMonthDay,
@@ -1397,14 +1416,21 @@
 
     function updateHubClockAndDate() {
       const now = new Date();
-      const ss = String(now.getSeconds()).padStart(2, '0');
+      const hkParts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Hong_Kong',
+        second: '2-digit'
+      }).formatToParts(now);
+      const secPart = hkParts.find(p => p.type === 'second')?.value;
+      const ss = secPart ? String(parseInt(secPart, 10) % 60).padStart(2, '0') : String(now.getSeconds()).padStart(2, '0');
       const secEl = document.getElementById('hub-live-sec');
       if (secEl) secEl.textContent = ss;
 
       const dObj = parseLocalDate(hubDateStr);
       const weekdays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-      document.getElementById('hub-gregorian-date').textContent = `${dObj.getMonth() + 1}/${dObj.getDate()}`;
-      document.getElementById('hub-weekday').textContent = weekdays[dObj.getDay()];
+      const dateEl = document.getElementById('hub-gregorian-date');
+      const wkEl = document.getElementById('hub-weekday');
+      if (dateEl) dateEl.textContent = `${dObj.getMonth() + 1}/${dObj.getDate()}`;
+      if (wkEl) wkEl.textContent = weekdays[dObj.getDay()];
 
       const { lunarMonthDay, baziString, wuxingHtmlGrid } = getBaziAndLunar(dObj, now);
       const singleEl = document.getElementById('hub-single-bazi');
@@ -1413,8 +1439,14 @@
       window.__cachedLunarModalData = { lunarMonthDay, baziString, wuxingHtmlGrid };
     }
 
+    function startClockLoop() {
+      updateHubClockAndDate();
+      if (clockIntervalId) clearInterval(clockIntervalId);
+      clockIntervalId = setInterval(updateHubClockAndDate, 250);
+    }
+
     function openLunarModal() {
-      const data = window.__cachedLunarModalData || { lunarMonthDay: '十月廿七', baziString: '', wuxingHtmlGrid: '' };
+      const data = window.__cachedLunarModalData || getBaziAndLunar(parseLocalDate(hubDateStr), new Date());
       document.getElementById('lunar-modal-date').textContent = data.lunarMonthDay;
       document.getElementById('lunar-modal-bazi').textContent = data.baziString;
       document.getElementById('lunar-modal-wx-grid').innerHTML = data.wuxingHtmlGrid;
@@ -1430,34 +1462,39 @@
       showToast(`主頁 ${hubDateStr.slice(5)}`);
     }
 
-    let cachedTafRawText = 'TAF VHHH 060200Z 0603/0709 22010KT 9999 FEW015=';
-    let cachedTafMetaText = '發布時間：06日 02:00Z | 下次更新：13:00';
+    let cachedTafRawText = 'TAF VHHH 080200Z 0803/0909 14010KT 9999 FEW015=';
+
+    function formatTafFourPerLine(rawText) {
+      const cleaned = String(rawText || '').replace(/\s+/g, ' ').trim();
+      const tokens = cleaned.split(' ').filter(Boolean);
+      if (tokens.length === 0) return '<div class="taf-4col-line">VHHH</div>';
+      const lines = [];
+      for (let i = 0; i < tokens.length; i += 4) {
+        lines.push(`<div class="taf-4col-line">${escapeHtmlDuty(tokens.slice(i, i + 4).join(' '))}</div>`);
+      }
+      return lines.join('');
+    }
 
     function loadSavedTafCache() {
       try {
         const saved = localStorage.getItem(TAF_CACHE_KEY);
         if (saved && saved.includes('VHHH')) {
           cachedTafRawText = saved;
-          const previewEl = document.getElementById('weather-taf-preview');
-          if (previewEl) previewEl.textContent = cachedTafRawText;
           const modalBox = document.getElementById('modal-taf-raw-box');
-          if (modalBox) modalBox.textContent = cachedTafRawText;
+          if (modalBox) modalBox.innerHTML = formatTafFourPerLine(cachedTafRawText);
         }
       } catch {}
     }
 
     async function fetchAirportTafRaw(manual = false) {
       const modalBox = document.getElementById('modal-taf-raw-box');
-      if (modalBox) modalBox.textContent = cachedTafRawText;
+      if (modalBox) modalBox.innerHTML = formatTafFourPerLine(cachedTafRawText);
 
       try {
         const res = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=taf&lang=tc', { cache: 'no-store' });
         const json = await res.json();
         if (json && json.taf) {
           cachedTafRawText = json.taf;
-          if (json.updateTime) {
-            cachedTafMetaText = `發布時間：${json.updateTime} | 下次更新：${json.nextUpdateTime || '每3小時'}`;
-          }
         } else {
           throw new Error('Invalid TAF JSON');
         }
@@ -1466,40 +1503,78 @@
           const fallbackTxt = await fetchViaMultiProxy('https://aviationweather.gov/api/data/taf?ids=VHHH&format=raw', (t) => t, 8000);
           if (fallbackTxt && fallbackTxt.includes('VHHH')) {
             cachedTafRawText = fallbackTxt.trim();
-            const now = new Date();
-            const nextH = (Math.floor(now.getHours() / 3) + 1) * 3 % 24;
-            cachedTafMetaText = `發布時間：${getHKInfo().timeStr} | 下次更新：${String(nextH).padStart(2,'0')}:00`;
           }
         } catch {}
       }
 
       try { localStorage.setItem(TAF_CACHE_KEY, cachedTafRawText); } catch {}
-      const previewEl = document.getElementById('weather-taf-preview');
-      if (previewEl) previewEl.textContent = cachedTafRawText;
-      if (modalBox) modalBox.textContent = cachedTafRawText;
+      if (modalBox) modalBox.innerHTML = formatTafFourPerLine(cachedTafRawText);
 
-      const nextUpEl = document.getElementById('airport-next-update');
-      const metaEl = document.getElementById('modal-taf-update-info');
-      const nextMatch = cachedTafMetaText.match(/下次更新：([^\s|]+)/);
-      const nextTimeStr = nextMatch ? nextMatch[1] : '13:00';
-      if (nextUpEl) nextUpEl.textContent = `(下次更新: ${nextTimeStr})`;
-      if (metaEl) metaEl.textContent = cachedTafMetaText;
-
-      if (manual) showToast('已即時更新機場 TAF');
+      if (manual) showToast('已更新機場 TAF');
     }
 
     function openAirportWeatherModal(e) {
       if (e) e.stopPropagation();
       document.getElementById('airport-weather-modal').classList.add('show');
       const modalBox = document.getElementById('modal-taf-raw-box');
-      if (modalBox) modalBox.textContent = cachedTafRawText;
-      const metaEl = document.getElementById('modal-taf-update-info');
-      if (metaEl) metaEl.textContent = cachedTafMetaText;
+      if (modalBox) modalBox.innerHTML = formatTafFourPerLine(cachedTafRawText);
       fetchAirportTafRaw(false);
     }
 
     function closeAirportWeatherModal() {
       document.getElementById('airport-weather-modal').classList.remove('show');
+    }
+
+    function formatRawWindAngle(deg) {
+      if (deg === undefined || deg === null || deg === '') return '--°';
+      const n = Number(deg);
+      if (Number.isNaN(n)) return '--°';
+      return `${n}°`;
+    }
+
+    function openHourlyWeatherModal(dateStr, dayLabel) {
+      const modal = document.getElementById('hourly-weather-modal');
+      const titleEl = document.getElementById('hourly-modal-title');
+      const listEl = document.getElementById('hourly-weather-list');
+      if (!modal || !titleEl || !listEl) return;
+
+      titleEl.textContent = `🕒 ${dateStr.slice(5)} (${dayLabel}) 逐小時`;
+      if (!cachedHourlyWeather || !Array.isArray(cachedHourlyWeather.time)) {
+        listEl.innerHTML = `<div style="text-align:center;color:#FFD60A;font-size:15px;font-weight:900;padding:24px 0;">暫無逐小時資料，請按更新</div>`;
+        modal.classList.add('show');
+        return;
+      }
+
+      const rows = [];
+      for (let i = 0; i < cachedHourlyWeather.time.length; i++) {
+        const iso = cachedHourlyWeather.time[i] || '';
+        if (!iso.startsWith(dateStr)) continue;
+        const hhmm = iso.slice(11, 16) || '--:--';
+        const meta = getWeatherCodeMeta(cachedHourlyWeather.weather_code?.[i]);
+        const temp = cachedHourlyWeather.temperature_2m?.[i] !== undefined ? `${Math.round(cachedHourlyWeather.temperature_2m[i])}°` : '--°';
+        const rainProb = cachedHourlyWeather.precipitation_probability?.[i] !== undefined ? `${cachedHourlyWeather.precipitation_probability[i]}%` : '0%';
+        const wind = cachedHourlyWeather.wind_speed_10m?.[i] !== undefined ? `${Math.round(cachedHourlyWeather.wind_speed_10m[i])}km` : '--';
+        const wDir = formatRawWindAngle(cachedHourlyWeather.wind_direction_10m?.[i]);
+
+        rows.push(`
+          <div class="hourly-row tabular">
+            <span style="font-size:14px;font-weight:900;color:#64D2FF;min-width:44px;">${escapeHtmlDuty(hhmm)}</span>
+            <span style="font-size:13.5px;font-weight:900;color:#FFD60A;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${meta.icon}${meta.text}</span>
+            <span style="font-size:11.5px;font-weight:800;color:#A1A1AA;white-space:nowrap;">💧${rainProb} · ${wDir}${wind}</span>
+            <span style="font-size:15px;font-weight:900;color:#FFFFFF;min-width:34px;text-align:right;">${temp}</span>
+          </div>
+        `);
+      }
+
+      listEl.innerHTML = rows.length > 0
+        ? rows.join('')
+        : `<div style="text-align:center;color:#A1A1AA;font-size:14px;font-weight:800;padding:24px 0;">當日無剩餘逐小時預報</div>`;
+      modal.classList.add('show');
+    }
+
+    function closeHourlyWeatherModal() {
+      const modal = document.getElementById('hourly-weather-modal');
+      if (modal) modal.classList.remove('show');
     }
 
     function renderSevenDayForecast(daily, locLabel) {
@@ -1517,11 +1592,11 @@
         const tMax = daily.temperature_2m_max?.[idx] !== undefined ? Math.round(daily.temperature_2m_max[idx]) : '--';
         const tMin = daily.temperature_2m_min?.[idx] !== undefined ? Math.round(daily.temperature_2m_min[idx]) : '--';
         const rainProb = daily.precipitation_probability_max?.[idx] !== undefined ? `${daily.precipitation_probability_max[idx]}%` : '0%';
-        const wDir = getWindDirectionAngleText(daily.wind_direction_10m_dominant?.[idx]);
+        const wDir = formatRawWindAngle(daily.wind_direction_10m_dominant?.[idx]);
         const wSpd = daily.wind_speed_10m_max?.[idx] !== undefined ? `${Math.round(daily.wind_speed_10m_max[idx])}km/h` : '--';
 
         return `
-          <div class="fc-row tabular">
+          <div onclick="openHourlyWeatherModal('${escapeJs(dateStr)}', '${escapeJs(wday)}')" class="fc-row tabular" title="點擊查看逐小時天氣">
             <div class="fc-day-col">
               <span style="font-size:14.5px;font-weight:900;color:${idx === 0 ? '#30D158' : '#FFFFFF'};line-height:1.1;">${dateShort} ${wday}</span>
               <span style="font-size:11.5px;font-weight:800;color:#A1A1AA;line-height:1.1;">💧${rainProb}</span>
@@ -1532,6 +1607,7 @@
             </div>
             <div class="fc-temp-col">
               <span style="font-size:16px;font-weight:900;color:#FFFFFF;line-height:1.1;">${tMin}°~${tMax}°</span>
+              <span style="font-size:10px;font-weight:800;color:#64D2FF;line-height:1;">逐時▸</span>
             </div>
           </div>
         `;
@@ -1556,7 +1632,7 @@
         try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 5000);
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,surface_pressure&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant&timezone=Asia%2FHong_Kong`;
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,surface_pressure&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant&timezone=Asia%2FHong_Kong`;
           const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
           clearTimeout(timer);
           const data = await res.json();
@@ -1565,9 +1641,12 @@
           const felt = cur.apparent_temperature !== undefined ? `${Math.round(cur.apparent_temperature)}°` : '--°';
           const humid = cur.relative_humidity_2m !== undefined ? `${Math.round(cur.relative_humidity_2m)}%` : '--%';
           const windKmh = cur.wind_speed_10m !== undefined ? `${Math.round(cur.wind_speed_10m)}km` : '--';
-          const windDir = getWindDirectionAngleText(cur.wind_direction_10m);
+          const windDir = formatRawWindAngle(cur.wind_direction_10m);
           const rain = cur.precipitation !== undefined ? `${cur.precipitation}mm` : '0mm';
           const press = cur.surface_pressure !== undefined ? `${Math.round(cur.surface_pressure)}` : '--';
+
+          cachedForecastLocation = label;
+          if (data.hourly) cachedHourlyWeather = data.hourly;
 
           document.getElementById('hub-weather-loc').textContent = label;
           document.getElementById('hub-weather-temp').textContent = temp;
@@ -1579,7 +1658,7 @@
           document.getElementById('hub-weather-press').textContent = press;
 
           if (data.daily) renderSevenDayForecast(data.daily, label);
-          if (manual) showToast(`已更新天氣 · ${temp} · ${windKmh}`);
+          if (manual) showToast(`已更新 · ${temp} · ${windDir}`);
         } catch {
           if (document.getElementById('hub-weather-loc')) document.getElementById('hub-weather-loc').textContent = '📍天水圍(備用)';
         }
@@ -1597,20 +1676,13 @@
       );
     }
 
-    function getWindDirectionAngleText(deg) {
-      if (deg === undefined || deg === null) return '--';
-      const d = Number(deg);
-      const dirs = ['北', '東北', '東', '東南', '南', '西南', '西', '西北', '北'];
-      return dirs[Math.round(d / 45)];
-    }
-
     function extractSquareQrDataUrl(img, roi) {
       const nw = img.naturalWidth;
       const nh = img.naturalHeight;
-      const sx = Math.floor(nw * roi.x);
-      const sy = Math.floor(nh * roi.y);
-      const sw = Math.floor(nw * roi.w);
-      const sh = Math.floor(nh * roi.h);
+      const sx = Math.max(0, Math.floor(nw * roi.x));
+      const sy = Math.max(0, Math.floor(nh * roi.y));
+      const sw = Math.min(nw - sx, Math.floor(nw * roi.w));
+      const sh = Math.min(nh - sy, Math.floor(nh * roi.h));
 
       const scanCanvas = document.createElement('canvas');
       scanCanvas.width = sw;
@@ -1621,16 +1693,34 @@
       const pixels = sCtx.getImageData(0, 0, sw, sh).data;
       let minX = sw, minY = sh, maxX = 0, maxY = 0;
 
+      // 統計每行與每列深色像素密度，過濾細碎文字雜訊，鎖定 QR Code 本體
+      const rowCounts = new Array(sh).fill(0);
+      const colCounts = new Array(sw).fill(0);
+
       for (let y = 0; y < sh; y++) {
         for (let x = 0; x < sw; x++) {
           const i = (y * sw + x) * 4;
           const brightness = (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
-          if (brightness < 128) {
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
+          if (brightness < 135) {
+            rowCounts[y]++;
+            colCounts[x]++;
           }
+        }
+      }
+
+      const rowThresh = Math.max(8, Math.floor(sw * 0.08));
+      const colThresh = Math.max(8, Math.floor(sh * 0.08));
+
+      for (let y = 0; y < sh; y++) {
+        if (rowCounts[y] >= rowThresh) {
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+      for (let x = 0; x < sw; x++) {
+        if (colCounts[x] >= colThresh) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
         }
       }
 
@@ -1644,14 +1734,14 @@
       const cx = (minX + maxX) / 2;
       const cy = (minY + maxY) / 2;
 
-      const pad = Math.round(side * 0.06);
+      const pad = Math.max(4, Math.round(side * 0.03));
       const cropX = Math.max(0, Math.floor(cx - side / 2 - pad));
       const cropY = Math.max(0, Math.floor(cy - side / 2 - pad));
       const cropW = Math.min(sw - cropX, side + pad * 2);
       const cropH = Math.min(sh - cropY, side + pad * 2);
 
-      const outSize = 440;
-      const quietZone = 28;
+      const outSize = 480;
+      const quietZone = 16;
       const drawSize = outSize - quietZone * 2;
 
       const outCanvas = document.createElement('canvas');
@@ -1703,7 +1793,6 @@
     function openQrZoom(type) {
       const item = QR_PAYLOADS[type];
       if (!item) return;
-      document.getElementById('qr-zoom-title').textContent = item.title;
       const zoomImg = document.getElementById('qr-zoom-img');
       zoomImg.className = '';
       zoomImg.src = item.croppedDataUrl || item.imgUrl;
@@ -2039,82 +2128,217 @@
       scrollHubSlide(0, true);
     }
 
-    const NEWS_CHANNELS = [
+    // =========================================================================
+    // 即時新聞：只保留香港01 與 有線新聞
+    // =========================================================================
+    const NEWS_MEDIA_SOURCES = [
       {
-        id: 'ALL',
-        label: '全港新聞',
-        color: '#FFD60A',
-        bg: 'rgba(255,214,10,0.18)',
-        fetchFn: async () => {
-          const [rthk, oncc, st] = await Promise.all([
-            fetchRthkJsonNews().catch(() => []),
-            fetchRssHubNews('https://news.rthk.hk/rthk/ch/latest-news.htm', '香港電台', '#30D158', 'rgba(48,209,88,0.2)').catch(() => []),
-            fetchRssHubNews('https://hk.on.cc/hk/bkn/index.rdf', '東網', '#0A84FF', 'rgba(10,132,255,0.2)').catch(() => [])
-          ]);
-          return [...rthk, ...oncc, ...st];
-        }
-      },
-      {
-        id: 'RTHK',
-        label: '香港電台',
-        color: '#30D158',
-        bg: 'rgba(48,209,88,0.18)',
-        fetchFn: async () => fetchRthkJsonNews()
-      },
-      {
-        id: 'ONCC',
-        label: '東網',
+        id: 'hk01',
+        label: '香港01',
         color: '#0A84FF',
-        bg: 'rgba(10,132,255,0.18)',
-        fetchFn: async () => fetchRssHubNews('https://hk.on.cc/hk/bkn/index.rdf', '東網', '#0A84FF', 'rgba(10,132,255,0.2)')
+        bg: 'rgba(10,132,255,0.22)',
+        feeds: [
+          'https://www.hk01.com/rss/latest',
+          'https://www.hk01.com/rss/hot'
+        ],
+        extractors: ['alloriginsRaw', 'alloriginsJson', 'rss2json']
       },
       {
-        id: 'SINGTAO',
-        label: '星島',
+        id: 'icable',
+        label: '有線新聞',
         color: '#FF9F0A',
-        bg: 'rgba(255,159,10,0.18)',
-        fetchFn: async () => fetchRssHubNews('https://www.stheadline.com/rss/news/realtimenews/hk', '星島', '#FF9F0A', 'rgba(255,159,10,0.2)')
-      },
-      {
-        id: 'AM730',
-        label: 'am730',
-        color: '#64D2FF',
-        bg: 'rgba(100,210,255,0.18)',
-        fetchFn: async () => fetchRssHubNews('https://www.am730.com.hk/rss', 'am730', '#64D2FF', 'rgba(100,210,255,0.2)')
+        bg: 'rgba(255,159,10,0.22)',
+        feeds: [
+          'https://www.i-cable.com/feed/',
+          'https://www.i-cable.com/category/news/rss/'
+        ],
+        extractors: ['alloriginsRaw', 'alloriginsJson', 'rss2json']
       }
     ];
 
+    const NEWS_CHANNELS = [
+      { id: 'ALL', label: '香港01·有線', color: '#FFD60A', sourceIds: ['hk01', 'icable'] },
+      { id: 'hk01', label: '香港01', color: '#0A84FF', sourceIds: ['hk01'] },
+      { id: 'icable', label: '有線新聞', color: '#FF9F0A', sourceIds: ['icable'] }
+    ];
+
     let activeNewsChannelIdx = 0;
+    let perSourceNewsMap = {};
+    let allFetchedNewsItems = [];
     let cachedNewsItems = [];
     let isFetchingNews = false;
 
-    async function fetchRthkJsonNews() {
-      const url = 'https://news.rthk.hk/rthk/ch/services/live/latestnews_c.json';
-      const text = await fetchViaMultiProxy(url, (t) => t, 8000);
-      const json = JSON.parse(text);
-      const rows = Array.isArray(json.list) ? json.list : (Array.isArray(json) ? json : []);
-      return rows.slice(0, 20).map(item => ({
-        title: item.title || item.headline || '',
-        link: item.url || item.link || 'https://news.rthk.hk',
-        source: { label: '香港電台', color: '#30D158', bg: 'rgba(48,209,88,0.2)' }
-      })).filter(x => x.title);
+    function stripNewsHtml(html) {
+      if (!html) return '';
+      try {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+      } catch {
+        return String(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      }
     }
 
-    async function fetchRssHubNews(rssUrl, mediaName, color, bg) {
-      const text = await fetchViaMultiProxy(rssUrl, (t) => t, 8000);
+    function parseNewsPubDate(dateStr) {
+      if (!dateStr) return Date.now();
+      const ts = Date.parse(dateStr);
+      return Number.isNaN(ts) ? Date.now() : ts;
+    }
+
+    function formatNewsShortTime(ts) {
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function parseXmlOrHtmlNewsText(rawText, sourceMeta) {
       const items = [];
       try {
-        const doc = new DOMParser().parseFromString(text, 'text/xml');
-        const nodes = Array.from(doc.querySelectorAll('item, entry'));
-        nodes.slice(0, 15).forEach(node => {
-          const title = node.querySelector('title')?.textContent || '';
-          const link = node.querySelector('link')?.textContent || rssUrl;
-          if (title && title.length > 3) {
-            items.push({ title: title.replace(/<!\[CDATA\[|\]\]>/g, '').trim(), link: link.trim(), source: { label: mediaName, color, bg } });
-          }
-        });
+        const xml = new DOMParser().parseFromString(rawText, 'text/xml');
+        if (!xml.querySelector('parsererror')) {
+          Array.from(xml.querySelectorAll('item, entry')).forEach(node => {
+            const title = stripNewsHtml(node.querySelector('title')?.textContent || '');
+            const linkEl = node.querySelector('link');
+            const link = (linkEl?.getAttribute('href') || linkEl?.textContent || '').trim();
+            const pubRaw = node.querySelector('pubDate')?.textContent || node.querySelector('published')?.textContent || node.querySelector('updated')?.textContent || '';
+            const pubDate = parseNewsPubDate(pubRaw);
+            if (title && link) {
+              items.push({
+                id: `${sourceMeta.id}::${link || title}`,
+                sourceId: sourceMeta.id,
+                title,
+                link,
+                pubDate,
+                timeLabel: formatNewsShortTime(pubDate),
+                source: { label: sourceMeta.label, color: sourceMeta.color, bg: sourceMeta.bg }
+              });
+            }
+          });
+        }
       } catch {}
-      return items;
+
+      if (items.length === 0) {
+        try {
+          const doc = new DOMParser().parseFromString(rawText, 'text/html');
+          Array.from(doc.querySelectorAll('a[href]')).forEach(a => {
+            const title = stripNewsHtml(a.textContent || '');
+            const link = (a.getAttribute('href') || '').trim();
+            if (title.length >= 6 && /^https?:\/\//i.test(link)) {
+              const pubDate = Date.now();
+              items.push({
+                id: `${sourceMeta.id}::${link || title}`,
+                sourceId: sourceMeta.id,
+                title,
+                link,
+                pubDate,
+                timeLabel: formatNewsShortTime(pubDate),
+                source: { label: sourceMeta.label, color: sourceMeta.color, bg: sourceMeta.bg }
+              });
+            }
+          });
+        } catch {}
+      }
+
+      return items.slice(0, 15);
+    }
+
+    async function extractFeedByMethod(method, feedUrl, sourceMeta) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 7500);
+      try {
+        if (method === 'alloriginsRaw') {
+          const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`, { cache: 'no-store', signal: ctrl.signal });
+          if (!res.ok) throw new Error('HTTP');
+          return parseXmlOrHtmlNewsText(await res.text(), sourceMeta);
+        }
+        if (method === 'alloriginsJson') {
+          const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(feedUrl)}`, { cache: 'no-store', signal: ctrl.signal });
+          if (!res.ok) throw new Error('HTTP');
+          const data = await res.json();
+          if (!data || !data.contents) throw new Error('No contents');
+          return parseXmlOrHtmlNewsText(String(data.contents), sourceMeta);
+        }
+        if (method === 'rss2json') {
+          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, { cache: 'no-store', signal: ctrl.signal });
+          if (!res.ok) throw new Error('HTTP');
+          const data = await res.json();
+          if (data.status !== 'ok' || !Array.isArray(data.items)) throw new Error('Bad rss2json');
+          return data.items.map(it => {
+            const title = stripNewsHtml(it.title || '');
+            const link = (it.link || '').trim();
+            const pubDate = parseNewsPubDate(it.pubDate);
+            return {
+              id: `${sourceMeta.id}::${link || title}`,
+              sourceId: sourceMeta.id,
+              title,
+              link,
+              pubDate,
+              timeLabel: formatNewsShortTime(pubDate),
+              source: { label: sourceMeta.label, color: sourceMeta.color, bg: sourceMeta.bg }
+            };
+          }).filter(x => x.title && x.link);
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+      return [];
+    }
+
+    async function fetchIndependentSource(sourceMeta) {
+      const collected = [];
+      for (const feedUrl of sourceMeta.feeds) {
+        for (const method of sourceMeta.extractors) {
+          try {
+            const list = await extractFeedByMethod(method, feedUrl, sourceMeta);
+            if (list && list.length > 0) {
+              collected.push(...list);
+              break;
+            }
+          } catch {}
+        }
+      }
+      return collected;
+    }
+
+    function loadSavedNewsCache() {
+      try {
+        const raw = localStorage.getItem(NEWS_CACHE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(item => item && (item.sourceId === 'hk01' || item.sourceId === 'icable'));
+      } catch {
+        return [];
+      }
+    }
+
+    function saveNewsCache(items) {
+      try {
+        const onlyTwo = (items || []).filter(item => item && (item.sourceId === 'hk01' || item.sourceId === 'icable'));
+        localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify(onlyTwo.slice(0, 120)));
+      } catch {}
+    }
+
+    function rebuildMergedNewsFromSources() {
+      const mergedMap = new Map();
+      allFetchedNewsItems
+        .filter(item => item && (item.sourceId === 'hk01' || item.sourceId === 'icable'))
+        .forEach(item => mergedMap.set(item.id, item));
+      ['hk01', 'icable'].forEach(sid => {
+        (perSourceNewsMap[sid] || []).forEach(item => mergedMap.set(item.id, item));
+      });
+      allFetchedNewsItems = Array.from(mergedMap.values()).sort((a, b) => b.pubDate - a.pubDate);
+      if (allFetchedNewsItems.length > 0) saveNewsCache(allFetchedNewsItems);
+      applyNewsChannelFilter();
+      renderNewsList();
+    }
+
+    function applyNewsChannelFilter() {
+      const channel = NEWS_CHANNELS[activeNewsChannelIdx] || NEWS_CHANNELS[0];
+      const allowed = new Set(channel.sourceIds);
+      const sourcePool = allFetchedNewsItems.length > 0 ? allFetchedNewsItems : loadSavedNewsCache();
+      cachedNewsItems = sourcePool
+        .filter(item => allowed.has(item.sourceId))
+        .sort((a, b) => b.pubDate - a.pubDate)
+        .slice(0, 35);
     }
 
     async function fetchAllHongKongNews(manual = false) {
@@ -2123,30 +2347,31 @@
       const dot = document.getElementById('news-live-dot');
       if (dot) dot.style.background = '#FFD60A';
 
-      const channel = NEWS_CHANNELS[activeNewsChannelIdx];
-      try {
-        const items = await channel.fetchFn();
-        if (items && items.length > 0) {
-          cachedNewsItems = items;
-        } else {
-          throw new Error('No items parsed');
-        }
-        const now = new Date();
-        const timeEl = document.getElementById('news-update-time');
-        if (timeEl) timeEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        if (manual) showToast(`已更新 ${cachedNewsItems.length} 則新聞`);
-      } catch {
-        cachedNewsItems = [
-          { title: '天文台發出最新天氣提示與分區氣溫報告', link: 'https://www.hko.gov.hk', source: { label: '香港天文台', color: '#64D2FF', bg: 'rgba(100,210,255,0.2)' } },
-          { title: '九巴及港鐵宣佈加強繁忙時段班次疏導乘客', link: 'https://www.kmb.hk', source: { label: '交通快訊', color: '#FF453A', bg: 'rgba(255,69,58,0.2)' } },
-          { title: '運輸署呼籲市民留意各主要幹道交通情況', link: 'https://www.td.gov.hk', source: { label: '運輸署', color: '#FFD60A', bg: 'rgba(255,214,10,0.2)' } }
-        ];
-        if (manual) showToast('已載入即時備用新聞');
-      } finally {
-        if (dot) dot.style.background = '#30D158';
-        isFetchingNews = false;
+      if (allFetchedNewsItems.length === 0) {
+        allFetchedNewsItems = loadSavedNewsCache();
+        applyNewsChannelFilter();
         renderNewsList();
       }
+
+      let successSources = 0;
+      await Promise.allSettled(
+        NEWS_MEDIA_SOURCES.map(async (src) => {
+          const items = await fetchIndependentSource(src);
+          if (items && items.length > 0) {
+            perSourceNewsMap[src.id] = items;
+            successSources++;
+            rebuildMergedNewsFromSources();
+          }
+        })
+      );
+
+      const now = new Date();
+      const timeEl = document.getElementById('news-update-time');
+      if (timeEl) timeEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      if (dot) dot.style.background = '#30D158';
+      isFetchingNews = false;
+      renderNewsList();
+      if (manual) showToast(`已更新 ${successSources}/${NEWS_MEDIA_SOURCES.length} 媒體`);
     }
 
     function cycleNewsSource(step = 1) {
@@ -2157,19 +2382,26 @@
         btn.textContent = `‹${ch.label}›`;
         btn.style.color = ch.color;
       }
-      fetchAllHongKongNews(true);
+      applyNewsChannelFilter();
+      renderNewsList();
+      if (allFetchedNewsItems.length === 0) {
+        fetchAllHongKongNews(false);
+      }
     }
 
     function renderNewsList() {
       const listEl = document.getElementById('hk-news-list');
       if (!listEl) return;
       if (!cachedNewsItems.length) {
-        listEl.innerHTML = `<div onclick="fetchAllHongKongNews(true)" class="btn" style="text-align:center;color:#FFD60A;font-size:16px;font-weight:900;padding:24px 0;">暫無新聞資料<br><span style="font-size:12px;color:#30D158;">點擊此處手動重試</span></div>`;
+        listEl.innerHTML = `<div onclick="fetchAllHongKongNews(true)" class="btn" style="text-align:center;color:#FFD60A;font-size:16px;font-weight:900;padding:24px 0;">暫無香港01／有線新聞<br><span style="font-size:12px;color:#30D158;">點擊此處手動重試</span></div>`;
         return;
       }
       listEl.innerHTML = cachedNewsItems.map(item => `
-        <div onclick="window.open('${escapeJs(item.link)}', '_blank')" class="news-item btn">
-          <span class="news-source-tag" style="color:${item.source.color};background:${item.source.bg};">${escapeHtmlDuty(item.source.label)}</span>
+        <div onclick="window.open('${escapeJs(item.link)}', '_blank', 'noopener,noreferrer')" class="news-item btn">
+          <div class="news-meta-row">
+            <span class="news-source-tag" style="color:${item.source.color};background:${item.source.bg};">${escapeHtmlDuty(item.source.label)}</span>
+            <span class="tabular" style="font-size:11px;font-weight:800;color:#A1A1AA;">${escapeHtmlDuty(item.timeLabel || '')}</span>
+          </div>
           <div class="news-title-txt">${escapeHtmlDuty(item.title)}</div>
         </div>
       `).join('');
@@ -2319,7 +2551,6 @@
 
           for (const st of group.stations) {
             let trainText = '暫無即時班次';
-            let urgent = false;
             try {
               const ctrl = new AbortController();
               const timer = setTimeout(() => ctrl.abort(), 5000);
@@ -2334,7 +2565,6 @@
                   const timeStr = isNaN(m) ? (trains[0].ttnt || '-') : (m === 0 ? '即到' : `${m}分`);
                   const dest = MTR_DEST_NAMES[trains[0].dest] || trains[0].dest || '';
                   trainText = `往${dest} (${timeStr})`;
-                  urgent = m <= 2 || timeStr.includes('即');
                 }
               }
             } catch {}
@@ -2447,7 +2677,6 @@
     function renderLrtDirectionView() {
       const listEl = document.getElementById('lrt-eta-list');
       const dirBtn = document.getElementById('lrt-dir-btn');
-      const curSt = LRT_STATIONS.find(s => s.id === selectedLrtStationId);
       if (!cachedLrtDirGroups.length) {
         if (dirBtn) dirBtn.textContent = '方向 0/0';
         listEl.innerHTML = `<div onclick="refreshLrtEtas(true)" class="btn" style="text-align:center;color:#FFD60A;font-size:16px;font-weight:900;padding:24px 0;">暫無輕鐵班次<br><span style="font-size:12px;color:#30D158;">點擊此處手動重試</span></div>`;
@@ -2578,7 +2807,7 @@
         items: TARGET_AED_HOSPITALS.map(target => {
           const found = list.find(row => String(row.hospName || '').includes(target.zhMatch));
           if (!found) return { ...target, cat1: '0分鐘', cat2: '少於 15分鐘', cat3: '暫無資料', cat45: '暫無資料', isRedAlert: false };
-          
+
           const t1Raw = String(found.t1p50 || found.t1wt || '').trim();
           const t2Raw = String(found.t2p50 || found.t2wt || '').trim();
 
@@ -2625,7 +2854,7 @@
         const cardClass = `aed-card ${h.isQeh ? 'qeh' : ''} ${h.isRedAlert ? 'alert-red' : ''} btn`;
         const redDot1 = `<span style="width:7px;height:7px;background:${h.isRedAlert ? '#FF3B30' : '#30D158'};border-radius:99px;display:inline-block;${h.isRedAlert ? 'animation:pulseDot 1s infinite;' : ''}margin-left:2px;" title="類別一燈號"></span>`;
         const redDot2 = `<span style="width:7px;height:7px;background:${h.isRedAlert ? '#FF3B30' : '#64D2FF'};border-radius:99px;display:inline-block;${h.isRedAlert ? 'animation:pulseDot 1s infinite;' : ''}margin-left:2px;" title="類別二燈號"></span>`;
-        
+
         return `
           <div onclick="fetchHaAedWaitingTimes(true)" class="${cardClass}">
             <div class="aed-hosp-name" style="display:flex;align-items:center;">${escapeHtmlDuty(h.short)}</div>
@@ -2920,6 +3149,7 @@
       const idx = Math.round(verticalSnap.scrollTop / verticalSnap.clientHeight);
       currentVerticalSlide = idx;
       if (idx >= renderedDutyCardsCount - 2) appendMoreDutySlides(4);
+      resetHubAndDutyToToday();
     }, { passive: true });
 
     function scrollLrtVertical(slideIdx, smooth = true) {
@@ -2947,7 +3177,8 @@
       if (idx !== currentHubSlide) {
         currentHubSlide = idx;
         updateHubDots(idx);
-        if (idx === 4 && cachedNewsItems.length === 0) fetchAllHongKongNews(false);
+        resetHubAndDutyToToday();
+        if (idx === 4) fetchAllHongKongNews(false);
       }
     }, { passive: true });
 
@@ -2973,6 +3204,7 @@
         } else {
           if (currentHorizontalPage < 3) goToPage(currentHorizontalPage + 1);
         }
+        resetHubAndDutyToToday();
       }
       touchStartX = 0;
       touchStartY = 0;
@@ -2998,16 +3230,18 @@
 
     loadSavedTafCache();
     loadSavedAedCache();
+    allFetchedNewsItems = loadSavedNewsCache();
+    applyNewsChannelFilter();
     updateTopNavTabs(1);
-    updateHubClockAndDate();
+    startClockLoop();
     renderDutyViews();
     renderHubCalendar();
     renderLrtStationButtons();
+    renderNewsList();
 
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedIosEvents();
-      updateHubClockAndDate();
-      setInterval(updateHubClockAndDate, 1000);
+      startClockLoop();
       syncFromMainDutySystem(false);
 
       fetchHaAedWaitingTimes(false);
