@@ -1,46 +1,346 @@
 {
-  "updatedAt": "2026-12-11T15:37:30.956Z",
+  "updatedAt": "2026-12-12T07:52:30.555Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "headline": 0,
-    "stheadline": 20,
     "mingpao": 0,
-    "am730": 0,
+    "stheadline": 20,
+    "headline": 0,
     "oncc": 0,
+    "am730": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
     {
-      "id": "stheadline::https://www.stheadline.com/breaking-news/3647071/深水埗運動場男子猝死倒斃廁格3日-職員多次鎖大門未發現-警查失物案揭發",
+      "id": "stheadline::https://www.stheadline.com/society/3647256/音樂串流平台MOOV服務暫停-用戶指昨日起已聽唔到歌-官方致歉團隊正全力處理",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "深水埗運動場男子猝死｜倒斃廁格3日 職員多次鎖大門未發現 警查失物案揭發",
-      "summary": "深水埗運動場發生一宗令人惋惜的「屍體發現」案。周五（11日）下午2時許，長沙灣分區軍裝人員在運動場調查一宗「財物發現案」時，意外揭發一名45歲男子倒斃在男廁上鎖廁格內，事隔足足3日始被發現。據了解，死者自周二（8日）晚步入男廁後便人間蒸發，",
-      "link": "https://www.stheadline.com/breaking-news/3647071/深水埗運動場男子猝死倒斃廁格3日-職員多次鎖大門未發現-警查失物案揭發",
-      "pubDate": 1797002471000
+      "title": "音樂串流平台MOOV服務暫停 用戶指昨日起已「聽唔到歌」 官方致歉：團隊正全力處理",
+      "summary": "本地音樂串流平台「MOOV」今日（12日）在各大社交平台發文致歉，表示MOOV服務目前暫時無法使用，指團隊正全力處理，務求盡快全面恢復服務，並感謝用戶耐心等候及體諒。 用戶稱昨日起已無法使用 冀官方賠償 有用戶在帖文下留言，不少人稱「昨日朝",
+      "link": "https://www.stheadline.com/society/3647256/音樂串流平台MOOV服務暫停-用戶指昨日起已聽唔到歌-官方致歉團隊正全力處理",
+      "pubDate": 1797061804000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647064/玫瑰戰爭大結局丨馬國明提議演員夾錢拍喜劇救市力薦湯洛雯演出-爆愛貓撒嬌冇晒符將來有女攞佢命3000",
+      "id": "stheadline::https://www.stheadline.com/gba/3647253/虎門大橋1216起全封閉33天-須繞行深中通道",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "《玫瑰戰爭》大結局丨馬國明提議演員夾錢拍喜劇救市力薦湯洛雯演出 爆愛貓撒嬌冇晒符：將來有女攞佢命3000",
-      "summary": "馬國明和陳星妤出席《玫瑰戰爭》大結局活動，馬國明和陳星妤在劇中演父女，馬國明雖不是第一次演父親，但就是首次有咁大個女，笑言人要進步，他很想現實中都有咁大個女，就可以叫每個月都畀錢爸爸用。 馬國明順其自然造人 馬國明又說家中的貓女很愛撒嬌，故",
-      "link": "https://www.stheadline.com/film-drama/3647064/玫瑰戰爭大結局丨馬國明提議演員夾錢拍喜劇救市力薦湯洛雯演出-爆愛貓撒嬌冇晒符將來有女攞佢命3000",
-      "pubDate": 1797002127000
+      "title": "虎門大橋12.16起全封閉33天 須繞行深中通道",
+      "summary": "經常往返粵港兩地的車主請注意！連接廣州南沙與東莞虎門的交通動脈虎門大橋，宣布將於下周三（12月16日）上午10時起進行通車近30年來首次「全線全封閉作業」。工程為期33天，其間全路段禁止社會車輛駛入，大批涉及廣深、廣澳等高速公路的互通立交及",
+      "link": "https://www.stheadline.com/gba/3647253/虎門大橋1216起全封閉33天-須繞行深中通道",
+      "pubDate": 1797061733000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-sport/3647053/WTT香港總決賽黃杜配13負林昀儒鄭怡靜-無緣和莎頭組合會師決賽",
+      "id": "stheadline::https://www.stheadline.com/trackwork/3647212/沙田早晨健康飛揚騎練傾大計",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "WTT香港總決賽｜「黃杜配」1:3負林昀儒/鄭怡靜 無緣和「莎頭組合」會師決賽",
-      "summary": "於啟德體藝館舉行的WTT香港總決賽，港隊混雙老拍檔黃鎮廷／杜凱琹在準決賽面對中華台北組合林昀儒／鄭怡靜。「黃杜配」在先贏一局下，以局數1:3遭到逆轉，無緣晉級決賽。兩人賽後坦言第二局「刁時」惜敗成為賽事轉捩點，並透露因比賽無緣在啟德獻唱。 ",
-      "link": "https://www.stheadline.com/realtime-sport/3647053/WTT香港總決賽黃杜配13負林昀儒鄭怡靜-無緣和莎頭組合會師決賽",
-      "pubDate": 1797001935000
+      "title": "沙田早晨│「健康飛揚」騎練傾大計",
+      "summary": "「健康飛揚」成熟程度不似質新馬，試大閘表現愈來愈好，尤其最近十二月一日試泥閘由頭放到尾，姿態大把在手，擺明有心配合練者另外兩匹練馬師團體馬「數字天文」及「極上紗瓏」齊齊出擊，至於今朝羅富全一度捉住鞍上人梁家俊傾談，鏡頭矚目盡顯搏殺心意。 開",
+      "link": "https://www.stheadline.com/trackwork/3647212/沙田早晨健康飛揚騎練傾大計",
+      "pubDate": 1797061257000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/realtime-finance/3647184/Netflix傳斥40億美元奪兩屆世界盃美國播放權-Fox-Sports不敵-批增球迷觀賽成本",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "Netflix傳斥40億美元奪兩屆世界盃美國播放權 Fox Sports不敵 批增球迷觀賽成本",
+      "summary": "《紐約郵報》引述消息人士報道，串流平台Netflix擊敗Fox Sports，奪得2030年及2034年兩屆國際足協（FIFA）男子世界盃的美國播放權，交易估值高達40億美元（約312億港元）。 Fox Sports：轉投付費串流平台不利足",
+      "link": "https://www.stheadline.com/realtime-finance/3647184/Netflix傳斥40億美元奪兩屆世界盃美國播放權-Fox-Sports不敵-批增球迷觀賽成本",
+      "pubDate": 1797061250000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/realtime-china/3647124/梁傑財案非裔退伍軍人剖析反亞裔情緒源於嫉妒和挫折轉移-影片瘋傳",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "梁傑財案｜非裔退伍軍人剖析反亞裔情緒：源於嫉妒和挫折轉移 影片瘋傳",
+      "summary": "42歲中國移民廚師梁傑財（Jie Cai Liang，Jacky）在紐約布魯克林乘搭地鐵下班回家途中，遭多名青少年圍毆致死，事件令全美亞裔社群震動。一名自稱曾在美國陸軍第82空降師服役的非裔退伍軍人威廉斯（Andre Williams），近",
+      "link": "https://www.stheadline.com/realtime-china/3647124/梁傑財案非裔退伍軍人剖析反亞裔情緒源於嫉妒和挫折轉移-影片瘋傳",
+      "pubDate": 1797060850000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/food/3647194/荃灣特辣Pro-max東北泰菜爆紅泰國母女檔大賣肉碎飯炒河-棄8萬月薪追求開開心心餵飽街坊",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "荃灣「特辣Pro max」東北泰菜爆紅！泰國母女檔大賣肉碎飯/炒河 棄8萬月薪追求開開心心「餵飽街坊」",
+      "summary": "在荃灣昌寧商場，一縷夾雜著南薑、香茅與泰國青檸的辛香，正悄悄治癒著無數匆忙過客的胃與心靈。由泰國移民母親 Kitty 姐與土生土長港產泰妹 Monica 打理的家庭式泰菜外賣店「媽媽象泰菜屋 」，早前在社交平台 Threads 上爆紅。店外",
+      "link": "https://www.stheadline.com/food/3647194/荃灣特辣Pro-max東北泰菜爆紅泰國母女檔大賣肉碎飯炒河-棄8萬月薪追求開開心心餵飽街坊",
+      "pubDate": 1797060406000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/hot-place/3647250/聖誕好去處香港-W-酒店-WOOBAR-bliss-節慶水療佳節美饌-心動聖誕",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "聖誕好去處｜香港 W 酒店/ WOOBAR/ bliss 節慶水療佳節美饌 心動聖誕",
+      "summary": "城市裏開始瀰漫着濃厚的節日氣息，在派對邀約不斷的季節裏，如何為自己與摯愛安排一場既具儀式感又能徹底釋放壓力的慶祝活動？節慶水療正可讓大家在聚會前調整至最佳狀態。而位於香港 W 酒店的 bliss 水療中心，便趁着佳節在即，打造出別具特色的水",
+      "link": "https://www.stheadline.com/hot-place/3647250/聖誕好去處香港-W-酒店-WOOBAR-bliss-節慶水療佳節美饌-心動聖誕",
+      "pubDate": 1797060198000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/travel/3647230/港人北上深圳另類遊龍崗城中村住100晚酒店-讚抵玩有煙火氣-網民嘲免費都住唔落",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "港人北上深圳「另類遊」！龍崗城中村住$100晚酒店 讚「抵玩有煙火氣」 網民嘲：免費都住唔落",
+      "summary": "不少港人周末北上深圳，多數會選擇福田、羅湖或南山等熱門商圈。不過，近日有網民於社交平台分享另類北上體驗，稱自己每次去深圳都到福田，這次特意走遠一點，前往龍崗區坂田、地鐵雪象站附近的城中村玩，更入住當地一間100元一晚的酒店，引來大批網民熱議",
+      "link": "https://www.stheadline.com/travel/3647230/港人北上深圳另類遊龍崗城中村住100晚酒店-讚抵玩有煙火氣-網民嘲免費都住唔落",
+      "pubDate": 1797060135000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/politics/3647249/林定國羅馬晤格魯吉亞司法部長-探討加強兩地交流合作介紹大灣區發展機遇",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "林定國羅馬晤格魯吉亞司法部長 探討加強兩地交流合作、介紹大灣區發展機遇",
+      "summary": "正在歐洲訪問的律政司司長林定國今日（12日）在社交平台發文，總結在意大利羅馬的第二天行程。他先後出席國際統一私法協會（UNIDROIT）百年慶典閉幕禮、與格魯吉亞司法部部長Paata Salia會面，並到訪羅馬律師公會及參觀意大利最高法院，",
+      "link": "https://www.stheadline.com/politics/3647249/林定國羅馬晤格魯吉亞司法部長-探討加強兩地交流合作介紹大灣區發展機遇",
+      "pubDate": 1797060053000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/trackwork/3647202/內圈捕影開心五月氣宇軒昂",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "內圈捕影│「開心五月」氣宇軒昂",
+      "summary": "大多參戰馬今朝都到內圈出試，場面熱鬧，甚多精彩鏡頭。 「小吉」助手踱一圈，沿途捉到實心火湧現，谷起雞公頸神態生猛，馬身更壯更靚，勇態持續冒升。「開心五月」助手踱一圈，試來從容淡定，雙目有神氣宇軒昂，馬身實淨毛色潤澤，具備爭勝水準。 「嘉應傳",
+      "link": "https://www.stheadline.com/trackwork/3647202/內圈捕影開心五月氣宇軒昂",
+      "pubDate": 1797060019000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/local-topics/3647209/去旅行最怕冇所謂巨嬰-港人列3大極品旅伴惡行-嫌三嫌四連做呢件事都要靠人Juicy叮",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "去旅行最怕「冇所謂巨嬰」 港人列3大「極品旅伴」惡行 嫌三嫌四連做呢件事都要靠人｜Juicy叮",
+      "summary": "有港人血淚列出3大「極品旅伴」惡行。去旅行最怕「冇所謂巨嬰」，對方在旅程中不但嫌三嫌四，連做「呢件事」都要靠人。最令人難受的是，他們往往把口話是旦，偏偏寸步不讓。詳情見下圖及下文： 去旅行最怕「冇所謂巨嬰」 港人列3大「極品旅伴」惡行 嫌三",
+      "link": "https://www.stheadline.com/local-topics/3647209/去旅行最怕冇所謂巨嬰-港人列3大極品旅伴惡行-嫌三嫌四連做呢件事都要靠人Juicy叮",
+      "pubDate": 1797060001000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/society/3647246/工展會市民拉車仔掃貨-排隊搶購福袋-居港外國人香港聖誕市集",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "工展會｜市民拉車仔掃貨 排隊搶購福袋 居港外國人：香港聖誕市集",
+      "summary": "第60屆工展會，今日起至2027年1月4日在銅鑼灣維多利亞公園舉行。首日吸引大批市民前來參觀購物，場面熱鬧。多個攤檔均見市民排隊選購心頭好，不少市民帶著手推車，準備「掃貨」。 一元牛筋丸六分鐘派完60籌號 大埔振興企業傳訊部經理劉小姐表示，",
+      "link": "https://www.stheadline.com/society/3647246/工展會市民拉車仔掃貨-排隊搶購福袋-居港外國人香港聖誕市集",
+      "pubDate": 1797059740000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/film-drama/3647247/黎諾懿澄清義和版權只是傳聞-一家四口賣旗身教行善-黃翠如遊日被捕獲避忌認無請假",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "黎諾懿澄清《義和》版權只是「傳聞」 一家四口賣旗身教行善 黃翠如遊日被捕獲避忌認「無請假」",
+      "summary": "黎諾懿和黃翠如今日（12日）到灣仔出席賣旗日，吸引大批市民圍觀。黎諾懿帶同太太與2個兒子一起到來做慈善，笑指大仔很喜歡賣旗，細仔更是首次坐開篷巴士和賣旗，望以身教讓他們知道甚麼是做慈善。黃翠如見到他們一家四口到場，都有點後悔沒叫老公蕭正楠和",
+      "link": "https://www.stheadline.com/film-drama/3647247/黎諾懿澄清義和版權只是傳聞-一家四口賣旗身教行善-黃翠如遊日被捕獲避忌認無請假",
+      "pubDate": 1797059728000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/breaking-news/3647248/西沙路私家車失控撞樹-司機有驚無險",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "西沙路私家車失控撞樹 司機有驚無險",
+      "summary": "今（12日）午2時42分，一輛私家車沿西沙路行駛，途至西沙GoPark水上活動中心附近時，私家車失控自炒，撞到一棵3米高大樹始停下，大樹被撞斷，私家車車頭嚴重損毀，司機有驚無險，並無受傷。",
+      "link": "https://www.stheadline.com/breaking-news/3647248/西沙路私家車失控撞樹-司機有驚無險",
+      "pubDate": 1797059556000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/society/3647243/香港郵政聖誕鹿車登陸西九海濱-署長親選明信片寄同事-即睇活動詳情及開放時間",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "香港郵政「聖誕鹿車」登陸西九海濱 署長親選明信片寄同事 即睇活動詳情及開放時間",
+      "summary": "香港郵政期間限定活動《冬日「印」記・鹿車漫「郵」西九》今日（12日）正式登陸西九文化區海濱長廊，與廣大市民見面。香港郵政在社交平台發文，指活動開幕現場氣氛十分熱鬧，郵政署長吳文傑親臨現場支持，更成為「第一位顧客」，即場選購明信片並寄給同事，",
+      "link": "https://www.stheadline.com/society/3647243/香港郵政聖誕鹿車登陸西九海濱-署長親選明信片寄同事-即睇活動詳情及開放時間",
+      "pubDate": 1797059467000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/realtime-world/3647242/美賓州腦癱女童失蹤5年遺骸現倉庫-狠母認藏屍供稱疫情期間自然死",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "美賓州腦癱女童「失蹤5年」遺骸現倉庫 狠母認藏屍供稱疫情期間「自然死」",
+      "summary": "美國賓夕法尼亞州揭發一宗駭人倫常慘劇。一名自2021年起人間蒸發、生前患有腦癱的女童，被警方在一處出租倉庫內尋獲遺骸。女童母親承認藏屍，聲稱女兒在疫情期間「自然死亡」，但她因懼怕失去其他子女的撫養權而隱瞞死訊，現被控虐待屍體等多項重罪。 5",
+      "link": "https://www.stheadline.com/realtime-world/3647242/美賓州腦癱女童失蹤5年遺骸現倉庫-狠母認藏屍供稱疫情期間自然死",
+      "pubDate": 1797059370000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/racing-tips/3647216/甜甜小記喜悅歡欣力求補中",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "甜甜小記│「喜悅歡欣」力求補中",
+      "summary": "明日是世界馬壇盛事國際賽，出戰第三場三班千八米的「喜悅歡欣」上場初配潘頓跑第六，今場人馬原庄配搭捲土重來，力求補中。「喜悅歡欣」馬主香港仔賽馬團體經理人凌國龍最近前往廖康銘馬房探班。 凌國龍說：「​練馬師廖康銘近期親自為『喜悅歡欣』操練，走",
+      "link": "https://www.stheadline.com/racing-tips/3647216/甜甜小記喜悅歡欣力求補中",
+      "pubDate": 1797058822000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/film-drama/3647239/女神配對計劃2丨最後約會遺憾劃下句號何沛珈送一物淚別方智弘-慨嘆難共行不斷錯過",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "女神配對計劃2丨最後約會遺憾劃下句號？何沛珈送一物淚別方智弘 慨嘆難共行不斷錯過",
+      "summary": "由「金牌媒人」林盛斌Bob主持的TVB戀愛真人騷《女神配對計劃2最後約會》將於明晚（13 日）播映，今集焦點約會是何沛珈（Roxanne）和方智弘（Oscar）甜中帶苦、苦中帶甜的沙灘約會。拍攝當日正值Oscar轉投何沛珈不久，當時網上負面",
+      "link": "https://www.stheadline.com/film-drama/3647239/女神配對計劃2丨最後約會遺憾劃下句號何沛珈送一物淚別方智弘-慨嘆難共行不斷錯過",
+      "pubDate": 1797058800000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/society/3644640/聖誕好去處202611大聖誕活動市集推介中環22米高聖誕樹西九聖誕小鎮利東街飄雪尖東燈飾",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "聖誕好去處2026｜11大聖誕活動市集推介：中環22米高聖誕樹/西九聖誕小鎮/利東街飄雪/尖東燈飾",
+      "summary": "香港繽紛冬日巡禮｜隨著聖誕佳節臨近，全港各區已換上璀璨奪目的節日裝飾，營造出濃厚而溫馨的冬日繽紛氣氛。不論是震撼的光影表演、溫馨的聖誕市集，還是各大商場的夢幻打卡位，都絕對不容錯過。《星島頭條》為讀者精心整理11個聖誕好去處，即睇香港繽紛冬",
+      "link": "https://www.stheadline.com/society/3644640/聖誕好去處202611大聖誕活動市集推介中環22米高聖誕樹西九聖誕小鎮利東街飄雪尖東燈飾",
+      "pubDate": 1797058342000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/football-news/3647241/曼聯舒克斯獲科木青睞-紅魔願放行標價2500萬歐羅-料先借後買離開",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "曼聯│舒克斯獲科木青睞 紅魔願放行標價2500萬歐羅 料先借後買離開",
+      "summary": "近期上陣時間漸多的曼聯前鋒約舒亞舒克斯（Joshua Zirkzee），獲意大利球隊科木（Como）青睞。著名轉會記者摩利圖（Matteo Moretto）周五披露，科木與其經理人團隊展開初步接觸，據悉鋒線人手不足的紅魔對這名25歲前鋒離隊",
+      "link": "https://www.stheadline.com/football-news/3647241/曼聯舒克斯獲科木青睞-紅魔願放行標價2500萬歐羅-料先借後買離開",
+      "pubDate": 1797058265000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881272-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "工展會維園開幕 有市民稱預算逾萬元購物",
+      "summary": "一連24日的工展會在維園開幕，設有11大主題展區及逾900個攤位。 有市民帶備購物車、背包和環保袋，打算花費過萬元購買鮑魚、雞精和新年用品，部份會送予朋友，認為今年氣氛熱鬧；有市民以數千元購買保健品和止痛藥。 有吉林旅客來港旅遊，適逢工展會",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881272-20261212.htm",
+      "pubDate": 1797056297000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881270-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "AXA安盛：部分港澳客戶和理財顧問個人資料被未經授權查閱",
+      "summary": "AXA安盛表示，本月8日發現涉及非客戶直接使用系統的資訊安全事件，導致部分香港及澳門客戶和相關理財顧問的部分個人資料，在未經授權之下被查閱。 公司向受影響人士表示歉意，又指事件不影響公司的客戶服務，一切服務維持正常。 AXA安盛表示，已採取",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881270-20261212.htm",
+      "pubDate": 1797054067000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881269-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "陳美寶：如未有合理上調車費 巴士公司將入不敷支影響服務表現",
+      "summary": "九巴、城巴和大嶼山巴士，明年1月3日起加價7.3%至9%。 運輸及物流局局長陳美寶說，處理巴士加價是艱難決定，巴士乘客量未見有明顯增長、巴士公司員工過去兩年有工資增幅，加上油價成本上升，令巴士公司面對龐大及持續性的財政壓力。如果未有適當及合",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881269-20261212.htm",
+      "pubDate": 1797053893000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881263-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "蔡若蓮：政府嚴打假學歷 密切留意黑中介失實宣傳",
+      "summary": "對於外界關注有非本地學生以虛假學歷報讀本港專上院校課程，教育局局長蔡若蓮表示，當局嚴打假學歷，密切留意黑中介的失實宣傳。當局跨部門處理有關情況，院校亦以人工智能認證海外學生的學歷，同時加強宣傳，情況已改善不少。 蔡若蓮在一個電台節目表示，全",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881263-20261212.htm",
+      "pubDate": 1797048769000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881259-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "李家超參觀工展會購買海味及社企製品 稱香港盛事多多",
+      "summary": "工展會今日起，一連24日在維園舉行，設11個展區，有超過900個攤位。 行政長官李家超主持啟動儀式，又在場參觀，與檔主交流，他購買了火鍋食品、花菇、金蠔等，在社企攤檔購買手造製品，合共花費3400多元。他說，工展會的商品林林總總，相信市民可",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881259-20261212.htm",
+      "pubDate": 1797046005000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881257-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "工展會在維園開幕 李家超主持啟動儀式",
+      "summary": "由香港中華廠商聯合會主辦的第60屆工展會在維園開幕，行政長官李家超主持啟動儀式。 廠商會會長盧金榮致辭表示，今屆會場設有11個主題展區及超過900個攤位，為回饋入場人士，參展商準備了海量折扣和優惠，大會亦安排總值超過400萬元的豐富獎賞。 ",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881257-20261212.htm",
+      "pubDate": 1797044993000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881256-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "當局檢獲疑未經註冊藥劑製品 盧寵茂：帶來嚴重風險籲勿輕信宣傳",
+      "summary": "瑪麗醫院新臨床大樓預計月底交付醫管局，臨床服務由明年一月起，將可分階段遷入，醫務衞生局局長盧寵茂表示，醫護人員早已準備妥當，亦做過多次不同演練，期望將臨床服務遷入的時間壓縮，明年農曆年過後可以全面應用。他強調，搬運過程要非常仔細，期待日後的",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881256-20261212.htm",
+      "pubDate": 1797044761000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881254-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "盧寵茂：瑪麗新臨床大樓月底交付 臨床服務明年一月起分階段遷入",
+      "summary": "瑪麗醫院新臨床大樓預計月底交付醫管局，臨床服務由明年一月起將可分階段遷入，醫務衞生局局長盧寵茂形容心情很興奮，亦很期待。新臨床大樓對香港整體醫療而言是很重要的硬件，過去一段時間出現阻滯，但通過各方努力，現時已處理好，早前因工程問題不能運作的",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881254-20261212.htm",
+      "pubDate": 1797042212000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881252-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "許正宇：香港黃金中央清算系統試營運暢順 有信心明年第一季啟用",
+      "summary": "香港黃金中央清算及結算系統今年7月起試營運，目標是建立現代化及全鏈條的黃金交易生態圈。 財經事務及庫務局局長許正宇出席本台節目《星期六問責》表示，系統試營運以來，運作十分暢順，市場定位清晰，期望接通國際黃金市場標準，提升國家及香港在亞洲及全",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881252-20261212.htm",
+      "pubDate": 1797041995000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881250-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "洪水橋大學城用地月底截申請 蔡若蓮：有院校有意不只申請一幅地",
+      "summary": "洪水橋大學城3幅校園用地申請本月底截止。教育局局長蔡若蓮在一個電台節目表示，北部都會區規劃設有3個大學城，當局會按一籃子因素考慮院校的意向計劃書，包括發展實力、信譽、學術表現及財政融資方案。有關洪水橋大學城3幅土地，她透露，有院校接近完成發",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881250-20261212.htm",
+      "pubDate": 1797041633000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881249-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "立法會與政府舉行足球友誼賽 李家超和李慧琼主持開球禮",
+      "summary": "立法會足球隊與政府足球隊在沙田運動場進行友誼賽。行政長官李家超與立法會主席李慧琼主持開球禮，多名司局長出席。 李慧琼表示，這是政府和立法會一年一度的足球友誼賽，今屆立法會是重視團結合作的行動型會議，在行政主導下，一直履職盡責，支持配合監督促",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881249-20261212.htm",
+      "pubDate": 1797041354000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881244-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "中大開創全髖關節置換新方案 冀助患者重拾無痛生活",
+      "summary": "中大醫學院骨科團隊開創本港首個結合3D打印技術及機械人輔助的全髖關節置換方案，為患者設計專屬的鈦合金人工髖臼關節，並以手術導航植入患處，可提升手術精準度及人工關節的耐用度，加快康復進度。 中大團隊與本地一間創科公司合作，研發出有關新方案，主",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881244-20261212.htm",
+      "pubDate": 1797034800000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881228-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "特區政府強烈敦促美方立即停止干涉香港事務",
+      "summary": "特區政府就美國國會及行政當局中國委員會發表的所謂報告，針對香港特區在維護國家安全方面的情況的不實言論及惡意污衊抹黑，表示強烈不滿和堅決反對，強烈敦促美方立即停止干涉純屬中國內政的香港事務。 發言人重申，特區政府堅決維護國家主權、安全和發展利",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881228-20261212.htm",
+      "pubDate": 1797011724000
     },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881224-20261211.htm",
@@ -53,166 +353,6 @@
       "pubDate": 1797001897000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-world/3647069/傳魯比奧擬2027年初離職-全力進軍總統大選",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "傳魯比奧擬2027年初離職 全力進軍總統大選",
-      "summary": "美國政壇傳出重大消息。有消息人士透露，稱現任國務卿魯比奧（Marco Rubio）計劃於2027年初正式離職，全心投入2028年美國總統大選。此舉無疑為兩黨初選增添了巨大的變數。 作為政壇重量級人物，魯比奧在外交政策與國防事務上長期累積了深",
-      "link": "https://www.stheadline.com/realtime-world/3647069/傳魯比奧擬2027年初離職-全力進軍總統大選",
-      "pubDate": 1797001855000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/society/3647067/洪水橋智慧綠色集體運輸分三期推展-西線首階段造價逾14億-擬2031年通車",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "洪水橋智慧綠色集體運輸分三期推展 西線首階段造價逾14億 擬2031年通車",
-      "summary": "洪水橋／厦村新發展區及元朗南新發展區的智慧綠色集體運輸系統全長約16公里，為區內提供快速交通運輸接駁服務至鐵路站及主要公共運輸交匯處，是支持北部都會區發展的主要戰略性運輸基建工程之一。 運輸及物流局、土木工程拓展署今日（11日）晚上向立法會",
-      "link": "https://www.stheadline.com/society/3647067/洪水橋智慧綠色集體運輸分三期推展-西線首階段造價逾14億-擬2031年通車",
-      "pubDate": 1797001501000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647052/MIRROR成軍八周年演唱會邱士縉楊樂文蒙眼大戰姜濤-盧瀚霆陳卓賢藍色舞衣跳唱",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "MIRROR成軍八周年演唱會｜邱士縉楊樂文蒙眼大戰姜濤 盧瀚霆陳卓賢藍色舞衣跳唱",
-      "summary": "MIRROR成軍八周年演唱會今晚正式開場前，現場先播放十二子當年參加《全民造星》的造型照，惹全場尖叫。《全民造星IV》出身的許寶恆、何洛瑤及ViuTV主持陳俞希結伴捧場。 MIRROR以《藏龍十二》揭序幕 十二子以新歌《藏龍十二》揭開序幕，",
-      "link": "https://www.stheadline.com/film-drama/3647052/MIRROR成軍八周年演唱會邱士縉楊樂文蒙眼大戰姜濤-盧瀚霆陳卓賢藍色舞衣跳唱",
-      "pubDate": 1797001216000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647029/阿Bob重提婚宴醉酒鬧事黑歷史-飲到去咗太空-大談懷孕必勝體位丨夫妻肺片2",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "阿Bob重提婚宴醉酒鬧事黑歷史 飲到去咗「太空」 大談「懷孕必勝體位」丨夫妻肺片2",
-      "summary": "由「豹哥」單立文、「豹嫂」胡蓓蔚、賴慰玲及胡諾言攜手主持的TVB節目《夫妻肺片 第2季》，今晚（11日）播出的新一集，繼續有林盛斌（阿Bob）、何廣沛、楊明、莊思明及蔣家旻擔任嘉賓。節目中，一眾嘉賓大爆夫妻私生活與爆笑怪癖，單立文更當眾逼問",
-      "link": "https://www.stheadline.com/film-drama/3647029/阿Bob重提婚宴醉酒鬧事黑歷史-飲到去咗太空-大談懷孕必勝體位丨夫妻肺片2",
-      "pubDate": 1797001200000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/breaking-news/3647060/南非機場少年未完成出境程序-成功闖入國泰航班-抵港後被遣返",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "南非機場少年未完成出境程序 成功闖入國泰航班 抵港後被遣返",
-      "summary": "南非約翰內斯堡奧利弗坦博國際機場（OR Tambo International Airport），據報12月5日有一名16歲少年，在沒有接受所需出境程序下，闖入國泰航空前往香港的航班（CX748），飛行中途才被機組人員揭發。機組隨即通知香港",
-      "link": "https://www.stheadline.com/breaking-news/3647060/南非機場少年未完成出境程序-成功闖入國泰航班-抵港後被遣返",
-      "pubDate": 1797000827000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/realtime-china/3647066/新冠時期湖北省長王曉東受賄移送司法-被指對家人失管失教",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "新冠時期湖北省長王曉東受賄移送司法 被指「對家人失管失教」",
-      "summary": "新冠疫情期間擔任湖北省省長的王曉東，今年5月涉嫌嚴重違紀違法受查。官方11日公布其罪狀，包括對家人失管失教，大搞權錢交易，利用職務為他人在推進項目開發、承攬工程等方面謀利，非法收受巨額財物，其涉嫌犯罪問題已移送檢察機關依法起訴。 通報指其私",
-      "link": "https://www.stheadline.com/realtime-china/3647066/新冠時期湖北省長王曉東受賄移送司法-被指對家人失管失教",
-      "pubDate": 1797000732000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/realtime-china/3647065/湖南婁底南站女子被高鐵夾衣服拖行-目擊者疑因上錯車肇禍",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "湖南婁底南站女子被高鐵夾衣服拖行 目擊者：疑因上錯車肇禍",
-      "summary": "12月11日下午1時許，湖南婁底南站發生驚險一幕：一名女子在站台上被高鐵車門夾住衣服，隨列車起步拖行數米後倒地滾落，掙脫起身時外套已不在身上。現場影片可見，有工作人員朝女子奔去，站台其他乘客大喊「把衣服脫掉」。 疑因上錯車急回月台被夾 紅星",
-      "link": "https://www.stheadline.com/realtime-china/3647065/湖南婁底南站女子被高鐵夾衣服拖行-目擊者疑因上錯車肇禍",
-      "pubDate": 1797000624000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/stock-market/3647063/美股開市Nvidia擬只租不賣堵晶片走私-油價急瀉5",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "美股開市｜Nvidia擬「只租不賣」堵晶片走私 油價急瀉5%",
-      "summary": "美股經歷周四大跌後，周五開市微微向好，道指微升0.2%、標普500指數升0.3%、納指升約0.5%。 Nvidia (輝達，又稱英偉達)（NVDA）據報為防止先進AI晶片被非法轉運至中國，計劃改變部分AI運算系統的銷售模式，由最新一代Ver",
-      "link": "https://www.stheadline.com/stock-market/3647063/美股開市Nvidia擬只租不賣堵晶片走私-油價急瀉5",
-      "pubDate": 1796999812000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/realtime-world/3647061/上帝模式白帽黑客揭6國移民系統零防範-哈里梅根阿特曼等名人護照任睇",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "上帝模式｜白帽黑客揭6國移民系統零防範 哈里梅根、阿特曼等名人護照任睇",
-      "summary": "六個國家的移民系統驚傳遭入侵，黑客將多位知名人士的護照詳細資料發布到網路上，包括英國哈里王子及其妻梅根、OpenAI創辦人阿特曼、微軟創辦人蓋茨、法國總統馬克龍和印度總理莫迪等。 受影響國家包括尼日利亞、埃塞俄比亞、迦納、斐濟、斯里蘭卡及贊",
-      "link": "https://www.stheadline.com/realtime-world/3647061/上帝模式白帽黑客揭6國移民系統零防範-哈里梅根阿特曼等名人護照任睇",
-      "pubDate": 1796999469000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/society/3647059/位元堂會員資料庫遭未經授權存取-42萬名會員姓名-年齡及電話號碼等或受影響",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "位元堂會員資料庫遭未經授權存取 42萬名會員姓名、 年齡及電話號碼等或受影響",
-      "summary": "位元堂公布，在本月9日內部資訊安全檢查，發現其會員資料庫內的部分資料遭外部人士未經授權存取，當中包括會員的個人資料，包括姓名、性別及年齡等，但並無涉及病人醫療紀錄、信用卡資料或付款資料遭未經授權存取。集團已就事件報警及向個人資料私隱專員公署",
-      "link": "https://www.stheadline.com/society/3647059/位元堂會員資料庫遭未經授權存取-42萬名會員姓名-年齡及電話號碼等或受影響",
-      "pubDate": 1796998640000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/stock-market/3647056/證監會三個月三祭尚方寶劍-促股票停牌-前主席雷添良有把握就行動",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "證監會三個月三祭「尚方寶劍」 促股票停牌 前主席雷添良：有把握就行動",
-      "summary": "證監會周一出動「尚方寶劍」勒令匯舸環保（2613）停牌，為3個月內第3次就首次公開招股（IPO）操縱行為而採取行動，此前點名撥康視雲（2592）和茶百道（2555）。曾任職6年證監會主席、於2024年10月卸任的雷添良出席活動時接受訪問指，",
-      "link": "https://www.stheadline.com/stock-market/3647056/證監會三個月三祭尚方寶劍-促股票停牌-前主席雷添良有把握就行動",
-      "pubDate": 1796998326000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647047/吳家樂再談50億豪門駙馬標籤-全靠一字面對冷嘲熱諷我冇理由畀人影響到我嘅情緒",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "吳家樂再談「50億豪門駙馬」標籤 全靠一字面對冷嘲熱諷：我冇理由畀人影響到我嘅情緒",
-      "summary": "吳家樂與其士集團創辦人周亦卿千金周蕙蕙結婚多年，早前接受梁靖琪網上節目《The MultiTalk》訪問談及被封「50億駙馬」的感受。近日他再度受訪，直言不需向所有人交代私生活，因此不介意被封「駙馬」，他說：「就算你到天王級、多正面都好，一",
-      "link": "https://www.stheadline.com/film-drama/3647047/吳家樂再談50億豪門駙馬標籤-全靠一字面對冷嘲熱諷我冇理由畀人影響到我嘅情緒",
-      "pubDate": 1796997600000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647040/謝霆鋒王菲拍拖返北京-私下互動似老夫老妻-天后與嫩男關係曾惹揣測-以行動粉碎情變傳言",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "謝霆鋒王菲拍拖返北京 私下互動似老夫老妻 天后與嫩男關係曾惹揣測 以行動粉碎情變傳言",
-      "summary": "近日有網民於小紅書分享影片，捕獲到謝霆鋒與王菲一同返回北京。影片中，天后王菲一如既往地率性幹練，自己拉著銀色行李箱，步履輕盈。不少網民看過影片後留言大讚「我菲怎麼還要自己拎箱子」，隨即有粉絲回覆：「她一直如此，乾脆利落並且獨立」，展現出王菲",
-      "link": "https://www.stheadline.com/film-drama/3647040/謝霆鋒王菲拍拖返北京-私下互動似老夫老妻-天后與嫩男關係曾惹揣測-以行動粉碎情變傳言",
-      "pubDate": 1796997600000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/society/3647051/天瑜醫療事故指癌症指數轉趨不穩-天瑜父盼健康惡化前完成研訊無論怎樣也得撐下去",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "天瑜醫療事故︱指癌症指數轉趨不穩 天瑜父盼健康惡化前完成研訊：無論怎樣也得撐下去",
-      "summary": "女童周天瑜醫療事故的死因庭早前已完成死因研訊前檢討，暫定將於2027年上半年開庭，為期25天，並設有陪審團。天瑜父親今日（11日）在社交平台發文，憶述上月在庭上聽到法官宣讀引言一刻，百般滋味湧上心頭。 他同時透露，自己抗癌近兩年，近半年癌症",
-      "link": "https://www.stheadline.com/society/3647051/天瑜醫療事故指癌症指數轉趨不穩-天瑜父盼健康惡化前完成研訊無論怎樣也得撐下去",
-      "pubDate": 1796997491000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/overseas-property/3647050/馬來西亞阿瑪尼尖沙咀設長期據點-吉隆坡兩永久業權盤188萬起",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "馬來西亞阿瑪尼尖沙咀設長期據點 吉隆坡兩永久業權盤188萬起",
-      "summary": "馬來西亞阿瑪尼集團（Armani Group）旗下馬來西亞2大新盤，包括Armani Hallson KLCC及Armani Hallson Bukit Bintang，交樓標準戶均附連精裝，售價介乎100萬至300萬元馬幣（折合約188.",
-      "link": "https://www.stheadline.com/overseas-property/3647050/馬來西亞阿瑪尼尖沙咀設長期據點-吉隆坡兩永久業權盤188萬起",
-      "pubDate": 1796996985000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647048/玫瑰戰爭大結局丨陳豪盼與楊茜堯羅子溢夫妻同屆封帝后-見證歷史一刻",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "《玫瑰戰爭》大結局丨陳豪盼與楊茜堯羅子溢夫妻同屆封帝后 見證歷史一刻",
-      "summary": "陳豪和楊茜堯今天出席《玫瑰戰爭》大結局活動，楊茜堯大讚陳豪演技出色，連工人姐姐都有追看，日前焗死媽媽一場青筋凸起，喪盡天良，陳豪笑謂好耐未做過這類角色，認為觀眾就愛看與演員有反差的角色，好似張智霖演奸角一樣，又說媽咪都有讚幾位女演員做得好，",
-      "link": "https://www.stheadline.com/film-drama/3647048/玫瑰戰爭大結局丨陳豪盼與楊茜堯羅子溢夫妻同屆封帝后-見證歷史一刻",
-      "pubDate": 1796996756000
-    },
-    {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881219-20261211.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
@@ -221,16 +361,6 @@
       "summary": "政府較早前公布18項強化措施，全面提升網絡安全防禦能力，當中包括由數字政策辦公室統籌香港網絡安全事故協調中心於本月一日推出「社區AI保安掃描計劃」，為合資格中小企業及非政府機構的高風險系統提供免費一次性人工智能保安掃描及整改後複檢。截至昨日",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1881219-20261211.htm",
       "pubDate": 1796995833000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/society/3647049/即日起推出數碼轉型先導計劃20-將優先邀請已完成AI保安掃描中小企業申請",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "即日起推出數碼轉型先導計劃2.0 將優先邀請已完成AI保安掃描中小企業申請",
-      "summary": "就近日多間機構發生網絡安全事件，政府宣布，原定於明年4月推出的「數碼轉型支援先導計劃2.0」將提前在今日推出。數碼港即日起接受方案供應商提交方案，並會優先評估及審批適合中小企業的網絡安全方案。 相關新聞：提前推數碼轉型先導2.0 助中小企堵",
-      "link": "https://www.stheadline.com/society/3647049/即日起推出數碼轉型先導計劃20-將優先邀請已完成AI保安掃描中小企業申請",
-      "pubDate": 1796995697000
     },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881218-20261211.htm",
@@ -281,136 +411,6 @@
       "summary": "香港中醫醫院投入服務一周年，即日起，分階段展開24小時住院服務，為病人進行密集式、更全面的中西醫協作深度治療。 編輯：王濱南",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1881208-20261211.htm",
       "pubDate": 1796989085000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881203-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月11日新聞天地",
-      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881203-20261211.htm",
-      "pubDate": 1796989054000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881204-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "任志剛：全球金融體系或變得兩極化",
-      "summary": "金管局前總裁任志剛表示，美元多年來在全球金融體系中獨大，但現時在地緣政治下，可能變得多極化，甚至兩極化，即有美元和人民幣兩個金融體系。 任志剛又認為，中美雙方仍然需要有來往，不能完全脫勾，香港更有理由保留現時的聯繫匯率制。 編輯：詹可揚",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881204-20261211.htm",
-      "pubDate": 1796988935000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881202-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "李家超出席香港微電子研發院中試線啟動禮",
-      "summary": "行政長官李家超，在香港微電子研發院中試線啟動禮致辭，他說中試線的啟動有如一顆種子，種下香港微電子發展的決心，期望研發院構建開放中立的研發平台，促進全鏈條的產業協同，拓展互聯互通的合作網絡。 編輯：王濱南",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881202-20261211.htm",
-      "pubDate": 1796988900000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881207-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "衞生署過去一周錄得兩宗外地傳入登革熱個案 兩人曾到越南",
-      "summary": "衞生署過去一周錄得兩宗外地傳入的登革熱感染個案，兩名病人於潛伏期內均曾到過越南。 本港今年暫時累計錄得49宗登革熱個案，包括47宗外地傳入及兩宗本地感染個案。 編輯：鍾慧儀",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881207-20261211.htm",
-      "pubDate": 1796988218000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881192-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "旺角君柏醫療中心被檢逾250支疑未註冊藥劑製品 一名女子被捕",
-      "summary": "衞生署繼昨日在尖沙咀搗破一間非法提供針劑療程的美容院後，今日在旺角T.O.P大廈9樓的君柏醫療中心，檢獲超過250支懷疑未經註冊藥劑製品，當中包括俗稱「減肥針」的針劑，拘捕一名61歲的女負責人，涉嫌非法管有屬未經註冊藥物及第1部毒藥被捕。 ",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881192-20261211.htm",
-      "pubDate": 1796981170000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881188-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "金管局整合多區辦事處 明年開始遷入環球匯 涉及約53萬呎空間",
-      "summary": "金管局表示，因應業務發展需要，提升營運效益，將整合現時不同部門及主要子公司，明年下半年至2028年將陸續搬到西九龍環球匯的新辦公地點。 金管局回應傳媒查詢時表示，將租用環球匯第3座，約53萬平方呎辦公室空間，以整合分佈全港多區的辦事處，租用",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881188-20261211.htm",
-      "pubDate": 1796980871000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881189-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "發展局稱新田科技城首期次階段收地進度良好 料工程需再申撥款",
-      "summary": "立法會財委會開會討論有關新田科技城發展、建立三寶樹濕地保育公園及建造新田淨水設施。就新田科技城第一期第二階段的收地情況，發展局常任秘書長何珮玲說，已全部聯絡受影響的約206個住戶，當中約九成已確定是否合資格「上樓」或獲得賠償；至於91個棕地",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881189-20261211.htm",
-      "pubDate": 1796979868000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881187-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "共創明『Teen』再收8900份申請 陳國基稱持續優化計劃",
-      "summary": "政務司司長陳國基表示，「共創明『Teen』計劃」第四期獲得超過250間企業和機構支持，包括捐贈、提名友師及安排多元活動；並匯聚約50名來自不同專業領域的星級導師。第五期計劃的學員招募於上月截止報名，錄得約8900份申請，甄選工作進行中，預計",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881187-20261211.htm",
-      "pubDate": 1796979485000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881184-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "恒指跌幅收窄至197點收市 重磅金融股受壓",
-      "summary": "港股跌幅逐步收窄，恒指一度跌至21892點，創年內新低，跌逾530點，收市報22227點，跌197點，跌幅0.88%。成交額2143億元。 科技指數止跌回升，收市報3560點，升11點，升幅0.31%。ATMXJ走勢不一，美團升逾6%收市，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881184-20261211.htm",
-      "pubDate": 1796979270000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881186-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "工展會明日開鑼 參展商作最後準備冀生意額勝去年",
-      "summary": "第60屆工展會明日起至1月4日，一連24天在維園舉行，設11個展區，合共超過900個攤位，今日舉行傳媒預覽，各參展商正作最後準備。 主辦機構廠商會副會長施榮恆說，對銷情有一定信心，預計人流和營業情況與去年相若，即大約136萬人次入場，銷售額",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881186-20261211.htm",
-      "pubDate": 1796978760000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881185-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港金結算公司與倫敦金銀市場協會合作 引入國際認可黃金交割標準",
-      "summary": "財經事務及庫務局表示，港金結算公司與倫敦金銀市場協會（LBMA）簽訂協議，獲授權使用倫敦金銀市場協會的合格交割清單作參考，標誌雙方建立正式合作關係，將國際認可的黃金交割標準融入香港黃金市場基礎設施。 財庫局局長許正宇表示，與倫敦金銀市場協會",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881185-20261211.htm",
-      "pubDate": 1796978629000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881183-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "機電署批出瑪麗新大樓升降機復用證 臨床服務料下月起分階段遷入",
-      "summary": "醫務衞生局常任秘書長主持醫院發展計劃督導委員會會議，建築署向委員會匯報，瑪麗醫院新臨床大樓所有28部升降機執修工程、試運行測試及模擬測試已於本月初完成，並已交付醫管局。醫管局額外安排兩輪模擬測試亦已順利完成，將逐步開放升降機予員工及公眾使用",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881183-20261211.htm",
-      "pubDate": 1796977619000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881181-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "邱國鼎將任發展局常任秘書長 曾志深接任知識產權署署長",
-      "summary": "政府宣布高層官員任命，現任路政署署長邱國鼎將於本月29日出任發展局常任秘書長（工務），接替即將展開退休前休假的劉俊傑。 現任知識產權署副署長曾志深將於本月16日出任知識產權署署長，接替即將展開退休前休假的黃福來。 公務員事務局局長楊何蓓茵說",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881181-20261211.htm",
-      "pubDate": 1796976944000
     }
   ]
 }
