@@ -1,216 +1,336 @@
 {
-  "updatedAt": "2026-12-12T07:52:30.555Z",
+  "updatedAt": "2026-12-12T23:52:04.702Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "mingpao": 0,
-    "stheadline": 20,
     "headline": 0,
+    "mingpao": 0,
     "oncc": 0,
     "am730": 0,
     "hk01": 0,
+    "stheadline": 20,
     "rthk": 20
   },
   "items": [
     {
-      "id": "stheadline::https://www.stheadline.com/society/3647256/音樂串流平台MOOV服務暫停-用戶指昨日起已聽唔到歌-官方致歉團隊正全力處理",
+      "id": "stheadline::https://www.stheadline.com/racing-tips/3647263/廖事如神天然數字計得掂",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "音樂串流平台MOOV服務暫停 用戶指昨日起已「聽唔到歌」 官方致歉：團隊正全力處理",
-      "summary": "本地音樂串流平台「MOOV」今日（12日）在各大社交平台發文致歉，表示MOOV服務目前暫時無法使用，指團隊正全力處理，務求盡快全面恢復服務，並感謝用戶耐心等候及體諒。 用戶稱昨日起已無法使用 冀官方賠償 有用戶在帖文下留言，不少人稱「昨日朝",
-      "link": "https://www.stheadline.com/society/3647256/音樂串流平台MOOV服務暫停-用戶指昨日起已聽唔到歌-官方致歉團隊正全力處理",
-      "pubDate": 1797061804000
+      "title": "廖事如神│「天然數字」計得掂",
+      "summary": "國際賽日精彩可期，四場國際一級賽輪流上演。香港盃缺「浪漫勇士」壓陣，引來海外馬圍攻，戰情均勢。「國民樂派」晨課觀感佳，或成本地馬最大對手。一哩錦標亦勢均力敵，但本地賽駒仍有力與外隊爭長短。 第二場四班千四米。「天然數字」早前曾試閘流鼻血，過",
+      "link": "https://www.stheadline.com/racing-tips/3647263/廖事如神天然數字計得掂",
+      "pubDate": 1797184800000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/gba/3647253/虎門大橋1216起全封閉33天-須繞行深中通道",
+      "id": "stheadline::https://www.stheadline.com/realtime-world/3647415/梁傑財案13歲疑犯涉多次校園暴力-4度遭校方停學-5月街頭毆打女生片段曝光",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "虎門大橋12.16起全封閉33天 須繞行深中通道",
-      "summary": "經常往返粵港兩地的車主請注意！連接廣州南沙與東莞虎門的交通動脈虎門大橋，宣布將於下周三（12月16日）上午10時起進行通車近30年來首次「全線全封閉作業」。工程為期33天，其間全路段禁止社會車輛駛入，大批涉及廣深、廣澳等高速公路的互通立交及",
-      "link": "https://www.stheadline.com/gba/3647253/虎門大橋1216起全封閉33天-須繞行深中通道",
-      "pubDate": 1797061733000
+      "title": "梁傑財案｜13歲疑犯涉多次校園暴力 4度遭校方停學 5月街頭毆打女生片段曝光",
+      "summary": "美國《紐約郵報》報道，涉嫌殺害梁傑財的13歲少年羅德里格斯（Christopher Rodriguez），數月前曾涉嫌在布魯克林一間學校外襲擊一名女學生。片段顯示，女學生當時遭一群青少年包圍及追逐，羅德里格斯涉嫌向她施襲。報道指，羅德里格斯",
+      "link": "https://www.stheadline.com/realtime-world/3647415/梁傑財案13歲疑犯涉多次校園暴力-4度遭校方停學-5月街頭毆打女生片段曝光",
+      "pubDate": 1797118827000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/trackwork/3647212/沙田早晨健康飛揚騎練傾大計",
+      "id": "stheadline::https://www.stheadline.com/football-news/3647414/體壇早報曼城車路士合轟六球言和-利物浦失分-巴塞各賽十連勝",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "沙田早晨│「健康飛揚」騎練傾大計",
-      "summary": "「健康飛揚」成熟程度不似質新馬，試大閘表現愈來愈好，尤其最近十二月一日試泥閘由頭放到尾，姿態大把在手，擺明有心配合練者另外兩匹練馬師團體馬「數字天文」及「極上紗瓏」齊齊出擊，至於今朝羅富全一度捉住鞍上人梁家俊傾談，鏡頭矚目盡顯搏殺心意。 開",
-      "link": "https://www.stheadline.com/trackwork/3647212/沙田早晨健康飛揚騎練傾大計",
-      "pubDate": 1797061257000
+      "title": "體壇早報｜曼城車路士合轟六球言和 利物浦失分 巴塞各賽十連勝",
+      "summary": "馬列斯卡今晨帶領曼城倒戈車路士，兩軍在下半場合轟5球，其中兩球需要VAR的介入判斷，最終以3：3言和。賽前鬧出風波的車路士雙星羅渣士和彭馬，今場均有入球，他們做出手鈷動作自嘲；羅渣士強調風波已過去，會繼續專注場上比賽。利物浦則以0：0賽和列",
+      "link": "https://www.stheadline.com/football-news/3647414/體壇早報曼城車路士合轟六球言和-利物浦失分-巴塞各賽十連勝",
+      "pubDate": 1797118401000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-finance/3647184/Netflix傳斥40億美元奪兩屆世界盃美國播放權-Fox-Sports不敵-批增球迷觀賽成本",
+      "id": "stheadline::https://www.stheadline.com/realtime-china/3647244/民間馬斯克雲南斷指大叔8年手搓300輛奇車-帶火年度關鍵詞有片",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "Netflix傳斥40億美元奪兩屆世界盃美國播放權 Fox Sports不敵 批增球迷觀賽成本",
-      "summary": "《紐約郵報》引述消息人士報道，串流平台Netflix擊敗Fox Sports，奪得2030年及2034年兩屆國際足協（FIFA）男子世界盃的美國播放權，交易估值高達40億美元（約312億港元）。 Fox Sports：轉投付費串流平台不利足",
-      "link": "https://www.stheadline.com/realtime-finance/3647184/Netflix傳斥40億美元奪兩屆世界盃美國播放權-Fox-Sports不敵-批增球迷觀賽成本",
-      "pubDate": 1797061250000
+      "title": "民間馬斯克｜雲南斷指大叔8年手搓300輛奇車 帶火年度關鍵詞｜有片",
+      "summary": "繼「手搓」入選2026年中國十大流行語後，社交平台小紅書於周四（10日）正式將「手搓」定為年度關鍵詞，相關作品觀看量突破70億次。當中42歲雲南農民顧玉鵬（網名「豬堅強」）在工傷斷指後自學電焊，8年來利用廢鐵「手搓」出火星車、水陸兩棲車等逾",
+      "link": "https://www.stheadline.com/realtime-china/3647244/民間馬斯克雲南斷指大叔8年手搓300輛奇車-帶火年度關鍵詞有片",
+      "pubDate": 1797118200000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-china/3647124/梁傑財案非裔退伍軍人剖析反亞裔情緒源於嫉妒和挫折轉移-影片瘋傳",
+      "id": "stheadline::https://www.stheadline.com/football-news/3647413/英超未因場外風波影響表現-羅渣士解釋與彭馬手銬慶祝",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "梁傑財案｜非裔退伍軍人剖析反亞裔情緒：源於嫉妒和挫折轉移 影片瘋傳",
-      "summary": "42歲中國移民廚師梁傑財（Jie Cai Liang，Jacky）在紐約布魯克林乘搭地鐵下班回家途中，遭多名青少年圍毆致死，事件令全美亞裔社群震動。一名自稱曾在美國陸軍第82空降師服役的非裔退伍軍人威廉斯（Andre Williams），近",
-      "link": "https://www.stheadline.com/realtime-china/3647124/梁傑財案非裔退伍軍人剖析反亞裔情緒源於嫉妒和挫折轉移-影片瘋傳",
-      "pubDate": 1797060850000
+      "title": "英超｜未因場外風波影響表現 羅渣士解釋與彭馬手銬慶祝",
+      "summary": "車路士今晨在英超以3：3賽和曼城，其中賽前惹出場外風波的高爾彭馬和摩根羅渣士均有「士哥」。兩人在入球後，雙雙擺出被扣上手銬的動作慶祝，羅渣士賽後解釋是與彭馬之間的玩笑，認為他們場外行為沒有太過火，已經向前看並專注比賽。 彭馬和羅渣士賽前被爆",
+      "link": "https://www.stheadline.com/football-news/3647413/英超未因場外風波影響表現-羅渣士解釋與彭馬手銬慶祝",
+      "pubDate": 1797118072000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/food/3647194/荃灣特辣Pro-max東北泰菜爆紅泰國母女檔大賣肉碎飯炒河-棄8萬月薪追求開開心心餵飽街坊",
+      "id": "stheadline::https://www.stheadline.com/football-news/3647411/西甲巴塞隆拿六蛋贈馬拉加-各項賽事十連勝",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "荃灣「特辣Pro max」東北泰菜爆紅！泰國母女檔大賣肉碎飯/炒河 棄8萬月薪追求開開心心「餵飽街坊」",
-      "summary": "在荃灣昌寧商場，一縷夾雜著南薑、香茅與泰國青檸的辛香，正悄悄治癒著無數匆忙過客的胃與心靈。由泰國移民母親 Kitty 姐與土生土長港產泰妹 Monica 打理的家庭式泰菜外賣店「媽媽象泰菜屋 」，早前在社交平台 Threads 上爆紅。店外",
-      "link": "https://www.stheadline.com/food/3647194/荃灣特辣Pro-max東北泰菜爆紅泰國母女檔大賣肉碎飯炒河-棄8萬月薪追求開開心心餵飽街坊",
-      "pubDate": 1797060406000
+      "title": "西甲｜巴塞隆拿六蛋贈馬拉加 各項賽事十連勝",
+      "summary": "巴塞隆拿今晨在西甲作客剛易帥的榜尾球隊馬拉加，有費明盧比斯和加比爾捷西斯各入兩球下，以6：0輕取對手。巴塞各項賽事取得十連勝。 拉芬夏入12碼 馬拉加在上一輪西甲以1：6不敵西維爾後易帥，今場主場迎戰巴塞隆拿由看守教練法蘭西斯包禾領軍。易帥",
+      "link": "https://www.stheadline.com/football-news/3647411/西甲巴塞隆拿六蛋贈馬拉加-各項賽事十連勝",
+      "pubDate": 1797116677000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/hot-place/3647250/聖誕好去處香港-W-酒店-WOOBAR-bliss-節慶水療佳節美饌-心動聖誕",
+      "id": "stheadline::https://www.stheadline.com/breaking-news/3647412/屯門寶田邨單位疑尿袋過熱燒着床褥消防破門救出一貓惜不治",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "聖誕好去處｜香港 W 酒店/ WOOBAR/ bliss 節慶水療佳節美饌 心動聖誕",
-      "summary": "城市裏開始瀰漫着濃厚的節日氣息，在派對邀約不斷的季節裏，如何為自己與摯愛安排一場既具儀式感又能徹底釋放壓力的慶祝活動？節慶水療正可讓大家在聚會前調整至最佳狀態。而位於香港 W 酒店的 bliss 水療中心，便趁着佳節在即，打造出別具特色的水",
-      "link": "https://www.stheadline.com/hot-place/3647250/聖誕好去處香港-W-酒店-WOOBAR-bliss-節慶水療佳節美饌-心動聖誕",
-      "pubDate": 1797060198000
+      "title": "屯門寶田邨單位疑尿袋過熱燒着床褥 消防破門救出一貓惜不治",
+      "summary": "屯門發生火警。今日（13日）凌晨3時44分，消防接報指寶田邨第1座一個單位起火，消防員到場後破門入屋，至凌晨4時05分將火救熄。期間，消防員在單位內救出一隻貓，惟貓隻已沒有生命跡象，當場證實不治。 消防經調查後，相信住戶離開單位前曾為俗稱「",
+      "link": "https://www.stheadline.com/breaking-news/3647412/屯門寶田邨單位疑尿袋過熱燒着床褥消防破門救出一貓惜不治",
+      "pubDate": 1797116593000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/travel/3647230/港人北上深圳另類遊龍崗城中村住100晚酒店-讚抵玩有煙火氣-網民嘲免費都住唔落",
+      "id": "stheadline::https://www.stheadline.com/football-betting/3647332/英超高雲地利夠搏-主勝必有數維",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "港人北上深圳「另類遊」！龍崗城中村住$100晚酒店 讚「抵玩有煙火氣」 網民嘲：免費都住唔落",
-      "summary": "不少港人周末北上深圳，多數會選擇福田、羅湖或南山等熱門商圈。不過，近日有網民於社交平台分享另類北上體驗，稱自己每次去深圳都到福田，這次特意走遠一點，前往龍崗區坂田、地鐵雪象站附近的城中村玩，更入住當地一間100元一晚的酒店，引來大批網民熱議",
-      "link": "https://www.stheadline.com/travel/3647230/港人北上深圳另類遊龍崗城中村住100晚酒店-讚抵玩有煙火氣-網民嘲免費都住唔落",
-      "pubDate": 1797060135000
+      "title": "英超｜高雲地利夠搏 「主勝」必有數「維」",
+      "summary": "高雲地利雖屬升班馬，不是你死就是我亡的態度相當進取，加上主場必拼盡搶分，表現有保證。該隊有人氣急升的進攻中場積克魯當尼領銜，有力於今晚英超作東迎戰連場失球的阿士東維拉時有力一拼，讓球主隊受要讓平手/半球，「主勝」值博率高，不妨一試。 主隊高",
+      "link": "https://www.stheadline.com/football-betting/3647332/英超高雲地利夠搏-主勝必有數維",
+      "pubDate": 1797116425000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/politics/3647249/林定國羅馬晤格魯吉亞司法部長-探討加強兩地交流合作介紹大灣區發展機遇",
+      "id": "stheadline::https://www.stheadline.com/realtime-china/3646095/奇案解密東莞蛇蠍婦勒斃男友再分屍-偷43萬手機照發訊息扮無事",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "林定國羅馬晤格魯吉亞司法部長 探討加強兩地交流合作、介紹大灣區發展機遇",
-      "summary": "正在歐洲訪問的律政司司長林定國今日（12日）在社交平台發文，總結在意大利羅馬的第二天行程。他先後出席國際統一私法協會（UNIDROIT）百年慶典閉幕禮、與格魯吉亞司法部部長Paata Salia會面，並到訪羅馬律師公會及參觀意大利最高法院，",
-      "link": "https://www.stheadline.com/politics/3647249/林定國羅馬晤格魯吉亞司法部長-探討加強兩地交流合作介紹大灣區發展機遇",
-      "pubDate": 1797060053000
+      "title": "奇案解密︱東莞蛇蠍婦勒斃男友再分屍 偷¥4.3萬手機照發訊息扮無事",
+      "summary": "東莞一名外省女子與男友交往6年，因拒絕陪男友回老家過年發生爭執，一怒之下竟趁對方酒後熟睡勒斃再分屍。犯案後她拿走對方電話，從銀行轉走43300元存款，並冒用其微信與親屬聊天、發朋友圈，製造「人未死」的假象，惟親友感覺事有蹊蹺，案發一個多月後",
+      "link": "https://www.stheadline.com/realtime-china/3646095/奇案解密東莞蛇蠍婦勒斃男友再分屍-偷43萬手機照發訊息扮無事",
+      "pubDate": 1797116400000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/trackwork/3647202/內圈捕影開心五月氣宇軒昂",
+      "id": "stheadline::https://www.stheadline.com/society/3647410/天文台大致多雲-初時部分地區雨勢較大及可能有雷暴-日間最高氣溫約24度",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "內圈捕影│「開心五月」氣宇軒昂",
-      "summary": "大多參戰馬今朝都到內圈出試，場面熱鬧，甚多精彩鏡頭。 「小吉」助手踱一圈，沿途捉到實心火湧現，谷起雞公頸神態生猛，馬身更壯更靚，勇態持續冒升。「開心五月」助手踱一圈，試來從容淡定，雙目有神氣宇軒昂，馬身實淨毛色潤澤，具備爭勝水準。 「嘉應傳",
-      "link": "https://www.stheadline.com/trackwork/3647202/內圈捕影開心五月氣宇軒昂",
-      "pubDate": 1797060019000
+      "title": "天文台｜大致多雲 初時部分地區雨勢較大及可能有雷暴 日間最高氣溫約24度",
+      "summary": "一股偏東氣流正影響廣東沿岸。同時，與高空擾動相關的驟雨正影響廣東西部。 本港地區今日天氣預測，大致多雲，有幾陣驟雨，能見度較低。初時部分地區雨勢較大及可能有雷暴。日間最高氣溫約24度。吹和緩至清勁偏東風，初時離岸及高地間中吹強風，稍後漸轉吹",
+      "link": "https://www.stheadline.com/society/3647410/天文台大致多雲-初時部分地區雨勢較大及可能有雷暴-日間最高氣溫約24度",
+      "pubDate": 1797115513000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/local-topics/3647209/去旅行最怕冇所謂巨嬰-港人列3大極品旅伴惡行-嫌三嫌四連做呢件事都要靠人Juicy叮",
+      "id": "stheadline::https://www.stheadline.com/breaking-news/3647408/西貢南山新村單位遭爆竊-失三隻名錶及金幣約值10萬元",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "去旅行最怕「冇所謂巨嬰」 港人列3大「極品旅伴」惡行 嫌三嫌四連做呢件事都要靠人｜Juicy叮",
-      "summary": "有港人血淚列出3大「極品旅伴」惡行。去旅行最怕「冇所謂巨嬰」，對方在旅程中不但嫌三嫌四，連做「呢件事」都要靠人。最令人難受的是，他們往往把口話是旦，偏偏寸步不讓。詳情見下圖及下文： 去旅行最怕「冇所謂巨嬰」 港人列3大「極品旅伴」惡行 嫌三",
-      "link": "https://www.stheadline.com/local-topics/3647209/去旅行最怕冇所謂巨嬰-港人列3大極品旅伴惡行-嫌三嫌四連做呢件事都要靠人Juicy叮",
-      "pubDate": 1797060001000
+      "title": "西貢南山新村單位遭爆竊 失三隻名錶及金幣約值10萬元",
+      "summary": "西貢發生爆竊案。昨日（12日）晚上11時03分，警方接獲一名51歲男子報案，指位於西貢菠蘿輋路南山新村一個單位內，有一間房間的窗戶遭人破壞，懷疑單位被爆竊。 警員接報到場調查，經初步點算，相信單位內有三隻手錶以及一枚金幣不翼而飛，失物總值約",
+      "link": "https://www.stheadline.com/breaking-news/3647408/西貢南山新村單位遭爆竊-失三隻名錶及金幣約值10萬元",
+      "pubDate": 1797114273000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/society/3647246/工展會市民拉車仔掃貨-排隊搶購福袋-居港外國人香港聖誕市集",
+      "id": "stheadline::https://www.stheadline.com/football-news/3647407/英超葉士域治富咸齊敗-曼聯有機會脫離降班區",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "工展會｜市民拉車仔掃貨 排隊搶購福袋 居港外國人：香港聖誕市集",
-      "summary": "第60屆工展會，今日起至2027年1月4日在銅鑼灣維多利亞公園舉行。首日吸引大批市民前來參觀購物，場面熱鬧。多個攤檔均見市民排隊選購心頭好，不少市民帶著手推車，準備「掃貨」。 一元牛筋丸六分鐘派完60籌號 大埔振興企業傳訊部經理劉小姐表示，",
-      "link": "https://www.stheadline.com/society/3647246/工展會市民拉車仔掃貨-排隊搶購福袋-居港外國人香港聖誕市集",
-      "pubDate": 1797059740000
+      "title": "英超｜葉士域治、富咸齊敗 曼聯有機會脫離降班區",
+      "summary": "為護級而戰的葉士域治和富咸昨晚分別主場作戰，但雙雙吞敗，令今晚深夜出場的曼聯有機會脫離降班區。 葉士域治9分鐘失3球 葉士域治賽前排在第17位，守在安全區最後一名。他們昨晚主場迎戰紐卡素，開波9分鐘內失3球，最終以0：3落敗。葉士域治未及企",
+      "link": "https://www.stheadline.com/football-news/3647407/英超葉士域治富咸齊敗-曼聯有機會脫離降班區",
+      "pubDate": 1797114010000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647247/黎諾懿澄清義和版權只是傳聞-一家四口賣旗身教行善-黃翠如遊日被捕獲避忌認無請假",
+      "id": "stheadline::https://www.stheadline.com/breaking-news/3647406/鯉魚門邨兩男因吸煙問題起爭執-持鐵尺及武士刀互毆-雙雙受傷被捕",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "黎諾懿澄清《義和》版權只是「傳聞」 一家四口賣旗身教行善 黃翠如遊日被捕獲避忌認「無請假」",
-      "summary": "黎諾懿和黃翠如今日（12日）到灣仔出席賣旗日，吸引大批市民圍觀。黎諾懿帶同太太與2個兒子一起到來做慈善，笑指大仔很喜歡賣旗，細仔更是首次坐開篷巴士和賣旗，望以身教讓他們知道甚麼是做慈善。黃翠如見到他們一家四口到場，都有點後悔沒叫老公蕭正楠和",
-      "link": "https://www.stheadline.com/film-drama/3647247/黎諾懿澄清義和版權只是傳聞-一家四口賣旗身教行善-黃翠如遊日被捕獲避忌認無請假",
-      "pubDate": 1797059728000
+      "title": "鯉魚門邨兩男因吸煙問題起爭執 持鐵尺及武士刀互毆 雙雙受傷被捕",
+      "summary": "油塘發生傷人案。今日（13日）凌晨1時許，一名姓高（25歲）男子在鯉魚門邨鯉意樓一單位外吸煙，姓余（45歲）男鄰居見狀上前勸阻，惟高男拒絕，雙方隨後發生爭執。 據了解，余男一怒之下返回單位取出一把長約50厘米的鐵尺，向高男施襲。高男受傷後亦",
+      "link": "https://www.stheadline.com/breaking-news/3647406/鯉魚門邨兩男因吸煙問題起爭執-持鐵尺及武士刀互毆-雙雙受傷被捕",
+      "pubDate": 1797113729000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/breaking-news/3647248/西沙路私家車失控撞樹-司機有驚無險",
+      "id": "stheadline::https://www.stheadline.com/renovation/3646783/400呎公屋住一家四口-50萬翻新變三房-玄關藏餐枱椅-訂製暗門巧遮公家水渠",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "西沙路私家車失控撞樹 司機有驚無險",
-      "summary": "今（12日）午2時42分，一輛私家車沿西沙路行駛，途至西沙GoPark水上活動中心附近時，私家車失控自炒，撞到一棵3米高大樹始停下，大樹被撞斷，私家車車頭嚴重損毀，司機有驚無險，並無受傷。",
-      "link": "https://www.stheadline.com/breaking-news/3647248/西沙路私家車失控撞樹-司機有驚無險",
-      "pubDate": 1797059556000
+      "title": "400呎公屋住一家四口 50萬翻新變三房 玄關藏餐枱椅 訂製暗門巧遮公家水渠",
+      "summary": "細單位想多間出一間房，採光、儲物及日常活動空間缺一不可。大埔富亨邨一個實用面積400多方呎的公屋單位，住着一家四口。隨着一對子女漸漸長大，各自需要獨立的生活及學習空間，戶主遂斥資約50萬元，委託麗駿室內設計團隊翻新住了數十年的舊居。設計師S",
+      "link": "https://www.stheadline.com/renovation/3646783/400呎公屋住一家四口-50萬翻新變三房-玄關藏餐枱椅-訂製暗門巧遮公家水渠",
+      "pubDate": 1797112830000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/society/3647243/香港郵政聖誕鹿車登陸西九海濱-署長親選明信片寄同事-即睇活動詳情及開放時間",
+      "id": "stheadline::https://www.stheadline.com/investment/3647273/BCT強積金實戰個案博升千萬倉-50歲採股債平衡配置-擬提早退休即增債券比重",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "香港郵政「聖誕鹿車」登陸西九海濱 署長親選明信片寄同事 即睇活動詳情及開放時間",
-      "summary": "香港郵政期間限定活動《冬日「印」記・鹿車漫「郵」西九》今日（12日）正式登陸西九文化區海濱長廊，與廣大市民見面。香港郵政在社交平台發文，指活動開幕現場氣氛十分熱鬧，郵政署長吳文傑親臨現場支持，更成為「第一位顧客」，即場選購明信片並寄給同事，",
-      "link": "https://www.stheadline.com/society/3647243/香港郵政聖誕鹿車登陸西九海濱-署長親選明信片寄同事-即睇活動詳情及開放時間",
-      "pubDate": 1797059467000
+      "title": "BCT強積金實戰個案博升「千萬倉」 50歲採股債平衡配置 擬提早退休即增債券比重",
+      "summary": "重點 ・強積金12月21日全自由行，積金易改整合戶口邏輯 ・BCT下調美股及世界股票基金管理費 ・拆解50歲個案股債變陣博升千萬倉 強積金「全自由行」即將於12月21日來臨，BCT董事總經理及行政總裁李微儀接受《星島頭條》專訪時指，在「積金",
+      "link": "https://www.stheadline.com/investment/3647273/BCT強積金實戰個案博升千萬倉-50歲採股債平衡配置-擬提早退休即增債券比重",
+      "pubDate": 1797112805000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-world/3647242/美賓州腦癱女童失蹤5年遺骸現倉庫-狠母認藏屍供稱疫情期間自然死",
+      "id": "stheadline::https://www.stheadline.com/realtime-world/3647405/梁傑財案特朗普稱梁家人已抵美將出席喪禮-形容13歲疑犯是病態暴徒",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "美賓州腦癱女童「失蹤5年」遺骸現倉庫 狠母認藏屍供稱疫情期間「自然死」",
-      "summary": "美國賓夕法尼亞州揭發一宗駭人倫常慘劇。一名自2021年起人間蒸發、生前患有腦癱的女童，被警方在一處出租倉庫內尋獲遺骸。女童母親承認藏屍，聲稱女兒在疫情期間「自然死亡」，但她因懼怕失去其他子女的撫養權而隱瞞死訊，現被控虐待屍體等多項重罪。 5",
-      "link": "https://www.stheadline.com/realtime-world/3647242/美賓州腦癱女童失蹤5年遺骸現倉庫-狠母認藏屍供稱疫情期間自然死",
-      "pubDate": 1797059370000
+      "title": "梁傑財案｜特朗普稱梁家人已抵美將出席喪禮 形容13歲疑犯是「病態暴徒」",
+      "summary": "美國總統特朗普周六（12日）表示，遇害華裔廚師梁傑財（Jacky Liang）的家人已抵達美國，將出席下周五舉行的喪禮。他感謝國家主席習近平協助安排，令家人得以赴美。 42歲的梁傑財，在11月25日於布魯克林一列地鐵上遭一名少年襲擊，並於1",
+      "link": "https://www.stheadline.com/realtime-world/3647405/梁傑財案特朗普稱梁家人已抵美將出席喪禮-形容13歲疑犯是病態暴徒",
+      "pubDate": 1797111789000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/racing-tips/3647216/甜甜小記喜悅歡欣力求補中",
+      "id": "stheadline::https://www.stheadline.com/football-news/3647404/英超利物浦主場和列斯聯被噓-伊拉奧拿表現足以贏波",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "甜甜小記│「喜悅歡欣」力求補中",
-      "summary": "明日是世界馬壇盛事國際賽，出戰第三場三班千八米的「喜悅歡欣」上場初配潘頓跑第六，今場人馬原庄配搭捲土重來，力求補中。「喜悅歡欣」馬主香港仔賽馬團體經理人凌國龍最近前往廖康銘馬房探班。 凌國龍說：「​練馬師廖康銘近期親自為『喜悅歡欣』操練，走",
-      "link": "https://www.stheadline.com/racing-tips/3647216/甜甜小記喜悅歡欣力求補中",
-      "pubDate": 1797058822000
+      "title": "英超｜利物浦主場和列斯聯被噓 伊拉奧拿：表現足以贏波",
+      "summary": "利物浦昨晚在英超主場迎戰列斯聯，最終以0：0言和，有主場球迷報以噓聲。「紅軍」領隊伊拉奧拿認為球隊在下半場製造不少入球機會，「表現足以贏波」。 查福特左飛右撲 利物浦賽前排在第3位，列斯聯則排在第5位，這場前列大戰以0：0告終；伊拉奧拿賽後",
+      "link": "https://www.stheadline.com/football-news/3647404/英超利物浦主場和列斯聯被噓-伊拉奧拿表現足以贏波",
+      "pubDate": 1797110071000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647239/女神配對計劃2丨最後約會遺憾劃下句號何沛珈送一物淚別方智弘-慨嘆難共行不斷錯過",
+      "id": "stheadline::https://www.stheadline.com/breaking-news/3647403/落馬洲挖泥機及私家車遭鋼珠破壞-警鐵皮屋檢弩及氣槍-夫婦被捕",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "女神配對計劃2丨最後約會遺憾劃下句號？何沛珈送一物淚別方智弘 慨嘆難共行不斷錯過",
-      "summary": "由「金牌媒人」林盛斌Bob主持的TVB戀愛真人騷《女神配對計劃2最後約會》將於明晚（13 日）播映，今集焦點約會是何沛珈（Roxanne）和方智弘（Oscar）甜中帶苦、苦中帶甜的沙灘約會。拍攝當日正值Oscar轉投何沛珈不久，當時網上負面",
-      "link": "https://www.stheadline.com/film-drama/3647239/女神配對計劃2丨最後約會遺憾劃下句號何沛珈送一物淚別方智弘-慨嘆難共行不斷錯過",
-      "pubDate": 1797058800000
+      "title": "落馬洲挖泥機及私家車遭鋼珠破壞 警鐵皮屋檢弩及氣槍 夫婦被捕",
+      "summary": "落馬洲發生刑事毀壞案。警方昨日（12日）下午接獲一男子報案，指其位於古洞路的挖泥機及私家車有損毀痕跡。警員接報到場調查，經初步調查，懷疑該挖泥機及私家車被人以鋼珠破壞。 人員其後在坑頭村一鐵皮屋檢獲一支弩、一把彈弓、兩把氣槍及相關配件，並拘",
+      "link": "https://www.stheadline.com/breaking-news/3647403/落馬洲挖泥機及私家車遭鋼珠破壞-警鐵皮屋檢弩及氣槍-夫婦被捕",
+      "pubDate": 1797109030000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/society/3644640/聖誕好去處202611大聖誕活動市集推介中環22米高聖誕樹西九聖誕小鎮利東街飄雪尖東燈飾",
+      "id": "stheadline::https://www.stheadline.com/realtime-world/3647402/塞爾維亞軍工廠爆炸-全國哀悼三天-民眾自發排隊捐血",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "聖誕好去處2026｜11大聖誕活動市集推介：中環22米高聖誕樹/西九聖誕小鎮/利東街飄雪/尖東燈飾",
-      "summary": "香港繽紛冬日巡禮｜隨著聖誕佳節臨近，全港各區已換上璀璨奪目的節日裝飾，營造出濃厚而溫馨的冬日繽紛氣氛。不論是震撼的光影表演、溫馨的聖誕市集，還是各大商場的夢幻打卡位，都絕對不容錯過。《星島頭條》為讀者精心整理11個聖誕好去處，即睇香港繽紛冬",
-      "link": "https://www.stheadline.com/society/3644640/聖誕好去處202611大聖誕活動市集推介中環22米高聖誕樹西九聖誕小鎮利東街飄雪尖東燈飾",
-      "pubDate": 1797058342000
+      "title": "塞爾維亞軍工廠爆炸 全國哀悼三天 民眾自發排隊捐血",
+      "summary": "塞爾維亞首都貝爾格萊德郊區巴里奇（Baric）一間軍工炸藥廠周六（12日）凌晨發生連環爆炸，造成至少11人死亡、逾1,770人受傷，大量民居嚴重損毀。當局下令全鎮居民撤離，並宣布由12月13日至15日全國哀悼三天。 警方及軍方展開調查 爆炸",
+      "link": "https://www.stheadline.com/realtime-world/3647402/塞爾維亞軍工廠爆炸-全國哀悼三天-民眾自發排隊捐血",
+      "pubDate": 1797107635000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/football-news/3647241/曼聯舒克斯獲科木青睞-紅魔願放行標價2500萬歐羅-料先借後買離開",
+      "id": "stheadline::https://www.stheadline.com/football-news/3647401/英超曼城車路士合轟6球言和-夏蘭特最後一擊失機",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "曼聯│舒克斯獲科木青睞 紅魔願放行標價2500萬歐羅 料先借後買離開",
-      "summary": "近期上陣時間漸多的曼聯前鋒約舒亞舒克斯（Joshua Zirkzee），獲意大利球隊科木（Como）青睞。著名轉會記者摩利圖（Matteo Moretto）周五披露，科木與其經理人團隊展開初步接觸，據悉鋒線人手不足的紅魔對這名25歲前鋒離隊",
-      "link": "https://www.stheadline.com/football-news/3647241/曼聯舒克斯獲科木青睞-紅魔願放行標價2500萬歐羅-料先借後買離開",
-      "pubDate": 1797058265000
+      "title": "英超｜曼城、車路士合轟6球言和 夏蘭特最後一擊失機",
+      "summary": "曼城與車路士今晨在英超合演大戰，兩軍下半場合轟5球，最終以3：3打和。曼城原本有機會贏波，但夏蘭特在最後一擊的大好機會射失。 車路士半場一球領先 車路士在上半場的表現較佳，並於20分鐘憑一次罰球攻勢打開紀錄；羅渣士主理的罰球沒有直接斬入禁區",
+      "link": "https://www.stheadline.com/football-news/3647401/英超曼城車路士合轟6球言和-夏蘭特最後一擊失機",
+      "pubDate": 1797106022000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881297-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "許正宇稱政府高度重視網絡安全 監管部門已提醒做好恆常系統維護",
+      "summary": "財經事務及庫務局局長許正宇表示，政府高度重視網絡安全問題，有金融機構及企業發生資料外洩事件後，監管部門已即時要求跟進，提醒做好恆常系統維護工作。 另外，許正宇表示，香港黃金中央清算及結算系統的試營運暢順，有信心系統於明年第一季正式啓用，並實",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881297-20261212.htm",
+      "pubDate": 1797076450000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881296-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "菲臘牙科網上預約系統資料外洩 或影響約3.2萬人",
+      "summary": "個人資料私隱專員公署表示，本月8日接獲菲臘牙科醫院的資料外洩事故通報。初步資料顯示，其「網上預約系統」遭未經授權存取，可能影響約32000多名人士的個人資料，當中包括2萬多病人的姓名、出生日期、身份證明文件號碼的首五個字符、電話號碼、電郵地",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881296-20261212.htm",
+      "pubDate": 1797076331000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881293-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "立法會與政府足球隊踢友誼賽",
+      "summary": "立法會與政府足球隊踢友誼賽，立法會隊先落後兩球下，反勝3比2。 主持開球禮的行政長官李家超表示，要將施政藍圖的部署，轉化為發展經濟改善民生的實質「入球」。 編輯：梁家奇",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881293-20261212.htm",
+      "pubDate": 1797075719000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881292-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "李家超工展會購物 指政府續推盛事帶動氣氛",
+      "summary": "為期24天的工展會在維園開鑼，主持開幕禮的行政長官李家超在場購物，花了3000多元購買麵、花菇和肉丸等。 李家超表示，特區政府會繼續推動各項盛事，帶動市面氣氛，為本地企業創造更多商機。 編輯：梁家奇",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881292-20261212.htm",
+      "pubDate": 1797075217000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881288-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月12日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881288-20261212.htm",
+      "pubDate": 1797074923000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881291-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "海關於機場偵破兩宗販毒案 2人被捕",
+      "summary": "海關在機場偵破兩宗涉及航空入境旅客的販毒案件，共檢獲約16公斤懷疑大麻花及64支未完稅香煙，估計總市值約340萬元，並拘捕兩名46歲的內地男旅客。 兩人今日各自從泰國曼谷飛抵本港，海關人員清關時，分別在他們的手提行李中發現約7公斤及約9公斤",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881291-20261212.htm",
+      "pubDate": 1797073809000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881287-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "何珮玲：發展局爭取最快下周招標 每區委聘顧問公司負責驗樓工作",
+      "summary": "發展局常任秘書長何珮玲表示，政府將透過全資擁有的公司成立「樓宇維修支援及服務局」，為業主提供更徹底到位的支援。發展局正爭取最快於下星期招標，將全港劃分為十多個區域，為每區委聘一間顧問公司負責驗樓工作。透過區域性的規模效應及修訂《作業守則》具",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881287-20261212.htm",
+      "pubDate": 1797070922000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881286-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "兩名男子因非法進口另類吸煙產品分別被判監三個月",
+      "summary": "兩名男子因非法進口12000支及13200支另類吸煙產品，於西九龍裁判法院分別被判即時監禁3個月。 衞生署控煙酒辦公室昨日接獲海關通知，兩名涉案人士分別從日本經韓國抵港，從他們的行李中，各檢獲12000支及13200支另類吸煙產品。隨即拘捕",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881286-20261212.htm",
+      "pubDate": 1797068514000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881284-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "私隱公署接獲實惠通報疑遭黑客入侵 初步涉約134萬會員資料",
+      "summary": "個人資料私隱專員公署表示，上月18日接獲實惠集團有限公司通報，表示於11月9日發現懷疑遭黑客入侵，會員帳戶資料在未授權下被更改。初步資料顯示，事故可能影響接近134萬名會員的個人資料，會員姓名、電郵地址及會員編號可能受影響，有18名會員的電",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881284-20261212.htm",
+      "pubDate": 1797065989000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881279-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "東區64歲女子染大鼠戊型肝炎 患者潛伏期內無外遊屬本地個案",
+      "summary": "衞生署衞生防護中心正調查一宗人類感染大鼠戊型肝炎的個案，涉及一名有長期病患、免疫力弱的64歲女子。 她自上月26日起出現噁心、食慾不振、腹瀉及腹痛。她到私家醫生跟進長期病患和接受常規血液檢驗時，發現肝功能異常，於本月3日被轉介至瑪麗醫院急症",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881279-20261212.htm",
+      "pubDate": 1797062326000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881277-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "男子倒斃運動場廁格內約3日始被發現 康文署已展開內部深入調查",
+      "summary": "一名45歲男子懷疑周二晚上到深水埗運動場跑步後，倒斃在廁格內，大約3日才被發現。 康文署回覆查詢表示，對事件深表難過，並向死者家屬致以深切慰問。康文署已經展開內部深入調查，如發現任何違規或疏忽，定必嚴肅處理。 康文署說，一向有制定指引，要求",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881277-20261212.htm",
+      "pubDate": 1797062008000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881275-20261212.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "漁護署公布本港珊瑚礁普查結果 今年整體健康狀況大致良好",
+      "summary": "漁護署公布「香港珊瑚礁普查2026」的普查結果，指出本港珊瑚今年整體健康狀況大致良好，物種多樣性維持高水平。 普查在6月展開，為期5個月，涵蓋多個具重要生態價值的地點，包括本港東部水域最多珊瑚的地方，由北面的東平洲一直伸展至南面的果洲群島。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881275-20261212.htm",
+      "pubDate": 1797060726000
     },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881272-20261212.htm",
@@ -291,126 +411,6 @@
       "summary": "瑪麗醫院新臨床大樓預計月底交付醫管局，臨床服務由明年一月起將可分階段遷入，醫務衞生局局長盧寵茂形容心情很興奮，亦很期待。新臨床大樓對香港整體醫療而言是很重要的硬件，過去一段時間出現阻滯，但通過各方努力，現時已處理好，早前因工程問題不能運作的",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1881254-20261212.htm",
       "pubDate": 1797042212000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881252-20261212.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "許正宇：香港黃金中央清算系統試營運暢順 有信心明年第一季啟用",
-      "summary": "香港黃金中央清算及結算系統今年7月起試營運，目標是建立現代化及全鏈條的黃金交易生態圈。 財經事務及庫務局局長許正宇出席本台節目《星期六問責》表示，系統試營運以來，運作十分暢順，市場定位清晰，期望接通國際黃金市場標準，提升國家及香港在亞洲及全",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881252-20261212.htm",
-      "pubDate": 1797041995000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881250-20261212.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "洪水橋大學城用地月底截申請 蔡若蓮：有院校有意不只申請一幅地",
-      "summary": "洪水橋大學城3幅校園用地申請本月底截止。教育局局長蔡若蓮在一個電台節目表示，北部都會區規劃設有3個大學城，當局會按一籃子因素考慮院校的意向計劃書，包括發展實力、信譽、學術表現及財政融資方案。有關洪水橋大學城3幅土地，她透露，有院校接近完成發",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881250-20261212.htm",
-      "pubDate": 1797041633000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881249-20261212.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "立法會與政府舉行足球友誼賽 李家超和李慧琼主持開球禮",
-      "summary": "立法會足球隊與政府足球隊在沙田運動場進行友誼賽。行政長官李家超與立法會主席李慧琼主持開球禮，多名司局長出席。 李慧琼表示，這是政府和立法會一年一度的足球友誼賽，今屆立法會是重視團結合作的行動型會議，在行政主導下，一直履職盡責，支持配合監督促",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881249-20261212.htm",
-      "pubDate": 1797041354000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881244-20261212.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "中大開創全髖關節置換新方案 冀助患者重拾無痛生活",
-      "summary": "中大醫學院骨科團隊開創本港首個結合3D打印技術及機械人輔助的全髖關節置換方案，為患者設計專屬的鈦合金人工髖臼關節，並以手術導航植入患處，可提升手術精準度及人工關節的耐用度，加快康復進度。 中大團隊與本地一間創科公司合作，研發出有關新方案，主",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881244-20261212.htm",
-      "pubDate": 1797034800000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881228-20261212.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "特區政府強烈敦促美方立即停止干涉香港事務",
-      "summary": "特區政府就美國國會及行政當局中國委員會發表的所謂報告，針對香港特區在維護國家安全方面的情況的不實言論及惡意污衊抹黑，表示強烈不滿和堅決反對，強烈敦促美方立即停止干涉純屬中國內政的香港事務。 發言人重申，特區政府堅決維護國家主權、安全和發展利",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881228-20261212.htm",
-      "pubDate": 1797011724000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881224-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "私隱專員公署：位元堂個人資料外洩事故或影響逾42萬人",
-      "summary": "位元堂發現，部分會員資料遭外部人士未經授權存取。私隱專員公署表示，初步資料顯示，事故可能影響42萬7千多人的個人資料，可能包括姓名、出生日期、地址、電郵地址、電話號碼及年齡組別。 公署指出，事故可能涉及中介軟體漏洞，相關機構獲悉事故後已修補",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881224-20261211.htm",
-      "pubDate": 1797001897000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881219-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "政府接逾500宗社區AI保安掃描申請 推出支援先導計劃2.0",
-      "summary": "政府較早前公布18項強化措施，全面提升網絡安全防禦能力，當中包括由數字政策辦公室統籌香港網絡安全事故協調中心於本月一日推出「社區AI保安掃描計劃」，為合資格中小企業及非政府機構的高風險系統提供免費一次性人工智能保安掃描及整改後複檢。截至昨日",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881219-20261211.htm",
-      "pubDate": 1796995833000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881218-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "位元堂會員資料遭未經授權存取 涉電話電郵及地址等",
-      "summary": "位元堂藥業控股有限公司發公告指，子公司「位元堂藥業有限公司」本月9日透過內部資訊安全檢查發現，部分會員資料遭外部人士未經授權存取。 公告指出，根據初步調查，受影響資料庫載有位元堂會員計劃的會員姓名、性別、年齡、電話號碼、電郵地址及地址；並無",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881218-20261211.htm",
-      "pubDate": 1796995317000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881216-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "海關與內地執法部門聯合偵破兩宗海路走私案 拘捕兩名內地男子",
-      "summary": "海關與內地執法部門聯合偵破兩宗海路走私案，共檢獲市值約1300萬元的懷疑私煙及未完稅汽油。兩名內地男子涉嫌違反《應課稅品條例》被捕。 兩地近日在香港西北面水域展開反走私聯合行動。海關表示，今日在龍鼓洲對開海面，發現一艘可疑快艇，隨即追截，其",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881216-20261211.htm",
-      "pubDate": 1796993347000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881215-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "林定國展開歐洲訪問 指香港在一國兩制下有獨特普通法制度優勢",
-      "summary": "律政司司長林定國展開歐洲訪問行程。他已抵達意大利羅馬，並以中國代表團成員身份，出席國際統一私法協會理事會與大會百年慶典特別聯席會議，亦與當地法律專業團體代表會面。 林定國在特別聯席會議指出，私法協會首個在羅馬總部以外的辦公室在港開幕，標誌著",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881215-20261211.htm",
-      "pubDate": 1796993255000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881212-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "東涌西站月台有支柱未到頂 港鐵稱個別事件不涉港鐵員工",
-      "summary": "廉署就港鐵東涌西站月台層部分石屎支柱「未到頂」事件，拘捕總承建商14名員工。港鐵回覆本台查詢時表示，今次屬個別事件，不涉及結構安全，相關建造工序由承辦商負責，調查不涉及港鐵員工。港鐵已就事件向政府提交報告。 港鐵指出，正與承建商嚴肅跟進修正",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881212-20261211.htm",
-      "pubDate": 1796991963000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881208-20261211.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "中醫醫院即日起分階段展開24小時住院服務",
-      "summary": "香港中醫醫院投入服務一周年，即日起，分階段展開24小時住院服務，為病人進行密集式、更全面的中西醫協作深度治療。 編輯：王濱南",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881208-20261211.htm",
-      "pubDate": 1796989085000
     }
   ]
 }
