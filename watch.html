@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>Watch Hub</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang HK", sans-serif;
+      overflow: hidden;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+      padding: calc(env(safe-area-inset-top, 2px) + 2px) 4px calc(env(safe-area-inset-bottom, 2px) + 2px) 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      border-radius: 18px;
+      transition: transform 0.1s ease, filter 0.1s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.93);
+      filter: brightness(0.8);
+    }
+
+    .icon {
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .label {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* 四個專屬功能高對比配色 */
+    .btn-weather {
+      background: linear-gradient(145deg, #0a84ff, #005bb5);
+    }
+
+    .btn-bus {
+      background: linear-gradient(145deg, #ff3b30, #b81d13);
+    }
+
+    .btn-duty {
+      background: linear-gradient(145deg, #30d158, #1e8e3e);
+    }
+
+    .btn-news {
+      background: linear-gradient(145deg, #ff9f0a, #c77700);
+    }
+  </style>
+</head>
+<body>
+  <main class="grid-container">
+    <a href="https://heiyin0728.github.io/watch/weather.html" class="nav-btn btn-weather">
+      <span class="icon">🌤️</span>
+      <span class="label">天氣</span>
+    </a>
+
+    <a href="https://bus-pi-ten.vercel.app/watch.html" class="nav-btn btn-bus">
+      <span class="icon">🚌</span>
+      <span class="label">巴士</span>
+    </a>
+
+    <a href="https://duty-sand.vercel.app/watch.html" class="nav-btn btn-duty">
+      <span class="icon">📅</span>
+      <span class="label">更期</span>
+    </a>
+
+    <a href="https://heiyin0728.github.io/watch/news.html" class="nav-btn btn-news">
+      <span class="icon">📰</span>
+      <span class="label">新聞</span>
+    </a>
+  </main>
+</body>
+</html>
