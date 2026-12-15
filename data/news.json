@@ -1,416 +1,416 @@
 {
-  "updatedAt": "2026-12-14T20:42:08.462Z",
+  "updatedAt": "2026-12-15T15:09:03.727Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
-    "headline": 0,
-    "oncc": 0,
     "am730": 0,
+    "oncc": 0,
+    "headline": 0,
     "stheadline": 20,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
     {
-      "id": "stheadline::https://www.stheadline.com/stock-market/3648093/Anthropic創新高-華爾街大合奏-花旗料明年燒錢640億美元",
+      "id": "stheadline::https://www.stheadline.com/basketball-zone/3648400/超級工商盃第24屆超級工商盃開鑼-南華首戰9280擊退台啤有片",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "Anthropic創新高 華爾街大合奏 花旗料明年燒錢640億美元",
-      "summary": "上月才上市的AI龍頭企業Anthropic（ANT），周一獲華爾街大行集體唱好，股價逆市造好，低開後轉升，盤中高見131.18美元，升逾7%，創上市以來新高，較招股價83美元高逾55%。 隨着Anthropic上市後的研究報告靜默期周一結束",
-      "link": "https://www.stheadline.com/stock-market/3648093/Anthropic創新高-華爾街大合奏-花旗料明年燒錢640億美元",
-      "pubDate": 1797277321000
+      "title": "超級工商盃｜第24屆超級工商盃開鑼 南華首戰92:80擊退台啤（有片）",
+      "summary": "「第24屆超級工商兆基國際籃球邀請賽」(超級工商盃)今日（15日）在伊利沙伯體育館開鑼，晚上由香港的南華對上來自中華台北的台灣啤酒籃球隊，最終在有迪雲樸三分彈無虛發攻入21分下，南華順利以92:80擊退台啤取得首勝。 在 Instagram",
+      "link": "https://www.stheadline.com/basketball-zone/3648400/超級工商盃第24屆超級工商盃開鑼-南華首戰9280擊退台啤有片",
+      "pubDate": 1797346171000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/ohpama/3648092/eClass之亂大量校網死機-網上留言哀鴻遍野-部分被指駭客竊取信用卡電郵機密資訊",
+      "id": "stheadline::https://www.stheadline.com/film-drama/3648398/肥媽三藩市返港為梁傑財遇襲發聲-呻在當地工作三周呻冇啖好食-望港府力撐飲食節目帶旺經濟",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "eClass之亂｜大量校網死機 網上留言哀鴻遍野 部分被指駭客竊取信用卡、電郵機密資訊",
-      "summary": "一站式校園綜合平台「eClass」周一（14）出現大規模死機現象後，負面影響開始擴大，家長及學生深夜在網上留言仿如「哀鴻遍野」，有家長稱無法登入糸統報名中一入學網上申請，有家長聲稱無法透過系統檢查家課，亦有學生留言稱APP變成消失的程式，無",
-      "link": "https://www.stheadline.com/ohpama/3648092/eClass之亂大量校網死機-網上留言哀鴻遍野-部分被指駭客竊取信用卡電郵機密資訊",
-      "pubDate": 1797273449000
+      "title": "肥媽三藩市返港為梁傑財遇襲發聲 呻在當地工作三周呻冇啖好食 望港府力撐飲食節目帶旺經濟",
+      "summary": "肥媽今日（15日）出席「美食強人頒獎禮」記者會，剛由美國三藩市工作返港的她，直言在當地三個星期沒有甚麼好食，所以一回來就開始吃，並笑言：「肥有乜所謂，我叫肥媽，最緊要食嘅啫。」被問到在當地有否跟進梁傑財在美國遇襲身亡事件？肥媽透露感恩節前夕",
+      "link": "https://www.stheadline.com/film-drama/3648398/肥媽三藩市返港為梁傑財遇襲發聲-呻在當地工作三周呻冇啖好食-望港府力撐飲食節目帶旺經濟",
+      "pubDate": 1797345924000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-world/3648091/G20普京否認入侵烏克蘭-稱須先確認烏方合法性方可談和",
+      "id": "stheadline::https://www.stheadline.com/breaking-news/3648392/精準詐騙宜家IKEA籲慎防假客服-官網部分功能暫停-有YouTuber報稱被呃7位數",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "G20｜普京否認入侵烏克蘭 稱須先確認烏方合法性方可談和",
-      "summary": "俄羅斯總統普京周一（14日）透過視像連線向在美國邁阿密舉行的二十國集團（G20）峰會發表講話，否認俄軍對烏克蘭發動入侵，並提出在達成任何和平協議前，必須先確認烏克蘭當局及烏克蘭憲法法院的合法性。普京在講話中亦指，俄羅斯經濟在國際制裁下展現韌",
-      "link": "https://www.stheadline.com/realtime-world/3648091/G20普京否認入侵烏克蘭-稱須先確認烏方合法性方可談和",
-      "pubDate": 1797272621000
+      "title": "精準詐騙｜宜家IKEA籲慎防假客服 官網部分功能暫停 有YouTuber報稱被呃7位數",
+      "summary": "可以精準講出受害人資料博取信任的假客服騙局，最近如雨後春筍般叢生。而在近日，不少市民在社交平台表示，自己在連鎖家品店宜家家居（IKEA）購物後，未幾收到詐騙訊息，對方可以講出姓名、所購產品等資訊，與近期騙局手法幾乎雷同。其中，有本地YouT",
+      "link": "https://www.stheadline.com/breaking-news/3648392/精準詐騙宜家IKEA籲慎防假客服-官網部分功能暫停-有YouTuber報稱被呃7位數",
+      "pubDate": 1797345883000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/breaking-news/3648090/警聯同入境處打擊黑工及掃黃-油尖區內拘34人-年齡最小僅17歲",
+      "id": "stheadline::https://www.stheadline.com/stock-market/3648399/美股開市PPI升幅放緩-Nvidia批准亞馬遜遲找數-Tesla歐洲傳喜訊",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "警聯同入境處打擊黑工及掃黃 油尖區內拘34人 年齡最小僅17歲",
-      "summary": "油尖警區聯同入境事務處人員昨日（14日）在區內展開代號「冠軍」（CHAMPION）的打擊非法勞工及掃黃行動，突擊搜查區內多個地點，共拘捕34人。 行動中，人員拘捕26名內地女子、一名本地女子、3名內地男子、一名非華裔男子、一名非華裔女子及兩",
-      "link": "https://www.stheadline.com/breaking-news/3648090/警聯同入境處打擊黑工及掃黃-油尖區內拘34人-年齡最小僅17歲",
-      "pubDate": 1797272570000
+      "title": "美股開市｜PPI升幅放緩 Nvidia批准亞馬遜遲找數 Tesla歐洲傳喜訊",
+      "summary": "美國11月生產物價指數（PPI）按年升5.7%，較10月經修訂後的6.3%放緩，按月則跌0.1%，主要受能源價格按月急跌6.8%帶動。不過，撇除食品、能源及貿易服務的PPI按年仍升4.9%，按月升0.4%，反映美國通脹壓力仍未消除。美股周二",
+      "link": "https://www.stheadline.com/stock-market/3648399/美股開市PPI升幅放緩-Nvidia批准亞馬遜遲找數-Tesla歐洲傳喜訊",
+      "pubDate": 1797345854000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881523-20261215.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881667-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "馬會網絡連接較早時出現短暫問題 足智彩服務已恢復正常",
-      "summary": "馬會確認，網絡連接較早時出現短暫問題，導致足智彩服務暫停，現時已經恢復正常。 編輯：盧曉珊",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881523-20261215.htm",
-      "pubDate": 1797270515000
+      "title": "54歲男子荃灣失蹤 警方呼籲市民提供消息",
+      "summary": "一名54歲男子在荃灣失蹤，警方呼籲市民提供消息。 警方表示，該名男子劉偉民昨日上午在西樓角路最後露面後便告失蹤，其家人今日向警方報案。 他身高約1.78米，體重約70公斤，中等身材，長面型，黃皮膚及蓄短黑髮。他最後露面時身穿深色長袖羽絨外套",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881667-20261215.htm",
+      "pubDate": 1797345784000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/breaking-news/3648089/大埔道奪命車禍疑臨時交通管制現車龍-保時捷切線閃避釀1死1傷-兩人同學關係有片",
+      "id": "stheadline::https://www.stheadline.com/realtime-world/3648396/日本司法史首例路飛海外遙控7劫案-僅1人死亡仍判極刑",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "大埔道奪命車禍｜疑臨時交通管制現車龍 保時捷切線閃避釀1死1傷 兩人同學關係｜有片",
-      "summary": "大埔道發生致命車禍，一輛保時捷私家車與對面線一輛通渠車迎頭相撞，保時捷其後起火，一名男乘客被困車廂，消防救熄火警後男乘客當場死亡。消息指，事發時上址疑正進行臨時交通管制，往九龍方向一度出現車龍，保時捷駛至時疑因收掣不及，切線閃避越過雙白線時",
-      "link": "https://www.stheadline.com/breaking-news/3648089/大埔道奪命車禍疑臨時交通管制現車龍-保時捷切線閃避釀1死1傷-兩人同學關係有片",
-      "pubDate": 1797269918000
+      "title": "日本司法史首例︱「路飛」海外遙控7劫案 僅1人死亡仍判極刑",
+      "summary": "日本東京地方法院14日，判處「路飛」詐騙集團首腦渡邊優樹（42歲）死刑。控罪指，被告在菲律賓遙控手下在日本犯下7宗搶劫及12宗詐騙，造成1死10傷及逾1億日圓（約480萬港元）損失。此案創下日本司法史因入室搶劫且僅造成1死情況下仍判處極刑的",
+      "link": "https://www.stheadline.com/realtime-world/3648396/日本司法史首例路飛海外遙控7劫案-僅1人死亡仍判極刑",
+      "pubDate": 1797345078000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3648057/顏志恒孖甘永傑李創偉陳旭培合體演唱撞正陳奕迅錄音騷-自嘲輸蝕惟有可帶電話入場",
+      "id": "stheadline::https://www.stheadline.com/film-drama/3648394/東張西望丨公屋鄰里爆性騷擾疑雲-中女轟離婚男望胸佢話有反應-相處細節疑藏有性暗示",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "顏志恒孖甘永傑李創偉陳旭培合體演唱撞正陳奕迅錄音騷 自嘲輸蝕惟有可帶電話入場",
-      "summary": "「中年好聲音」唱將顏志恒、甘永傑、李創偉、陳旭培四人即將於2027年1月27日在香港旺角麥花臣場館合體舉辦演唱會《Season 4 Live Concert 四季共弦演唱會》。昨日舉行演唱會記者會，會上一班《中聲》成員包括李佳、羅啟豪、魏嘉",
-      "link": "https://www.stheadline.com/film-drama/3648057/顏志恒孖甘永傑李創偉陳旭培合體演唱撞正陳奕迅錄音騷-自嘲輸蝕惟有可帶電話入場",
-      "pubDate": 1797268699000
+      "title": "東張西望丨公屋鄰里爆性騷擾疑雲 中女轟離婚男望胸：佢話有反應 相處細節疑藏有性暗示？",
+      "summary": "TVB節目《東張西望》今晚（15日）播出公屋男女的鄰里糾紛。兩位同層報料人馮先生及阿寶原本關係融洽，近日卻分別向《東張西望》報料指被對方性騷擾，女方更疑因舉報馮先生濫用公屋獲得3,000元獎勵金。但阿寶受訪透露的細節，就令性騷擾事件變羅生門",
+      "link": "https://www.stheadline.com/film-drama/3648394/東張西望丨公屋鄰里爆性騷擾疑雲-中女轟離婚男望胸佢話有反應-相處細節疑藏有性暗示",
+      "pubDate": 1797345000000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-china/3648071/G20習近平中美發展願景可相互成就-特朗普盼與習達成輸華煉油協議",
+      "id": "stheadline::https://www.stheadline.com/realtime-finance/3648395/會財局研究揭虛擬資產會計處理存差異-三成虛擬資產為交易用途",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "G20｜習近平：中美發展願景可相互成就 特朗普：盼與習達成輸華煉油協議",
-      "summary": "由美國主辦的二十國集團（G20）領導人第二十一次峰會於美東時間周一（14日）至周二（15日）在佛羅里達州邁阿密舉行。國家主席習近平在峰會上表示，中華民族偉大復興與美國總統特朗普提出的「讓美國再次偉大」，可以並行不悖、相互成就；特朗普則在會上",
-      "link": "https://www.stheadline.com/realtime-china/3648071/G20習近平中美發展願景可相互成就-特朗普盼與習達成輸華煉油協議",
-      "pubDate": 1797268276000
+      "title": "會財局研究揭虛擬資產會計處理存差異 三成虛擬資產為交易用途",
+      "summary": "會財局發布與中大會計學院合作編製、題為《虛擬資產的會計處理：建立對香港新興虛擬資產市場的信心》的研究報告。報告發現，性質相近的虛擬資產在會計處理上存在不同；由於虛擬資產的持有目的是決定適用會計準則的重要考慮因素，更清晰地披露持有目的，有助投",
+      "link": "https://www.stheadline.com/realtime-finance/3648395/會財局研究揭虛擬資產會計處理存差異-三成虛擬資產為交易用途",
+      "pubDate": 1797344146000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881515-20261215.htm",
+      "id": "stheadline::https://www.stheadline.com/society/3648393/九巴及龍運全體員工加薪15-前線加幅不少於430元",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "九巴及龍運全體員工加薪1.5% 前線加幅不少於430元",
+      "summary": "九巴及龍運宣布，全體員工本年度加薪幅度為1.5%，全職月薪前線員工底薪增加不少於430元。各級車務、維修及前線職系人員的薪酬加幅，將追溯至2026年6月1日生效，而文職人員及其他職系則追溯至今年9月1日生效。 公司指，燃油成本攀升帶來財政壓",
+      "link": "https://www.stheadline.com/society/3648393/九巴及龍運全體員工加薪15-前線加幅不少於430元",
+      "pubDate": 1797343635000
+    },
+    {
+      "id": "stheadline::https://www.stheadline.com/edu-insights/3648391/港大研I-DID人工智能平台-助篩查學童中英文讀寫障礙-團隊冀早識別早介入",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "港大研「I-DID」人工智能平台 助篩查學童中英文讀寫障礙 團隊冀「早識別、早介入」",
+      "summary": "傳統評估學生讀寫障礙的方式，容易忽略他們讀寫以外的潛能。香港大學教育學院的團隊研發集成篩查、評估與個人化學習的人工智能（AI）平台「I-DID」，有助檢測學生是否有中英文讀寫障礙之餘，亦發掘他們在認知、創意等範疇的優勢，目前已有逾1300名",
+      "link": "https://www.stheadline.com/edu-insights/3648391/港大研I-DID人工智能平台-助篩查學童中英文讀寫障礙-團隊冀早識別早介入",
+      "pubDate": 1797343484000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881665-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "馬會表示足球投注暫時未能提供 正密切跟進",
-      "summary": "馬會表示，足球投注暫時未能提供，正密切跟進。 馬會原定於今日凌晨4時至上午11時提升系統，期間投注、賠率及資訊更新、轉賬、投注戶口管理、網上開戶服務、HKJC TV應用程式、電話投注及1886電話投注自動服務，以及香港賽馬會「優越」計劃服務",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881515-20261215.htm",
-      "pubDate": 1797265470000
+      "title": "eClass暫定本周五恢復服務 事故涉及約50間學校",
+      "summary": "校園綜合平台eClass遭受網絡攻擊。eClass公布，暫定本周五恢復服務，今次事故涉及約50間學校。 eClass表示，就昨日發生的網絡安全事故，經進一步調查，確認事件涉及未經授權的資料存取，已跟相關學校直接聯絡，交代情況。 eClass",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881665-20261215.htm",
+      "pubDate": 1797343433000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/society/3648033/足智彩死機-馬會指網絡連接致投注服務暫停-現已恢復正常",
+      "id": "stheadline::https://www.stheadline.com/film-drama/3648365/魏綺清駕車病發揭生瘤-忽然失明術後中風-每日被考認知要識答加國總理名世界大戰年份",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "足智彩「死機」 馬會指網絡連接致投注服務暫停 現已恢復正常",
-      "summary": "馬會足智彩投注系統出現故障。今日（15日）凌晨零時許，賽馬會足球投注系統「足智彩」懷疑出現故障，多場足球比賽無法下注，投注系統內顯示「暫停受注」。 馬會在應用程式內表示，「足球投注暫時未能提供，本會現正密切跟進中。不便之處，敬請見諒。」 至",
-      "link": "https://www.stheadline.com/society/3648033/足智彩死機-馬會指網絡連接致投注服務暫停-現已恢復正常",
-      "pubDate": 1797264742000
+      "title": "魏綺清駕車病發揭生瘤 忽然失明、術後中風 每日被考認知要識答加國總理名、世界大戰年份",
+      "summary": "前歌手兼電台DJ魏綺清近日接受新城廣播節目訪問，與昔日《香港早晨》的拍檔李有毅（Ben）及李國煒（Benson）重聚。現年59歲的魏綺清保養得宜，更幽默自嘲昔日的「白兔仔」綽號如今已變成「老兔」。魏綺清與李有毅當年在節目中合作無間，每天清晨",
+      "link": "https://www.stheadline.com/film-drama/3648365/魏綺清駕車病發揭生瘤-忽然失明術後中風-每日被考認知要識答加國總理名世界大戰年份",
+      "pubDate": 1797343200000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/macroeconomics/3648028/今日跌得甘引擎測試不合格-新機777X遲交7年再遇阻滯-波音GE齊跌",
+      "id": "stheadline::https://www.stheadline.com/film-drama/3648390/陳豪自誇廚藝了得擅長炒大鑊-大讚陳茵媺識煮九大簋-龔嘉欣為異性整心形蛋糕慘食檸檬",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "今日跌得甘｜引擎測試不合格 新機777X遲交7年再遇阻滯 波音GE齊跌",
-      "summary": "美國飛機製造商波音（BA）的新一代長途客機777X再遇挫折，其採用的GE Aerospace（GE）GE9X引擎，針對部分零件耐用程度不足而提出的改善方案，未能通過最新測試，市場憂慮777X客機的交付日期將再度延後。波音及GE周一股價下跌，",
-      "link": "https://www.stheadline.com/macroeconomics/3648028/今日跌得甘引擎測試不合格-新機777X遲交7年再遇阻滯-波音GE齊跌",
-      "pubDate": 1797264050000
+      "title": "陳豪自誇廚藝了得擅長「炒大鑊」 大讚陳茵媺識煮「九大簋」 龔嘉欣為異性整心形蛋糕慘食檸檬",
+      "summary": "陳豪和龔嘉欣今日（15日）出席「美食強人頒獎禮」記者會，陳豪今日正式將獎項頒發予參與的餐廳，對飲食界是一個很大的鼓舞，亦是一份認同。龔嘉欣則透露，節目播出後，許多介紹過的餐廳都出現「大排長龍」的盛況，認為節目除了幫助到飲食業外，更有助振興經",
+      "link": "https://www.stheadline.com/film-drama/3648390/陳豪自誇廚藝了得擅長炒大鑊-大讚陳茵媺識煮九大簋-龔嘉欣為異性整心形蛋糕慘食檸檬",
+      "pubDate": 1797342625000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/breaking-news/3648024/網紅電單車導師輝SIR辦遊學團-出租電單車無商業第三保-警拘3人包括學員",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "網紅電單車導師「輝SIR」辦「遊學團」 出租電單車無商業第三保 警拘3人包括學員",
-      "summary": "一名電單車教車師傅近日在社交平台推出「遊學團」，聲稱讓一班P牌、正牌及雪藏牌的車友累積路面駕駛經驗，掌握駕駛節奏，若學員沒有自備電單車則可以888元租借他提供的車輛。警方港島總區交通部執行及管制組特遣隊人員今日（14日）拘捕3人，包括車行老",
-      "link": "https://www.stheadline.com/breaking-news/3648024/網紅電單車導師輝SIR辦遊學團-出租電單車無商業第三保-警拘3人包括學員",
-      "pubDate": 1797262798000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881512-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881663-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "大埔公路發生致命車禍一人死亡 兩車相撞後起火冒煙",
-      "summary": "大埔公路發生致命車禍，一人死亡，最少兩人受傷。 警方表示，晚上10時許，一輛私家車和一輛輕型貨車，在大埔公路沙田嶺段近九龍水塘附近相撞。私家車車上當時有3人，其中一名乘客當場證實死亡，司機及另一名乘客受傷送院。 網上片段所見，事發後兩車起火",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881512-20261214.htm",
-      "pubDate": 1797262236000
+      "title": "九巴及龍運宣布全體員工本年度加薪1.5%",
+      "summary": "九巴及龍運宣布，全體員工本年度加薪1.5%，全職月薪前線員工底薪增加不少於430元。 公司指各級車務、維修及前線職系人員的薪酬，加幅追溯至今年6月1日，文職人員及其他職系追溯至今年9月1日生效。 公司提到，燃油成本攀升帶來財政壓力，在兼顧巴",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881663-20261215.htm",
+      "pubDate": 1797342555000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881511-20261214.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "樓宇大型維修專家小組舉行首次會議 首階段聚焦6範疇",
-      "summary": "因應大埔宏福苑火災獨立委員會報告而成立的「樓宇大型維修專家小組」，舉行首次會議。 專家小組由發展局常任秘書長擔任主席，成員包括來自建造、消防及物業管理等界別的學者、專家和業界人士，以及相關政府部門的代表，就樓宇大型維修的宏觀標準、原則及指引",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881511-20261214.htm",
-      "pubDate": 1797261382000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647986/胡諾言夫婦檔工展會做一日店長-公開結婚17年秘訣-陳琪佢就我",
+      "id": "stheadline::https://www.stheadline.com/realtime-finance/3648389/證監會發通函促持牌機構加強客戶資料保護-資料外洩須盡快報告及通知客戶",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "胡諾言夫婦檔工展會做一日店長 公開結婚17年秘訣 陳琪：佢就我",
-      "summary": "胡諾言與太太陳琪日前以「一日店長」身份現身工展會攤檔，雖然天氣陰陰，但無損二人發揮，夫妻檔分工明確，由胡諾言擔任一日店長，負責招徠客人及介紹其代言的產品；陳琪則主攻產品推銷及直播。 胡諾言認唔怕醜兼面皮厚 與品牌合作多年的胡諾言，詳盡講解每",
-      "link": "https://www.stheadline.com/film-drama/3647986/胡諾言夫婦檔工展會做一日店長-公開結婚17年秘訣-陳琪佢就我",
-      "pubDate": 1797261349000
+      "title": "證監會發通函促持牌機構加強客戶資料保護 資料外洩須盡快報告及通知客戶",
+      "summary": "過去數月資料外洩個案數目急劇上升，證監會向持牌法團、虛擬資產服務提供者及有聯繫實體發出通函，提醒業界檢視並加強系統及管控措施，以保護客戶資料。通函詳細列出當資料洩漏時，各持牌機構須在切實可行的範圍內盡快向證監會及相關監管機構報告資料外洩事故",
+      "link": "https://www.stheadline.com/realtime-finance/3648389/證監會發通函促持牌機構加強客戶資料保護-資料外洩須盡快報告及通知客戶",
+      "pubDate": 1797342421000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881510-20261214.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "分析：長途客帶動旅客增長 有助提升旅遊業增加值對本港經濟貢獻",
-      "summary": "旅遊發展局數字顯示，上月訪港旅客人數按年上升11%，今年首11個月旅客累計逾5千萬人次，超越去年全年總人次，按年上升12%。 華僑銀行香港經濟師姜靜認為，旅客增長主要受長途旅客帶動，有助推動旅遊業增加值佔本地生產總值比重由去年約3%，到20",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881510-20261214.htm",
-      "pubDate": 1797261130000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881509-20261214.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "「傑出運動員選舉」體育總會提名下月8日截止 續設4組別獎項",
-      "summary": "港協暨奧委會主辦的「2026年度香港傑出運動員選舉」，體育總會提名已於本月1日展開，下月8日截止。本年度傑出運動員選舉繼續設有4個組別的獎項，包括「香港傑出男運動員」、「香港傑出女運動員」、「香港最佳運動組合」及「香港最佳運動隊伍」。 香港",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881509-20261214.htm",
-      "pubDate": 1797261090000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/breaking-news/3648012/車cam直擊大埔道保時捷逆線撼工程車-全車陷火海乘客監生燒死",
+      "id": "stheadline::https://www.stheadline.com/film-drama/3648388/關於那隻烏龜的故事丨劉德華監製賀歲片預告海報首曝光-楊樂文自說自話成笑位",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "車cam直擊｜大埔道保時捷逆線撼工程車 全車陷火海乘客監生燒死",
-      "summary": "大埔道發生奪命車禍。今日（14日）晚上10時許，警方接獲報案，指一輛保時捷私家車及工程車於大埔道發生相撞，保時捷未幾冒煙，陷入火海，救援人員趕到現場，消防亦開喉灌救，其後將火救熄，並在保時捷內發現一名男子，當場證實死亡。 據了解，保時捷當時",
-      "link": "https://www.stheadline.com/breaking-news/3648012/車cam直擊大埔道保時捷逆線撼工程車-全車陷火海乘客監生燒死",
-      "pubDate": 1797260688000
+      "title": "關於那隻烏龜的故事丨劉德華監製賀歲片預告海報首曝光 楊樂文自說自話成笑位",
+      "summary": "由劉德華監製、邱禮濤執導，改編自同名舞台劇的賀歲溫情喜劇片《關於那隻烏龜的故事》將於2027農曆年賀歲檔上映，今日正式曝光首支預告片及海報，原班人馬齊齊歸位，將於農曆新年與觀眾拜年。 巨龜眉豆「遺照」成焦點 預告片焦點除了舞台劇的七位主角包",
+      "link": "https://www.stheadline.com/film-drama/3648388/關於那隻烏龜的故事丨劉德華監製賀歲片預告海報首曝光-楊樂文自說自話成笑位",
+      "pubDate": 1797342315000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881508-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881661-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "葵涌工廈火警兩名燒傷傷者轉送瑪麗醫院",
-      "summary": "葵涌新豐中心下午有單位發生火警，3人受傷，其中2人昏迷送院。當局初步懷疑是電磁爐爆炸導致火警。 警方表示，其中一名42歲女子全身嚴重燒傷，另一名52歲女子腳部燒傷，兩人送往瑪嘉烈醫院時昏迷，其後轉送瑪麗醫院；一名63歲女子腳部扭傷，清醒送往",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881508-20261214.htm",
-      "pubDate": 1797260383000
+      "title": "甯漢豪明日啟程前往廣州和深圳訪問",
+      "summary": "​發展局局長甯漢豪明日啟程前往廣州和深圳訪問，將會拜訪廣東省住房和城鄉建設廳等，亦會參與考察活動。 甯漢豪本周四下午返港。她離港期間，發展局副局長林智文將署任發展局局長。 編輯：李俊傑",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881661-20261215.htm",
+      "pubDate": 1797342044000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881507-20261214.htm",
+      "id": "stheadline::https://www.stheadline.com/edu-insights/3648310/遵理DSE英文模擬試-考生收無禮評語收起你個死人逗號-校方稱嚴肅跟進-安排重新改卷",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "遵理DSE英文模擬試 考生收無禮評語：收起你個死人逗號 校方稱嚴肅跟進 安排重新改卷",
+      "summary": "明年的中學文憑試（DSE）還有數個月就開考，近期有大型補習社舉辦模擬考試，協助學生備戰。不過，有學生在應考遵理學校的英文科模擬試後，發現評卷員在試卷上用中文寫上「收起你個死人逗號！」的評語。事主不滿評卷員的態度，並在網上曝光事件，後獲遵理致",
+      "link": "https://www.stheadline.com/edu-insights/3648310/遵理DSE英文模擬試-考生收無禮評語收起你個死人逗號-校方稱嚴肅跟進-安排重新改卷",
+      "pubDate": 1797341993000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881660-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "各局長分享中共二十屆五中全會精神宣講會體會",
-      "summary": "特區政府舉辦中共二十屆五中全會精神宣講會，中央宣講團兩名成員來港宣講。 公務員事務局局長楊何蓓茵表示，五中全會強調的四個「自我」，及堅持全面從嚴的核心要義和內涵，對於本屆政府強化治理和完善公務員管理制度，有很強的指導意義，她和公務員事務局上",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881507-20261214.htm",
-      "pubDate": 1797260136000
+      "title": "丘應樺：出海專班會強化香港作為企業「走出去」平台功能",
+      "summary": "商務及經濟發展局局長丘應樺表示，自去年十月起，內地企業出海專班透過「引進來、港儲能、走出去」三步策略，在駐海外經貿辦、內地辦事處、貿發局及投資推廣署的支持下，協助超過370家內地企業在港設立或擴展業務，並建立「出海全球通」跨界別專業服務平台",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881660-20261215.htm",
+      "pubDate": 1797341986000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-sport/3648014/香港乒總90周年慶祝晚宴杜凱琹-吳詠琳-蘇籽童上台獻唱-獲如雷掌聲-乒壇傳奇難得聚首一堂",
+      "id": "stheadline::https://www.stheadline.com/society/3648364/六合彩1300萬頭獎攪珠結果出爐-即刻入嚟對冧巴",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "香港乒總90周年慶祝晚宴｜杜凱琹 吳詠琳 蘇籽童上台獻唱 獲如雷掌聲 乒壇傳奇難得聚首一堂",
-      "summary": "香港乒總九十周年慶祝晚宴周一（14號）晚上在紅磡香港嘉里酒店舉行，大會邀請多名前國家隊代表包括名將鄧亞萍、奧運冠軍張怡寧、現任中國乒協主席王勵勤等以及來港參加WTT香港總決賽的球星孫穎莎、王楚欽等出席，文化體育及旅遊局局長羅淑佩亦是坐上客，",
-      "link": "https://www.stheadline.com/realtime-sport/3648014/香港乒總90周年慶祝晚宴杜凱琹-吳詠琳-蘇籽童上台獻唱-獲如雷掌聲-乒壇傳奇難得聚首一堂",
-      "pubDate": 1797259879000
+      "title": "六合彩︱1300萬頭獎攪珠結果出爐 即刻入嚟對冧巴！",
+      "summary": "第132期六合彩將於今日（15日）晚上9時30分攪珠，由於上期六合彩頭獎無人中，故累積多寶獎金為800萬元，今期以10元一注獨中，頭獎將高達1300萬元。 截止投注時間為晚上9時15分，根據馬會數字，總投資金額逾5,200萬元。 今期攪珠號",
+      "link": "https://www.stheadline.com/society/3648364/六合彩1300萬頭獎攪珠結果出爐-即刻入嚟對冧巴",
+      "pubDate": 1797341664000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/stock-market/3648013/美股開市3大指數向上-華爾街集體唱好Anthropic-Nvidia只租不賣恐拖低收入",
+      "id": "stheadline::https://www.stheadline.com/film-drama/3648234/悠長假期1至5集劇情懶人包Edan呂爵安與李佳芯合拍港版挑戰經典-故事大綱演員陣容5大看點",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "美股開市｜3大指數向上 華爾街集體唱好Anthropic Nvidia「只租不賣」恐拖低收入",
-      "summary": "美股周一開市，3大指數向上，道指微升0.1、標普500指數升0.7%、納指升1.1%。 上月才上市的AI龍頭企業Anthropic（ANT）將於下周一（21日）正式染藍，納入納斯達克100指數。隨着上市後的研究報告靜默期今日結束，華爾街大行",
-      "link": "https://www.stheadline.com/stock-market/3648013/美股開市3大指數向上-華爾街集體唱好Anthropic-Nvidia只租不賣恐拖低收入",
-      "pubDate": 1797259572000
+      "title": "悠長假期1至5集劇情懶人包｜Edan呂爵安與李佳芯合拍港版挑戰經典 故事大綱／演員陣容／5大看點",
+      "summary": "日本富士電視台正式授權、MakerVille 2026 年度壓軸神劇《悠長假期》港版於 12 月 15 日星期二起晚上9點半在 ViuTV 99 台隆重首播！這部全劇 15 集的矚目重頭劇首集特設 60 分鐘加長版，並由男團 MIRROR ",
+      "link": "https://www.stheadline.com/film-drama/3648234/悠長假期1至5集劇情懶人包Edan呂爵安與李佳芯合拍港版挑戰經典-故事大綱演員陣容5大看點",
+      "pubDate": 1797341049000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-world/3648011/烏克蘭襲擊俄最大合成橡膠廠-精準斷俄伊斯坎德爾導彈燃料鏈",
+      "id": "stheadline::https://www.stheadline.com/realtime-racing/3648386/馬場浮世繪活生生滿腹大計-放眼沙特卡塔爾",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "烏克蘭襲擊俄最大合成橡膠廠 精準斷俄「伊斯坎德爾」導彈燃料鏈",
-      "summary": "烏克蘭武裝部隊總參謀部周一證實，烏軍聯同反抗組織「黑火花」（Black Spark），對俄羅斯沃羅涅日市（Voronezh）的大型合成橡膠廠發動無人機襲擊，旨在切斷俄軍彈道導彈的固體燃料供應鏈。 襲擊目標「沃羅涅日合成橡膠廠」（Vorone",
-      "link": "https://www.stheadline.com/realtime-world/3648011/烏克蘭襲擊俄最大合成橡膠廠-精準斷俄伊斯坎德爾導彈燃料鏈",
-      "pubDate": 1797259392000
+      "title": "馬場浮世繪｜「活生生」滿腹大計 放眼沙特卡塔爾",
+      "summary": "近年在英國冒起得最快的新晉練馬師包紀耀，剛周日首次派馬來港參加國際賽，結果「活生生」在香港瓶跑第三。練者表示此駒來年仍會繼續服役，而且如今已證明牠能夠適應在不同地方上陣，本身亦以在乾快場地演出最佳，所以稍後將會到不同地方出賽，暫時他會替其報",
+      "link": "https://www.stheadline.com/realtime-racing/3648386/馬場浮世繪活生生滿腹大計-放眼沙特卡塔爾",
+      "pubDate": 1797341042000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647995/Coffee林芊妤低胸踎街高呼我好靚-豐滿上圍呼之欲出好吸睛-走過家暴陰霾變百萬KOL",
+      "id": "stheadline::https://www.stheadline.com/realtime-world/3648385/紐約甘迺迪機場兩機相撞-3人輕傷",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "Coffee林芊妤低胸踎街高呼「我好靚」 豐滿上圍呼之欲出好吸睛 走過家暴陰霾變百萬KOL",
-      "summary": "37歲的林芊妤（Coffee）近年成功轉型為人氣瑜伽導師兼百萬KOL，家庭事業兩得意。日前她親自為自家運動服品牌當「生招牌」，穿上黑色超低胸運動Bra Top搭配貼身短褲，外套半脫大晒極致豐滿的身材與迷人馬甲線，火辣程度爆燈。隨後Coffe",
-      "link": "https://www.stheadline.com/film-drama/3647995/Coffee林芊妤低胸踎街高呼我好靚-豐滿上圍呼之欲出好吸睛-走過家暴陰霾變百萬KOL",
-      "pubDate": 1797258643000
+      "title": "紐約甘迺迪機場兩機相撞 3人輕傷",
+      "summary": "美國紐約甘迺迪機場當地時間15日凌晨，有兩架飛機在停機坪發生碰撞，造成3人輕傷，事故原因仍在查。 據外國媒體報道，事發於當地時間15日0時45分，甘迺迪國際機場（JFK）停機坪的A8滑行道，分屬以色列航空公司（El Al）的波音787客機，",
+      "link": "https://www.stheadline.com/realtime-world/3648385/紐約甘迺迪機場兩機相撞-3人輕傷",
+      "pubDate": 1797340883000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/film-drama/3647965/尹景順偕許雲妮尤淑情鄭仲豪衣錦還鄉-227登大馬舞台",
+      "id": "stheadline::https://www.stheadline.com/politics/3648381/中央宣講團成員實地調研社區客廳-孫玉菡來年續按需要增設",
       "sourceId": "stheadline",
       "sourceName": "星島日報",
       "sourceColor": "#FF9F0A",
-      "title": "尹景順偕許雲妮、尤淑情、鄭仲豪衣錦還鄉 2.27登大馬舞台",
-      "summary": "從《中年好聲音4》舞台嶄露頭角，到各自在不同舞台發光發熱，尹景順（Eugene）、許雲妮（Yuni）、尤淑情（Esther）及鄭仲豪（Maico）在完成比賽後，持續朝着音樂夢想邁進，不僅積極拓展個人歌唱事業，也陸續在歌迷不同地方展開演出，與",
-      "link": "https://www.stheadline.com/film-drama/3647965/尹景順偕許雲妮尤淑情鄭仲豪衣錦還鄉-227登大馬舞台",
-      "pubDate": 1797257717000
+      "title": "中央宣講團成員實地調研社區客廳 孫玉菡：來年續按需要增設",
+      "summary": "來港宣講中共二十屆五中全會精神的中央宣講團成員、中央黨校（國家行政學院）分管日常工作的副校長（副院長）謝春濤，以及中國工程院黨組書記、院長張玉卓於今日（15日）上午在勞工及福利局局長孫玉菡、署理政制及內地事務局局長胡健民及中央人民政府駐香港",
+      "link": "https://www.stheadline.com/politics/3648381/中央宣講團成員實地調研社區客廳-孫玉菡來年續按需要增設",
+      "pubDate": 1797340513000
     },
     {
-      "id": "stheadline::https://www.stheadline.com/realtime-china/3647997/清遠5人組詐病求醫要打針-狂隊海鮮自製過敏呃2萬",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "清遠5人組詐病求醫要打針 「狂隊」海鮮自製過敏呃¥2萬",
-      "summary": "騙徒碰瓷手法層出不窮。廣東清遠有碰瓷5人組，扮病求醫要求打針，之後竟在針口注射汽油及狂食海鮮，人為製造致敏發炎，引發醫療事故索取賠償。涉案5被告偽造醫療事故行騙罪成，判囚7個月至13個月。 分判囚7個月至13個月 據《羊城晚報》報道，廣東清",
-      "link": "https://www.stheadline.com/realtime-china/3647997/清遠5人組詐病求醫要打針-狂隊海鮮自製過敏呃2萬",
-      "pubDate": 1797257440000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/realtime-property/3648003/新盤大手客錄123宗連升4月-西沙SIERRA-SEA-58組次膺冠-兩年短炒不足5未現炒風",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "新盤大手客錄123宗連升4月 西沙SIERRA SEA 58組次膺冠 兩年短炒不足5%未現炒風",
-      "summary": "今年新盤市場交投活躍，並掀起大手客入市潮，惟炒風未見熾熱。有代理行指11月再錄得123宗大手客入市，涉資22.10億元，宗數連升四個月，而過去兩年內大手客短炒佔比僅4.2%。 根據中原數據統計顯示，上月共有123宗大手客入市，屬連升4個月兼",
-      "link": "https://www.stheadline.com/realtime-property/3648003/新盤大手客錄123宗連升4月-西沙SIERRA-SEA-58組次膺冠-兩年短炒不足5未現炒風",
-      "pubDate": 1797257370000
-    },
-    {
-      "id": "stheadline::https://www.stheadline.com/realtime-world/3648001/以色列新政府成立調查委員會-查2023年哈馬斯突襲事件責任誰屬",
-      "sourceId": "stheadline",
-      "sourceName": "星島日報",
-      "sourceColor": "#FF9F0A",
-      "title": "以色列新政府成立調查委員會 查2023年哈馬斯突襲事件責任誰屬",
-      "summary": "以色列新任總理艾森科特（Gadi Eisenkot）領導的內閣，周一宣布成立國家調查委員會，以追查2023年10月7日以色列遭巴勒斯坦激進組織哈馬斯（Hamas）突襲一事責任誰屬。 2023年10月7日的哈馬斯突擊，引發歷時超過2年的加沙戰",
-      "link": "https://www.stheadline.com/realtime-world/3648001/以色列新政府成立調查委員會-查2023年哈馬斯突襲事件責任誰屬",
-      "pubDate": 1797257247000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881503-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881658-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "陳國基冀大家從五中全會有領悟 陳茂波指對提升治理效能有啟示",
-      "summary": "特區政府舉辦中共二十屆五中全會精神宣講會，中央宣講團兩名成員來港宣講。 政務司司長陳國基在社交專頁表示，會繼續在行政長官的領導下，統籌好各政策局和部門，在完善制度和建立團隊文化兩方面下工夫，以更務實、更貼地的作風解決經濟民生和社會治理難題，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881503-20261214.htm",
-      "pubDate": 1797256625000
+      "title": "兩名中央宣講團成員到深水埗東社區客廳調研交流",
+      "summary": "來港宣講中共二十屆五中全會精神的兩名中央宣講團成員，到深水埗東社區客廳調研交流。 中央黨校副校長謝春濤及中國工程院黨組書記、院長張玉卓到達社區客廳後，首先聽取勞工及福利局局長孫玉菡講解社區客廳政策。當局說，社區客廳推行至今成效斐然，不足三年",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881658-20261215.htm",
+      "pubDate": 1797340440000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881501-20261214.htm",
+      "id": "stheadline::https://www.stheadline.com/breaking-news/3648380/海關拘多哈抵港土耳其男-檢224萬元可卡因",
+      "sourceId": "stheadline",
+      "sourceName": "星島日報",
+      "sourceColor": "#FF9F0A",
+      "title": "海關拘多哈抵港土耳其男 檢224萬元可卡因",
+      "summary": "一名40歲的土耳其籍男旅客，昨日（12月14日）從卡塔爾多哈飛抵香港國際機場。海關人員清關時，在其手提行李內發現3.3公斤、約值224萬元的懷疑可卡因，遂把他拘捕。被捕人已被控一項販運危險藥物罪，案件將於明日（12月16日）在西九龍裁判法院",
+      "link": "https://www.stheadline.com/breaking-news/3648380/海關拘多哈抵港土耳其男-檢224萬元可卡因",
+      "pubDate": 1797339683000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881654-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "本港新增兩宗猴痘個案 分別外地輸入及本地感染",
-      "summary": "本港新增兩宗猴痘個案，分別是一宗外地輸入及一宗本地感染個案。 本地個案涉及一名39歲男子，他上星期二身體多處出現皮疹，包括生殖器官及附近皮膚、軀幹和手，並出現淋巴結腫大、疲倦及肌肉痛，在仁濟醫院接受隔離治療。根據病人提供的資料，他於潛伏期內",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881501-20261214.htm",
-      "pubDate": 1797253636000
+      "title": "甯漢豪：本港部分高齡水管老化 政府增資源更換滲漏風險較高水管",
+      "summary": "政府計劃推展「供水網升級計劃」首階段工程，預料所需總承擔額逾547億元，包括更換及修復約570公里高風險老舊水管；期望明年首季向立法會財務委員會申請有關撥款，用作設立計劃承擔額。 發展局局長甯漢豪在立法會發展事務委員會表示，本港供水網絡規模",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881654-20261215.htm",
+      "pubDate": 1797336100000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881499-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881653-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "11個月大女嬰感染甲流併發急性壞死性腦病變 情況危殆",
-      "summary": "一名11個月大的女嬰，感染甲型流感，情況危殆。女嬰過往健康良好，上星期五發燒咳嗽，翌日出現氣促，被帶到私家醫院求診，其後轉送威爾斯醫院兒童深切治療部留醫，證實對甲型流感病毒呈陽性反應，臨床診斷為甲型流感併發急性壞死性腦病變。 衞生署衞生防護",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881499-20261214.htm",
-      "pubDate": 1797253296000
+      "title": "周一鳴率團到新加坡出席首屆國際刑警組織創新峰會",
+      "summary": "警務處處長周一鳴率領香港代表團，與來自全球的執法機構、業界、學術界和創新夥伴一起出席在新加坡舉行的首屆國際刑警組織創新峰會。 周一鳴在峰會的一個高層論壇上指，警隊透過對外協作與優化內部流程，推動創新。他以智慧警政聯合人工智能實驗室、電子口供",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881653-20261215.htm",
+      "pubDate": 1797335982000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881494-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881652-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "陳詠雯回應男子倒斃運動場廁格事件 稱康文署對場地管理責無旁貸",
-      "summary": "一名45歲男子懷疑上周二晚上到深水埗運動場跑步後，倒斃在廁格內，大約3日後被發現。康文署署長陳詠雯再就事件向死者家屬致以深切慰問，又指康文署作為一個負責任的部門，對場地管理責無旁貸，亦不會將所有責任外判，就今次事件，署方會負起責任。 陳詠雯",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881494-20261214.htm",
-      "pubDate": 1797250042000
+      "title": "謝詠誼與議員及業界代表視察的士行車記錄系統檢驗流程",
+      "summary": "運輸署署長謝詠誼與多名議員、的士服務質素委員會成員、的士業團體及的士車隊代表，到青衣運輸署車輛檢驗綜合大樓視察的士行車記錄系統的檢驗流程。 為加強保障的士司機和乘客的安全和權益，由本月28日起，現有的士為續車牌而進行年檢、新的士在首次登記前",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881652-20261215.htm",
+      "pubDate": 1797335853000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881492-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881641-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "李家超對甘肅地震遇難同胞表示沉痛哀悼 祝願傷者早日康復",
-      "summary": "甘肅白銀市會寧縣發生5.8級地震，造成人命傷亡。行政長官李家超對遇難同胞表示沉痛哀悼，向他們的家屬致以深切慰問，並祝願傷者早日康復。 李家超在社交專頁表示，已指示特區政府相關部門密切留意災情，特區政府入境處和特區政府駐北京辦事處與內地單位保",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881492-20261214.htm",
-      "pubDate": 1797249117000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881488-20261214.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月14日新聞天地",
+      "title": "【重溫】2026年12月15日新聞天地",
       "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881488-20261214.htm",
-      "pubDate": 1797248697000
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881641-20261215.htm",
+      "pubDate": 1797335402000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881490-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881643-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "李家超：已處理多年累積「老、大、難」問題",
-      "summary": "行政長官李家超在宣講會後見記者時說，過去幾年從改革方面，處理多年累積的「老、大、難」問題，建立「以結果為目標」的政府文化，亦建立了政府的責任制。 編輯：王濱南",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881490-20261214.htm",
-      "pubDate": 1797248341000
+      "title": "駐港公司數目創新高 李家超：投資者對香港信心有增無減",
+      "summary": "政府公布，在今年母公司在內地及海外的駐港公司數目，連續三年創新高，亦超出《香港第一個五年規劃》，定下年增4%至5%的指標，至於今年的初創企業數目，同樣創新高。 行政長官李家超表示，政府招商引資成績亮麗，反映環球投資者繼續擴大在香港投資，對香",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881643-20261215.htm",
+      "pubDate": 1797335251000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881485-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881651-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "周霽指有識之士認識到中共加強黨建是「一國兩制」實踐最大底氣",
-      "summary": "中央港澳辦、國務院港澳辦副主任、中聯辦主任周霽出席宣講會時表示，越來越多香港有識之士更加深刻認識到中國共產黨持續加強黨的建設，始終保持堅強而有力的領導，是「一國兩制」偉大實踐、行穩致遠的最大底氣。 有與會者關注，香港保持自身制度優勢的同時，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881485-20261214.htm",
-      "pubDate": 1797245628000
+      "title": "慈正邨一單位懷疑氣體洩漏爆炸 數十人自行疏散無人受傷",
+      "summary": "慈雲山慈正邨一個單位，下午懷疑有氣體洩漏導致爆炸，無人受傷。 警方表示，下午約4時半接報，指正遠樓一個單位懷疑有裝修工人在切割喉管時，發生氣體洩漏，引致爆炸。消防到場後，單位內的火種已熄滅。 期間約30至40名居民自行疏散到地面安全位置，警",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881651-20261215.htm",
+      "pubDate": 1797335197000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881487-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881646-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "衞生防護中心過去一周錄得三宗社區感染退伍軍人病個案",
-      "summary": "衞生防護中心表示，本月6至12日期間，錄得3宗社區感染退伍軍人病個案，全部病人均為男性，年齡介乎54至76歲。 3宗個案的病人分別居於觀塘區、沙田區及深水埗區，初步調查顯示屬散發個案，沒有資料顯示與本港早前錄得的其他確診個案有流行病學關連。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881487-20261214.htm",
-      "pubDate": 1797244119000
+      "title": "eClass系統遭受惡意網絡攻擊",
+      "summary": "網上學習及校園行政平台eClass，發現系統遭受惡意網絡攻擊，所以暫停所有服務，進行全面保安檢查，會在確保安全的前提下，盡早恢復服務。 警方就指，已接獲eClass報案。 編輯：王濱南",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881646-20261215.htm",
+      "pubDate": 1797335055000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881486-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881650-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "海關拘捕一名內地男子 檢獲一隻疑非法進口活兔子",
-      "summary": "海關前日在羅湖管制檢獲一隻懷疑非法進口活兔子，估計市值約2000元。 海關人員當日在管制站入境大堂截查一名48歲抵港內地男旅客，經檢查後，在其個人行李內檢獲懷疑非法進口活兔子，他隨即被捕。案件已轉交漁護署跟進調查。 海關提醒市民，任何人未領",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881486-20261214.htm",
-      "pubDate": 1797244066000
+      "title": "警方接獲eClass報案 暫列有犯罪或不誠實意圖而取用電腦案",
+      "summary": "警方表示，今日上午接獲校園綜合平台eClass報案，案件暫列「有犯罪或不誠實意圖而取用電腦」，交由觀塘警區刑事調查隊第二隊跟進調查，暫未有人被捕。 eClass表示，昨日發現遭受網絡攻擊，為全面保障學校系統與資料安全，同日下午已暫停所有服務",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881650-20261215.htm",
+      "pubDate": 1797334966000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881484-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881649-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "立法會財委會今年共批准51個項目涉款1688億元",
-      "summary": "立法會財務委員會、人事編制小組委員會、工務小組委員會舉行年結記者會，回顧今年工作。 財委會主席吳永嘉表示，今個會期共批准51個項目，合共涉及承擔額約為1688億元，政府提交的所有項目均已完成審議，其中包括12項人事編制和22項工務工程撥款建",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881484-20261214.htm",
-      "pubDate": 1797243938000
+      "title": "衞生署：6歲至18歲使用電子屏幕娛樂每天應少於2小時",
+      "summary": "衞生署發現，本港學生使用電子螢幕作娛樂用途的時間有上升趨勢，而且年級越高使用時間越長，建議家長盡早就使用電子屏幕訂立家庭協議。 衞生署又建議，6歲至18歲的兒童及青年，每天使用電子屏幕作娛樂用途的時間，應少於2小時。 編輯：王濱南",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881649-20261215.htm",
+      "pubDate": 1797334820000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881483-20261214.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881640-20261215.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "廉署起訴一名中間人行賄法團秘書換取維修合約 對方拒受賄",
-      "summary": "廉政公署早前起訴一名曾任職物業顧問的中間人，行賄一名私人住宅大廈時任業主立案法團秘書，以圖協助一間工程承建商取得大廈逾7000萬元的大維修合約，賄款為工程利潤的三成。被告在區域法院被裁定貪污罪名成立。法官將案件押後至星期四判刑。 案情透露，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881483-20261214.htm",
-      "pubDate": 1797243440000
+      "title": "東亞銀行料明年樓價或有低單位數升幅",
+      "summary": "東亞銀行預計，明年港元利率面臨上升壓力，高息環境令私人住宅售價面對調整壓力，但明年下半年樓價有望回升，全年或錄得低單位數升幅。 東亞估計，美國聯儲局明年首季加息一次，加幅25點子，之後幾季保持不變，相信港元最優惠利率變動有限，但港元拆息仍較",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881640-20261215.htm",
+      "pubDate": 1797334154000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881636-20261215.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "政府擬推供水網升級計劃及首階段工程 甯漢豪指申請模式有助部署",
+      "summary": "政府計劃明年首季向立法會財務委員會申請逾547億元總承擔額，推展「供水網升級計劃」首階段工程，包括更換及修復約570公里滲漏風險較高的水管。 實政圓桌議員莊豪鋒關注有關工程項目成本高。民建聯洪錦鉉關注，政府為何不分階段申請撥款，以及如何監管",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881636-20261215.htm",
+      "pubDate": 1797331726000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881637-20261215.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "香港初創企業數目創新高 當局稱反映香港作為創科樞紐吸引力續增",
+      "summary": "特區政府公布最新統計調查結果，香港的初創企業數目創歷史新高，增至5654間。創新科技及工業局說，反映香港作為創科樞紐的吸引力持續增強。 初創企業涵蓋不同行業，其中以金融科技及資訊、電腦及科技領域數目最多。過去五年，初創企業數目增長42%，總",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881637-20261215.htm",
+      "pubDate": 1797329924000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881635-20261215.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "海關拘土耳其籍旅客 行李搜獲市值約224萬元懷疑可卡因",
+      "summary": "海關昨日在機場偵破入境旅客的販毒案件，檢獲約3.3公斤懷疑可卡因，估計市值約224萬元。 海關表示，一名40歲土耳其籍男旅客昨日從卡塔爾多哈飛抵本港。海關人員在其手提行李內發現懷疑可卡因，將他拘捕。 該名被捕人士已被控一項販運危險藥物罪。案",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881635-20261215.htm",
+      "pubDate": 1797329266000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881633-20261215.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "丘應樺：所有香港駐海外經貿辦過去一年積極落實績效指標符合預期",
+      "summary": "商務及經濟發展局表示，所有香港駐海外經濟貿易辦事處在過去一年，積極落實各項績效指標，工作進展良好，符合預期。局長丘應樺說，未來各經貿辦與內地辦事處會積極推廣香港第一個五年規劃及施政報告的主要措施，配合國家十五五規劃，宣傳香港「四中心、一高地",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881633-20261215.htm",
+      "pubDate": 1797328701000
     }
   ]
 }
