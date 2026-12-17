@@ -1,17 +1,27 @@
 {
-  "updatedAt": "2026-12-17T13:39:42.073Z",
+  "updatedAt": "2026-12-17T18:40:15.262Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "oncc": 0,
     "mingpao": 0,
-    "am730": 0,
+    "oncc": 0,
     "headline": 0,
     "stheadline": 20,
+    "am730": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881954-20261218.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "藍十字保險稱電腦系統遭受網絡攻擊 電子平台及應用程式暫停服務",
+      "summary": "藍十字保險表示，星期三發現電腦系統遭受網絡攻擊，目前所有電子平台及應用程式都暫停服務，在確認安全後，盡快恢復正常服務。 公司表示，目前未有發現客戶資料遭到未經授權存取，公司已即時採取應對措施，進一步強化網絡安全防護，就事件為客戶帶來不便致歉",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881954-20261218.htm",
+      "pubDate": 1797524013000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881945-20261217.htm",
       "sourceId": "rthk",
@@ -201,16 +211,6 @@
       "summary": "廉政公署早前起訴一名曾任職物業顧問的中間人，行賄一名私人住宅大廈時任業主立案法團秘書，以圖協助一間工程承建商取得大廈逾7000萬元的大維修合約，賄款為工程利潤的3成，即約210萬元。被告在區域法院被判入獄7個月。 被告現年78歲。案情指，被",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1881915-20261217.htm",
       "pubDate": 1797503145000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881914-20261217.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "通訊局檢視電視節目和廣告標準業務守則 多個電視台歡迎公眾諮詢",
-      "summary": "通訊事務管理局就檢視電視節目和廣告標準業務守則，展開為期一個月的公眾諮詢 ，建議進一步放寬電視廣告播放的限制。 無綫集團表示歡迎今次公眾諮詢，將詳細研究相關內容，反映意見。 ViuTV 亦歡迎相關公眾諮詢，認為適時檢視現行守則，將為業界締造",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881914-20261217.htm",
-      "pubDate": 1797502464000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
