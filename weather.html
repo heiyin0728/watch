@@ -98,7 +98,7 @@
             padding-bottom: 38px !important;
         }
 
-        /* 全螢幕原生手錶模式 */
+        /* 全螢幕原生手錶 / 手機 / 電腦自適應模式 */
         body.native-fullscreen {
             background-color: #000000 !important;
         }
@@ -117,12 +117,91 @@
             box-shadow: none !important;
         }
 
-        /* 字體放大模式 (特大字體) */
-        .font-large .txt-xs { font-size: 12px !important; }
-        .font-large .txt-sm { font-size: 14px !important; }
-        .font-large .txt-base { font-size: 16px !important; }
-        .font-large .txt-lg { font-size: 19px !important; }
-        .font-large .txt-hero { font-size: 36px !important; }
+        /* ==================== 44mm 錶面 / 手機 / 電腦 自動適配與極大化字體 ==================== */
+        /* 預設手錶視窗及 44mm 錶面：全部字體最大化 */
+        #watch-viewport .txt-xs { font-size: 13px !important; line-height: 1.25 !important; }
+        #watch-viewport .txt-sm { font-size: 16px !important; line-height: 1.25 !important; }
+        #watch-viewport .txt-base { font-size: 18px !important; line-height: 1.3 !important; }
+        #watch-viewport .txt-lg { font-size: 21px !important; line-height: 1.2 !important; }
+        #watch-viewport .txt-hero { font-size: 40px !important; line-height: 1 !important; }
+        #watch-viewport .tab-btn { font-size: 14px !important; min-height: 34px !important; }
+        #watch-viewport #hkt-clock { font-size: 15px !important; }
+
+        /* 44mm 錶面模式 (184x224px 模擬器或 ≤320px 實機全螢幕) */
+        .layout-44mm #watch-viewport .txt-xs { font-size: 12.5px !important; }
+        .layout-44mm #watch-viewport .txt-sm { font-size: 15px !important; }
+        .layout-44mm #watch-viewport .txt-lg { font-size: 20px !important; }
+        .layout-44mm #watch-viewport .txt-hero { font-size: 38px !important; }
+        .layout-44mm #watch-viewport .tab-btn { font-size: 13.5px !important; min-height: 33px !important; }
+
+        /* 手機版自動全螢幕版面 (321px - 767px) */
+        .layout-mobile #watch-viewport .txt-xs { font-size: 16px !important; }
+        .layout-mobile #watch-viewport .txt-sm { font-size: 20px !important; }
+        .layout-mobile #watch-viewport .txt-base { font-size: 22px !important; }
+        .layout-mobile #watch-viewport .txt-lg { font-size: 27px !important; }
+        .layout-mobile #watch-viewport .txt-hero { font-size: 56px !important; }
+        .layout-mobile #watch-viewport .tab-btn { font-size: 18px !important; min-height: 46px !important; }
+        .layout-mobile #watch-viewport #hkt-clock { font-size: 20px !important; }
+        .layout-mobile #watch-viewport .watch-safe-content {
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 10px !important;
+        }
+        .layout-mobile #watch-viewport .hourly-card {
+            width: 76px !important;
+            padding: 10px 6px !important;
+        }
+        .layout-mobile #watch-viewport .hourly-icon {
+            font-size: 26px !important;
+        }
+
+        /* 電腦版自動寬螢幕版面 (>= 768px) */
+        .layout-desktop #watch-viewport .txt-xs { font-size: 18px !important; }
+        .layout-desktop #watch-viewport .txt-sm { font-size: 23px !important; }
+        .layout-desktop #watch-viewport .txt-base { font-size: 25px !important; }
+        .layout-desktop #watch-viewport .txt-lg { font-size: 32px !important; }
+        .layout-desktop #watch-viewport .txt-hero { font-size: 72px !important; }
+        .layout-desktop #watch-viewport .tab-btn { font-size: 21px !important; min-height: 52px !important; }
+        .layout-desktop #watch-viewport #hkt-clock { font-size: 24px !important; }
+        .layout-desktop #watch-viewport .watch-safe-top,
+        .layout-desktop #watch-viewport .watch-safe-nav,
+        .layout-desktop #watch-viewport .watch-safe-content {
+            max-width: 1120px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 24px !important;
+            padding-right: 24px !important;
+        }
+        .layout-desktop #watch-viewport .hourly-card {
+            width: 96px !important;
+            padding: 14px 8px !important;
+        }
+        .layout-desktop #watch-viewport .hourly-icon {
+            font-size: 32px !important;
+        }
+        .layout-desktop #watch-viewport #bazi-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 14px !important;
+        }
+        .layout-desktop #watch-viewport #district-temps {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        }
+
+        /* 點擊 A+ / A++ 再進一步放大字體 */
+        .font-large #watch-viewport .txt-xs { font-size: 15px !important; }
+        .font-large #watch-viewport .txt-sm { font-size: 18px !important; }
+        .font-large #watch-viewport .txt-base { font-size: 21px !important; }
+        .font-large #watch-viewport .txt-lg { font-size: 25px !important; }
+        .font-large #watch-viewport .txt-hero { font-size: 46px !important; }
+        .layout-mobile.font-large #watch-viewport .txt-xs { font-size: 19px !important; }
+        .layout-mobile.font-large #watch-viewport .txt-sm { font-size: 24px !important; }
+        .layout-mobile.font-large #watch-viewport .txt-lg { font-size: 32px !important; }
+        .layout-mobile.font-large #watch-viewport .txt-hero { font-size: 66px !important; }
+        .layout-desktop.font-large #watch-viewport .txt-xs { font-size: 21px !important; }
+        .layout-desktop.font-large #watch-viewport .txt-sm { font-size: 27px !important; }
+        .layout-desktop.font-large #watch-viewport .txt-lg { font-size: 38px !important; }
+        .layout-desktop.font-large #watch-viewport .txt-hero { font-size: 84px !important; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-between font-sans select-none">
@@ -144,7 +223,8 @@
             <div class="flex flex-wrap items-center gap-1.5">
                 <div class="inline-flex rounded-xl bg-zinc-950 p-1 border border-zinc-800 text-xs">
                     <button onclick="setWatchSize('40mm')" data-size="40mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">40mm</button>
-                    <button onclick="setWatchSize('45mm')" data-size="45mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium bg-zinc-800 text-white shadow transition">45mm</button>
+                    <button onclick="setWatchSize('44mm')" data-size="44mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium bg-zinc-800 text-white shadow transition">44mm</button>
+                    <button onclick="setWatchSize('45mm')" data-size="45mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">45mm</button>
                     <button onclick="setWatchSize('49mm')" data-size="49mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">49mm Ultra</button>
                     <button onclick="setWatchSize('round')" data-size="round" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">圓形 WearOS</button>
                 </div>
@@ -159,7 +239,7 @@
 
     <!-- 模擬手錶主舞台 -->
     <main id="watch-stage" class="flex-1 flex items-center justify-center p-4 w-full">
-        <div class="relative flex items-center justify-center">
+        <div class="relative flex items-center justify-center w-full h-full">
             
             <!-- 錶帶裝飾 -->
             <div id="watch-straps" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-between -my-12 z-0">
@@ -168,7 +248,7 @@
             </div>
 
             <!-- 實體手錶外殼 -->
-            <div id="watch-bezel" class="relative z-10 bg-zinc-900 p-3 rounded-[46px] shadow-[0_24px_64px_rgba(0,0,0,0.92),inset_0_0_2px_2px_rgba(255,255,255,0.16)] border border-zinc-700/80 transition-all duration-300">
+            <div id="watch-bezel" class="relative z-10 bg-zinc-900 p-3 rounded-[44px] shadow-[0_24px_64px_rgba(0,0,0,0.92),inset_0_0_2px_2px_rgba(255,255,255,0.16)] border border-zinc-700/80 transition-all duration-300">
                 
                 <!-- 數碼錶冠 (點擊上下滾動) 與 側邊鍵 (一鍵重新整理) -->
                 <div id="crown-controls" class="absolute -right-3.5 top-14 flex flex-col gap-3 z-20">
@@ -180,41 +260,41 @@
                     </button>
                 </div>
 
-                <!-- 手錶 OLED 實際顯示螢幕 (預設 45mm: 198px x 242px) -->
-                <div id="watch-viewport" style="width: 198px; height: 242px;" class="relative bg-oled text-white rounded-[36px] overflow-hidden flex flex-col border border-zinc-900 transition-all duration-300">
+                <!-- 手錶 OLED 實際顯示螢幕 (預設 44mm: 184px x 224px) -->
+                <div id="watch-viewport" style="width: 184px; height: 224px;" class="relative bg-oled text-white rounded-[34px] overflow-hidden flex flex-col border border-zinc-900 transition-all duration-300">
                     
                     <!-- 1. 頂部固定狀態列：香港即時時間 + 更新按鈕 + 字體切換 -->
                     <div class="watch-safe-top shrink-0 bg-oled/95 backdrop-blur-sm px-2.5 pt-2 pb-1 border-b border-zinc-900 flex items-center justify-between gap-1 z-20">
                         <div class="flex items-center gap-1">
-                            <button onclick="refreshAllData(true)" id="top-refresh-btn" class="w-6 h-6 rounded-full bg-zinc-900 active:bg-zinc-700 flex items-center justify-center text-sky-400 transition" title="更新數據" aria-label="更新數據">
-                                <svg id="top-refresh-icon" class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <button onclick="refreshAllData(true)" id="top-refresh-btn" class="w-7 h-7 rounded-full bg-zinc-900 active:bg-zinc-700 flex items-center justify-center text-sky-400 transition" title="更新數據" aria-label="更新數據">
+                                <svg id="top-refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                                 </svg>
                             </button>
-                            <button onclick="toggleFontScale()" id="font-toggle-btn" class="h-6 px-1.5 rounded-full bg-zinc-900 active:bg-zinc-700 text-[10px] font-extrabold text-amber-400 border border-zinc-800" title="切換字體大小">
+                            <button onclick="toggleFontScale()" id="font-toggle-btn" class="h-7 px-2 rounded-full bg-zinc-900 active:bg-zinc-700 text-[12px] font-extrabold text-amber-400 border border-zinc-800" title="切換字體大小">
                                 A+
                             </button>
-                            <button id="exit-fullscreen-btn" onclick="toggleFullScreenWatch()" class="hidden h-6 px-1.5 rounded-full bg-rose-900/80 text-[9px] font-bold text-white">
+                            <button id="exit-fullscreen-btn" onclick="toggleFullScreenWatch()" class="hidden h-7 px-2 rounded-full bg-rose-900/80 text-[11px] font-bold text-white">
                                 退出
                             </button>
                         </div>
-                        <div id="hkt-clock" class="text-[12px] font-black tracking-tight text-white tabular-nums">
+                        <div id="hkt-clock" class="text-[15px] font-black tracking-tight text-white tabular-nums">
                             10:20:00
                         </div>
                     </div>
 
                     <!-- 2. 四大核心分頁大觸控導覽列 -->
                     <nav class="watch-safe-nav shrink-0 bg-oled px-1.5 py-1 border-b border-zinc-900 grid grid-cols-4 gap-1 z-20" aria-label="主功能分頁">
-                        <button onclick="switchTab('current')" data-tab="current" class="tab-btn min-h-[30px] rounded-xl bg-sky-600 text-white text-[11px] font-black flex items-center justify-center transition">
+                        <button onclick="switchTab('current')" data-tab="current" class="tab-btn min-h-[34px] rounded-xl bg-sky-600 text-white text-[13.5px] font-black flex items-center justify-center transition">
                             即時
                         </button>
-                        <button onclick="switchTab('forecast')" data-tab="forecast" class="tab-btn min-h-[30px] rounded-xl bg-zinc-900 text-zinc-400 text-[11px] font-bold flex items-center justify-center transition">
+                        <button onclick="switchTab('forecast')" data-tab="forecast" class="tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 text-[13.5px] font-bold flex items-center justify-center transition">
                             七日
                         </button>
-                        <button onclick="switchTab('airport')" data-tab="airport" class="tab-btn min-h-[30px] rounded-xl bg-zinc-900 text-zinc-400 text-[11px] font-bold flex items-center justify-center transition">
+                        <button onclick="switchTab('airport')" data-tab="airport" class="tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 text-[13.5px] font-bold flex items-center justify-center transition">
                             機場
                         </button>
-                        <button onclick="switchTab('almanac')" data-tab="almanac" class="tab-btn min-h-[30px] rounded-xl bg-zinc-900 text-zinc-400 text-[11px] font-bold flex items-center justify-center transition">
+                        <button onclick="switchTab('almanac')" data-tab="almanac" class="tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 text-[13.5px] font-bold flex items-center justify-center transition">
                             通勝
                         </button>
                     </nav>
@@ -226,57 +306,57 @@
                         <section id="tab-current" class="tab-panel space-y-2">
                             <!-- 數據來源狀態 -->
                             <div class="flex items-center justify-between px-1">
-                                <span id="weather-source-badge" class="txt-xs text-[10px] font-bold text-emerald-400 flex items-center gap-1">
+                                <span id="weather-source-badge" class="txt-xs text-[12.5px] font-bold text-emerald-400 flex items-center gap-1">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                                     <span>香港天文台 HKO</span>
                                 </span>
-                                <span id="weather-update-time" class="txt-xs text-[10px] text-zinc-500">同步中</span>
+                                <span id="weather-update-time" class="txt-xs text-[12.5px] text-zinc-500">同步中</span>
                             </div>
 
                             <!-- 主氣溫 hero 卡片 -->
                             <div class="p-2.5 rounded-2xl bg-watchCard border border-zinc-800/90">
                                 <div class="flex items-center justify-between">
                                     <div>
-                                        <div class="txt-xs text-[11px] text-zinc-400 font-bold">香港目前氣溫</div>
-                                        <div class="flex items-baseline gap-1 mt-0.5">
-                                            <span id="curr-temp" class="txt-hero text-[32px] font-black leading-none text-white tabular-nums">21°</span>
-                                            <span id="curr-desc" class="txt-sm text-[12px] font-bold text-sky-400">天晴乾燥</span>
+                                        <div class="txt-xs text-[12.5px] text-zinc-400 font-bold">香港目前氣溫</div>
+                                        <div class="flex flex-wrap items-baseline gap-1 mt-0.5">
+                                            <span id="curr-temp" class="txt-hero text-[38px] font-black leading-none text-white tabular-nums">21°</span>
+                                            <span id="curr-desc" class="txt-sm text-[15px] font-bold text-sky-400">天晴乾燥</span>
                                         </div>
                                     </div>
-                                    <div id="curr-icon" class="text-[32px] leading-none">🌤️</div>
+                                    <div id="curr-icon" class="text-[36px] leading-none">🌤️</div>
                                 </div>
 
                                 <!-- 體感 / 濕度 / 紫外線 三格數據 -->
                                 <div class="grid grid-cols-3 gap-1 mt-2.5 pt-2 border-t border-zinc-800/80 text-center">
                                     <div class="bg-black/50 rounded-xl py-1 px-0.5">
-                                        <div class="txt-xs text-[9px] text-zinc-400">體感</div>
-                                        <div id="curr-feels" class="txt-sm text-[12px] font-extrabold text-amber-300 tabular-nums">20°</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">體感</div>
+                                        <div id="curr-feels" class="txt-sm text-[15px] font-extrabold text-amber-300 tabular-nums">20°</div>
                                     </div>
                                     <div class="bg-black/50 rounded-xl py-1 px-0.5">
-                                        <div class="txt-xs text-[9px] text-zinc-400">濕度</div>
-                                        <div id="curr-humidity" class="txt-sm text-[12px] font-extrabold text-sky-300 tabular-nums">62%</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">濕度</div>
+                                        <div id="curr-humidity" class="txt-sm text-[15px] font-extrabold text-sky-300 tabular-nums">62%</div>
                                     </div>
                                     <div class="bg-black/50 rounded-xl py-1 px-0.5">
-                                        <div class="txt-xs text-[9px] text-zinc-400">紫外線</div>
-                                        <div id="curr-uv" class="txt-sm text-[12px] font-extrabold text-emerald-300 tabular-nums">5 中等</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">紫外線</div>
+                                        <div id="curr-uv" class="txt-sm text-[15px] font-extrabold text-emerald-300 tabular-nums">5 中等</div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- 現在天氣警告訊號 -->
                             <div id="warning-box" class="p-2 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex items-center gap-2">
-                                <span id="warning-icon" class="text-sm shrink-0">🛡️</span>
+                                <span id="warning-icon" class="text-base shrink-0">🛡️</span>
                                 <div class="min-w-0 flex-1">
-                                    <div class="txt-xs text-[9px] text-zinc-400 font-bold">生效天氣警告</div>
-                                    <div id="warning-text" class="txt-xs text-[11px] font-bold text-zinc-200 truncate">目前無生效警告</div>
+                                    <div class="txt-xs text-[12px] text-zinc-400 font-bold">生效天氣警告</div>
+                                    <div id="warning-text" class="txt-xs text-[13px] font-bold text-zinc-200 truncate">目前無生效警告</div>
                                 </div>
                             </div>
 
                             <!-- 地區氣溫速覽 -->
                             <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80">
-                                <div class="txt-xs text-[10px] font-black text-zinc-400 mb-1.5 flex items-center justify-between">
+                                <div class="txt-xs text-[12px] font-black text-zinc-400 mb-1.5 flex items-center justify-between">
                                     <span>分區實時氣溫</span>
-                                    <span class="text-[9px] text-zinc-500">°C</span>
+                                    <span class="text-zinc-500">°C</span>
                                 </div>
                                 <div id="district-temps" class="grid grid-cols-2 gap-1.5">
                                     <!-- 動態填入九龍城、港島、沙田、赤鱲角 -->
@@ -286,8 +366,8 @@
                             <!-- 未來 24 小時每小時預報 -->
                             <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80">
                                 <div class="flex items-center justify-between mb-1.5">
-                                    <span class="txt-xs text-[10px] font-black text-zinc-300">未來 24 小時預報</span>
-                                    <span class="txt-xs text-[9px] text-sky-400">左右滑動 / 列表</span>
+                                    <span class="txt-xs text-[12px] font-black text-zinc-300">未來 24 小時預報</span>
+                                    <span class="txt-xs text-[12px] text-sky-400">左右滑動 / 列表</span>
                                 </div>
                                 <!-- 橫向滑動膠囊卡片 -->
                                 <div id="hourly-scroll" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -299,8 +379,8 @@
                         <!-- ==================== 分頁二：七日天氣預報 ==================== -->
                         <section id="tab-forecast" class="tab-panel hidden space-y-2">
                             <div class="flex items-center justify-between px-1">
-                                <span class="txt-xs text-[11px] font-black text-zinc-200">香港未來七日預報</span>
-                                <span class="txt-xs text-[9px] text-zinc-400">點擊展開詳情</span>
+                                <span class="txt-xs text-[13px] font-black text-zinc-200">香港未來七日預報</span>
+                                <span class="txt-xs text-[12px] text-zinc-400">點擊展開詳情</span>
                             </div>
 
                             <div id="seven-day-list" class="space-y-1.5">
@@ -315,12 +395,12 @@
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <div class="flex items-center gap-1">
-                                            <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px] font-black">VHHH</span>
-                                            <span class="txt-xs text-[11px] font-black text-white">赤鱲角機場</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white txt-xs text-[12px] font-black">VHHH</span>
+                                            <span class="txt-sm text-[15px] font-black text-white">赤鱲角機場</span>
                                         </div>
-                                        <div id="airport-metar-time" class="txt-xs text-[9px] text-zinc-400 mt-0.5">METAR 實況觀測</div>
+                                        <div id="airport-metar-time" class="txt-xs text-[12px] text-zinc-400 mt-0.5">METAR 實況觀測</div>
                                     </div>
-                                    <span id="flight-category-badge" class="px-2 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-500 text-emerald-300 text-[10px] font-black">
+                                    <span id="flight-category-badge" class="px-2 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-500 text-emerald-300 txt-xs text-[12px] font-black">
                                         VMC 良好
                                     </span>
                                 </div>
@@ -328,24 +408,24 @@
                                 <!-- 機場核心航空數據 2x2 -->
                                 <div class="grid grid-cols-2 gap-1.5 mt-2">
                                     <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
-                                        <div class="txt-xs text-[9px] text-zinc-400">跑道風向/風速</div>
-                                        <div id="airport-wind" class="txt-sm text-[12px] font-black text-sky-300 mt-0.5 tabular-nums">070° 12kt</div>
-                                        <div id="airport-gust" class="txt-xs text-[9px] text-zinc-400">陣風 18kt</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">跑道風向/風速</div>
+                                        <div id="airport-wind" class="txt-sm text-[15px] font-black text-sky-300 mt-0.5 tabular-nums">070° 12kt</div>
+                                        <div id="airport-gust" class="txt-xs text-[12px] text-zinc-400">陣風 18kt</div>
                                     </div>
                                     <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
-                                        <div class="txt-xs text-[9px] text-zinc-400">氣壓 QNH / 氣溫</div>
-                                        <div id="airport-qnh" class="txt-sm text-[12px] font-black text-amber-300 mt-0.5 tabular-nums">1021 hPa</div>
-                                        <div id="airport-temp-rh" class="txt-xs text-[9px] text-zinc-300">21°C · 濕度 58%</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">氣壓 QNH / 氣溫</div>
+                                        <div id="airport-qnh" class="txt-sm text-[15px] font-black text-amber-300 mt-0.5 tabular-nums">1021 hPa</div>
+                                        <div id="airport-temp-rh" class="txt-xs text-[12px] text-zinc-300">21°C · 濕度 58%</div>
                                     </div>
                                     <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
-                                        <div class="txt-xs text-[9px] text-zinc-400">有效能見度</div>
-                                        <div id="airport-vis" class="txt-sm text-[12px] font-black text-emerald-300 mt-0.5">10 km+</div>
-                                        <div class="txt-xs text-[9px] text-zinc-400">跑道視程正常</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">有效能見度</div>
+                                        <div id="airport-vis" class="txt-sm text-[15px] font-black text-emerald-300 mt-0.5">10 km+</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">跑道視程正常</div>
                                     </div>
                                     <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
-                                        <div class="txt-xs text-[9px] text-zinc-400">雲量 / 跑道狀態</div>
-                                        <div id="airport-cloud" class="txt-sm text-[12px] font-black text-white mt-0.5">少雲 FEW</div>
-                                        <div class="txt-xs text-[9px] text-zinc-400">07L/25R 乾爽</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">雲量 / 跑道狀態</div>
+                                        <div id="airport-cloud" class="txt-sm text-[15px] font-black text-white mt-0.5">少雲 FEW</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">07L/25R 乾爽</div>
                                     </div>
                                 </div>
                             </div>
@@ -353,8 +433,8 @@
                             <!-- 機場天氣預報 TAF 分段卡片 -->
                             <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80 space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <span class="txt-xs text-[10px] font-black text-amber-400">TAF 機場分段預報 (24H)</span>
-                                    <span class="txt-xs text-[9px] text-zinc-500">UTC/HKT</span>
+                                    <span class="txt-xs text-[12.5px] font-black text-amber-400">TAF 機場分段預報 (24H)</span>
+                                    <span class="txt-xs text-[12px] text-zinc-500">UTC/HKT</span>
                                 </div>
                                 <div id="airport-taf-list" class="space-y-1.5">
                                     <!-- 動態填入 TAF 時段預報 -->
@@ -363,9 +443,9 @@
 
                             <!-- 一鍵開啟香港天文台官方航空天氣網頁 -->
                             <a href="https://www.hko.gov.hk/tc/aviat/wxobs_decode.htm" target="_blank" rel="noopener noreferrer"
-                               class="w-full min-h-[42px] px-3 py-2 rounded-2xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white text-[11px] font-black flex items-center justify-center gap-1.5 shadow-lg transition">
+                               class="w-full min-h-[44px] px-3 py-2 rounded-2xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white txt-sm text-[15px] font-black flex items-center justify-center gap-1.5 shadow-lg transition">
                                 <span>天文台官方 TAF/METAR</span>
-                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                             </a>
                         </section>
 
@@ -373,16 +453,16 @@
                         <section id="tab-almanac" class="tab-panel hidden space-y-2">
                             <!-- 農曆日期與生肖主卡 -->
                             <div class="p-2.5 rounded-2xl bg-gradient-to-br from-rose-950/60 via-watchCard to-amber-950/40 border border-amber-700/40">
-                                <div class="flex items-center justify-between">
-                                    <span id="gregorian-date-str" class="txt-xs text-[10px] font-bold text-amber-300">2026年12月17日 星期四</span>
-                                    <span id="year-zodiac-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 text-[10px] font-black">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <span id="gregorian-date-str" class="txt-xs text-[12.5px] font-bold text-amber-300">2026年12月17日 星期四</span>
+                                    <span id="year-zodiac-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 txt-xs text-[12.5px] font-black">
                                         丙午馬年 🐴
                                     </span>
                                 </div>
-                                <div id="lunar-date-hero" class="txt-lg text-[17px] font-black text-white mt-1 tracking-wide">
+                                <div id="lunar-date-hero" class="txt-lg text-[20px] font-black text-white mt-1 tracking-wide">
                                     農曆十一月（冬月）初九
                                 </div>
-                                <div class="flex items-center justify-between mt-1.5 pt-1.5 border-t border-white/10 text-[10px]">
+                                <div class="flex flex-wrap items-center justify-between gap-1 mt-1.5 pt-1.5 border-t border-white/10 txt-xs text-[12.5px]">
                                     <span id="day-nayin" class="text-amber-200 font-bold">納音：海中金</span>
                                     <span id="day-clash" class="text-rose-300 font-bold">日沖：羊 (未)</span>
                                 </div>
@@ -391,21 +471,21 @@
                             <!-- 二十四節氣卡片 -->
                             <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/90 flex items-center justify-between gap-2">
                                 <div>
-                                    <div class="txt-xs text-[9px] text-zinc-400 font-bold">當前節氣</div>
-                                    <div id="current-solar-term" class="txt-sm text-[13px] font-black text-emerald-400 mt-0.5">🌿 大雪</div>
+                                    <div class="txt-xs text-[12px] text-zinc-400 font-bold">當前節氣</div>
+                                    <div id="current-solar-term" class="txt-sm text-[15px] font-black text-emerald-400 mt-0.5">🌿 大雪</div>
                                 </div>
                                 <div class="h-7 w-[1px] bg-zinc-800"></div>
                                 <div class="text-right">
-                                    <div id="next-solar-label" class="txt-xs text-[9px] text-zinc-400 font-bold">下個節氣 (12月22日)</div>
-                                    <div id="next-solar-term" class="txt-sm text-[13px] font-black text-amber-300 mt-0.5">冬至 · 還有5日</div>
+                                    <div id="next-solar-label" class="txt-xs text-[12px] text-zinc-400 font-bold">下個節氣 (12月22日)</div>
+                                    <div id="next-solar-term" class="txt-sm text-[15px] font-black text-amber-300 mt-0.5">冬至 · 還有5日</div>
                                 </div>
                             </div>
 
                             <!-- 年・月・日・時 天干地支四柱 2x2 網格 -->
                             <div>
                                 <div class="flex items-center justify-between px-1 mb-1">
-                                    <span class="txt-xs text-[10px] font-black text-zinc-300">四柱干支・五行・生肖</span>
-                                    <span id="shichen-live-label" class="txt-xs text-[9px] text-emerald-400 font-bold">巳時即時跳動</span>
+                                    <span class="txt-xs text-[12.5px] font-black text-zinc-300">四柱干支・五行・生肖</span>
+                                    <span id="shichen-live-label" class="txt-xs text-[12px] text-emerald-400 font-bold">巳時即時跳動</span>
                                 </div>
 
                                 <div id="bazi-grid" class="grid grid-cols-2 gap-1.5">
@@ -415,8 +495,8 @@
 
                             <!-- 五行色彩圖例速查 -->
                             <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80">
-                                <div class="txt-xs text-[9px] font-bold text-zinc-400 mb-1">五行屬性色標</div>
-                                <div class="flex items-center justify-between gap-1 text-[10px] font-black">
+                                <div class="txt-xs text-[12px] font-bold text-zinc-400 mb-1">五行屬性色標</div>
+                                <div class="flex items-center justify-between gap-1 txt-xs text-[12.5px] font-black">
                                     <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-700/60">木</span>
                                     <span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-700/60">火</span>
                                     <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-700/60">土</span>
@@ -428,15 +508,15 @@
 
                         <!-- 底部快速回頂部按鈕 -->
                         <div class="mt-3 pt-1">
-                            <button onclick="scrollToTop()" class="w-full min-h-[40px] rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-300 text-[11px] font-bold flex items-center justify-center gap-1 border border-zinc-800 transition">
-                                <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg>
+                            <button onclick="scrollToTop()" class="w-full min-h-[42px] rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-300 txt-sm text-[15px] font-bold flex items-center justify-center gap-1 border border-zinc-800 transition">
+                                <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg>
                                 <span>返回頂部</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- 手錶內部 Toast 提示框 -->
-                    <div id="watch-toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-3 left-1/2 -translate-x-1/2 bg-zinc-800/95 text-white text-[11px] font-bold px-3 py-1 rounded-full border border-zinc-700 shadow-xl whitespace-nowrap z-30">
+                    <div id="watch-toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-3 left-1/2 -translate-x-1/2 bg-zinc-800/95 text-white txt-xs text-[13px] font-bold px-3 py-1 rounded-full border border-zinc-700 shadow-xl whitespace-nowrap z-30">
                         已更新最新數據
                     </div>
                 </div>
@@ -463,7 +543,7 @@
         // 應用程式狀態
         const appState = {
             activeTab: 'current',
-            watchSize: '45mm',
+            watchSize: '44mm',
             isFullScreen: false,
             isLargeFont: false,
             expandedDayIndex: null,
@@ -505,12 +585,26 @@
             return WMO_WEATHER_MAP[code] || { text: '部分時間有陽光', icon: '⛅' };
         }
 
+        // 自動偵測裝置版面 (44mm錶面 / 手機 / 電腦)
+        function applyResponsiveLayout() {
+            const w = window.innerWidth;
+            document.body.classList.remove('layout-44mm', 'layout-mobile', 'layout-desktop');
+
+            if (w <= 320 || !appState.isFullScreen) {
+                document.body.classList.add('layout-44mm');
+            } else if (w < 768) {
+                document.body.classList.add('layout-mobile');
+            } else {
+                document.body.classList.add('layout-desktop');
+            }
+        }
+
         // 啟動初始化
         window.onload = function () {
-            // 螢幕寬度 <= 320px 時自動進入全螢幕原生手錶模式
-            if (window.innerWidth <= 320) {
-                enableNativeWatchMode();
-            }
+            // 任何裝置（44mm手錶、手機、電腦）開啟時自動全螢幕自適應顯示；桌面/手機亦可用頂部「退出」切回外框預覽
+            enableNativeWatchMode();
+            applyResponsiveLayout();
+            window.addEventListener('resize', applyResponsiveLayout);
 
             // 啟動香港即時時鐘與八字時柱自動監測
             updateClockAndAlmanac();
@@ -553,9 +647,9 @@
             // 更新導覽按鈕樣式
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 if (btn.dataset.tab === tabName) {
-                    btn.className = 'tab-btn min-h-[30px] rounded-xl bg-sky-600 text-white text-[11px] font-black flex items-center justify-center shadow transition';
+                    btn.className = 'tab-btn min-h-[34px] rounded-xl bg-sky-600 text-white text-[13.5px] font-black flex items-center justify-center shadow transition';
                 } else {
-                    btn.className = 'tab-btn min-h-[30px] rounded-xl bg-zinc-900 text-zinc-400 hover:text-zinc-200 text-[11px] font-bold flex items-center justify-center transition';
+                    btn.className = 'tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 hover:text-zinc-200 text-[13.5px] font-bold flex items-center justify-center transition';
                 }
             });
 
@@ -584,6 +678,11 @@
                 viewport.style.height = '197px';
                 viewport.style.borderRadius = '32px';
                 bezel.style.borderRadius = '40px';
+            } else if (size === '44mm') {
+                viewport.style.width = '184px';
+                viewport.style.height = '224px';
+                viewport.style.borderRadius = '34px';
+                bezel.style.borderRadius = '44px';
             } else if (size === '45mm') {
                 viewport.style.width = '198px';
                 viewport.style.height = '242px';
@@ -609,6 +708,7 @@
                     btn.className = 'size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition';
                 }
             });
+            applyResponsiveLayout();
         }
 
         function toggleFullScreenWatch() {
@@ -620,7 +720,7 @@
 
             if (appState.isFullScreen) {
                 document.body.classList.add('native-fullscreen');
-                exitBtn.classList.remove('hidden');
+                if (window.innerWidth > 320) exitBtn.classList.remove('hidden');
                 stage.classList.remove('p-4');
                 bezel.className = 'w-full h-full bg-oled p-0 border-none shadow-none';
                 crown.classList.add('hidden');
@@ -628,14 +728,18 @@
                 document.body.classList.remove('native-fullscreen');
                 exitBtn.classList.add('hidden');
                 stage.classList.add('p-4');
-                bezel.className = 'relative z-10 bg-zinc-900 p-3 rounded-[46px] shadow-[0_24px_64px_rgba(0,0,0,0.92),inset_0_0_2px_2px_rgba(255,255,255,0.16)] border border-zinc-700/80 transition-all duration-300';
+                bezel.className = 'relative z-10 bg-zinc-900 p-3 rounded-[44px] shadow-[0_24px_64px_rgba(0,0,0,0.92),inset_0_0_2px_2px_rgba(255,255,255,0.16)] border border-zinc-700/80 transition-all duration-300';
                 setWatchSize(appState.watchSize);
             }
+            applyResponsiveLayout();
         }
 
         function enableNativeWatchMode() {
             appState.isFullScreen = true;
             document.body.classList.add('native-fullscreen');
+            if (window.innerWidth > 320) {
+                document.getElementById('exit-fullscreen-btn').classList.remove('hidden');
+            }
             document.getElementById('watch-stage').classList.remove('p-4');
             document.getElementById('watch-bezel').className = 'w-full h-full bg-oled p-0 border-none shadow-none';
             document.getElementById('crown-controls').classList.add('hidden');
@@ -643,16 +747,15 @@
 
         function toggleFontScale() {
             appState.isLargeFont = !appState.isLargeFont;
-            const viewport = document.getElementById('watch-viewport');
             const btn = document.getElementById('font-toggle-btn');
             if (appState.isLargeFont) {
-                viewport.classList.add('font-large');
+                document.body.classList.add('font-large');
                 btn.textContent = 'A++';
                 btn.classList.add('bg-amber-500', 'text-black');
                 btn.classList.remove('bg-zinc-900', 'text-amber-400');
                 showToast('已切換至特大字體');
             } else {
-                viewport.classList.remove('font-large');
+                document.body.classList.remove('font-large');
                 btn.textContent = 'A+';
                 btn.classList.remove('bg-amber-500', 'text-black');
                 btn.classList.add('bg-zinc-900', 'text-amber-400');
@@ -845,29 +948,29 @@
             warnText.textContent = warningMsg;
             if (warningMsg !== '目前無生效警告') {
                 warnBox.className = 'p-2 rounded-2xl bg-amber-950/70 border border-amber-500/70 flex items-center gap-2';
-                warnText.className = 'txt-xs text-[11px] font-black text-amber-200 leading-snug';
+                warnText.className = 'txt-xs text-[13px] font-black text-amber-200 leading-snug';
                 warnIcon.textContent = '⚠️';
             } else {
                 warnBox.className = 'p-2 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex items-center gap-2';
-                warnText.className = 'txt-xs text-[11px] font-bold text-zinc-300 truncate';
+                warnText.className = 'txt-xs text-[13px] font-bold text-zinc-300 truncate';
                 warnIcon.textContent = '🛡️';
             }
 
             // 渲染分區氣溫
             document.getElementById('district-temps').innerHTML = districtList.map(d => `
                 <div class="bg-black/50 rounded-xl px-2 py-1.5 flex items-center justify-between border border-zinc-800/70">
-                    <span class="txt-xs text-[10px] text-zinc-300 truncate">${d.name}</span>
-                    <span class="txt-sm text-[12px] font-black text-white tabular-nums ml-1">${d.temp}°</span>
+                    <span class="txt-xs text-[12px] text-zinc-300 truncate">${d.name}</span>
+                    <span class="txt-sm text-[15px] font-black text-white tabular-nums ml-1">${d.temp}°</span>
                 </div>
             `).join('');
 
             // 渲染未來 24 小時橫向卡片
             document.getElementById('hourly-scroll').innerHTML = hourlyItems.map(item => `
-                <div class="shrink-0 w-[52px] py-1.5 px-1 rounded-xl bg-black/60 border border-zinc-800/80 flex flex-col items-center gap-1">
-                    <span class="txt-xs text-[10px] font-bold text-zinc-400 tabular-nums">${item.time}</span>
-                    <span class="text-base leading-none">${item.icon}</span>
-                    <span class="txt-sm text-[12px] font-black text-white tabular-nums">${item.temp}°</span>
-                    <span class="txt-xs text-[9px] font-bold text-sky-400 tabular-nums">💧${item.pop}%</span>
+                <div class="hourly-card shrink-0 w-[62px] py-2 px-1 rounded-xl bg-black/60 border border-zinc-800/80 flex flex-col items-center gap-1">
+                    <span class="txt-xs text-[12px] font-bold text-zinc-400 tabular-nums">${item.time}</span>
+                    <span class="hourly-icon text-xl leading-none">${item.icon}</span>
+                    <span class="txt-sm text-[15px] font-black text-white tabular-nums">${item.temp}°</span>
+                    <span class="txt-xs text-[12px] font-bold text-sky-400 tabular-nums">💧${item.pop}%</span>
                 </div>
             `).join('');
         }
@@ -973,23 +1076,23 @@
                     <div onclick="toggleDayDetail(${idx})" role="button" tabindex="0"
                          class="p-2 rounded-2xl bg-watchCard active:bg-watchCardAlt border border-zinc-800/80 cursor-pointer transition">
                         <div class="flex items-center justify-between gap-1">
-                            <div class="w-[54px] shrink-0">
-                                <div class="txt-sm text-[12px] font-black text-white leading-tight">${idx === 0 ? '今日' : d.week.replace('星期', '週')}</div>
-                                <div class="txt-xs text-[10px] text-zinc-400 tabular-nums">${d.date}</div>
+                            <div class="w-[62px] shrink-0">
+                                <div class="txt-sm text-[15px] font-black text-white leading-tight">${idx === 0 ? '今日' : d.week.replace('星期', '週')}</div>
+                                <div class="txt-xs text-[12px] text-zinc-400 tabular-nums">${d.date}</div>
                             </div>
-                            <div class="text-lg shrink-0">${d.icon}</div>
+                            <div class="text-xl shrink-0">${d.icon}</div>
                             <div class="flex items-center gap-1.5 flex-1 justify-end">
-                                <span class="txt-xs text-[11px] font-bold text-sky-400 tabular-nums">${d.minTemp}°</span>
+                                <span class="txt-sm text-[14px] font-bold text-sky-400 tabular-nums">${d.minTemp}°</span>
                                 <div class="w-10 h-1.5 rounded-full bg-zinc-800 overflow-hidden relative">
                                     <div style="left:${leftPct}%; width:${widthPct}%;" class="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-sky-400 to-amber-400"></div>
                                 </div>
-                                <span class="txt-xs text-[11px] font-black text-amber-300 tabular-nums">${d.maxTemp}°</span>
+                                <span class="txt-sm text-[14px] font-black text-amber-300 tabular-nums">${d.maxTemp}°</span>
                             </div>
                         </div>
                         ${isExpanded ? `
-                            <div class="mt-2 pt-1.5 border-t border-zinc-800 space-y-1 text-[11px]">
-                                <div class="text-zinc-200 leading-snug">${d.desc}</div>
-                                <div class="flex items-center justify-between text-[10px] text-zinc-400 pt-0.5">
+                            <div class="mt-2 pt-1.5 border-t border-zinc-800 space-y-1">
+                                <div class="txt-xs text-[13px] text-zinc-200 leading-snug">${d.desc}</div>
+                                <div class="flex flex-wrap items-center justify-between gap-1 txt-xs text-[12px] text-zinc-400 pt-0.5">
                                     <span>💧 濕度 ${d.minRh}-${d.maxRh}%</span>
                                     <span>💨 ${d.wind}</span>
                                 </div>
@@ -1095,16 +1198,16 @@
             const badge = document.getElementById('flight-category-badge');
             badge.textContent = flightStatus;
             badge.className = flightStatus.includes('VMC')
-                ? 'px-2 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-500 text-emerald-300 text-[10px] font-black'
-                : 'px-2 py-0.5 rounded-full bg-amber-600/30 border border-amber-500 text-amber-300 text-[10px] font-black';
+                ? 'px-2 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-500 text-emerald-300 txt-xs text-[12px] font-black'
+                : 'px-2 py-0.5 rounded-full bg-amber-600/30 border border-amber-500 text-amber-300 txt-xs text-[12px] font-black';
 
             document.getElementById('airport-taf-list').innerHTML = tafSegments.map(seg => `
                 <div class="p-1.5 rounded-xl bg-black/50 border border-zinc-800/80 flex flex-col gap-0.5">
-                    <div class="flex items-center justify-between">
-                        <span class="txt-xs text-[10px] font-black text-sky-300 tabular-nums">${seg.period}</span>
-                        <span class="txt-xs text-[10px] font-bold text-white tabular-nums">${seg.wind}</span>
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                        <span class="txt-xs text-[12px] font-black text-sky-300 tabular-nums">${seg.period}</span>
+                        <span class="txt-xs text-[12px] font-bold text-white tabular-nums">${seg.wind}</span>
                     </div>
-                    <div class="flex items-center justify-between text-[10px]">
+                    <div class="flex flex-wrap items-center justify-between gap-1 txt-xs text-[12px]">
                         <span class="text-zinc-300">${seg.wx}</span>
                         <span class="${seg.ok ? 'text-emerald-400' : 'text-amber-400'} font-bold">VIS ${seg.vis}</span>
                     </div>
@@ -1383,15 +1486,15 @@
                 return `
                     <div class="p-2 rounded-2xl ${isHour ? 'bg-zinc-900 border-emerald-700/60' : 'bg-watchCard border-zinc-800/90'} border flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-1">
-                            <span class="txt-xs text-[10px] font-bold ${isHour ? 'text-emerald-400' : 'text-zinc-400'}">${p.label}</span>
-                            <span class="txt-xs text-[10px] font-black text-amber-200">${p.zodiac}${p.emoji}</span>
+                            <span class="txt-xs text-[12px] font-bold ${isHour ? 'text-emerald-400' : 'text-zinc-400'}">${p.label}</span>
+                            <span class="txt-xs text-[12px] font-black text-amber-200">${p.zodiac}${p.emoji}</span>
                         </div>
                         
                         <div class="flex items-center justify-between gap-1 my-0.5">
-                            <span class="txt-lg text-[18px] font-black text-white tracking-wider">${p.ganZhi}</span>
-                            <div class="flex flex-col gap-0.5 text-[9px] font-black">
-                                <span class="px-1 py-0.2 rounded border ${stemStyle}">${p.stem}${p.stemEl}</span>
-                                <span class="px-1 py-0.2 rounded border ${branchStyle}">${p.branch}${p.branchEl}</span>
+                            <span class="txt-lg text-[21px] font-black text-white tracking-wider">${p.ganZhi}</span>
+                            <div class="flex flex-col gap-0.5 txt-xs text-[11px] font-black">
+                                <span class="px-1.5 py-0.2 rounded border ${stemStyle}">${p.stem}${p.stemEl}</span>
+                                <span class="px-1.5 py-0.2 rounded border ${branchStyle}">${p.branch}${p.branchEl}</span>
                             </div>
                         </div>
                     </div>
