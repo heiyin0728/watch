@@ -1,216 +1,216 @@
 {
-  "updatedAt": "2026-12-17T06:25:24.983Z",
+  "updatedAt": "2026-12-17T13:39:42.073Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
+    "oncc": 0,
     "mingpao": 0,
     "am730": 0,
-    "stheadline": 20,
-    "oncc": 0,
     "headline": 0,
+    "stheadline": 20,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881881-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881945-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "聖保羅男女中學資料外洩影響2800人 或包括學生照片電郵內容",
-      "summary": "個人資料私隱專員公署表示，本月16日接獲聖保羅男女中學的資料外洩事故通報。初步資料顯示，事故影響約2800名人士，包括學生、家長和教職員的個人資料，當中可能包括姓名、電話號碼、電郵地址、電郵內容及學生照片。 公署表示，涉事學校在本月15日接",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881881-20261217.htm",
-      "pubDate": 1797487172000
+      "title": "本港機場首11個月客運量達6000萬人次 按年升8.7%",
+      "summary": "機管局表示，機場上月共接待旅客536萬人次，同比上升3.2%，主要受訪客量按年增長6.2%帶動。按地區劃分，大部分市場均錄得增長，當中以內地升幅最為強勁。 今年首11個月，機場客運量達6千萬人次，按年升8.7%；飛機起降量則增加3%至36萬",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881945-20261217.htm",
+      "pubDate": 1797513385000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881876-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881942-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "恒指下午初段偏軟",
-      "summary": "恒指下午初段偏軟，較早時報21902點，跌54點，跌幅0.25%。 科技指數報3548點，跌8點，跌幅0.23%。 編輯：宋家樑",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881876-20261217.htm",
-      "pubDate": 1797484043000
+      "title": "甯漢豪：香港與廣東省可進一步深化工程管理等領域協作",
+      "summary": "發展局局長甯漢豪結束廣州及深圳兩天訪問行程，甯漢豪總結行程時表示，隨著北都全速推進及產業園公司相繼成立所帶來的龐大機遇，香港與廣東省可進一步發揮優勢互補，深化在工程管理、科技研發、標準制定及人才交流等領域的協作，共同推動建造業創新發展，提升",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881942-20261217.htm",
+      "pubDate": 1797512364000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881875-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881938-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "廣東院舍照顧服務計劃將新增7間安老院作為認可服務機構",
-      "summary": "社署宣布，「廣東院舍照顧服務計劃」本月28日起，新增7間安老院作為認可服務機構，參加計劃的安老院總數將增至36間。 新增的安老院位於廣州、佛山、深圳、肇慶、惠州和江門，社署說，為有意於大灣區養老的香港長者提供更多選擇。正在中央輪候冊上輪候資",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881875-20261217.htm",
-      "pubDate": 1797483208000
+      "title": "銀行公會：密切留意利率變化 現時信貸風險可控",
+      "summary": "銀行公會署理主席陳文表示，近期能源價格稍為回落，但仍處於高位，美國最新通脹數據亦高於目標區間。利率期貨顯示，市場預計聯儲局明年仍有加息空間。 他說，美國調整利率的時機和幅度，取決於通脹走勢、就業市場及地緣局勢。美國利率走勢會直接傳導至香港息",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881938-20261217.htm",
+      "pubDate": 1797511416000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881874-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881937-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "樹仁大學網上表格系統外洩職員及學生與家長等個人資料",
-      "summary": "香港樹仁大學表示，星期二發現「網上表格系統」發生網絡安全事故，仁大職員、學生、家長、入讀申請者以及活動參加者的個人資料外洩，資料範圍包括姓名、電郵和聯絡地址、以及聯絡電話等，涉及超過7700個帳戶。 仁大新傳網的報道引述校方指出，已即時按既",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881874-20261217.htm",
-      "pubDate": 1797482896000
+      "title": "觀塘社區客廳開幕 陳國基料全年可服務約4.3萬人次",
+      "summary": "觀塘社區客廳開幕，政務司司長陳國基出席開幕典禮致辭時表示，今年開設了11間社區客廳，加上之前所開設，合共有20間，每年共服務大約260萬人次，為居住環境狹窄的「劏房」戶提供額外生活空間以及生活的支援。 陳國基表示，觀塘是本港人口第三多的地區",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881937-20261217.htm",
+      "pubDate": 1797511271000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881872-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881935-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "房協兩市區資助房屋市價七折發售 售價262萬至1098萬元",
-      "summary": "房協公布，位於啟德的「翱然」及觀塘安達臣道的「灝然」兩個全新市區資助出售房屋項目，將以市值約7折出售，合共推出超過3200個單位。明天下午開始接受申請，至明年1月7日截止。 「翱然」是房協在啟德最大規模資助項目，分為兩座，合共提供1800個",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881872-20261217.htm",
-      "pubDate": 1797481575000
+      "title": "銀行公會：提醒市民妥善保管個人資料 業界以AI對抗AI",
+      "summary": "金管局早前表示，渣打因為系統偵測到異常活動，決定實施額外保安措施，一度暫停網上及流動理財服務。 銀行公會署理主席陳文不評論個別事件，但指出網絡安全是全球金融體系共同面對的挑戰，業界一向重視客戶個人資料及資產安全，嚴格遵守相關法例及監管要求，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881935-20261217.htm",
+      "pubDate": 1797510840000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881867-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881932-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "港珠澳大橋香港口岸將推出「智通行」先導計劃 郭俊峯視察測試情",
-      "summary": "入境處即將在港珠澳大橋香港口岸推出嶄新的「智通行」(AUTOS) 先導計劃，進一步提升乘坐私家車過關旅客的通關體驗。這套全新系統結合人工智能與容貌識別技術，合資格的跨境私家車旅客毋須出示證件便能過關。 入境處處長郭俊峯聯同副處長蔡志遠，日前",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881867-20261217.htm",
-      "pubDate": 1797478837000
+      "title": "陳健波冀建立醫護與病人互相尊重文化",
+      "summary": "新任醫管局主席陳健波表示，願景包括希望建立醫護與病人互相尊重文化，鼓勵醫護利用人工智能提升服務，並建構公道職場文化。他又說，重視市民意見，會認真處理，盡快改善。 陳健波說，大力支持員工運用創意提升服務，會撥出更多資源予員工研發對病人有益的「",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881932-20261217.htm",
+      "pubDate": 1797509575000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881863-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881931-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "消委會今年頭11個月接獲120宗涉網上預訂境外旅遊活動投訴",
-      "summary": "消委會自2023年起接獲460多宗涉及網上預訂境外旅遊活動的投訴，單計今年首11個月接獲120宗，較去年同期輕微增加。 消委會指，有投訴人與朋友抵達一間博物館後，經網上搜尋發現有旅遊平台出售電子門票，標示「現在預訂、即日使用」，並可立即確認",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881863-20261217.htm",
-      "pubDate": 1797475178000
+      "title": "霍啟剛當選港協暨奧委會會長 父親霍震霆退任為永遠名譽會長",
+      "summary": "港協暨奧委會舉行周年大會，擔任會長28年的霍震霆卸任，成為永遠名譽會長。他的長子、立法會議員霍啟剛當選會長。 周年大會選出9名義務委員接替退任委員，其中4名副會長王敏超、邱達根、李聖根和楊祖賜；義務秘書‍長黃‍寶‍基、義務副秘書長何廸夫，以",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881931-20261217.htm",
+      "pubDate": 1797509377000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881860-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881920-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "陳紹雄：接駁轉乘優惠成為啟德智慧綠色運輸系統關鍵營運需要",
-      "summary": "啟德智慧綠色集體運輸系統由新鴻基地產及載通國際的子公司綠色智軌集團奪得。立法會議員陳紹雄表示，最關注是這個項目的財務可持續性，以及服務質量和水平，認為如果有關營運模式成功，會對日後其他地點具參考價值。 陳紹雄在本台節目《千禧年代》表示，今次",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881860-20261217.htm",
-      "pubDate": 1797473746000
+      "title": "消委會倡網上旅遊平台清楚列明使用條件及退款政策等",
+      "summary": "消委會今年首11個月，接獲120宗有關網上預訂境外旅遊活動的投訴。有投訴人透過網上平台購買景點電子門票，標示可「即日使用」，但實際要購票後2小時才生效。消委會建議平台應清楚列明使用條件和退款政策等重要資訊。 編輯：詹可揚",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881920-20261217.htm",
+      "pubDate": 1797507715000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881859-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881928-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "消委會促電訊業關注投訴問題 應清晰指明收費等讓消費者再決定",
-      "summary": "消委會表示，今年首11個月接獲逾2300宗有關電訊服務的投訴，涉及銷售手法、收費透明度及續約安排等問題，又指電訊服務已連續3年位列消委會接獲消費投訴的首五位，相關問題值得業界關注。 消委會指，一名70多歲長者原本使用月費226元的流動電話服",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881859-20261217.htm",
-      "pubDate": 1797473633000
+      "title": "李夏茵：醫管局會盡力鞏固網絡安全 並加強內部員工培訓",
+      "summary": "本港近期發生多宗網絡安全事故，醫管局行政總裁李夏茵表示，醫管局系統以往平均每日受到約900萬次網絡攻擊，當中包括普通攻擊，但近日具針對性的攻擊增加，上月16日至本月7日錄得約80萬次針對攻擊。 李夏茵說，醫管局會盡力鞏固網絡安全，與政府相關",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881928-20261217.htm",
+      "pubDate": 1797507398000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881858-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881922-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "孫東： 為機構免費提供一次AI保安掃描 至今逾700宗申請",
-      "summary": "因應近期多宗黑客網絡攻擊，政府本月起推出「社區AI保安掃描計劃」，為合資格機構的高風險系統免費提供一次 AI保安掃描。創新科技及工業局局長孫東表示，目前已收到超過700宗申請，並陸續為機構安排 AI保安掃描，為了令完成 AI保安掃描的中小企",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881858-20261217.htm",
-      "pubDate": 1797473278000
+      "title": "土拓署：啟德智慧綠色集運系統造價較單軌低",
+      "summary": "土木工程拓展署表示，啟德智慧綠色集體運輸系統較之前曾提出的單軌系統，設計較輕巧，造價較低，維護成本亦較低。 土木工程拓展署東拓展處處長梁中立接受本台節目訪問時表示，中標公司提出會善用預製組件及機電合成組裝法，減低工程對居民的影響。 編輯：梁",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881922-20261217.htm",
+      "pubDate": 1797507195000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881848-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881927-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月17日《社評摘要》",
-      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881848-20261217.htm",
-      "pubDate": 1797472517000
+      "title": "【重溫】2026年12月17日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881927-20261217.htm",
+      "pubDate": 1797507184000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881847-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881921-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月17日《報章摘要》",
-      "summary": "每日搜羅本港主要報章要聞，緊貼社會動態。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881847-20261217.htm",
-      "pubDate": 1797472507000
+      "title": "政府明年上半年推「網絡安全防禦計劃」 建立威脅情報共享機制",
+      "summary": "香港樹仁大學再有系統遭黑客入侵，涉及7千多個帳戶的資料。 創新科技及工業局局長孫東表示，人工智能為網絡安全帶來挑戰，政府明年上半年將推行「網絡安全防禦計劃」，建立威脅情報共享機制。 編輯：詹可揚",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881921-20261217.htm",
+      "pubDate": 1797506637000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881853-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881925-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "啟德智慧綠色集體運輸採中國中車系統 政府稱組裝法減對居民影響",
-      "summary": "啟德智慧綠色集體運輸系統由新鴻基地產及載通國際的子公司綠色智軌集團奪得，項目將採用由中國中車集團有限公司提供的智能軌道快運系統。土木工程拓展署東拓展處處長梁中立表示，中國中車在內地經驗雄厚，總長度運作140公里，累積服務人次達4500萬，當",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881853-20261217.htm",
-      "pubDate": 1797471685000
+      "title": "海關偵破兩宗利用內河船走私案 檢獲約170萬元貨物",
+      "summary": "海關上周二偵破兩宗涉嫌利用內河船走私的案件，拘捕一名58歲本地男託運公司擁有人，他獲准保釋。海關在行動中檢獲大批懷疑走私貨物，估計市值共約170萬元。 海關當日抽查兩艘由香港出發前往澳門的內河船，在船上檢獲大批走私物品，包括約130公斤懷疑",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881925-20261217.htm",
+      "pubDate": 1797506560000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881814-20261217.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881923-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "港鐵：昨晚觀塘綫列車有人報告車廂有煙 報稱見到充電池冒煙",
-      "summary": "港鐵黃大仙站往調景嶺方向月台，昨晚9時許冒出白煙，警方和消防到場調查，受事件影響，車務一度短暫受影響。 港鐵表示，昨晚約9時45分，一列觀塘綫往調景嶺方向的列車，有乘客報告車廂內有煙，車務控制中心安排車上所有乘客於黃大仙站下車，列車隨即返回",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881814-20261217.htm",
-      "pubDate": 1797439721000
+      "title": "首11個月消委會接逾二千宗電訊服務投訴",
+      "summary": "消委會今年首11個月接獲超過2300宗有關電訊服務的投訴，涉及銷售手法、收費透明度及續約安排等問題。 有長者誤購較貴的50個月長約，消委會期望業界推出政策，加強對長者的支援。 編輯：詹可揚",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881923-20261217.htm",
+      "pubDate": 1797506504000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881806-20261216.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881924-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "立法會發展新質生產力小組委員會參觀數碼港創科加速器平台",
-      "summary": "立法會發展新質生產力小組委員會委員下午參觀數碼港創科加速器平台，了解平台如何協助初創企業擴大市場規模，加快創科成果轉化及落地應用。 立法會秘書處表示，議員了解到數‍碼港匯聚逾2400間企業，透過設立出海服務中心，整合企業、科技、投資和專業服",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881806-20261216.htm",
-      "pubDate": 1797432456000
+      "title": "香港與哈薩克簽署互免簽證協定修訂議定書 逗留期限延長至30日",
+      "summary": "香港與哈薩克簽署互免簽證協定的修訂議定書，將兩地互免簽證逗留期限由14日延長至30日。 有關修訂議定書，由保安局局長鄧炳強與哈薩克駐華大使沙赫拉特‧努雷舍夫分別代表香港特區和哈薩克簽署。 香港與哈薩克2012年簽署互免簽證協定，讓香港特區護",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881924-20261217.htm",
+      "pubDate": 1797506330000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881805-20261216.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881918-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "盧寵茂視察瑪麗醫院新大樓臨床設施準備工作",
-      "summary": "醫務衞生局局長盧寵茂視察瑪麗醫院新大樓的臨床設施準備工作，以及臨床服務遷入計劃，並與前線醫護人員交流，了解籌備新大樓啟用最新情況。 盧寵茂表示，隨著執修本月底完成，臨床服務下月逐步遷入，新大樓將成為本港的急症與重症醫療服務標杆，為瑪麗醫院未",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881805-20261216.htm",
-      "pubDate": 1797432305000
+      "title": "留學香港專班舉行會議 蔡若蓮：今年堪稱「留學香港」盛事年",
+      "summary": "教育局局長蔡若蓮主持留學香港專班第三次會議，與專班成員檢視今年推廣「留學香港」品牌的工作成果，並商討明年的工作計劃。教育局說，2025/26學年修讀大學教資會資助課程的非本地學生人數為30400人，較2023/24學年增加逾三成，涵蓋超過1",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881918-20261217.htm",
+      "pubDate": 1797503879000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881804-20261216.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881917-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "香港日本語教育研究會稱46人涉違考試規則被取消應試資格",
-      "summary": "香港日本語教育研究會公布，12月日本語能力試驗（JLPT）有46人因違反考試規則而被取消應試資格，已就事件向日本主辦機構提交報告。 研究會表示，當中有40人涉及使用通訊接收設備，以及有充分理由懷疑曾使用接收裝置。4人於考試期間使用手提電話或",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881804-20261216.htm",
-      "pubDate": 1797432182000
+      "title": "卓永興：已為450戶高風險住戶完成安裝智能意外偵測系統",
+      "summary": "政務司副司長卓永興表示，政府致力推動樂齡科技「落地」和「入屋」。由政府設立的樂齡及康復創科應用基金至今年9月底，已撥款約10億元，資助約2200個安老及康復服務單位購置或租用接近31000項科技產品，並容許長者和照顧者借回家中使用，包括醫療",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881917-20261217.htm",
+      "pubDate": 1797503750000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881803-20261216.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881916-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "團結香港基金倡議辦樂齡運動會等向長者推廣運動",
-      "summary": "團結香港基金表示，根據康文署「全港社區體質調查」，本港有6成成年人、4成長者未達到世衛建議的體能活動量，基金在研究後提出一系列建議，包括延長康文署健身室開放時間、向長者推廣適應性運動，以及效法其他國家舉辦樂齡運動會，促進跨代共融，以體育盛事",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881803-20261216.htm",
-      "pubDate": 1797432132000
+      "title": "東盟香港經貿中心開幕 高金洪：冀將合作協議轉化為具體投資",
+      "summary": "東盟香港經貿中心舉行開幕典禮。東盟秘書長高金洪在香港出席活動致辭時重申，支持香港加入《區域全面經濟夥伴關係協定》（RCEP），強調東盟成員國立場明確，相信香港加入可為雙方帶來實質利益。 高金洪表示，希望新成立的東盟香港經貿中心可3方面發揮策",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881916-20261217.htm",
+      "pubDate": 1797503539000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881801-20261216.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881915-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "港鐵黃大仙站月台一度有白煙冒出 乘客要離開車廂",
-      "summary": "港鐵黃大仙站往調景嶺方向月台，晚上9時許冒出白煙，有列車上的乘客要離開車廂。警方和消防到場調查。 港鐵表示，正了解事件，而受事件影響，車務一度短暫受影響，其後已回復正常。 編輯：李俊傑",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881801-20261216.htm",
-      "pubDate": 1797431670000
+      "title": "中間人行賄法團秘書圖奪7000萬元大維修合約 被判監7個月",
+      "summary": "廉政公署早前起訴一名曾任職物業顧問的中間人，行賄一名私人住宅大廈時任業主立案法團秘書，以圖協助一間工程承建商取得大廈逾7000萬元的大維修合約，賄款為工程利潤的3成，即約210萬元。被告在區域法院被判入獄7個月。 被告現年78歲。案情指，被",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881915-20261217.htm",
+      "pubDate": 1797503145000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881797-20261216.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881914-20261217.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "日籍男子走私瀕危龜隻及蜥蜴到港罪成 判監20個月",
-      "summary": "一名27歲日本籍男子因走私14隻瀕危龜隻及25隻瀕危蜥蜴到香港，違反《保護瀕危動植物物種條例》及《防止殘酷對待動物條例》，在區域法院被裁定罪名成立，判監20個月。 被告今年3月從南非經迪拜飛抵香港國際機場。海關人員在他的寄艙行李內的兩件衣物",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881797-20261216.htm",
-      "pubDate": 1797427105000
+      "title": "通訊局檢視電視節目和廣告標準業務守則 多個電視台歡迎公眾諮詢",
+      "summary": "通訊事務管理局就檢視電視節目和廣告標準業務守則，展開為期一個月的公眾諮詢 ，建議進一步放寬電視廣告播放的限制。 無綫集團表示歡迎今次公眾諮詢，將詳細研究相關內容，反映意見。 ViuTV 亦歡迎相關公眾諮詢，認為適時檢視現行守則，將為業界締造",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881914-20261217.htm",
+      "pubDate": 1797502464000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
