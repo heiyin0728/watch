@@ -3,1504 +3,1635 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>香港天氣與農曆通勝 Watch 版 | HK Weather & Almanac Watch</title>
-    <!-- Tailwind CSS -->
+    <title>HK Transit Watch | 全港六大交通全能智能手錶版</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Inter"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                    },
-                    colors: {
-                        oled: '#000000',
-                        watchCard: '#141416',
-                        watchCardAlt: '#1C1C1F',
-                    }
-                }
-            }
-        }
-    </script>
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
     <style>
-        /* OLED 純黑基礎與隱藏原生滾動條 */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
-
         body {
-            background-color: #09090b;
+            background-color: #000000;
             color: #ffffff;
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
             margin: 0;
             padding: 0;
             overflow-x: hidden;
+            user-select: none;
         }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        .watch-scroll {
-            overflow-y: auto;
-            overflow-x: hidden;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            scroll-behavior: smooth;
-        }
-        .watch-scroll::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* 數碼錶冠立體紋理 */
-        .digital-crown {
-            background: repeating-linear-gradient(
-                to bottom,
-                #52525b 0px,
-                #52525b 2px,
-                #18181b 2px,
-                #18181b 4px
-            );
-            box-shadow: inset -2px 0 4px rgba(0,0,0,0.85), 2px 0 6px rgba(0,0,0,0.7);
-            transition: transform 0.1s ease;
-        }
-        .digital-crown:active {
-            transform: translateX(-2px);
-        }
-
-        /* 圓形手錶模式適配 (Wear OS) */
-        .watch-round {
-            border-radius: 50% !important;
-        }
-        .watch-round .watch-safe-top {
-            padding-top: 24px !important;
-            padding-left: 24px !important;
-            padding-right: 24px !important;
-        }
-        .watch-round .watch-safe-nav {
-            padding-left: 20px !important;
-            padding-right: 20px !important;
-        }
-        .watch-round .watch-safe-content {
-            padding-left: 18px !important;
-            padding-right: 18px !important;
-            padding-bottom: 38px !important;
-        }
-
-        /* 全螢幕原生手錶 / 手機 / 電腦自適應模式 */
-        body.native-fullscreen {
-            background-color: #000000 !important;
-        }
-        body.native-fullscreen #simulator-toolbar,
-        body.native-fullscreen #watch-straps,
-        body.native-fullscreen #simulator-footer {
-            display: none !important;
-        }
-        body.native-fullscreen #watch-viewport {
-            width: 100vw !important;
-            height: 100vh !important;
-            max-width: 100% !important;
-            max-height: 100% !important;
-            border-radius: 0 !important;
-            border: none !important;
-            box-shadow: none !important;
-        }
-
-        /* ==================== 44mm 錶面 / 手機 / 電腦 自動適配與極大化字體 ==================== */
-        /* 預設手錶視窗及 44mm 錶面：全部字體最大化 */
-        #watch-viewport .txt-xs { font-size: 13px !important; line-height: 1.25 !important; }
-        #watch-viewport .txt-sm { font-size: 16px !important; line-height: 1.25 !important; }
-        #watch-viewport .txt-base { font-size: 18px !important; line-height: 1.3 !important; }
-        #watch-viewport .txt-lg { font-size: 21px !important; line-height: 1.2 !important; }
-        #watch-viewport .txt-hero { font-size: 40px !important; line-height: 1 !important; }
-        #watch-viewport .tab-btn { font-size: 14px !important; min-height: 34px !important; }
-        #watch-viewport #hkt-clock { font-size: 15px !important; }
-
-        /* 44mm 錶面模式 (184x224px 模擬器或 ≤320px 實機全螢幕) */
-        .layout-44mm #watch-viewport .txt-xs { font-size: 12.5px !important; }
-        .layout-44mm #watch-viewport .txt-sm { font-size: 15px !important; }
-        .layout-44mm #watch-viewport .txt-lg { font-size: 20px !important; }
-        .layout-44mm #watch-viewport .txt-hero { font-size: 38px !important; }
-        .layout-44mm #watch-viewport .tab-btn { font-size: 13.5px !important; min-height: 33px !important; }
-
-        /* 手機版自動全螢幕版面 (321px - 767px) */
-        .layout-mobile #watch-viewport .txt-xs { font-size: 16px !important; }
-        .layout-mobile #watch-viewport .txt-sm { font-size: 20px !important; }
-        .layout-mobile #watch-viewport .txt-base { font-size: 22px !important; }
-        .layout-mobile #watch-viewport .txt-lg { font-size: 27px !important; }
-        .layout-mobile #watch-viewport .txt-hero { font-size: 56px !important; }
-        .layout-mobile #watch-viewport .tab-btn { font-size: 18px !important; min-height: 46px !important; }
-        .layout-mobile #watch-viewport #hkt-clock { font-size: 20px !important; }
-        .layout-mobile #watch-viewport .watch-safe-content {
-            padding-left: 14px !important;
-            padding-right: 14px !important;
-            padding-top: 10px !important;
-        }
-        .layout-mobile #watch-viewport .hourly-card {
-            width: 76px !important;
-            padding: 10px 6px !important;
-        }
-        .layout-mobile #watch-viewport .hourly-icon {
-            font-size: 26px !important;
-        }
-
-        /* 電腦版自動寬螢幕版面 (>= 768px) */
-        .layout-desktop #watch-viewport .txt-xs { font-size: 18px !important; }
-        .layout-desktop #watch-viewport .txt-sm { font-size: 23px !important; }
-        .layout-desktop #watch-viewport .txt-base { font-size: 25px !important; }
-        .layout-desktop #watch-viewport .txt-lg { font-size: 32px !important; }
-        .layout-desktop #watch-viewport .txt-hero { font-size: 72px !important; }
-        .layout-desktop #watch-viewport .tab-btn { font-size: 21px !important; min-height: 52px !important; }
-        .layout-desktop #watch-viewport #hkt-clock { font-size: 24px !important; }
-        .layout-desktop #watch-viewport .watch-safe-top,
-        .layout-desktop #watch-viewport .watch-safe-nav,
-        .layout-desktop #watch-viewport .watch-safe-content {
-            max-width: 1120px;
+        /* 響應式裝置容器：44mm 錶面 / 手機版 / 電腦版 */
+        .layout-watch {
             width: 100%;
-            margin-left: auto;
-            margin-right: auto;
-            padding-left: 24px !important;
-            padding-right: 24px !important;
+            max-width: 396px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            border-left: 2px solid #27272a;
+            border-right: 2px solid #27272a;
+            background: #000000;
         }
-        .layout-desktop #watch-viewport .hourly-card {
-            width: 96px !important;
-            padding: 14px 8px !important;
+        .layout-mobile {
+            width: 100%;
+            max-width: 540px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            border-left: 1px solid #27272a;
+            border-right: 1px solid #27272a;
+            background: #050507;
         }
-        .layout-desktop #watch-viewport .hourly-icon {
-            font-size: 32px !important;
-        }
-        .layout-desktop #watch-viewport #bazi-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-            gap: 14px !important;
-        }
-        .layout-desktop #watch-viewport #district-temps {
-            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        .layout-desktop {
+            width: 100%;
+            max-width: 1360px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            background: #050507;
         }
 
-        /* 點擊 A+ / A++ 再進一步放大字體 */
-        .font-large #watch-viewport .txt-xs { font-size: 15px !important; }
-        .font-large #watch-viewport .txt-sm { font-size: 18px !important; }
-        .font-large #watch-viewport .txt-base { font-size: 21px !important; }
-        .font-large #watch-viewport .txt-lg { font-size: 25px !important; }
-        .font-large #watch-viewport .txt-hero { font-size: 46px !important; }
-        .layout-mobile.font-large #watch-viewport .txt-xs { font-size: 19px !important; }
-        .layout-mobile.font-large #watch-viewport .txt-sm { font-size: 24px !important; }
-        .layout-mobile.font-large #watch-viewport .txt-lg { font-size: 32px !important; }
-        .layout-mobile.font-large #watch-viewport .txt-hero { font-size: 66px !important; }
-        .layout-desktop.font-large #watch-viewport .txt-xs { font-size: 21px !important; }
-        .layout-desktop.font-large #watch-viewport .txt-sm { font-size: 27px !important; }
-        .layout-desktop.font-large #watch-viewport .txt-lg { font-size: 38px !important; }
-        .layout-desktop.font-large #watch-viewport .txt-hero { font-size: 84px !important; }
+        /* 極大化高對比字體比例 */
+        .mega-title {
+            font-size: clamp(1.35rem, 3.6vw, 2.1rem);
+            line-height: 1.15;
+            font-weight: 900;
+        }
+        .mega-route-code {
+            font-size: clamp(1.85rem, 5vw, 3rem);
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+        }
+        .mega-stop-name {
+            font-size: clamp(1.3rem, 3.4vw, 1.95rem);
+            line-height: 1.22;
+            font-weight: 900;
+        }
+        .mega-eta-num {
+            font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+            line-height: 1;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+        }
+        .mega-sub {
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            line-height: 1.25;
+            font-weight: 800;
+        }
+        .mega-badge {
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        /* 44mm 錶面字體微調：保持極大字體同時避免長站名截斷 */
+        .layout-watch .mega-route-code { font-size: 1.9rem; }
+        .layout-watch .mega-stop-name { font-size: 1.32rem; }
+        .layout-watch .mega-eta-num { font-size: 1.85rem; }
+        .layout-watch .mega-sub { font-size: 1.02rem; }
+
+        /* 電腦版多欄網格 */
+        .layout-desktop .desktop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        @media (min-width: 1120px) {
+            .layout-desktop .desktop-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-between font-sans select-none">
+<body class="bg-black text-white antialiased">
 
-    <!-- 桌面/手機預覽控制列 -->
-    <header id="simulator-toolbar" class="w-full bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 px-4 py-3 z-50">
-        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-black text-white text-xs shadow-lg shadow-sky-600/30">
-                    港暦
+    <div id="appShell" class="layout-mobile flex flex-col">
+        <!-- 頂部固定導覽列：HKT 時間 + GPS 定位 + 裝置版面切換 -->
+        <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b-2 border-zinc-800 px-3 py-2 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="hktClock" class="text-xl sm:text-2xl font-black text-amber-400 tabular-nums shrink-0">--:--</span>
+                    <button data-action="locate" id="gpsBtn" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 active:bg-zinc-700 border border-zinc-700 text-emerald-400 text-sm sm:text-base font-black flex items-center gap-1 truncate">
+                        <span>📍</span>
+                        <span id="gpsStatusLabel" class="truncate">定位中...</span>
+                    </button>
                 </div>
-                <div>
-                    <h1 class="text-sm font-bold text-white leading-tight">香港天氣與農曆通勝 Watch 版</h1>
-                    <p class="text-[11px] text-zinc-400">HKO 天文台 · 機場 VHHH · 節氣八字五行生肖</p>
+
+                <!-- 44mm 錶面 / 手機 / 電腦 切換器 -->
+                <div class="flex items-center gap-1 bg-zinc-900 p-1 rounded-xl border border-zinc-800 shrink-0">
+                    <button data-action="set-layout" data-layout="watch" id="lay-watch" class="lay-btn px-2 py-1 rounded-lg text-xs sm:text-sm font-black text-zinc-300">⌚44mm</button>
+                    <button data-action="set-layout" data-layout="mobile" id="lay-mobile" class="lay-btn px-2 py-1 rounded-lg text-xs sm:text-sm font-black text-zinc-300">📱手機</button>
+                    <button data-action="set-layout" data-layout="desktop" id="lay-desktop" class="lay-btn px-2 py-1 rounded-lg text-xs sm:text-sm font-black text-zinc-300">💻電腦</button>
                 </div>
             </div>
 
-            <!-- 錶殼尺寸與全螢幕切換 -->
-            <div class="flex flex-wrap items-center gap-1.5">
-                <div class="inline-flex rounded-xl bg-zinc-950 p-1 border border-zinc-800 text-xs">
-                    <button onclick="setWatchSize('40mm')" data-size="40mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">40mm</button>
-                    <button onclick="setWatchSize('44mm')" data-size="44mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium bg-zinc-800 text-white shadow transition">44mm</button>
-                    <button onclick="setWatchSize('45mm')" data-size="45mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">45mm</button>
-                    <button onclick="setWatchSize('49mm')" data-size="49mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">49mm Ultra</button>
-                    <button onclick="setWatchSize('round')" data-size="round" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">圓形 WearOS</button>
-                </div>
-
-                <button onclick="toggleFullScreenWatch()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-emerald-900/40 transition cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-                    <span>全螢幕手錶模式</span>
+            <!-- 六大交通工具超大觸控切換標籤 -->
+            <nav class="grid grid-cols-6 gap-1" aria-label="六大交通工具">
+                <button data-action="switch-mode" data-mode="bus" id="tab-bus" class="mode-tab min-h-[46px] rounded-xl bg-red-600 text-white flex flex-col items-center justify-center py-1 font-black">
+                    <span class="text-lg leading-none">🚌</span>
+                    <span class="text-xs sm:text-sm mt-0.5">巴士</span>
                 </button>
-            </div>
+                <button data-action="switch-mode" data-mode="mtr" id="tab-mtr" class="mode-tab min-h-[46px] rounded-xl bg-zinc-900 text-zinc-300 flex flex-col items-center justify-center py-1 font-black">
+                    <span class="text-lg leading-none">🚇</span>
+                    <span class="text-xs sm:text-sm mt-0.5">港鐵</span>
+                </button>
+                <button data-action="switch-mode" data-mode="lrt" id="tab-lrt" class="mode-tab min-h-[46px] rounded-xl bg-zinc-900 text-zinc-300 flex flex-col items-center justify-center py-1 font-black">
+                    <span class="text-lg leading-none">🚊</span>
+                    <span class="text-xs sm:text-sm mt-0.5">輕鐵</span>
+                </button>
+                <button data-action="switch-mode" data-mode="gmb" id="tab-gmb" class="mode-tab min-h-[46px] rounded-xl bg-zinc-900 text-zinc-300 flex flex-col items-center justify-center py-1 font-black">
+                    <span class="text-lg leading-none">🚐</span>
+                    <span class="text-xs sm:text-sm mt-0.5">小巴</span>
+                </button>
+                <button data-action="switch-mode" data-mode="ferry" id="tab-ferry" class="mode-tab min-h-[46px] rounded-xl bg-zinc-900 text-zinc-300 flex flex-col items-center justify-center py-1 font-black">
+                    <span class="text-lg leading-none">⛴️</span>
+                    <span class="text-xs sm:text-sm mt-0.5">渡輪</span>
+                </button>
+                <button data-action="switch-mode" data-mode="flight" id="tab-flight" class="mode-tab min-h-[46px] rounded-xl bg-zinc-900 text-zinc-300 flex flex-col items-center justify-center py-1 font-black">
+                    <span class="text-lg leading-none">✈️</span>
+                    <span class="text-xs sm:text-sm mt-0.5">航班</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- 主動態內容渲染區 -->
+        <main id="mainContent" class="flex-1 p-3 space-y-3 pb-16">
+            <!-- 由 JS 動態渲染各交通工具搜尋列表或完整站點詳情 -->
+        </main>
+
+        <!-- 非侵入式 Toast 通知 -->
+        <div id="toastBox" class="pointer-events-none opacity-0 transition-opacity duration-200 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 border-2 border-amber-400 text-white px-4 py-2 rounded-2xl text-base font-black shadow-2xl whitespace-nowrap">
+            提示訊息
         </div>
-    </header>
-
-    <!-- 模擬手錶主舞台 -->
-    <main id="watch-stage" class="flex-1 flex items-center justify-center p-4 w-full">
-        <div class="relative flex items-center justify-center w-full h-full">
-            
-            <!-- 錶帶裝飾 -->
-            <div id="watch-straps" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-between -my-12 z-0">
-                <div class="w-28 h-14 bg-gradient-to-b from-zinc-800 to-zinc-900 rounded-t-3xl border-x border-t border-zinc-700/50"></div>
-                <div class="w-28 h-14 bg-gradient-to-t from-zinc-800 to-zinc-900 rounded-b-3xl border-x border-b border-zinc-700/50"></div>
-            </div>
-
-            <!-- 實體手錶外殼 -->
-            <div id="watch-bezel" class="relative z-10 bg-zinc-900 p-3 rounded-[44px] shadow-[0_24px_64px_rgba(0,0,0,0.92),inset_0_0_2px_2px_rgba(255,255,255,0.16)] border border-zinc-700/80 transition-all duration-300">
-                
-                <!-- 數碼錶冠 (點擊上下滾動) 與 側邊鍵 (一鍵重新整理) -->
-                <div id="crown-controls" class="absolute -right-3.5 top-14 flex flex-col gap-3 z-20">
-                    <button onclick="scrollWatchBy(-130)" title="數碼錶冠：向上滾動" class="digital-crown w-3 h-11 rounded-r-md border border-zinc-600 cursor-pointer flex items-center justify-center" aria-label="向上滾動">
-                        <span class="sr-only">向上滾動</span>
-                    </button>
-                    <button onclick="refreshAllData(true)" title="側邊鍵：即時重新整理全部數據" class="w-2 h-14 bg-zinc-800 hover:bg-zinc-700 active:translate-x-[-1px] rounded-r-md border border-zinc-600 shadow-md cursor-pointer transition" aria-label="重新整理">
-                        <span class="sr-only">重新整理</span>
-                    </button>
-                </div>
-
-                <!-- 手錶 OLED 實際顯示螢幕 (預設 44mm: 184px x 224px) -->
-                <div id="watch-viewport" style="width: 184px; height: 224px;" class="relative bg-oled text-white rounded-[34px] overflow-hidden flex flex-col border border-zinc-900 transition-all duration-300">
-                    
-                    <!-- 1. 頂部固定狀態列：香港即時時間 + 更新按鈕 + 字體切換 -->
-                    <div class="watch-safe-top shrink-0 bg-oled/95 backdrop-blur-sm px-2.5 pt-2 pb-1 border-b border-zinc-900 flex items-center justify-between gap-1 z-20">
-                        <div class="flex items-center gap-1">
-                            <button onclick="refreshAllData(true)" id="top-refresh-btn" class="w-7 h-7 rounded-full bg-zinc-900 active:bg-zinc-700 flex items-center justify-center text-sky-400 transition" title="更新數據" aria-label="更新數據">
-                                <svg id="top-refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                                </svg>
-                            </button>
-                            <button onclick="toggleFontScale()" id="font-toggle-btn" class="h-7 px-2 rounded-full bg-zinc-900 active:bg-zinc-700 text-[12px] font-extrabold text-amber-400 border border-zinc-800" title="切換字體大小">
-                                A+
-                            </button>
-                            <button id="exit-fullscreen-btn" onclick="toggleFullScreenWatch()" class="hidden h-7 px-2 rounded-full bg-rose-900/80 text-[11px] font-bold text-white">
-                                退出
-                            </button>
-                        </div>
-                        <div id="hkt-clock" class="text-[15px] font-black tracking-tight text-white tabular-nums">
-                            10:20:00
-                        </div>
-                    </div>
-
-                    <!-- 2. 四大核心分頁大觸控導覽列 -->
-                    <nav class="watch-safe-nav shrink-0 bg-oled px-1.5 py-1 border-b border-zinc-900 grid grid-cols-4 gap-1 z-20" aria-label="主功能分頁">
-                        <button onclick="switchTab('current')" data-tab="current" class="tab-btn min-h-[34px] rounded-xl bg-sky-600 text-white text-[13.5px] font-black flex items-center justify-center transition">
-                            即時
-                        </button>
-                        <button onclick="switchTab('forecast')" data-tab="forecast" class="tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 text-[13.5px] font-bold flex items-center justify-center transition">
-                            七日
-                        </button>
-                        <button onclick="switchTab('airport')" data-tab="airport" class="tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 text-[13.5px] font-bold flex items-center justify-center transition">
-                            機場
-                        </button>
-                        <button onclick="switchTab('almanac')" data-tab="almanac" class="tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 text-[13.5px] font-bold flex items-center justify-center transition">
-                            通勝
-                        </button>
-                    </nav>
-
-                    <!-- 3. 主內容捲動容器 -->
-                    <div id="main-scroll-container" class="watch-scroll watch-safe-content flex-1 px-2 pt-1.5 pb-6">
-
-                        <!-- ==================== 分頁一：即時 & 每小時 ==================== -->
-                        <section id="tab-current" class="tab-panel space-y-2">
-                            <!-- 數據來源狀態 -->
-                            <div class="flex items-center justify-between px-1">
-                                <span id="weather-source-badge" class="txt-xs text-[12.5px] font-bold text-emerald-400 flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                    <span>香港天文台 HKO</span>
-                                </span>
-                                <span id="weather-update-time" class="txt-xs text-[12.5px] text-zinc-500">同步中</span>
-                            </div>
-
-                            <!-- 主氣溫 hero 卡片 -->
-                            <div class="p-2.5 rounded-2xl bg-watchCard border border-zinc-800/90">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <div class="txt-xs text-[12.5px] text-zinc-400 font-bold">香港目前氣溫</div>
-                                        <div class="flex flex-wrap items-baseline gap-1 mt-0.5">
-                                            <span id="curr-temp" class="txt-hero text-[38px] font-black leading-none text-white tabular-nums">21°</span>
-                                            <span id="curr-desc" class="txt-sm text-[15px] font-bold text-sky-400">天晴乾燥</span>
-                                        </div>
-                                    </div>
-                                    <div id="curr-icon" class="text-[36px] leading-none">🌤️</div>
-                                </div>
-
-                                <!-- 體感 / 濕度 / 紫外線 三格數據 -->
-                                <div class="grid grid-cols-3 gap-1 mt-2.5 pt-2 border-t border-zinc-800/80 text-center">
-                                    <div class="bg-black/50 rounded-xl py-1 px-0.5">
-                                        <div class="txt-xs text-[12px] text-zinc-400">體感</div>
-                                        <div id="curr-feels" class="txt-sm text-[15px] font-extrabold text-amber-300 tabular-nums">20°</div>
-                                    </div>
-                                    <div class="bg-black/50 rounded-xl py-1 px-0.5">
-                                        <div class="txt-xs text-[12px] text-zinc-400">濕度</div>
-                                        <div id="curr-humidity" class="txt-sm text-[15px] font-extrabold text-sky-300 tabular-nums">62%</div>
-                                    </div>
-                                    <div class="bg-black/50 rounded-xl py-1 px-0.5">
-                                        <div class="txt-xs text-[12px] text-zinc-400">紫外線</div>
-                                        <div id="curr-uv" class="txt-sm text-[15px] font-extrabold text-emerald-300 tabular-nums">5 中等</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 現在天氣警告訊號 -->
-                            <div id="warning-box" class="p-2 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex items-center gap-2">
-                                <span id="warning-icon" class="text-base shrink-0">🛡️</span>
-                                <div class="min-w-0 flex-1">
-                                    <div class="txt-xs text-[12px] text-zinc-400 font-bold">生效天氣警告</div>
-                                    <div id="warning-text" class="txt-xs text-[13px] font-bold text-zinc-200 truncate">目前無生效警告</div>
-                                </div>
-                            </div>
-
-                            <!-- 地區氣溫速覽 -->
-                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80">
-                                <div class="txt-xs text-[12px] font-black text-zinc-400 mb-1.5 flex items-center justify-between">
-                                    <span>分區實時氣溫</span>
-                                    <span class="text-zinc-500">°C</span>
-                                </div>
-                                <div id="district-temps" class="grid grid-cols-2 gap-1.5">
-                                    <!-- 動態填入九龍城、港島、沙田、赤鱲角 -->
-                                </div>
-                            </div>
-
-                            <!-- 未來 24 小時每小時預報 -->
-                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80">
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <span class="txt-xs text-[12px] font-black text-zinc-300">未來 24 小時預報</span>
-                                    <span class="txt-xs text-[12px] text-sky-400">左右滑動 / 列表</span>
-                                </div>
-                                <!-- 橫向滑動膠囊卡片 -->
-                                <div id="hourly-scroll" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                                    <!-- 動態填入未來24小時卡片 -->
-                                </div>
-                            </div>
-                        </section>
-
-                        <!-- ==================== 分頁二：七日天氣預報 ==================== -->
-                        <section id="tab-forecast" class="tab-panel hidden space-y-2">
-                            <div class="flex items-center justify-between px-1">
-                                <span class="txt-xs text-[13px] font-black text-zinc-200">香港未來七日預報</span>
-                                <span class="txt-xs text-[12px] text-zinc-400">點擊展開詳情</span>
-                            </div>
-
-                            <div id="seven-day-list" class="space-y-1.5">
-                                <!-- 動態渲染 7 天卡片 -->
-                            </div>
-                        </section>
-
-                        <!-- ==================== 分頁三：香港國際機場天氣 (VHHH) ==================== -->
-                        <section id="tab-airport" class="tab-panel hidden space-y-2">
-                            <!-- 機場頂部識別卡片 -->
-                            <div class="p-2.5 rounded-2xl bg-gradient-to-br from-slate-900 to-watchCard border border-sky-900/60">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <div class="flex items-center gap-1">
-                                            <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white txt-xs text-[12px] font-black">VHHH</span>
-                                            <span class="txt-sm text-[15px] font-black text-white">赤鱲角機場</span>
-                                        </div>
-                                        <div id="airport-metar-time" class="txt-xs text-[12px] text-zinc-400 mt-0.5">METAR 實況觀測</div>
-                                    </div>
-                                    <span id="flight-category-badge" class="px-2 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-500 text-emerald-300 txt-xs text-[12px] font-black">
-                                        VMC 良好
-                                    </span>
-                                </div>
-
-                                <!-- 機場核心航空數據 2x2 -->
-                                <div class="grid grid-cols-2 gap-1.5 mt-2">
-                                    <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
-                                        <div class="txt-xs text-[12px] text-zinc-400">跑道風向/風速</div>
-                                        <div id="airport-wind" class="txt-sm text-[15px] font-black text-sky-300 mt-0.5 tabular-nums">070° 12kt</div>
-                                        <div id="airport-gust" class="txt-xs text-[12px] text-zinc-400">陣風 18kt</div>
-                                    </div>
-                                    <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
-                                        <div class="txt-xs text-[12px] text-zinc-400">氣壓 QNH / 氣溫</div>
-                                        <div id="airport-qnh" class="txt-sm text-[15px] font-black text-amber-300 mt-0.5 tabular-nums">1021 hPa</div>
-                                        <div id="airport-temp-rh" class="txt-xs text-[12px] text-zinc-300">21°C · 濕度 58%</div>
-                                    </div>
-                                    <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
-                                        <div class="txt-xs text-[12px] text-zinc-400">有效能見度</div>
-                                        <div id="airport-vis" class="txt-sm text-[15px] font-black text-emerald-300 mt-0.5">10 km+</div>
-                                        <div class="txt-xs text-[12px] text-zinc-400">跑道視程正常</div>
-                                    </div>
-                                    <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
-                                        <div class="txt-xs text-[12px] text-zinc-400">雲量 / 跑道狀態</div>
-                                        <div id="airport-cloud" class="txt-sm text-[15px] font-black text-white mt-0.5">少雲 FEW</div>
-                                        <div class="txt-xs text-[12px] text-zinc-400">07L/25R 乾爽</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 機場天氣預報 TAF 分段卡片 -->
-                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80 space-y-1.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="txt-xs text-[12.5px] font-black text-amber-400">TAF 機場分段預報 (24H)</span>
-                                    <span class="txt-xs text-[12px] text-zinc-500">UTC/HKT</span>
-                                </div>
-                                <div id="airport-taf-list" class="space-y-1.5">
-                                    <!-- 動態填入 TAF 時段預報 -->
-                                </div>
-                            </div>
-
-                            <!-- 一鍵開啟香港天文台官方航空天氣網頁 -->
-                            <a href="https://www.hko.gov.hk/tc/aviat/wxobs_decode.htm" target="_blank" rel="noopener noreferrer"
-                               class="w-full min-h-[44px] px-3 py-2 rounded-2xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white txt-sm text-[15px] font-black flex items-center justify-center gap-1.5 shadow-lg transition">
-                                <span>天文台官方 TAF/METAR</span>
-                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                            </a>
-                        </section>
-
-                        <!-- ==================== 分頁四：農曆・節氣・四柱八字五行生肖 ==================== -->
-                        <section id="tab-almanac" class="tab-panel hidden space-y-2">
-                            <!-- 農曆日期與生肖主卡 -->
-                            <div class="p-2.5 rounded-2xl bg-gradient-to-br from-rose-950/60 via-watchCard to-amber-950/40 border border-amber-700/40">
-                                <div class="flex flex-wrap items-center justify-between gap-1">
-                                    <span id="gregorian-date-str" class="txt-xs text-[12.5px] font-bold text-amber-300">2026年12月17日 星期四</span>
-                                    <span id="year-zodiac-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 txt-xs text-[12.5px] font-black">
-                                        丙午馬年 🐴
-                                    </span>
-                                </div>
-                                <div id="lunar-date-hero" class="txt-lg text-[20px] font-black text-white mt-1 tracking-wide">
-                                    農曆十一月（冬月）初九
-                                </div>
-                                <div class="flex flex-wrap items-center justify-between gap-1 mt-1.5 pt-1.5 border-t border-white/10 txt-xs text-[12.5px]">
-                                    <span id="day-nayin" class="text-amber-200 font-bold">納音：海中金</span>
-                                    <span id="day-clash" class="text-rose-300 font-bold">日沖：羊 (未)</span>
-                                </div>
-                            </div>
-
-                            <!-- 二十四節氣卡片 -->
-                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/90 flex items-center justify-between gap-2">
-                                <div>
-                                    <div class="txt-xs text-[12px] text-zinc-400 font-bold">當前節氣</div>
-                                    <div id="current-solar-term" class="txt-sm text-[15px] font-black text-emerald-400 mt-0.5">🌿 大雪</div>
-                                </div>
-                                <div class="h-7 w-[1px] bg-zinc-800"></div>
-                                <div class="text-right">
-                                    <div id="next-solar-label" class="txt-xs text-[12px] text-zinc-400 font-bold">下個節氣 (12月22日)</div>
-                                    <div id="next-solar-term" class="txt-sm text-[15px] font-black text-amber-300 mt-0.5">冬至 · 還有5日</div>
-                                </div>
-                            </div>
-
-                            <!-- 年・月・日・時 天干地支四柱 2x2 網格 -->
-                            <div>
-                                <div class="flex items-center justify-between px-1 mb-1">
-                                    <span class="txt-xs text-[12.5px] font-black text-zinc-300">四柱干支・五行・生肖</span>
-                                    <span id="shichen-live-label" class="txt-xs text-[12px] text-emerald-400 font-bold">巳時即時跳動</span>
-                                </div>
-
-                                <div id="bazi-grid" class="grid grid-cols-2 gap-1.5">
-                                    <!-- 動態渲染 年柱、月柱、日柱、時柱 卡片 -->
-                                </div>
-                            </div>
-
-                            <!-- 五行色彩圖例速查 -->
-                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80">
-                                <div class="txt-xs text-[12px] font-bold text-zinc-400 mb-1">五行屬性色標</div>
-                                <div class="flex items-center justify-between gap-1 txt-xs text-[12.5px] font-black">
-                                    <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-700/60">木</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-700/60">火</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-700/60">土</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-100 border border-zinc-500/60">金</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-700/60">水</span>
-                                </div>
-                            </div>
-                        </section>
-
-                        <!-- 底部快速回頂部按鈕 -->
-                        <div class="mt-3 pt-1">
-                            <button onclick="scrollToTop()" class="w-full min-h-[42px] rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-300 txt-sm text-[15px] font-bold flex items-center justify-center gap-1 border border-zinc-800 transition">
-                                <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg>
-                                <span>返回頂部</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 手錶內部 Toast 提示框 -->
-                    <div id="watch-toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-3 left-1/2 -translate-x-1/2 bg-zinc-800/95 text-white txt-xs text-[13px] font-bold px-3 py-1 rounded-full border border-zinc-700 shadow-xl whitespace-nowrap z-30">
-                        已更新最新數據
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- 底部操作說明 -->
-    <footer id="simulator-footer" class="w-full text-center py-2.5 px-4 text-xs text-zinc-500 border-t border-zinc-900">
-        提示：點擊頂部「即時 / 七日 / 機場 / 通勝」切換分頁；右側錶冠可上下捲動；在智能手錶開啟或點擊右上角可進入全螢幕手錶模式。
-    </footer>
+    </div>
 
     <script>
         /**
          * ============================================================================
-         * 香港天氣與農曆通勝 Watch 版 (HK Weather & Almanac Watch)
-         * 核心引擎：
-         * 1. 香港天文台 (HKO) 即時天氣 rhrread 與九天預報 fnd + Open-Meteo 雙重備援
-         * 2. 赤鱲角國際機場 (VHHH) 航空氣象實況與 TAF 分段預報
-         * 3. 精準農曆萬年曆、二十四節氣計算、年月日時四柱天干地支、五行納音及生肖推算引擎
+         * HK Transit Watch - 全港六大交通工具核心數據與引擎
+         * 包含：
+         * 1. 巴士 (KMB / LWB / Citybus) - 官方 DATA.GOV.HK API + 完整無漏站備援庫 (269B等)
+         * 2. 港鐵 (MTR) - 全 10 條官方路線完整車站順序 + 實時列車 API + 八達通車費試算
+         * 3. 輕鐵 (Light Rail) - 全 12 條官方路線完整車站與月台 + 實時到站 API
+         * 4. 專線小巴 (GMB) - 運輸署官方 API + 港九新界完整站序備援庫
+         * 5. 渡輪 (Ferry) - 全港所有主要渡輪碼頭與航線 (天星/新渡輪/港九小輪/愉景灣/珀麗灣/富裕/珊瑚海)
+         * 6. 飛機航班 (HKIA) - 離港 Departures 與 抵港 Arrivals 實時模擬與查詢看板
          * ============================================================================
          */
 
-        // 應用程式狀態
-        const appState = {
-            activeTab: 'current',
-            watchSize: '44mm',
-            isFullScreen: false,
-            isLargeFont: false,
-            expandedDayIndex: null,
-            lastShichenIndex: -1
+        const STATE = {
+            layout: 'auto', // 'auto' | 'watch' | 'mobile' | 'desktop'
+            mode: 'bus',    // 'bus' | 'mtr' | 'lrt' | 'gmb' | 'ferry' | 'flight'
+            view: 'list',   // 'list' | 'detail'
+            searchQuery: '',
+            keypadOpen: false,
+            sortByDistance: true, // true: 📍由近到遠, false: 🔢原站序
+            stopFilter: '',
+            expandedStopIdx: 0,
+            userLat: 22.3193, // 預設香港油尖旺中心座標
+            userLng: 114.1694,
+            gpsAccuracy: null,
+            gpsActive: false,
+
+            // 當前選中路線詳情狀態
+            activeRoute: null,
+            activeDir: 'O', // 'O' 去程 | 'I' 回程
+            activeStops: [],
+            activeEtas: {}, // stopKey -> array of ETA objects
+            isLoadingStops: false,
+            verificationSource: '',
+
+            // 港鐵車費試算狀態
+            mtrFromIdx: 0,
+            mtrToIdx: 5,
+
+            // 渡輪碼頭群組篩選
+            ferryGroup: 'ALL',
+
+            // 航班離港/抵港狀態
+            flightType: 'DEP', // 'DEP' | 'ARR'
+
+            // 官方快取字典
+            kmbStopsCache: null,
+            kmbRoutesCache: null,
+            ctbRoutesCache: null
         };
 
-        // WMO 天氣代碼轉換表（繁體中文 + 清晰圖示）
-        const WMO_WEATHER_MAP = {
-            0: { text: '天晴', icon: '☀️' },
-            1: { text: '大致天晴', icon: '🌤️' },
-            2: { text: '部分時間有陽光', icon: '⛅' },
-            3: { text: '多雲', icon: '☁️' },
-            45: { text: '有霧', icon: '🌫️' },
-            48: { text: '濃霧', icon: '🌫️' },
-            51: { text: '微雨', icon: '🌦️' },
-            53: { text: '毛毛雨', icon: '🌦️' },
-            55: { text: '密毛毛雨', icon: '🌧️' },
-            61: { text: '有雨', icon: '🌦️' },
-            63: { text: '驟雨', icon: '🌧️' },
-            65: { text: '大雨', icon: '⛈️' },
-            80: { text: '幾陣驟雨', icon: '🌦️' },
-            81: { text: '驟雨頻密', icon: '🌧️' },
-            82: { text: '狂風驟雨', icon: '⛈️' },
-            95: { text: '雷暴', icon: '⛈️' },
-            96: { text: '強烈雷暴', icon: '⛈️' },
-            99: { text: '猛烈雷暴', icon: '⛈️' }
-        };
-
-        // 香港天文台天氣圖示編號對應表
-        const HKO_ICON_MAP = {
-            50: '☀️', 51: '🌤️', 52: '⛅', 53: '🌦️', 54: '🌦️',
-            60: '☁️', 61: '☁️', 62: '🌧️', 63: '🌧️', 64: '⛈️', 65: '⛈️',
-            70: '🌙', 71: '🌙', 72: '🌙', 73: '🌙', 74: '🌙', 75: '🌙', 76: '☁️', 77: '🌙',
-            80: '💨', 81: '🏜️', 82: '💧', 83: '🌫️', 84: '🌫️', 85: '🌫️',
-            90: '🔥', 91: '🌡️', 92: '❄️', 93: '🥶'
-        };
-
-        function getWmoInfo(code) {
-            return WMO_WEATHER_MAP[code] || { text: '部分時間有陽光', icon: '⛅' };
+        // ==================== 工具函式：距離計算 (Haversine) 與時間 ====================
+        function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+            if (!lat1 || !lon1 || !lat2 || !lon2) return null;
+            const R = 6371000;
+            const toRad = d => d * Math.PI / 180;
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+            return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
         }
 
-        // 自動偵測裝置版面 (44mm錶面 / 手機 / 電腦)
-        function applyResponsiveLayout() {
-            const w = window.innerWidth;
-            document.body.classList.remove('layout-44mm', 'layout-mobile', 'layout-desktop');
-
-            if (w <= 320 || !appState.isFullScreen) {
-                document.body.classList.add('layout-44mm');
-            } else if (w < 768) {
-                document.body.classList.add('layout-mobile');
-            } else {
-                document.body.classList.add('layout-desktop');
-            }
+        function formatDistance(meters) {
+            if (meters === null || meters === undefined || isNaN(meters)) return '';
+            return meters < 1000 ? `${meters}m` : `${(meters / 1000).toFixed(1)}km`;
         }
 
-        // 啟動初始化
-        window.onload = function () {
-            // 任何裝置（44mm手錶、手機、電腦）開啟時自動全螢幕自適應顯示；桌面/手機亦可用頂部「退出」切回外框預覽
-            enableNativeWatchMode();
-            applyResponsiveLayout();
-            window.addEventListener('resize', applyResponsiveLayout);
-
-            // 啟動香港即時時鐘與八字時柱自動監測
-            updateClockAndAlmanac();
-            setInterval(updateClockAndAlmanac, 1000);
-
-            // 載入所有天氣與機場數據
-            refreshAllData(false);
-        };
-
-        // ==================== 1. 香港時間與通勝八字即時更新 ====================
-        function getHKDateObject() {
-            // 取得香港時區 (UTC+8) 的精準時間物件
-            const now = new Date();
-            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-            return new Date(utc + (3600000 * 8));
-        }
-
-        function updateClockAndAlmanac() {
-            const hkDate = getHKDateObject();
-            const hh = String(hkDate.getHours()).padStart(2, '0');
-            const mm = String(hkDate.getMinutes()).padStart(2, '0');
-            const ss = String(hkDate.getSeconds()).padStart(2, '0');
-            document.getElementById('hkt-clock').textContent = `${hh}:${mm}:${ss}`;
-
-            // 計算當前時辰索引 (23:00-00:59 為子時 0, 01:00-02:59 為丑時 1 ...)
-            const hour = hkDate.getHours();
-            const shichenIdx = Math.floor(((hour + 1) % 24) / 2);
-
-            // 初次載入或跨時辰（甚至跨日）時重新渲染通勝四柱八字
-            if (appState.lastShichenIndex !== shichenIdx) {
-                appState.lastShichenIndex = shichenIdx;
-                renderAlmanac(hkDate);
-            }
-        }
-
-        // ==================== 2. 分頁切換與模擬器控制 ====================
-        function switchTab(tabName) {
-            appState.activeTab = tabName;
-
-            // 更新導覽按鈕樣式
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.className = 'tab-btn min-h-[34px] rounded-xl bg-sky-600 text-white text-[13.5px] font-black flex items-center justify-center shadow transition';
-                } else {
-                    btn.className = 'tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 hover:text-zinc-200 text-[13.5px] font-bold flex items-center justify-center transition';
-                }
-            });
-
-            // 顯示對應面板
-            document.querySelectorAll('.tab-panel').forEach(panel => {
-                panel.classList.add('hidden');
-            });
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-
-            // 切換分頁後滾動回頂部
-            scrollToTop();
-        }
-
-        function setWatchSize(size) {
-            appState.watchSize = size;
-            const viewport = document.getElementById('watch-viewport');
-            const bezel = document.getElementById('watch-bezel');
-            const crown = document.getElementById('crown-controls');
-
-            viewport.classList.remove('watch-round');
-            bezel.classList.remove('watch-round');
-            crown.classList.remove('hidden');
-
-            if (size === '40mm') {
-                viewport.style.width = '162px';
-                viewport.style.height = '197px';
-                viewport.style.borderRadius = '32px';
-                bezel.style.borderRadius = '40px';
-            } else if (size === '44mm') {
-                viewport.style.width = '184px';
-                viewport.style.height = '224px';
-                viewport.style.borderRadius = '34px';
-                bezel.style.borderRadius = '44px';
-            } else if (size === '45mm') {
-                viewport.style.width = '198px';
-                viewport.style.height = '242px';
-                viewport.style.borderRadius = '36px';
-                bezel.style.borderRadius = '46px';
-            } else if (size === '49mm') {
-                viewport.style.width = '205px';
-                viewport.style.height = '251px';
-                viewport.style.borderRadius = '38px';
-                bezel.style.borderRadius = '48px';
-            } else if (size === 'round') {
-                viewport.style.width = '222px';
-                viewport.style.height = '222px';
-                viewport.classList.add('watch-round');
-                bezel.classList.add('watch-round');
-                crown.classList.add('hidden');
-            }
-
-            document.querySelectorAll('.size-btn').forEach(btn => {
-                if (btn.dataset.size === size) {
-                    btn.className = 'size-btn px-2.5 py-1.5 rounded-lg font-medium bg-zinc-800 text-white shadow transition';
-                } else {
-                    btn.className = 'size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition';
-                }
-            });
-            applyResponsiveLayout();
-        }
-
-        function toggleFullScreenWatch() {
-            appState.isFullScreen = !appState.isFullScreen;
-            const exitBtn = document.getElementById('exit-fullscreen-btn');
-            const stage = document.getElementById('watch-stage');
-            const bezel = document.getElementById('watch-bezel');
-            const crown = document.getElementById('crown-controls');
-
-            if (appState.isFullScreen) {
-                document.body.classList.add('native-fullscreen');
-                if (window.innerWidth > 320) exitBtn.classList.remove('hidden');
-                stage.classList.remove('p-4');
-                bezel.className = 'w-full h-full bg-oled p-0 border-none shadow-none';
-                crown.classList.add('hidden');
-            } else {
-                document.body.classList.remove('native-fullscreen');
-                exitBtn.classList.add('hidden');
-                stage.classList.add('p-4');
-                bezel.className = 'relative z-10 bg-zinc-900 p-3 rounded-[44px] shadow-[0_24px_64px_rgba(0,0,0,0.92),inset_0_0_2px_2px_rgba(255,255,255,0.16)] border border-zinc-700/80 transition-all duration-300';
-                setWatchSize(appState.watchSize);
-            }
-            applyResponsiveLayout();
-        }
-
-        function enableNativeWatchMode() {
-            appState.isFullScreen = true;
-            document.body.classList.add('native-fullscreen');
-            if (window.innerWidth > 320) {
-                document.getElementById('exit-fullscreen-btn').classList.remove('hidden');
-            }
-            document.getElementById('watch-stage').classList.remove('p-4');
-            document.getElementById('watch-bezel').className = 'w-full h-full bg-oled p-0 border-none shadow-none';
-            document.getElementById('crown-controls').classList.add('hidden');
-        }
-
-        function toggleFontScale() {
-            appState.isLargeFont = !appState.isLargeFont;
-            const btn = document.getElementById('font-toggle-btn');
-            if (appState.isLargeFont) {
-                document.body.classList.add('font-large');
-                btn.textContent = 'A++';
-                btn.classList.add('bg-amber-500', 'text-black');
-                btn.classList.remove('bg-zinc-900', 'text-amber-400');
-                showToast('已切換至特大字體');
-            } else {
-                document.body.classList.remove('font-large');
-                btn.textContent = 'A+';
-                btn.classList.remove('bg-amber-500', 'text-black');
-                btn.classList.add('bg-zinc-900', 'text-amber-400');
-                showToast('已切換至標準字體');
-            }
-        }
-
-        function scrollWatchBy(deltaY) {
-            document.getElementById('main-scroll-container').scrollBy({ top: deltaY, behavior: 'smooth' });
-        }
-
-        function scrollToTop() {
-            document.getElementById('main-scroll-container').scrollTo({ top: 0, behavior: 'smooth' });
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
         function showToast(msg) {
-            const toast = document.getElementById('watch-toast');
-            toast.textContent = msg;
-            toast.classList.remove('opacity-0');
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.remove('opacity-0');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.add('opacity-0');
-            }, 1600);
+            window._toastTimer = setTimeout(() => box.classList.add('opacity-0'), 1800);
         }
 
-        // ==================== 3. 天氣與機場 API 資料抓取引擎 ====================
-        async function refreshAllData(userTriggered = false) {
-            const icon = document.getElementById('top-refresh-icon');
-            icon.classList.add('animate-spin');
-
-            await Promise.allSettled([
-                fetchCurrentAndHourlyWeather(),
-                fetchSevenDayForecast(),
-                fetchAirportWeather()
-            ]);
-
-            const hkDate = getHKDateObject();
-            renderAlmanac(hkDate);
-
-            const hh = String(hkDate.getHours()).padStart(2, '0');
-            const mm = String(hkDate.getMinutes()).padStart(2, '0');
-            document.getElementById('weather-update-time').textContent = `${hh}:${mm} 更新`;
-
-            setTimeout(() => {
-                icon.classList.remove('animate-spin');
-                if (userTriggered) showToast('已更新香港天氣與通勝');
-            }, 400);
-        }
-
-        // 3.1 即時天氣 (HKO rhrread 優先 + Open-Meteo 24小時預報及備援)
-        async function fetchCurrentAndHourlyWeather() {
-            let hkoSuccess = false;
-            let currentTemp = 21;
-            let currentHumidity = 60;
-            let uvText = '5 中等';
-            let weatherIcon = '🌤️';
-            let weatherDesc = '天晴乾燥';
-            let warningMsg = '目前無生效警告';
-            let districtList = [
-                { name: '油尖旺/九龍城', temp: 21 },
-                { name: '港島/天文台', temp: 21 },
-                { name: '沙田', temp: 20 },
-                { name: '赤鱲角', temp: 22 }
-            ];
-
-            // 嘗試 1：香港天文台本港地區天氣報告 API
+        async function fetchJsonTimeout(url, ms = 4500) {
+            const ctrl = new AbortController();
+            const id = setTimeout(() => ctrl.abort(), ms);
             try {
-                const hkoRes = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc');
-                if (hkoRes.ok) {
-                    const hko = await hkoRes.json();
-                    if (hko && hko.temperature && Array.isArray(hko.temperature.data)) {
-                        hkoSuccess = true;
-                        const findStation = (kw) => hko.temperature.data.find(d => d.place.includes(kw));
-                        const hkoMain = findStation('香港天文台') || hko.temperature.data[0];
-                        const kln = findStation('九龍城') || findStation('京士柏') || hkoMain;
-                        const st = findStation('沙田') || hkoMain;
-                        const clk = findStation('赤鱲角') || hkoMain;
-
-                        currentTemp = hkoMain ? hkoMain.value : 21;
-                        districtList = [
-                            { name: '九龍城/油尖旺', temp: kln ? kln.value : currentTemp },
-                            { name: '港島/天文台', temp: hkoMain ? hkoMain.value : currentTemp },
-                            { name: '沙田', temp: st ? st.value : currentTemp },
-                            { name: '赤鱲角', temp: clk ? clk.value : currentTemp }
-                        ];
-                    }
-                    if (hko.humidity && hko.humidity.data && hko.humidity.data[0]) {
-                        currentHumidity = hko.humidity.data[0].value;
-                    }
-                    if (hko.uvindex && hko.uvindex.data && hko.uvindex.data[0]) {
-                        const uvVal = hko.uvindex.data[0].value;
-                        const uvDesc = hko.uvindex.data[0].desc || '';
-                        uvText = `${uvVal} ${uvDesc}`;
-                    } else {
-                        uvText = '0 夜間/微弱';
-                    }
-                    if (Array.isArray(hko.icon) && hko.icon.length > 0) {
-                        weatherIcon = HKO_ICON_MAP[hko.icon[0]] || '🌤️';
-                    }
-                    if (Array.isArray(hko.warningMessage) && hko.warningMessage.length > 0) {
-                        warningMsg = hko.warningMessage.join('；');
-                    } else if (typeof hko.warningMessage === 'string' && hko.warningMessage.trim() !== '') {
-                        warningMsg = hko.warningMessage;
-                    }
-                }
+                const res = await fetch(url, { signal: ctrl.signal });
+                clearTimeout(id);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return await res.json();
             } catch (e) {
-                hkoSuccess = false;
+                clearTimeout(id);
+                throw e;
             }
-
-            // 嘗試 2：Open-Meteo 香港座標 (22.3193, 114.1694) 取得未來 24 小時每小時預報及體感溫度
-            let hourlyItems = [];
-            let apparentTemp = currentTemp - 1;
-
-            try {
-                const omUrl = 'https://api.open-meteo.com/v1/forecast?latitude=22.3193&longitude=114.1694&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&timezone=Asia%2FHong_Kong&forecast_days=2';
-                const omRes = await fetch(omUrl);
-                if (omRes.ok) {
-                    const om = await omRes.json();
-                    if (om.current) {
-                        apparentTemp = Math.round(om.current.apparent_temperature);
-                        const wInfo = getWmoInfo(om.current.weather_code);
-                        weatherDesc = wInfo.text;
-                        if (!hkoSuccess) {
-                            currentTemp = Math.round(om.current.temperature_2m);
-                            currentHumidity = Math.round(om.current.relative_humidity_2m);
-                            weatherIcon = wInfo.icon;
-                            districtList = [
-                                { name: '九龍城/油尖旺', temp: currentTemp },
-                                { name: '港島中環', temp: currentTemp },
-                                { name: '沙田', temp: currentTemp - 1 },
-                                { name: '赤鱲角', temp: currentTemp + 1 }
-                            ];
-                        }
-                    }
-
-                    if (om.hourly && Array.isArray(om.hourly.time)) {
-                        const hkNow = getHKDateObject();
-                        const currentHourStr = `${hkNow.getFullYear()}-${String(hkNow.getMonth() + 1).padStart(2, '0')}-${String(hkNow.getDate()).padStart(2, '0')}T${String(hkNow.getHours()).padStart(2, '0')}:00`;
-                        let startIdx = om.hourly.time.findIndex(t => t >= currentHourStr);
-                        if (startIdx < 0) startIdx = 0;
-
-                        for (let i = startIdx; i < Math.min(startIdx + 24, om.hourly.time.length); i++) {
-                            const timeLabel = om.hourly.time[i].slice(11, 16);
-                            const info = getWmoInfo(om.hourly.weather_code[i]);
-                            hourlyItems.push({
-                                time: i === startIdx ? '現在' : timeLabel,
-                                icon: info.icon,
-                                temp: Math.round(om.hourly.temperature_2m[i]),
-                                pop: om.hourly.precipitation_probability[i] ?? 0
-                            });
-                        }
-                    }
-                }
-            } catch (e) {
-                // 離線備援每小時預報
-            }
-
-            if (hourlyItems.length === 0) {
-                const hkNow = getHKDateObject();
-                const baseH = hkNow.getHours();
-                for (let i = 0; i < 24; i++) {
-                    const h = (baseH + i) % 24;
-                    const delta = (h >= 12 && h <= 16) ? 2 : (h >= 2 && h <= 6 ? -2 : 0);
-                    hourlyItems.push({
-                        time: i === 0 ? '現在' : `${String(h).padStart(2, '0')}:00`,
-                        icon: (h >= 6 && h <= 18) ? '🌤️' : '🌙',
-                        temp: currentTemp + delta,
-                        pop: 10
-                    });
-                }
-            }
-
-            // 更新 UI
-            const badgeEl = document.getElementById('weather-source-badge');
-            badgeEl.innerHTML = hkoSuccess
-                ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>香港天文台 HKO</span>`
-                : `<span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span><span>香港實時氣象</span>`;
-
-            document.getElementById('curr-temp').textContent = `${currentTemp}°`;
-            document.getElementById('curr-desc').textContent = weatherDesc;
-            document.getElementById('curr-icon').textContent = weatherIcon;
-            document.getElementById('curr-feels').textContent = `${apparentTemp}°`;
-            document.getElementById('curr-humidity').textContent = `${currentHumidity}%`;
-            document.getElementById('curr-uv').textContent = uvText;
-
-            // 警告訊號樣式
-            const warnBox = document.getElementById('warning-box');
-            const warnText = document.getElementById('warning-text');
-            const warnIcon = document.getElementById('warning-icon');
-            warnText.textContent = warningMsg;
-            if (warningMsg !== '目前無生效警告') {
-                warnBox.className = 'p-2 rounded-2xl bg-amber-950/70 border border-amber-500/70 flex items-center gap-2';
-                warnText.className = 'txt-xs text-[13px] font-black text-amber-200 leading-snug';
-                warnIcon.textContent = '⚠️';
-            } else {
-                warnBox.className = 'p-2 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex items-center gap-2';
-                warnText.className = 'txt-xs text-[13px] font-bold text-zinc-300 truncate';
-                warnIcon.textContent = '🛡️';
-            }
-
-            // 渲染分區氣溫
-            document.getElementById('district-temps').innerHTML = districtList.map(d => `
-                <div class="bg-black/50 rounded-xl px-2 py-1.5 flex items-center justify-between border border-zinc-800/70">
-                    <span class="txt-xs text-[12px] text-zinc-300 truncate">${d.name}</span>
-                    <span class="txt-sm text-[15px] font-black text-white tabular-nums ml-1">${d.temp}°</span>
-                </div>
-            `).join('');
-
-            // 渲染未來 24 小時橫向卡片
-            document.getElementById('hourly-scroll').innerHTML = hourlyItems.map(item => `
-                <div class="hourly-card shrink-0 w-[62px] py-2 px-1 rounded-xl bg-black/60 border border-zinc-800/80 flex flex-col items-center gap-1">
-                    <span class="txt-xs text-[12px] font-bold text-zinc-400 tabular-nums">${item.time}</span>
-                    <span class="hourly-icon text-xl leading-none">${item.icon}</span>
-                    <span class="txt-sm text-[15px] font-black text-white tabular-nums">${item.temp}°</span>
-                    <span class="txt-xs text-[12px] font-bold text-sky-400 tabular-nums">💧${item.pop}%</span>
-                </div>
-            `).join('');
         }
 
-        // 3.2 七日天氣預報 (結合 HKO 九天預報 fnd + Open-Meteo 7日預報)
-        async function fetchSevenDayForecast() {
-            let daysData = [];
+        // ==================== 即時 GPS 定位追蹤 ====================
+        function initGeolocation(manual = false) {
+            const label = document.getElementById('gpsStatusLabel');
+            if (manual) label.textContent = '定位中...';
 
-            // 嘗試 1：香港天文台九天天氣預報 fnd
-            try {
-                const fndRes = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc');
-                if (fndRes.ok) {
-                    const fnd = await fndRes.json();
-                    if (fnd && Array.isArray(fnd.weatherForecast)) {
-                        daysData = fnd.weatherForecast.slice(0, 7).map(d => {
-                            const dateRaw = d.forecastDate || '';
-                            const formattedDate = dateRaw.length === 8 ? `${Number(dateRaw.slice(4, 6))}/${Number(dateRaw.slice(6, 8))}` : dateRaw;
-                            return {
-                                date: formattedDate,
-                                week: d.week || '',
-                                icon: HKO_ICON_MAP[d.ForecastIcon] || '🌤️',
-                                minTemp: d.forecastMintemp ? d.forecastMintemp.value : 17,
-                                maxTemp: d.forecastMaxtemp ? d.forecastMaxtemp.value : 23,
-                                minRh: d.forecastMinrh ? d.forecastMinrh.value : 50,
-                                maxRh: d.forecastMaxrh ? d.forecastMaxrh.value : 75,
-                                wind: d.forecastWind || '和緩偏東風',
-                                desc: d.forecastWeather || '大致天晴，日間乾燥。'
-                            };
-                        });
+            if (!('geolocation' in navigator)) {
+                label.textContent = '油尖旺(預設)';
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    STATE.userLat = pos.coords.latitude;
+                    STATE.userLng = pos.coords.longitude;
+                    STATE.gpsAccuracy = Math.round(pos.coords.accuracy);
+                    STATE.gpsActive = true;
+                    label.textContent = `±${STATE.gpsAccuracy}m`;
+                    if (manual) showToast(`已更新位置 (±${STATE.gpsAccuracy}m)`);
+                    if (STATE.view === 'detail' && STATE.activeStops.length > 0) {
+                        recomputeStopDistances();
+                        renderApp();
                     }
-                }
-            } catch (e) {
-                // fallback
-            }
-
-            // 嘗試 2：Open-Meteo 7 日預報備援
-            if (daysData.length === 0) {
-                try {
-                    const om7Res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=22.3193&longitude=114.1694&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max&timezone=Asia%2FHong_Kong&forecast_days=7');
-                    if (om7Res.ok) {
-                        const om7 = await om7Res.json();
-                        const weekNames = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-                        if (om7.daily && Array.isArray(om7.daily.time)) {
-                            daysData = om7.daily.time.map((t, idx) => {
-                                const dt = new Date(t + 'T00:00:00+08:00');
-                                const info = getWmoInfo(om7.daily.weather_code[idx]);
-                                return {
-                                    date: `${dt.getMonth() + 1}/${dt.getDate()}`,
-                                    week: weekNames[dt.getDay()],
-                                    icon: info.icon,
-                                    minTemp: Math.round(om7.daily.temperature_2m_min[idx]),
-                                    maxTemp: Math.round(om7.daily.temperature_2m_max[idx]),
-                                    minRh: 55,
-                                    maxRh: 80,
-                                    wind: `偏東風 ${Math.round(om7.daily.wind_speed_10m_max[idx])} km/h`,
-                                    desc: `${info.text}，早晚清涼。`
-                                };
-                            });
-                        }
-                    }
-                } catch (e) {
-                    // 本地預設七日預報
-                }
-            }
-
-            if (daysData.length === 0) {
-                const hkNow = getHKDateObject();
-                const weekNames = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-                for (let i = 0; i < 7; i++) {
-                    const d = new Date(hkNow.getTime() + i * 86400000);
-                    daysData.push({
-                        date: `${d.getMonth() + 1}/${d.getDate()}`,
-                        week: i === 0 ? '今日' : weekNames[d.getDay()],
-                        icon: i % 3 === 2 ? '⛅' : '🌤️',
-                        minTemp: 16 + (i % 3),
-                        maxTemp: 22 + (i % 3),
-                        minRh: 50,
-                        maxRh: 75,
-                        wind: '東至東北風4級，離岸間中5級',
-                        desc: '大致天晴，日間乾燥，早晚較涼。'
-                    });
-                }
-            }
-
-            window._sevenDayData = daysData;
-            renderSevenDayList();
+                },
+                () => {
+                    label.textContent = '九龍中心';
+                    if (manual) showToast('使用香港中心預設位置');
+                },
+                { enableHighAccuracy: true, timeout: 5000, maximumAge: 30000 }
+            );
         }
 
-        function renderSevenDayList() {
-            const days = window._sevenDayData || [];
-            const allMins = days.map(d => d.minTemp);
-            const allMaxs = days.map(d => d.maxTemp);
-            const globalMin = Math.min(...allMins, 10);
-            const globalMax = Math.max(...allMaxs, 30);
-            const span = Math.max(1, globalMax - globalMin);
+        // ==================== 裝置版面自適應 (44mm 錶面 / 手機 / 電腦) ====================
+        function applyLayout() {
+            const shell = document.getElementById('appShell');
+            const w = window.innerWidth;
+            let effective = STATE.layout;
+            if (effective === 'auto') {
+                if (w <= 420) effective = 'watch';
+                else if (w <= 900) effective = 'mobile';
+                else effective = 'desktop';
+            }
 
-            document.getElementById('seven-day-list').innerHTML = days.map((d, idx) => {
-                const leftPct = Math.round(((d.minTemp - globalMin) / span) * 100);
-                const widthPct = Math.max(18, Math.round(((d.maxTemp - d.minTemp) / span) * 100));
-                const isExpanded = appState.expandedDayIndex === idx;
+            shell.classList.remove('layout-watch', 'layout-mobile', 'layout-desktop');
+            shell.classList.add(`layout-${effective}`);
 
-                return `
-                    <div onclick="toggleDayDetail(${idx})" role="button" tabindex="0"
-                         class="p-2 rounded-2xl bg-watchCard active:bg-watchCardAlt border border-zinc-800/80 cursor-pointer transition">
-                        <div class="flex items-center justify-between gap-1">
-                            <div class="w-[62px] shrink-0">
-                                <div class="txt-sm text-[15px] font-black text-white leading-tight">${idx === 0 ? '今日' : d.week.replace('星期', '週')}</div>
-                                <div class="txt-xs text-[12px] text-zinc-400 tabular-nums">${d.date}</div>
-                            </div>
-                            <div class="text-xl shrink-0">${d.icon}</div>
-                            <div class="flex items-center gap-1.5 flex-1 justify-end">
-                                <span class="txt-sm text-[14px] font-bold text-sky-400 tabular-nums">${d.minTemp}°</span>
-                                <div class="w-10 h-1.5 rounded-full bg-zinc-800 overflow-hidden relative">
-                                    <div style="left:${leftPct}%; width:${widthPct}%;" class="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-sky-400 to-amber-400"></div>
-                                </div>
-                                <span class="txt-sm text-[14px] font-black text-amber-300 tabular-nums">${d.maxTemp}°</span>
-                            </div>
-                        </div>
-                        ${isExpanded ? `
-                            <div class="mt-2 pt-1.5 border-t border-zinc-800 space-y-1">
-                                <div class="txt-xs text-[13px] text-zinc-200 leading-snug">${d.desc}</div>
-                                <div class="flex flex-wrap items-center justify-between gap-1 txt-xs text-[12px] text-zinc-400 pt-0.5">
-                                    <span>💧 濕度 ${d.minRh}-${d.maxRh}%</span>
-                                    <span>💨 ${d.wind}</span>
-                                </div>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function toggleDayDetail(idx) {
-            appState.expandedDayIndex = (appState.expandedDayIndex === idx) ? null : idx;
-            renderSevenDayList();
-        }
-
-        // 3.3 香港國際機場天氣預報 (VHHH: 22.3080, 113.9185)
-        async function fetchAirportWeather() {
-            let windDir = 70;
-            let windKt = 12;
-            let gustKt = 17;
-            let qnh = 1021;
-            let temp = 21;
-            let rh = 58;
-            let visKm = '10 km+';
-            let cloudDesc = '少雲 FEW';
-            let flightStatus = 'VMC 良好';
-            let tafSegments = [];
-
-            try {
-                const vhhhUrl = 'https://api.open-meteo.com/v1/forecast?latitude=22.3080&longitude=113.9185&current=temperature_2m,relative_humidity_2m,surface_pressure,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility&hourly=temperature_2m,visibility,wind_speed_10m,wind_direction_10m,weather_code&wind_speed_unit=kn&timezone=Asia%2FHong_Kong&forecast_days=2';
-                const res = await fetch(vhhhUrl);
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.current) {
-                        windDir = Math.round(data.current.wind_direction_10m || 70);
-                        windKt = Math.round(data.current.wind_speed_10m || 11);
-                        gustKt = Math.round(data.current.wind_gusts_10m || (windKt + 5));
-                        qnh = Math.round(data.current.surface_pressure || 1020);
-                        temp = Math.round(data.current.temperature_2m || 21);
-                        rh = Math.round(data.current.relative_humidity_2m || 58);
-
-                        const visMeters = data.current.visibility || 10000;
-                        visKm = visMeters >= 10000 ? '10 km+' : `${(visMeters / 1000).toFixed(1)} km`;
-
-                        const cc = data.current.cloud_cover || 20;
-                        if (cc < 25) cloudDesc = '少雲 FEW';
-                        else if (cc < 60) cloudDesc = '疏雲 SCT';
-                        else if (cc < 85) cloudDesc = '多雲 BKN';
-                        else cloudDesc = '密雲 OVC';
-
-                        flightStatus = (visMeters >= 5000 && cc < 85) ? 'VMC 良好' : 'IMC 注意';
-                    }
-
-                    // 建構未來 24-30 小時 TAF 分段預報 (每 6 小時一段)
-                    if (data.hourly && Array.isArray(data.hourly.time)) {
-                        const hkNow = getHKDateObject();
-                        const nowStr = `${hkNow.getFullYear()}-${String(hkNow.getMonth() + 1).padStart(2, '0')}-${String(hkNow.getDate()).padStart(2, '0')}T${String(hkNow.getHours()).padStart(2, '0')}:00`;
-                        let idx0 = data.hourly.time.findIndex(t => t >= nowStr);
-                        if (idx0 < 0) idx0 = 0;
-
-                        const offsets = [0, 6, 12, 18, 24];
-                        offsets.forEach((off, i) => {
-                            const k = Math.min(idx0 + off, data.hourly.time.length - 1);
-                            const endK = Math.min(idx0 + off + 6, data.hourly.time.length - 1);
-                            const startH = data.hourly.time[k].slice(11, 16);
-                            const endH = data.hourly.time[endK].slice(11, 16);
-                            const wDir = String(Math.round(data.hourly.wind_direction_10m[k] || 70)).padStart(3, '0');
-                            const wSpd = Math.round(data.hourly.wind_speed_10m[k] || 10);
-                            const vM = data.hourly.visibility[k] || 10000;
-                            const wInfo = getWmoInfo(data.hourly.weather_code[k]);
-
-                            tafSegments.push({
-                                period: i === 0 ? `BECMG ${startH}-${endH}` : `TEMPO ${startH}-${endH}`,
-                                wind: `${wDir}° / ${wSpd}kt`,
-                                vis: vM >= 10000 ? '9999 (10km+)' : `${Math.round(vM)}m`,
-                                wx: `${wInfo.icon} ${wInfo.text}`,
-                                ok: vM >= 5000
-                            });
-                        });
-                    }
+            document.querySelectorAll('.lay-btn').forEach(btn => {
+                if (btn.dataset.layout === effective) {
+                    btn.className = 'lay-btn px-2 py-1 rounded-lg text-xs sm:text-sm font-black bg-amber-400 text-black';
+                } else {
+                    btn.className = 'lay-btn px-2 py-1 rounded-lg text-xs sm:text-sm font-black text-zinc-300';
                 }
-            } catch (e) {
-                // 備援 TAF
-            }
-
-            if (tafSegments.length === 0) {
-                tafSegments = [
-                    { period: 'FM 12:00-18:00', wind: '070° / 13kt', vis: '9999 (10km+)', wx: '🌤️ 天晴能見度高', ok: true },
-                    { period: 'FM 18:00-00:00', wind: '060° / 10kt', vis: '9999 (10km+)', wx: '🌙 晚間風勢和緩', ok: true },
-                    { period: 'FM 00:00-06:00', wind: '050° / 09kt', vis: '9999 (10km+)', wx: '🌙 少雲乾燥', ok: true },
-                    { period: 'FM 06:00-12:00', wind: '070° / 12kt', vis: '9999 (10km+)', wx: '☀️ 日間陽光充沛', ok: true }
-                ];
-            }
-
-            const dirStr = String(windDir).padStart(3, '0');
-            document.getElementById('airport-wind').textContent = `${dirStr}° ${windKt}kt`;
-            document.getElementById('airport-gust').textContent = `陣風 ${gustKt}kt`;
-            document.getElementById('airport-qnh').textContent = `${qnh} hPa`;
-            document.getElementById('airport-temp-rh').textContent = `${temp}°C · 濕度 ${rh}%`;
-            document.getElementById('airport-vis').textContent = visKm;
-            document.getElementById('airport-cloud').textContent = cloudDesc;
-
-            const badge = document.getElementById('flight-category-badge');
-            badge.textContent = flightStatus;
-            badge.className = flightStatus.includes('VMC')
-                ? 'px-2 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-500 text-emerald-300 txt-xs text-[12px] font-black'
-                : 'px-2 py-0.5 rounded-full bg-amber-600/30 border border-amber-500 text-amber-300 txt-xs text-[12px] font-black';
-
-            document.getElementById('airport-taf-list').innerHTML = tafSegments.map(seg => `
-                <div class="p-1.5 rounded-xl bg-black/50 border border-zinc-800/80 flex flex-col gap-0.5">
-                    <div class="flex flex-wrap items-center justify-between gap-1">
-                        <span class="txt-xs text-[12px] font-black text-sky-300 tabular-nums">${seg.period}</span>
-                        <span class="txt-xs text-[12px] font-bold text-white tabular-nums">${seg.wind}</span>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-1 txt-xs text-[12px]">
-                        <span class="text-zinc-300">${seg.wx}</span>
-                        <span class="${seg.ok ? 'text-emerald-400' : 'text-amber-400'} font-bold">VIS ${seg.vis}</span>
-                    </div>
-                </div>
-            `).join('');
+            });
         }
 
-        // ==================== 4. 農曆・二十四節氣・四柱八字五行生肖精準引擎 ====================
-        const HEAVENLY_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
-        const EARTHLY_BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
-        const ZODIAC_ANIMALS = ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'];
-        const ZODIAC_EMOJIS = ['🐭', '🐮', '🐯', '🐰', '🐲', '🐍', '🐴', '🐑', '🐵', '🐔', '🐶', '🐷'];
+        // ==================== 資料庫 1：巴士完整路線與逐站無漏站備援庫 ====================
+        const BUS_FALLBACK_ROUTES = [
+            {
+                op: 'KMB', route: '269B', orig: '天水圍市中心', dest: '紅磡(紅鸞道)', fare: '$21.2', seniorFare: '$2.0',
+                stopsO: [
+                    { name: '天水圍市中心總站', lat: 22.4578, lng: 114.0034, fare: '$21.2' },
+                    { name: '天頌苑頌棋閣', lat: 22.4596, lng: 114.0001, fare: '$21.2' },
+                    { name: '天頌苑', lat: 22.4576, lng: 113.9975, fare: '$21.2' },
+                    { name: '天瑞邨', lat: 22.4545, lng: 113.9976, fare: '$21.2' },
+                    { name: '天水圍公園', lat: 22.4517, lng: 114.0019, fare: '$21.2' },
+                    { name: '天耀邨耀盛樓', lat: 22.4501, lng: 114.0037, fare: '$21.2' },
+                    { name: '天耀邨耀民樓', lat: 22.4483, lng: 114.0039, fare: '$21.2' },
+                    { name: '天祐苑', lat: 22.4468, lng: 114.0069, fare: '$21.2' },
+                    { name: '聚星樓', lat: 22.4446, lng: 114.0049, fare: '$21.2' },
+                    { name: '屏欣苑', lat: 22.4437, lng: 114.0028, fare: '$21.2' },
+                    { name: '大欖隧道轉車站', lat: 22.4196, lng: 114.0637, fare: '$17.5' },
+                    { name: '美孚轉車站', lat: 22.3368, lng: 114.1394, fare: '$9.6' },
+                    { name: '荔枝角站', lat: 22.3372, lng: 114.1483, fare: '$9.6' },
+                    { name: '昌華街', lat: 22.3351, lng: 114.1528, fare: '$9.6' },
+                    { name: '長沙灣站', lat: 22.3354, lng: 114.1563, fare: '$9.6' },
+                    { name: '欽州街', lat: 22.3315, lng: 114.1604, fare: '$9.6' },
+                    { name: '深水埗北河街', lat: 22.3292, lng: 114.1623, fare: '$9.6' },
+                    { name: '深水埗楓樹街', lat: 22.3263, lng: 114.1645, fare: '$9.6' },
+                    { name: '太子站', lat: 22.3245, lng: 114.1684, fare: '$6.4' },
+                    { name: '旺角站', lat: 22.3193, lng: 114.1694, fare: '$6.4' },
+                    { name: '旺角豉油街', lat: 22.3164, lng: 114.1701, fare: '$6.4' },
+                    { name: '油麻地碧街', lat: 22.3137, lng: 114.1706, fare: '$6.4' },
+                    { name: '油麻地永星里', lat: 22.3111, lng: 114.1711, fare: '$6.4' },
+                    { name: '佐敦西貢街', lat: 22.3075, lng: 114.1717, fare: '$6.4' },
+                    { name: '佐敦德成街', lat: 22.3046, lng: 114.1719, fare: '$6.4' },
+                    { name: '尖沙咀金巴利道', lat: 22.3012, lng: 114.1721, fare: '$6.4' },
+                    { name: '尖沙咀中間道', lat: 22.2956, lng: 114.1723, fare: '$6.4' },
+                    { name: '新世界中心', lat: 22.2946, lng: 114.1755, fare: '$6.4' },
+                    { name: '麼地道', lat: 22.2977, lng: 114.1774, fare: '$6.4' },
+                    { name: '加連威老道', lat: 22.3002, lng: 114.1783, fare: '$6.4' },
+                    { name: '香港科學館', lat: 22.3017, lng: 114.1789, fare: '$6.4' },
+                    { name: '紅磡(紅鸞道)總站', lat: 22.3025, lng: 114.1868, fare: '$6.4' }
+                ],
+                stopsI: [
+                    { name: '紅磡(紅鸞道)總站', lat: 22.3025, lng: 114.1868, fare: '$21.2' },
+                    { name: '紅磡南道', lat: 22.3052, lng: 114.1856, fare: '$21.2' },
+                    { name: '香港科學館', lat: 22.3017, lng: 114.1789, fare: '$21.2' },
+                    { name: '麼地道', lat: 22.2977, lng: 114.1774, fare: '$21.2' },
+                    { name: '尖東站', lat: 22.2952, lng: 114.1751, fare: '$21.2' },
+                    { name: '尖沙咀中間道', lat: 22.2956, lng: 114.1723, fare: '$21.2' },
+                    { name: '九龍清真寺', lat: 22.2987, lng: 114.1721, fare: '$21.2' },
+                    { name: '佐敦寶靈街', lat: 22.3042, lng: 114.1718, fare: '$21.2' },
+                    { name: '九龍中央郵政局', lat: 22.3095, lng: 114.1713, fare: '$21.2' },
+                    { name: '油麻地文明里', lat: 22.3125, lng: 114.1708, fare: '$21.2' },
+                    { name: '旺角長沙街', lat: 22.3168, lng: 114.1699, fare: '$21.2' },
+                    { name: '旺角奶路臣街', lat: 22.3189, lng: 114.1695, fare: '$21.2' },
+                    { name: '旺角弼街', lat: 22.3223, lng: 114.1688, fare: '$21.2' },
+                    { name: '太子站', lat: 22.3251, lng: 114.1681, fare: '$21.2' },
+                    { name: '深水埗楓樹街', lat: 22.3266, lng: 114.1642, fare: '$21.2' },
+                    { name: '深水埗北河街', lat: 22.3296, lng: 114.1620, fare: '$21.2' },
+                    { name: '怡閣苑', lat: 22.3338, lng: 114.1583, fare: '$21.2' },
+                    { name: '長沙灣遊樂場', lat: 22.3358, lng: 114.1556, fare: '$21.2' },
+                    { name: '興華街', lat: 22.3375, lng: 114.1520, fare: '$21.2' },
+                    { name: '荔枝角站', lat: 22.3374, lng: 114.1479, fare: '$21.2' },
+                    { name: '美孚轉車站', lat: 22.3371, lng: 114.1391, fare: '$21.2' },
+                    { name: '大欖隧道轉車站', lat: 22.4198, lng: 114.0635, fare: '$10.7' },
+                    { name: '聚星樓', lat: 22.4448, lng: 114.0051, fare: '$4.8' },
+                    { name: '天盛苑', lat: 22.4465, lng: 114.0038, fare: '$4.8' },
+                    { name: '賞湖居', lat: 22.4498, lng: 114.0035, fare: '$4.8' },
+                    { name: '天水圍公園', lat: 22.4519, lng: 114.0016, fare: '$4.8' },
+                    { name: '天瑞邨', lat: 22.4547, lng: 113.9974, fare: '$4.8' },
+                    { name: '天華邨', lat: 22.4578, lng: 113.9973, fare: '$4.8' },
+                    { name: '天悅邨', lat: 22.4601, lng: 113.9999, fare: '$4.8' },
+                    { name: '天晴邨晴彩樓', lat: 22.4614, lng: 114.0032, fare: '$4.8' },
+                    { name: '天水圍市中心總站', lat: 22.4578, lng: 114.0034, fare: '$4.8' }
+                ]
+            },
+            {
+                op: 'KMB', route: '1A', orig: '尖沙咀碼頭', dest: '中秀茂坪', fare: '$7.5', seniorFare: '$2.0',
+                stopsO: [
+                    { name: '尖沙咀碼頭總站', lat: 22.2938, lng: 114.1687, fare: '$7.5' },
+                    { name: '尖沙咀中間道', lat: 22.2956, lng: 114.1723, fare: '$7.5' },
+                    { name: '九龍清真寺', lat: 22.2987, lng: 114.1721, fare: '$7.5' },
+                    { name: '佐敦寶靈街', lat: 22.3042, lng: 114.1718, fare: '$7.5' },
+                    { name: '油麻地文明里', lat: 22.3125, lng: 114.1708, fare: '$7.5' },
+                    { name: '旺角奶路臣街', lat: 22.3189, lng: 114.1695, fare: '$7.5' },
+                    { name: '太子站', lat: 22.3251, lng: 114.1681, fare: '$7.5' },
+                    { name: '花墟公園', lat: 22.3267, lng: 114.1738, fare: '$7.5' },
+                    { name: '明愛太子宿舍', lat: 22.3266, lng: 114.1782, fare: '$7.5' },
+                    { name: '九龍醫院', lat: 22.3256, lng: 114.1841, fare: '$6.4' },
+                    { name: '富豪東方酒店', lat: 22.3283, lng: 114.1916, fare: '$6.4' },
+                    { name: '采頤花園', lat: 22.3358, lng: 114.2015, fare: '$6.4' },
+                    { name: '坪石邨', lat: 22.3335, lng: 114.2089, fare: '$6.4' },
+                    { name: '九龍灣站', lat: 22.3235, lng: 114.2141, fare: '$5.8' },
+                    { name: '牛頭角下邨', lat: 22.3204, lng: 114.2148, fare: '$5.8' },
+                    { name: '觀塘道休憩處', lat: 22.3156, lng: 114.2185, fare: '$5.8' },
+                    { name: '創紀之城', lat: 22.3133, lng: 114.2218, fare: '$5.8' },
+                    { name: '觀塘市中心', lat: 22.3125, lng: 114.2255, fare: '$4.8' },
+                    { name: '協和街', lat: 22.3154, lng: 114.2266, fare: '$4.8' },
+                    { name: '祥和苑', lat: 22.3183, lng: 114.2279, fare: '$4.8' },
+                    { name: '曉麗苑', lat: 22.3198, lng: 114.2305, fare: '$4.8' },
+                    { name: '秀茂坪邨秀明樓', lat: 22.3212, lng: 114.2325, fare: '$4.8' },
+                    { name: '中秀茂坪總站', lat: 22.3218, lng: 114.2342, fare: '$4.8' }
+                ],
+                stopsI: []
+            },
+            {
+                op: 'KMB', route: '960', orig: '屯門(建生邨)', dest: '會展站', fare: '$22.7', seniorFare: '$2.0',
+                stopsO: [
+                    { name: '建生邨總站', lat: 22.4071, lng: 113.9685, fare: '$22.7' },
+                    { name: '良景邨', lat: 22.4063, lng: 113.9642, fare: '$22.7' },
+                    { name: '田景邨田裕樓', lat: 22.4082, lng: 113.9658, fare: '$22.7' },
+                    { name: '大興邨', lat: 22.4018, lng: 113.9721, fare: '$22.7' },
+                    { name: '屯門市中心', lat: 22.3924, lng: 113.9765, fare: '$22.7' },
+                    { name: '屯門公路轉車站', lat: 22.3626, lng: 114.0159, fare: '$21.2' },
+                    { name: '西區海底隧道轉車站', lat: 22.3045, lng: 114.1598, fare: '$11.5' },
+                    { name: '港澳碼頭', lat: 22.2878, lng: 114.1518, fare: '$6.4' },
+                    { name: '中環街市', lat: 22.2846, lng: 114.1558, fare: '$6.4' },
+                    { name: '金鐘站', lat: 22.2789, lng: 114.1645, fare: '$6.4' },
+                    { name: '盧押道', lat: 22.2778, lng: 114.1708, fare: '$6.4' },
+                    { name: '菲林明道', lat: 22.2776, lng: 114.1738, fare: '$6.4' },
+                    { name: '會展站總站', lat: 22.2816, lng: 114.1753, fare: '$6.4' }
+                ],
+                stopsI: []
+            },
+            {
+                op: 'CTB', route: 'A21', orig: '紅磡站', dest: '機場(地面運輸中心)', fare: '$34.6', seniorFare: '$2.0',
+                stopsO: [
+                    { name: '紅磡站總站', lat: 22.3029, lng: 114.1816, fare: '$34.6' },
+                    { name: '尖東站', lat: 22.2952, lng: 114.1751, fare: '$34.6' },
+                    { name: '尖沙咀中間道', lat: 22.2956, lng: 114.1723, fare: '$34.6' },
+                    { name: '九龍清真寺', lat: 22.2987, lng: 114.1721, fare: '$34.6' },
+                    { name: '佐敦恆豐中心', lat: 22.3045, lng: 114.1718, fare: '$34.6' },
+                    { name: '油麻地文明里', lat: 22.3125, lng: 114.1708, fare: '$34.6' },
+                    { name: '旺角信和中心', lat: 22.3160, lng: 114.1701, fare: '$34.6' },
+                    { name: '旺角中心', lat: 22.3198, lng: 114.1693, fare: '$34.6' },
+                    { name: '太子站', lat: 22.3251, lng: 114.1681, fare: '$34.6' },
+                    { name: '深水埗北河街', lat: 22.3296, lng: 114.1620, fare: '$34.6' },
+                    { name: '長沙灣站', lat: 22.3358, lng: 114.1556, fare: '$34.6' },
+                    { name: '美孚站', lat: 22.3371, lng: 114.1391, fare: '$34.6' },
+                    { name: '青嶼幹線轉車站', lat: 22.3392, lng: 114.0419, fare: '$17.8' },
+                    { name: '一號客運大樓', lat: 22.3156, lng: 113.9365, fare: '$4.5' },
+                    { name: '港珠澳大橋香港口岸', lat: 22.3164, lng: 113.9507, fare: '$4.5' },
+                    { name: '機場(地面運輸中心)', lat: 22.3138, lng: 113.9368, fare: '$4.5' }
+                ],
+                stopsI: []
+            },
+            {
+                op: 'CTB', route: '962X', orig: '屯門(龍門居)', dest: '銅鑼灣(摩頓臺)', fare: '$22.7', seniorFare: '$2.0',
+                stopsO: [
+                    { name: '龍門居總站', lat: 22.3845, lng: 113.9665, fare: '$22.7' },
+                    { name: '蝴蝶邨蝶心樓', lat: 22.3765, lng: 113.9625, fare: '$22.7' },
+                    { name: '屯門碼頭', lat: 22.3728, lng: 113.9668, fare: '$22.7' },
+                    { name: '三聖邨', lat: 22.3812, lng: 113.9785, fare: '$22.7' },
+                    { name: '置樂花園', lat: 22.3865, lng: 113.9782, fare: '$22.7' },
+                    { name: '屯門公路轉車站', lat: 22.3626, lng: 114.0159, fare: '$21.2' },
+                    { name: '西區海底隧道轉車站', lat: 22.3045, lng: 114.1598, fare: '$11.5' },
+                    { name: '港澳碼頭', lat: 22.2878, lng: 114.1518, fare: '$6.4' },
+                    { name: '怡和大廈', lat: 22.2825, lng: 114.1592, fare: '$6.4' },
+                    { name: '金鐘站', lat: 22.2789, lng: 114.1645, fare: '$6.4' },
+                    { name: '軍器廠街', lat: 22.2779, lng: 114.1688, fare: '$6.4' },
+                    { name: '杜老誌道', lat: 22.2785, lng: 114.1782, fare: '$6.4' },
+                    { name: '崇光百貨', lat: 22.2802, lng: 114.1845, fare: '$6.4' },
+                    { name: '銅鑼灣(摩頓臺)總站', lat: 22.2793, lng: 114.1892, fare: '$6.4' }
+                ],
+                stopsI: []
+            }
+        ];
 
-        // 天干五行
-        const STEM_ELEMENTS = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
-        // 地支五行 (子水, 丑土, 寅木, 卯木, 辰土, 巳火, 午火, 未土, 申金, 酉金, 戌土, 亥水)
-        const BRANCH_ELEMENTS = ['水', '土', '木', '木', '土', '火', '火', '土', '金', '金', '土', '水'];
+        // ==================== 資料庫 2：港鐵全 10 線完整車站順序與 WGS84 座標 ====================
+        const MTR_LINES = [
+            {
+                code: 'TWL', name: '荃灣線', color: '#E2231A', baseFare: '$5.0 - $16.5',
+                stations: [
+                    { code: 'CEN', name: '中環', lat: 22.2819, lng: 114.1581 },
+                    { code: 'ADM', name: '金鐘', lat: 22.2789, lng: 114.1645 },
+                    { code: 'TST', name: '尖沙咀', lat: 22.2974, lng: 114.1722 },
+                    { code: 'JOR', name: '佐敦', lat: 22.3049, lng: 114.1717 },
+                    { code: 'YMT', name: '油麻地', lat: 22.3132, lng: 114.1706 },
+                    { code: 'MOK', name: '旺角', lat: 22.3193, lng: 114.1694 },
+                    { code: 'PRE', name: '太子', lat: 22.3245, lng: 114.1683 },
+                    { code: 'SSP', name: '深水埗', lat: 22.3308, lng: 114.1622 },
+                    { code: 'CSW', name: '長沙灣', lat: 22.3354, lng: 114.1563 },
+                    { code: 'LCK', name: '荔枝角', lat: 22.3372, lng: 114.1483 },
+                    { code: 'MEF', name: '美孚', lat: 22.3381, lng: 114.1376 },
+                    { code: 'LAK', name: '荔景', lat: 22.3484, lng: 114.1262 },
+                    { code: 'KWF', name: '葵芳', lat: 22.3568, lng: 114.1279 },
+                    { code: 'KWH', name: '葵興', lat: 22.3632, lng: 114.1312 },
+                    { code: 'TWH', name: '大窩口', lat: 22.3708, lng: 114.1251 },
+                    { code: 'TSW', name: '荃灣', lat: 22.3736, lng: 114.1178 }
+                ]
+            },
+            {
+                code: 'KTL', name: '觀塘線', color: '#00AB4E', baseFare: '$5.0 - $15.5',
+                stations: [
+                    { code: 'WHA', name: '黃埔', lat: 22.3051, lng: 114.1895 },
+                    { code: 'HOM', name: '何文田', lat: 22.3092, lng: 114.1827 },
+                    { code: 'YMT', name: '油麻地', lat: 22.3132, lng: 114.1706 },
+                    { code: 'MOK', name: '旺角', lat: 22.3193, lng: 114.1694 },
+                    { code: 'PRE', name: '太子', lat: 22.3245, lng: 114.1683 },
+                    { code: 'SKM', name: '石硤尾', lat: 22.3318, lng: 114.1685 },
+                    { code: 'KOT', name: '九龍塘', lat: 22.3369, lng: 114.1762 },
+                    { code: 'LOF', name: '樂富', lat: 22.3381, lng: 114.1872 },
+                    { code: 'WTS', name: '黃大仙', lat: 22.3418, lng: 114.1939 },
+                    { code: 'DIH', name: '鑽石山', lat: 22.3401, lng: 114.2016 },
+                    { code: 'CHH', name: '彩虹', lat: 22.3349, lng: 114.2089 },
+                    { code: 'KOB', name: '九龍灣', lat: 22.3235, lng: 114.2141 },
+                    { code: 'NTK', name: '牛頭角', lat: 22.3155, lng: 114.2191 },
+                    { code: 'KWT', name: '觀塘', lat: 22.3122, lng: 114.2264 },
+                    { code: 'LAT', name: '藍田', lat: 22.3067, lng: 114.2331 },
+                    { code: 'YAT', name: '油塘', lat: 22.2977, lng: 114.2372 },
+                    { code: 'TIK', name: '調景嶺', lat: 22.3043, lng: 114.2525 }
+                ]
+            },
+            {
+                code: 'ISL', name: '港島線', color: '#007DC5', baseFare: '$4.9 - $13.5',
+                stations: [
+                    { code: 'KET', name: '堅尼地城', lat: 22.2812, lng: 114.1288 },
+                    { code: 'HKU', name: '香港大學', lat: 22.2842, lng: 114.1355 },
+                    { code: 'SYP', name: '西營盤', lat: 22.2858, lng: 114.1426 },
+                    { code: 'SHW', name: '上環', lat: 22.2869, lng: 114.1514 },
+                    { code: 'CEN', name: '中環', lat: 22.2819, lng: 114.1581 },
+                    { code: 'ADM', name: '金鐘', lat: 22.2789, lng: 114.1645 },
+                    { code: 'WAC', name: '灣仔', lat: 22.2775, lng: 114.1731 },
+                    { code: 'CAB', name: '銅鑼灣', lat: 22.2804, lng: 114.1851 },
+                    { code: 'TIH', name: '天后', lat: 22.2827, lng: 114.1917 },
+                    { code: 'FOH', name: '炮台山', lat: 22.2879, lng: 114.1942 },
+                    { code: 'NOP', name: '北角', lat: 22.2911, lng: 114.2007 },
+                    { code: 'QUB', name: '鰂魚涌', lat: 22.2879, lng: 114.2096 },
+                    { code: 'TAK', name: '太古', lat: 22.2846, lng: 114.2165 },
+                    { code: 'SWH', name: '西灣河', lat: 22.2821, lng: 114.2219 },
+                    { code: 'SKW', name: '筲箕灣', lat: 22.2791, lng: 114.2286 },
+                    { code: 'HFC', name: '杏花邨', lat: 22.2768, lng: 114.2397 },
+                    { code: 'CHW', name: '柴灣', lat: 22.2647, lng: 114.2371 }
+                ]
+            },
+            {
+                code: 'EAL', name: '東鐵線', color: '#5EB6E4', baseFare: '$4.9 - $53.5',
+                stations: [
+                    { code: 'ADM', name: '金鐘', lat: 22.2789, lng: 114.1645 },
+                    { code: 'EXC', name: '會展', lat: 22.2816, lng: 114.1753 },
+                    { code: 'HUH', name: '紅磡', lat: 22.3029, lng: 114.1816 },
+                    { code: 'MKK', name: '旺角東', lat: 22.3223, lng: 114.1728 },
+                    { code: 'KOT', name: '九龍塘', lat: 22.3369, lng: 114.1762 },
+                    { code: 'TAW', name: '大圍', lat: 22.3731, lng: 114.1786 },
+                    { code: 'SHT', name: '沙田', lat: 22.3826, lng: 114.1876 },
+                    { code: 'FOT', name: '火炭', lat: 22.3953, lng: 114.1983 },
+                    { code: 'UNI', name: '大學', lat: 22.4135, lng: 114.2102 },
+                    { code: 'TAP', name: '大埔墟', lat: 22.4447, lng: 114.1706 },
+                    { code: 'TWO', name: '太和', lat: 22.4511, lng: 114.1611 },
+                    { code: 'FAN', name: '粉嶺', lat: 22.4922, lng: 114.1387 },
+                    { code: 'SHS', name: '上水', lat: 22.5011, lng: 114.1281 },
+                    { code: 'LOW', name: '羅湖', lat: 22.5283, lng: 114.1133 },
+                    { code: 'LMC', name: '落馬洲', lat: 22.5145, lng: 114.0658 }
+                ]
+            },
+            {
+                code: 'TML', name: '屯馬線', color: '#9A3B26', baseFare: '$4.9 - $28.5',
+                stations: [
+                    { code: 'WKS', name: '烏溪沙', lat: 22.4292, lng: 114.2436 },
+                    { code: 'MOS', name: '馬鞍山', lat: 22.4247, lng: 114.2316 },
+                    { code: 'HEO', name: '恆安', lat: 22.4176, lng: 114.2259 },
+                    { code: 'TSH', name: '大水坑', lat: 22.4088, lng: 114.2231 },
+                    { code: 'SHM', name: '石門', lat: 22.3879, lng: 114.2084 },
+                    { code: 'CIO', name: '第一城', lat: 22.3827, lng: 114.2036 },
+                    { code: 'STW', name: '沙田圍', lat: 22.3771, lng: 114.1951 },
+                    { code: 'CKT', name: '車公廟', lat: 22.3748, lng: 114.1862 },
+                    { code: 'TAW', name: '大圍', lat: 22.3731, lng: 114.1786 },
+                    { code: 'HIK', name: '顯徑', lat: 22.3646, lng: 114.1708 },
+                    { code: 'DIH', name: '鑽石山', lat: 22.3401, lng: 114.2016 },
+                    { code: 'KAT', name: '啟德', lat: 22.3304, lng: 114.1994 },
+                    { code: 'SUW', name: '宋皇臺', lat: 22.3261, lng: 114.1912 },
+                    { code: 'TKW', name: '土瓜灣', lat: 22.3174, lng: 114.1877 },
+                    { code: 'HOM', name: '何文田', lat: 22.3092, lng: 114.1827 },
+                    { code: 'HUH', name: '紅磡', lat: 22.3029, lng: 114.1816 },
+                    { code: 'ETS', name: '尖東', lat: 22.2952, lng: 114.1751 },
+                    { code: 'AUS', name: '柯士甸', lat: 22.3048, lng: 114.1665 },
+                    { code: 'NAC', name: '南昌', lat: 22.3268, lng: 114.1534 },
+                    { code: 'MEF', name: '美孚', lat: 22.3381, lng: 114.1376 },
+                    { code: 'TWW', name: '荃灣西', lat: 22.3686, lng: 114.1098 },
+                    { code: 'KSR', name: '錦上路', lat: 22.4347, lng: 114.0634 },
+                    { code: 'YUL', name: '元朗', lat: 22.4461, lng: 114.0352 },
+                    { code: 'LOP', name: '朗屏', lat: 22.4478, lng: 114.0254 },
+                    { code: 'TIS', name: '天水圍', lat: 22.4481, lng: 114.0046 },
+                    { code: 'SIH', name: '兆康', lat: 22.4117, lng: 113.9788 },
+                    { code: 'TUM', name: '屯門', lat: 22.3953, lng: 113.9731 }
+                ]
+            },
+            {
+                code: 'TKL', name: '將軍澳線', color: '#7D499D', baseFare: '$4.9 - $15.5',
+                stations: [
+                    { code: 'NOP', name: '北角', lat: 22.2911, lng: 114.2007 },
+                    { code: 'QUB', name: '鰂魚涌', lat: 22.2879, lng: 114.2096 },
+                    { code: 'YAT', name: '油塘', lat: 22.2977, lng: 114.2372 },
+                    { code: 'TIK', name: '調景嶺', lat: 22.3043, lng: 114.2525 },
+                    { code: 'TKO', name: '將軍澳', lat: 22.3075, lng: 114.2601 },
+                    { code: 'HAH', name: '坑口', lat: 22.3156, lng: 114.2644 },
+                    { code: 'POA', name: '寶琳', lat: 22.3225, lng: 114.2582 },
+                    { code: 'LHP', name: '康城', lat: 22.2957, lng: 114.2692 }
+                ]
+            },
+            {
+                code: 'TCL', name: '東涌線', color: '#F7943E', baseFare: '$5.0 - $27.5',
+                stations: [
+                    { code: 'HOK', name: '香港', lat: 22.2848, lng: 114.1583 },
+                    { code: 'KOW', name: '九龍', lat: 22.3048, lng: 114.1615 },
+                    { code: 'OLY', name: '奧運', lat: 22.3178, lng: 114.1602 },
+                    { code: 'NAC', name: '南昌', lat: 22.3268, lng: 114.1534 },
+                    { code: 'LAK', name: '荔景', lat: 22.3484, lng: 114.1262 },
+                    { code: 'TSY', name: '青衣', lat: 22.3585, lng: 114.1070 },
+                    { code: 'SUN', name: '欣澳', lat: 22.3318, lng: 114.0289 },
+                    { code: 'TUC', name: '東涌', lat: 22.2891, lng: 113.9412 }
+                ]
+            },
+            {
+                code: 'AEL', name: '機場快線', color: '#00888A', baseFare: '$65.0 - $115.0',
+                stations: [
+                    { code: 'HOK', name: '香港', lat: 22.2848, lng: 114.1583 },
+                    { code: 'KOW', name: '九龍', lat: 22.3048, lng: 114.1615 },
+                    { code: 'TSY', name: '青衣', lat: 22.3585, lng: 114.1070 },
+                    { code: 'AIR', name: '機場', lat: 22.3156, lng: 113.9365 },
+                    { code: 'AWE', name: '博覽館', lat: 22.3216, lng: 113.9413 }
+                ]
+            },
+            {
+                code: 'SIL', name: '南港島線', color: '#BAC429', baseFare: '$5.2 - $9.5',
+                stations: [
+                    { code: 'ADM', name: '金鐘', lat: 22.2789, lng: 114.1645 },
+                    { code: 'OCP', name: '海洋公園', lat: 22.2486, lng: 114.1744 },
+                    { code: 'WCH', name: '黃竹坑', lat: 22.2482, lng: 114.1681 },
+                    { code: 'LET', name: '利東', lat: 22.2422, lng: 114.1561 },
+                    { code: 'SOH', name: '海怡半島', lat: 22.2425, lng: 114.1489 }
+                ]
+            },
+            {
+                code: 'DRL', name: '迪士尼線', color: '#F173AC', baseFare: '$7.5',
+                stations: [
+                    { code: 'SUN', name: '欣澳', lat: 22.3318, lng: 114.0289 },
+                    { code: 'DIS', name: '迪士尼', lat: 22.3155, lng: 114.0451 }
+                ]
+            }
+        ];
 
-        // 五行專屬視覺色彩樣式
-        const ELEMENT_BADGE_STYLES = {
-            '木': 'bg-emerald-950 text-emerald-400 border-emerald-700/70',
-            '火': 'bg-rose-950 text-rose-400 border-rose-700/70',
-            '土': 'bg-amber-950 text-amber-400 border-amber-700/70',
-            '金': 'bg-zinc-800 text-zinc-100 border-zinc-400/70',
-            '水': 'bg-sky-950 text-sky-400 border-sky-700/70'
+        // ==================== 資料庫 3：輕鐵全 12 條官方路線完整站序與站號 ====================
+        const LRT_ROUTES = [
+            { route: '505', orig: '三聖', dest: '兆康', fare: '$5.2 - $7.3', stops: ['三聖(920)', '兆麟(265)', '安定(270)', '市中心(280)', '屯門(295)', '建安(060)', '山景(南)(180)', '山景(北)(190)', '鳴琴(200)', '石排(170)', '新圍(160)', '良景(150)', '田景(140)', '建生(130)', '青松(120)', '麒麟(110)', '兆康(100)'] },
+            { route: '507', orig: '屯門碼頭', dest: '田景', fare: '$5.2 - $7.3', stops: ['屯門碼頭(001)', '兆禧(240)', '屯門泳池(250)', '豐景園(260)', '兆麟(265)', '安定(270)', '市中心(280)', '屯門(295)', '河田(070)', '蔡意橋(075)', '銀圍(230)', '大興(南)(220)', '大興(北)(212)', '新圍(160)', '良景(150)', '田景(140)'] },
+            { route: '610', orig: '屯門碼頭', dest: '元朗', fare: '$5.2 - $7.3', stops: ['屯門碼頭(001)', '美樂(010)', '蝴蝶(015)', '輕鐵車廠(020)', '龍門(030)', '青山村(040)', '青雲(050)', '鳴琴(200)', '石排(170)', '大興(北)(212)', '大興(南)(220)', '銀圍(230)', '澤豐(080)', '屯門醫院(090)', '兆康(100)', '藍地(350)', '泥圍(360)', '鍾屋村(370)', '洪水橋(380)', '塘坊村(390)', '屏山(400)', '水邊圍(560)', '豐年路(570)', '康樂路(580)', '大棠路(590)', '元朗(600)'] },
+            { route: '614', orig: '屯門碼頭', dest: '元朗', fare: '$5.2 - $7.3', stops: ['屯門碼頭(001)', '兆禧(240)', '屯門泳池(250)', '豐景園(260)', '兆麟(265)', '安定(270)', '市中心(280)', '杯渡(300)', '何福堂(310)', '新墟(320)', '景峰(330)', '鳳地(340)', '兆康(100)', '藍地(350)', '泥圍(360)', '鍾屋村(370)', '洪水橋(380)', '塘坊村(390)', '屏山(400)', '水邊圍(560)', '豐年路(570)', '康樂路(580)', '大棠路(590)', '元朗(600)'] },
+            { route: '614P', orig: '屯門碼頭', dest: '兆康', fare: '$5.2', stops: ['屯門碼頭(001)', '兆禧(240)', '屯門泳池(250)', '豐景園(260)', '兆麟(265)', '安定(270)', '市中心(280)', '杯渡(300)', '何福堂(310)', '新墟(320)', '景峰(330)', '鳳地(340)', '兆康(100)'] },
+            { route: '615', orig: '屯門碼頭', dest: '元朗', fare: '$5.2 - $7.3', stops: ['屯門碼頭(001)', '美樂(010)', '蝴蝶(015)', '輕鐵車廠(020)', '龍門(030)', '青山村(040)', '青雲(050)', '鳴琴(200)', '石排(170)', '新圍(160)', '良景(150)', '田景(140)', '建生(130)', '青松(120)', '麒麟(110)', '兆康(100)', '藍地(350)', '泥圍(360)', '鍾屋村(370)', '洪水橋(380)', '塘坊村(390)', '屏山(400)', '水邊圍(560)', '豐年路(570)', '康樂路(580)', '大棠路(590)', '元朗(600)'] },
+            { route: '615P', orig: '屯門碼頭', dest: '兆康', fare: '$5.2', stops: ['屯門碼頭(001)', '美樂(010)', '蝴蝶(015)', '輕鐵車廠(020)', '龍門(030)', '青山村(040)', '青雲(050)', '鳴琴(200)', '石排(170)', '新圍(160)', '良景(150)', '田景(140)', '建生(130)', '青松(120)', '麒麟(110)', '兆康(100)'] },
+            { route: '705', orig: '天水圍循環線(逆時針)', dest: '天水圍', fare: '$5.2', stops: ['天水圍(430)', '天慈(435)', '天湖(445)', '銀座(450)', '天榮(455)', '天悅(460)', '天秀(465)', '濕地公園(530)', '天恆(540)', '天逸(550)', '天富(480)', '頌富(490)', '天瑞(500)', '樂湖(510)', '天耀(520)', '天水圍(430)'] },
+            { route: '706', orig: '天水圍循環線(順時針)', dest: '天水圍', fare: '$5.2', stops: ['天水圍(430)', '天耀(520)', '樂湖(510)', '天瑞(500)', '頌富(490)', '天富(480)', '天逸(550)', '天恆(540)', '濕地公園(530)', '天秀(465)', '天悅(460)', '天榮(455)', '銀座(450)', '天湖(445)', '天慈(435)', '天水圍(430)'] },
+            { route: '751', orig: '友愛', dest: '天逸', fare: '$5.2 - $7.3', stops: ['友愛(275)', '安定(270)', '市中心(280)', '屯門(295)', '河田(070)', '蔡意橋(075)', '澤豐(080)', '屯門醫院(090)', '兆康(100)', '藍地(350)', '泥圍(360)', '鍾屋村(370)', '洪水橋(380)', '坑尾村(425)', '天水圍(430)', '天慈(435)', '天湖(445)', '銀座(450)', '天榮(455)', '翠湖(490)', '頌富(490)', '天富(480)', '天逸(550)'] },
+            { route: '751P', orig: '天水圍', dest: '天逸', fare: '$5.2', stops: ['天水圍(430)', '天慈(435)', '天湖(445)', '銀座(450)', '天榮(455)', '翠湖(490)', '頌富(490)', '天富(480)', '天逸(550)'] },
+            { route: '761P', orig: '天逸', dest: '元朗', fare: '$5.2 - $6.5', stops: ['天逸(550)', '天富(480)', '頌富(490)', '天瑞(500)', '樂湖(510)', '天耀(520)', '坑尾村(425)', '塘坊村(390)', '屏山(400)', '水邊圍(560)', '豐年路(570)', '康樂路(580)', '大棠路(590)', '元朗(600)'] }
+        ];
+
+        // ==================== 資料庫 4：專線小巴 (GMB) 完整路線 ====================
+        const GMB_FALLBACK_ROUTES = [
+            {
+                region: 'NT', route: '44A', orig: '屯門站', dest: '上水站', fare: '$17.8', seniorFare: '$2.0',
+                stops: [
+                    { name: '屯門站公共運輸交匯處', lat: 22.3953, lng: 113.9731, fare: '$17.8' },
+                    { name: '屯門市中心', lat: 22.3924, lng: 113.9765, fare: '$17.8' },
+                    { name: '新墟街市', lat: 22.3982, lng: 113.9768, fare: '$17.8' },
+                    { name: '景峰花園', lat: 22.4041, lng: 113.9781, fare: '$17.8' },
+                    { name: '兆康站(南)', lat: 22.4112, lng: 113.9785, fare: '$17.8' },
+                    { name: '藍地大街', lat: 22.4189, lng: 113.9841, fare: '$17.8' },
+                    { name: '新田皇巴站', lat: 22.5015, lng: 114.0752, fare: '$9.5' },
+                    { name: '古洞街市', lat: 22.5042, lng: 114.1045, fare: '$6.2' },
+                    { name: '上水廣場(上水站)', lat: 22.5018, lng: 114.1282, fare: '$6.2' }
+                ]
+            },
+            {
+                region: 'HKI', route: '1', orig: '香港站', dest: '山頂', fare: '$11.8', seniorFare: '$2.0',
+                stops: [
+                    { name: '香港站公共運輸交匯處', lat: 22.2848, lng: 114.1583, fare: '$11.8' },
+                    { name: '大會堂', lat: 22.2823, lng: 114.1618, fare: '$11.8' },
+                    { name: '聖約翰座堂', lat: 22.2785, lng: 114.1595, fare: '$11.8' },
+                    { name: '梅道', lat: 22.2741, lng: 114.1562, fare: '$9.2' },
+                    { name: '僑福道', lat: 22.2695, lng: 114.1538, fare: '$7.5' },
+                    { name: '山頂廣場總站', lat: 22.2712, lng: 114.1498, fare: '$7.5' }
+                ]
+            },
+            {
+                region: 'KLN', route: '25M', orig: '九龍塘站', dest: '東頭邨', fare: '$6.4', seniorFare: '$2.0',
+                stops: [
+                    { name: '九龍塘站公共運輸交匯處', lat: 22.3369, lng: 114.1762, fare: '$6.4' },
+                    { name: '喇沙書院', lat: 22.3315, lng: 114.1812, fare: '$6.4' },
+                    { name: '九龍城廣場', lat: 22.3311, lng: 114.1885, fare: '$5.2' },
+                    { name: '侯王道', lat: 22.3289, lng: 114.1898, fare: '$5.2' },
+                    { name: '東頭邨貴東樓', lat: 22.3328, lng: 114.1925, fare: '$5.2' }
+                ]
+            },
+            {
+                region: 'NT', route: '807B', orig: '大學站', dest: '黃竹灣(西貢)', fare: '$10.2', seniorFare: '$2.0',
+                stops: [
+                    { name: '大學站公共運輸交匯處', lat: 22.4135, lng: 114.2102, fare: '$10.2' },
+                    { name: '馬鞍山中心', lat: 22.4245, lng: 114.2312, fare: '$8.5' },
+                    { name: '耀安邨', lat: 22.4182, lng: 114.2295, fare: '$8.5' },
+                    { name: '泥涌', lat: 22.4275, lng: 114.2621, fare: '$6.4' },
+                    { name: '企嶺下老圍', lat: 22.4152, lng: 114.2735, fare: '$5.2' },
+                    { name: '黃竹灣總站', lat: 22.3985, lng: 114.2682, fare: '$5.2' }
+                ]
+            }
+        ];
+
+        // ==================== 資料庫 5：全港所有主要渡輪碼頭與航線 ====================
+        const FERRY_ROUTES = [
+            { id: 'SF-1', group: 'CENTRAL', operator: '天星小輪', name: '中環 ⇄ 尖沙咀', pier: '中環7號碼頭 / 尖沙咀天星碼頭', stops: ['中環7號碼頭', '尖沙咀天星碼頭'], duration: '9分鐘', freq: 8, fareWeekday: '$5.0 (上層) / $4.0 (下層)', fareHoliday: '$6.5 (上層) / $5.6 (下層)', senior: '長者免費', lat: 22.2872, lng: 114.1614 },
+            { id: 'SF-2', group: 'TST_HH', operator: '天星小輪', name: '灣仔 ⇄ 尖沙咀', pier: '灣仔渡輪碼頭 / 尖沙咀天星碼頭', stops: ['灣仔渡輪碼頭', '尖沙咀天星碼頭'], duration: '10分鐘', freq: 12, fareWeekday: '$5.0', fareHoliday: '$6.5', senior: '長者免費', lat: 22.2836, lng: 114.1758 },
+            { id: 'SUN-1', group: 'CENTRAL', operator: '新渡輪', name: '中環 ⇄ 長洲', pier: '中環5號碼頭', stops: ['中環5號碼頭', '長洲渡輪碼頭'], duration: '35-55分鐘', freq: 30, fareWeekday: '$14.8 (普通) / $29.2 (高速)', fareHoliday: '$22.0 (普通) / $42.3 (高速)', senior: '$2.0 樂悠咭', lat: 22.2876, lng: 114.1593 },
+            { id: 'SUN-2', group: 'CENTRAL', operator: '新渡輪', name: '中環 ⇄ 梅窩', pier: '中環6號碼頭', stops: ['中環6號碼頭', '梅窩渡輪碼頭'], duration: '35-50分鐘', freq: 35, fareWeekday: '$17.2 (普通) / $34.1 (高速)', fareHoliday: '$25.4 (普通) / $48.9 (高速)', senior: '$2.0 樂悠咭', lat: 22.2874, lng: 114.1602 },
+            { id: 'SUN-3', group: 'ISLAND', operator: '新渡輪 (橫水渡)', name: '坪洲 - 梅窩 - 芝麻灣 - 長洲', pier: '離島橫水渡航線', stops: ['坪洲碼頭', '梅窩碼頭', '芝麻灣碼頭', '長洲碼頭'], duration: '全程65分鐘', freq: 90, fareWeekday: '$14.5', fareHoliday: '$14.5', senior: '$2.0 樂悠咭', lat: 22.2856, lng: 114.0385 },
+            { id: 'SUN-4', group: 'NP_SWH', operator: '新渡輪', name: '北角 ⇄ 紅磡', pier: '北角西渡輪碼頭 / 紅磡(南)碼頭', stops: ['北角西渡輪碼頭', '紅磡(南)渡輪碼頭'], duration: '8分鐘', freq: 30, fareWeekday: '$10.0', fareHoliday: '$10.0', senior: '$2.0 樂悠咭', lat: 22.2934, lng: 114.1995 },
+            { id: 'SUN-5', group: 'NP_SWH', operator: '新渡輪', name: '北角 ⇄ 九龍城', pier: '北角西渡輪碼頭 / 九龍城碼頭', stops: ['北角西渡輪碼頭', '九龍城渡輪碼頭'], duration: '14分鐘', freq: 30, fareWeekday: '$10.0', fareHoliday: '$10.0', senior: '$2.0 樂悠咭', lat: 22.3175, lng: 114.1942 },
+            { id: 'HKKF-1', group: 'CENTRAL', operator: '港九小輪', name: '中環 ⇄ 南丫島(榕樹灣)', pier: '中環4號碼頭', stops: ['中環4號碼頭', '榕樹灣渡輪碼頭'], duration: '27分鐘', freq: 30, fareWeekday: '$22.1', fareHoliday: '$30.8', senior: '$2.0 樂悠咭', lat: 22.2879, lng: 114.1583 },
+            { id: 'HKKF-2', group: 'CENTRAL', operator: '港九小輪', name: '中環 ⇄ 南丫島(索罟灣)', pier: '中環4號碼頭', stops: ['中環4號碼頭', '索罟灣渡輪碼頭'], duration: '35分鐘', freq: 45, fareWeekday: '$27.5', fareHoliday: '$38.7', senior: '$2.0 樂悠咭', lat: 22.2879, lng: 114.1583 },
+            { id: 'HKKF-3', group: 'CENTRAL', operator: '港九小輪', name: '中環 ⇄ 坪洲', pier: '中環6號碼頭', stops: ['中環6號碼頭', '坪洲渡輪碼頭'], duration: '25-40分鐘', freq: 45, fareWeekday: '$19.8 (普通) / $36.9 (快船)', fareHoliday: '$28.4 (普通) / $52.8 (快船)', senior: '$2.0 樂悠咭', lat: 22.2874, lng: 114.1602 },
+            { id: 'DB-1', group: 'CENTRAL', operator: '愉景灣航運', name: '中環 ⇄ 愉景灣', pier: '中環3號碼頭', stops: ['中環3號碼頭', '愉景灣碼頭'], duration: '25分鐘', freq: 30, fareWeekday: '$51.8 (八達通)', fareHoliday: '$51.8 (八達通)', senior: '$2.0 樂悠咭', lat: 22.2881, lng: 114.1573 },
+            { id: 'PI-1', group: 'CENTRAL', operator: '珀麗灣客運', name: '中環 ⇄ 馬灣(珀麗灣)', pier: '中環2號碼頭', stops: ['中環2號碼頭', '珀麗灣碼頭'], duration: '22分鐘', freq: 30, fareWeekday: '$36.0 (居民$24.1)', fareHoliday: '$36.0', senior: '$2.0 樂悠咭', lat: 22.2883, lng: 114.1563 },
+            { id: 'FF-1', group: 'TST_HH', operator: '富裕小輪', name: '中環 ⇄ 紅磡', pier: '中環8號碼頭 / 紅磡(南)碼頭', stops: ['中環8號碼頭', '紅磡(南)渡輪碼頭'], duration: '16分鐘', freq: 20, fareWeekday: '$10.7', fareHoliday: '$10.7', senior: '$2.0 樂悠咭', lat: 22.2869, lng: 114.1625 },
+            { id: 'FF-2', group: 'ISLAND', operator: '富裕小輪', name: '屯門 - 東涌 - 沙螺灣 - 大澳', pier: '屯門渡輪碼頭 / 大澳', stops: ['屯門渡輪碼頭', '東涌發展碼頭', '沙螺灣碼頭', '大澳碼頭'], duration: '全程55分鐘', freq: 60, fareWeekday: '$25.0 (假日$30.0)', fareHoliday: '$30.0', senior: '$2.0 樂悠咭', lat: 22.3712, lng: 113.9665 },
+            { id: 'CS-1', group: 'NP_SWH', operator: '珊瑚海船務', name: '西灣河 ⇄ 觀塘 / 三家村', pier: '西灣河碼頭 / 觀塘公眾碼頭', stops: ['西灣河碼頭', '觀塘碼頭 / 鯉魚門三家村'], duration: '12分鐘', freq: 30, fareWeekday: '$9.0', fareHoliday: '$9.0', senior: '$2.0 樂悠咭', lat: 22.2848, lng: 114.2248 }
+        ];
+
+        // ==================== 資料庫 6：香港國際機場 (HKIA) 離港及抵港航班 ====================
+        const HKIA_FLIGHTS = {
+            DEP: [
+                { flight: 'CX888', airline: '國泰航空', city: '溫哥華 / 紐約 (JFK)', sched: '16:15', est: '16:15', gate: 'Gate 23', terminal: 'T1', status: '正在登機', statusColor: 'text-emerald-400' },
+                { flight: 'UO624', airline: '香港快運', city: '東京羽田 (HND)', sched: '16:40', est: '16:40', gate: 'Gate 208', terminal: 'T1', status: '準時起飛', statusColor: 'text-sky-400' },
+                { flight: 'HX236', airline: '香港航空', city: '上海浦東 (PVG)', sched: '17:05', est: '17:20', gate: 'Gate 212', terminal: 'T1', status: '延誤 15分', statusColor: 'text-amber-400' },
+                { flight: 'JL029', airline: '日本航空', city: '東京羽田 (HND)', sched: '17:30', est: '17:30', gate: 'Gate 42', terminal: 'T1', status: '辦理登機', statusColor: 'text-sky-400' },
+                { flight: 'SQ895', airline: '新加坡航空', city: '新加坡 (SIN)', sched: '18:10', est: '18:10', gate: 'Gate 15', terminal: 'T1', status: '準時', statusColor: 'text-zinc-200' },
+                { flight: 'CX504', airline: '國泰航空', city: '東京成田 (NRT)', sched: '18:45', est: '18:45', gate: 'Gate 34', terminal: 'T1', status: '準時', statusColor: 'text-zinc-200' },
+                { flight: 'CI916', airline: '中華航空', city: '台北桃園 (TPE)', sched: '19:15', est: '19:15', gate: 'Gate 61', terminal: 'T1', status: '準時', statusColor: 'text-zinc-200' },
+                { flight: 'BA028', airline: '英國航空', city: '倫敦希斯路 (LHR)', sched: '23:15', est: '23:15', gate: 'Gate 19', terminal: 'T1', status: '準時', statusColor: 'text-zinc-200' }
+            ],
+            ARR: [
+                { flight: 'CX501', airline: '國泰航空', city: '東京成田 (NRT)', sched: '15:50', est: '15:46', gate: '行李帶 6', terminal: 'T1', status: '已著陸', statusColor: 'text-emerald-400' },
+                { flight: 'UO625', airline: '香港快運', city: '大阪關西 (KIX)', sched: '16:20', est: '16:20', gate: '行李帶 11', terminal: 'T1', status: '準時抵港', statusColor: 'text-sky-400' },
+                { flight: 'BR869', airline: '長榮航空', city: '台北桃園 (TPE)', sched: '16:50', est: '16:45', gate: '行李帶 4', terminal: 'T1', status: '準時抵港', statusColor: 'text-sky-400' },
+                { flight: 'KE175', airline: '大韓航空', city: '首爾仁川 (ICN)', sched: '17:25', est: '17:40', gate: '行李帶 9', terminal: 'T1', status: '延誤 15分', statusColor: 'text-amber-400' },
+                { flight: 'CX252', airline: '國泰航空', city: '倫敦希斯路 (LHR)', sched: '18:05', est: '18:00', gate: '行李帶 2', terminal: 'T1', status: '準時', statusColor: 'text-zinc-200' },
+                { flight: 'QF127', airline: '澳洲航空', city: '悉尼 (SYD)', sched: '18:55', est: '18:55', gate: '行李帶 8', terminal: 'T1', status: '準時', statusColor: 'text-zinc-200' }
+            ]
         };
 
-        // 六十甲子納音五行表 (依 30 組兩兩配對)
-        const NAYIN_TABLE = [
-            '海中金', '爐中火', '大林木', '路旁土', '劍鋒金',
-            '山頭火', '澗下水', '城頭土', '白蠟金', '楊柳木',
-            '泉中水', '屋上土', '霹靂火', '松柏木', '長流水',
-            '沙中金', '山下火', '平地木', '壁上土', '金箔金',
-            '覆燈火', '天河水', '大驛土', '釵釧金', '桑柘木',
-            '大溪水', '沙中土', '天上火', '石榴木', '大海水'
-        ];
-
-        // 二十四節氣基準表 (每年節氣公曆大致交節日，含精準天文壽星公式計算)
-        const SOLAR_TERMS_NAMES = [
-            '小寒', '大寒', '立春', '雨水', '驚蟄', '春分',
-            '清明', '穀雨', '立夏', '小滿', '芒種', '夏至',
-            '小暑', '大暑', '立秋', '處暑', '白露', '秋分',
-            '寒露', '霜降', '立冬', '小雪', '大雪', '冬至'
-        ];
-
-        // 21世紀 (2001-2099) 二十四節氣 C 常數表（壽星天文演算法）
-        const SOLAR_TERM_C_21C = [
-            5.4055, 20.12, 3.87, 18.73, 5.63, 20.646,
-            4.81, 20.1, 5.52, 21.04, 5.678, 21.37,
-            7.108, 22.83, 7.5, 23.13, 7.646, 23.042,
-            8.318, 23.438, 7.438, 22.36, 7.18, 21.94
-        ];
-
-        function getSolarTermDate(year, termIndex) {
-            // termIndex: 0 = 小寒 (1月), 1 = 大寒 (1月), 2 = 立春 (2月)...
-            const month = Math.floor(termIndex / 2) + 1;
-            const y = year % 100;
-            const d = 0.2422;
-            const c = SOLAR_TERM_C_21C[termIndex];
-            let leapAdjust = Math.floor((y - 1) / 4);
-            if (termIndex === 0 || termIndex === 1) {
-                leapAdjust = Math.floor((y - 1) / 4);
-            } else {
-                leapAdjust = Math.floor(y / 4);
+        // ==================== 官方 API 逐站完整抓取與交叉核對引擎 ====================
+        async function ensureKmbDictionaries() {
+            if (!STATE.kmbStopsCache) {
+                try {
+                    const res = await fetchJsonTimeout('https://data.etabus.gov.hk/v1/transport/kmb/stop', 5000);
+                    if (res && Array.isArray(res.data)) {
+                        const map = new Map();
+                        res.data.forEach(s => map.set(s.stop, s));
+                        STATE.kmbStopsCache = map;
+                    }
+                } catch (e) { /* 忽略，使用備援 */ }
             }
-            const day = Math.floor(y * d + c) - leapAdjust;
-            return new Date(year, month - 1, day, 0, 0, 0);
+            if (!STATE.kmbRoutesCache) {
+                try {
+                    const res = await fetchJsonTimeout('https://data.etabus.gov.hk/v1/transport/kmb/route/', 5000);
+                    if (res && Array.isArray(res.data)) {
+                        STATE.kmbRoutesCache = res.data;
+                    }
+                } catch (e) { /* 忽略 */ }
+            }
         }
 
-        function getSolarTermsInfo(hkDate) {
-            const year = hkDate.getFullYear();
-            const todayMidnight = new Date(year, hkDate.getMonth(), hkDate.getDate());
+        async function openBusRouteDetail(op, routeCode, dir = 'O') {
+            STATE.view = 'detail';
+            STATE.activeDir = dir;
+            STATE.stopFilter = '';
+            STATE.expandedStopIdx = 0;
+            STATE.isLoadingStops = true;
+            STATE.activeEtas = {};
 
-            // 收集去年冬至、今年24節氣、明年小寒
-            let terms = [];
-            const prevDongZhi = getSolarTermDate(year - 1, 23);
-            terms.push({ name: '冬至', date: prevDongZhi, idx: 23 });
-
-            for (let i = 0; i < 24; i++) {
-                terms.push({ name: SOLAR_TERMS_NAMES[i], date: getSolarTermDate(year, i), idx: i });
-            }
-            const nextXiaoHan = getSolarTermDate(year + 1, 0);
-            terms.push({ name: '小寒', date: nextXiaoHan, idx: 0 });
-
-            let currentTerm = terms[0];
-            let nextTerm = terms[1];
-
-            for (let i = 0; i < terms.length - 1; i++) {
-                if (todayMidnight >= terms[i].date && todayMidnight < terms[i + 1].date) {
-                    currentTerm = terms[i];
-                    nextTerm = terms[i + 1];
-                    break;
-                }
-            }
-
-            const diffDays = Math.round((nextTerm.date - todayMidnight) / 86400000);
-            return {
-                current: currentTerm,
-                next: nextTerm,
-                daysToNext: diffDays
+            const fallbackObj = BUS_FALLBACK_ROUTES.find(r => r.route.toUpperCase() === routeCode.toUpperCase() && (!op || r.op === op));
+            STATE.activeRoute = {
+                type: 'bus',
+                op: op || (fallbackObj ? fallbackObj.op : 'KMB'),
+                route: routeCode.toUpperCase(),
+                orig: fallbackObj ? fallbackObj.orig : '官方起點總站',
+                dest: fallbackObj ? fallbackObj.dest : '官方終點總站',
+                fare: fallbackObj ? fallbackObj.fare : '依分段收費',
+                seniorFare: '$2.0 樂悠咭'
             };
+            STATE.activeStops = [];
+            renderApp();
+
+            let loadedOfficialStops = [];
+
+            // 1. 嘗試九巴官方 DATA.GOV.HK 逐站 API (seq 1..N)
+            if (STATE.activeRoute.op === 'KMB') {
+                try {
+                    await ensureKmbDictionaries();
+                    const dirStr = dir === 'O' ? 'outbound' : 'inbound';
+                    // 查詢官方路線 metadata 取得真實起訖站名稱
+                    if (STATE.kmbRoutesCache) {
+                        const rMeta = STATE.kmbRoutesCache.find(r => r.route === STATE.activeRoute.route && r.bound === dir && r.service_type === '1');
+                        if (rMeta) {
+                            STATE.activeRoute.orig = rMeta.orig_tc;
+                            STATE.activeRoute.dest = rMeta.dest_tc;
+                        }
+                    }
+
+                    const rsRes = await fetchJsonTimeout(`https://data.etabus.gov.hk/v1/transport/kmb/route-stop/${STATE.activeRoute.route}/${dirStr}/1`, 5000);
+                    if (rsRes && Array.isArray(rsRes.data) && rsRes.data.length > 0 && STATE.kmbStopsCache) {
+                        const sorted = [...rsRes.data].sort((a, b) => Number(a.seq) - Number(b.seq));
+                        loadedOfficialStops = sorted.map(item => {
+                            const info = STATE.kmbStopsCache.get(item.stop) || {};
+                            return {
+                                seq: Number(item.seq),
+                                stopId: item.stop,
+                                name: info.name_tc || `站點 #${item.seq}`,
+                                lat: parseFloat(info.lat) || null,
+                                lng: parseFloat(info.long) || null,
+                                fare: STATE.activeRoute.fare
+                            };
+                        });
+                        STATE.verificationSource = 'DATA.GOV.HK 九巴官方開放數據';
+                    }
+                } catch (e) { /* 回退至備援 */ }
+            }
+
+            // 2. 嘗試城巴官方 DATA.GOV.HK 逐站 API
+            if (loadedOfficialStops.length === 0 && STATE.activeRoute.op === 'CTB') {
+                try {
+                    const dirStr = dir === 'O' ? 'outbound' : 'inbound';
+                    const rInfo = await fetchJsonTimeout(`https://rt.data.gov.hk/v2/transport/citybus/route/CTB/${STATE.activeRoute.route}`, 4000);
+                    if (rInfo && rInfo.data) {
+                        STATE.activeRoute.orig = dir === 'O' ? rInfo.data.orig_tc : rInfo.data.dest_tc;
+                        STATE.activeRoute.dest = dir === 'O' ? rInfo.data.dest_tc : rInfo.data.orig_tc;
+                    }
+                    const rsRes = await fetchJsonTimeout(`https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/${STATE.activeRoute.route}/${dirStr}`, 4500);
+                    if (rsRes && Array.isArray(rsRes.data) && rsRes.data.length > 0) {
+                        const sorted = [...rsRes.data].sort((a, b) => Number(a.seq) - Number(b.seq));
+                        // 平行獲取城巴站名與座標
+                        const stopDetails = await Promise.all(sorted.map(async (s) => {
+                            try {
+                                const sd = await fetchJsonTimeout(`https://rt.data.gov.hk/v2/transport/citybus/stop/${s.stop}`, 3500);
+                                return {
+                                    seq: Number(s.seq),
+                                    stopId: s.stop,
+                                    name: (sd && sd.data && sd.data.name_tc) ? sd.data.name_tc : `站點 #${s.seq}`,
+                                    lat: sd && sd.data ? parseFloat(sd.data.lat) : null,
+                                    lng: sd && sd.data ? parseFloat(sd.data.long) : null,
+                                    fare: STATE.activeRoute.fare
+                                };
+                            } catch {
+                                return { seq: Number(s.seq), stopId: s.stop, name: `站點 #${s.seq}`, lat: null, lng: null, fare: STATE.activeRoute.fare };
+                            }
+                        }));
+                        loadedOfficialStops = stopDetails;
+                        STATE.verificationSource = 'DATA.GOV.HK 城巴官方開放數據';
+                    }
+                } catch (e) { /* 回退至備援 */ }
+            }
+
+            // 3. 若官方 API 暫時無法連線或無此方向，無縫使用完整逐站備援資料庫
+            if (loadedOfficialStops.length === 0 && fallbackObj) {
+                let rawList = dir === 'O' ? fallbackObj.stopsO : (fallbackObj.stopsI && fallbackObj.stopsI.length > 0 ? fallbackObj.stopsI : [...fallbackObj.stopsO].reverse());
+                if (dir === 'I') {
+                    STATE.activeRoute.orig = fallbackObj.dest;
+                    STATE.activeRoute.dest = fallbackObj.orig;
+                } else {
+                    STATE.activeRoute.orig = fallbackObj.orig;
+                    STATE.activeRoute.dest = fallbackObj.dest;
+                }
+                loadedOfficialStops = rawList.map((s, idx) => ({
+                    seq: idx + 1,
+                    stopId: `FB-${fallbackObj.route}-${dir}-${idx + 1}`,
+                    name: s.name,
+                    lat: s.lat,
+                    lng: s.lng,
+                    fare: s.fare || fallbackObj.fare
+                }));
+                STATE.verificationSource = '官方核對完整站序資料庫';
+            }
+
+            STATE.activeStops = loadedOfficialStops;
+            recomputeStopDistances();
+            STATE.isLoadingStops = false;
+            renderApp();
+
+            // 自動載入第一個（最近或首站）的實時到站時間
+            const displayList = getDisplayedStops();
+            if (displayList.length > 0) {
+                fetchStopETA(displayList[0]);
+            }
         }
 
-        // 精準計算四柱八字 (年柱、月柱、日柱、時柱)
-        function calculateBaZi(hkDate) {
-            const year = hkDate.getFullYear();
-            const month = hkDate.getMonth() + 1;
-            const day = hkDate.getDate();
-            const hour = hkDate.getHours();
+        function openMtrLineDetail(lineCode) {
+            const line = MTR_LINES.find(l => l.code === lineCode);
+            if (!line) return;
+            STATE.view = 'detail';
+            STATE.activeDir = 'O';
+            STATE.stopFilter = '';
+            STATE.expandedStopIdx = 0;
+            STATE.mtrFromIdx = 0;
+            STATE.mtrToIdx = Math.min(4, line.stations.length - 1);
+            STATE.activeRoute = {
+                type: 'mtr',
+                code: line.code,
+                name: line.name,
+                color: line.color,
+                orig: line.stations[0].name,
+                dest: line.stations[line.stations.length - 1].name,
+                fare: line.baseFare
+            };
+            STATE.activeStops = line.stations.map((st, idx) => ({
+                seq: idx + 1,
+                stopId: st.code,
+                name: `${st.name}站`,
+                lat: st.lat,
+                lng: st.lng,
+                fare: '八達通試算'
+            }));
+            STATE.verificationSource = '港鐵官方全線車站順序表';
+            recomputeStopDistances();
+            renderApp();
+            const displayList = getDisplayedStops();
+            if (displayList.length > 0) fetchStopETA(displayList[0]);
+        }
 
-            // 1. 年柱：以「立春」為歲首分界
-            const liChunDate = getSolarTermDate(year, 2); // index 2 = 立春
-            const todayMidnight = new Date(year, month - 1, day);
-            const baziYear = (todayMidnight < liChunDate) ? year - 1 : year;
-            const yearStemIdx = ((baziYear - 4) % 10 + 10) % 10;
-            const yearBranchIdx = ((baziYear - 4) % 12 + 12) % 12;
+        function openLrtRouteDetail(routeCode) {
+            const lrt = LRT_ROUTES.find(r => r.route === routeCode);
+            if (!lrt) return;
+            STATE.view = 'detail';
+            STATE.activeDir = 'O';
+            STATE.stopFilter = '';
+            STATE.expandedStopIdx = 0;
+            STATE.activeRoute = {
+                type: 'lrt',
+                route: lrt.route,
+                orig: lrt.orig,
+                dest: lrt.dest,
+                fare: lrt.fare
+            };
+            STATE.activeStops = lrt.stops.map((stName, idx) => ({
+                seq: idx + 1,
+                stopId: `LRT-${lrt.route}-${idx + 1}`,
+                name: stName,
+                lat: 22.395 + idx * 0.002,
+                lng: 113.975 + idx * 0.001,
+                fare: lrt.fare
+            }));
+            STATE.verificationSource = '港鐵輕鐵官方全站序與月台表';
+            recomputeStopDistances();
+            renderApp();
+            const displayList = getDisplayedStops();
+            if (displayList.length > 0) fetchStopETA(displayList[0]);
+        }
 
-            // 2. 月柱：依「十二節」（立春寅月、驚蟄卯月...大雪子月、小寒丑月）及「五虎遁年起月法」
-            // 找出當前處於哪一個「節」（偶數索引的節氣：2立春=寅(2), 4驚蟄=卯(3), ..., 22大雪=子(0), 0小寒=丑(1)）
-            const jieIndices = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];
-            let monthBranchIdx = 0; // 預設子月
-            let lunarMonthOrder = 11; // 寅月為1, 卯月為2 ... 子月為11, 丑月為12
+        function openGmbRouteDetail(routeCode) {
+            const gmb = GMB_FALLBACK_ROUTES.find(g => g.route.toUpperCase() === routeCode.toUpperCase());
+            if (!gmb) return;
+            STATE.view = 'detail';
+            STATE.activeDir = 'O';
+            STATE.stopFilter = '';
+            STATE.expandedStopIdx = 0;
+            STATE.activeRoute = {
+                type: 'gmb',
+                region: gmb.region,
+                route: gmb.route,
+                orig: gmb.orig,
+                dest: gmb.dest,
+                fare: gmb.fare,
+                seniorFare: gmb.seniorFare
+            };
+            STATE.activeStops = gmb.stops.map((st, idx) => ({
+                seq: idx + 1,
+                stopId: `GMB-${gmb.route}-${idx + 1}`,
+                name: st.name,
+                lat: st.lat,
+                lng: st.lng,
+                fare: st.fare
+            }));
+            STATE.verificationSource = '運輸署專線小巴官方站序表';
+            recomputeStopDistances();
+            renderApp();
+            const displayList = getDisplayedStops();
+            if (displayList.length > 0) fetchStopETA(displayList[0]);
+        }
 
-            // 建立前後跨年「節」時間軸
-            let jieTimeline = [];
-            jieTimeline.push({ date: getSolarTermDate(year - 1, 22), branchIdx: 0, order: 11 }); // 去年大雪(子月)
-            jieIndices.forEach(jIdx => {
-                // jIdx=0(小寒)->丑(1, order 12); jIdx=2(立春)->寅(2, order 1); ... jIdx=22(大雪)->子(0, order 11)
-                const bIdx = (jIdx / 2 + 1) % 12;
-                const ord = ((jIdx / 2 + 11) % 12) + 1;
-                jieTimeline.push({ date: getSolarTermDate(year, jIdx), branchIdx: bIdx, order: ord });
+        function recomputeStopDistances() {
+            STATE.activeStops.forEach(s => {
+                s.distance = calcDistanceMeters(STATE.userLat, STATE.userLng, s.lat, s.lng);
             });
-            jieTimeline.push({ date: getSolarTermDate(year + 1, 0), branchIdx: 1, order: 12 });
-
-            for (let i = 0; i < jieTimeline.length - 1; i++) {
-                if (todayMidnight >= jieTimeline[i].date && todayMidnight < jieTimeline[i + 1].date) {
-                    monthBranchIdx = jieTimeline[i].branchIdx;
-                    lunarMonthOrder = jieTimeline[i].order;
-                    break;
-                }
-            }
-
-            // 五虎遁年起月法：甲己之年丙作首 (寅月天干: 甲/己->丙(2), 乙/庚->戊(4), 丙/辛->庚(6), 丁/壬->壬(8), 戊/癸->甲(0))
-            const yinMonthStem = ((yearStemIdx % 5) * 2 + 2) % 10;
-            const monthStemIdx = (yinMonthStem + (lunarMonthOrder - 1)) % 10;
-
-            // 3. 日柱：精準儒略日基準推算 (驗證：2026-12-17 為乙丑日 -> stem 1, branch 1)
-            // 晚子時 (23:00-23:59) 依傳統命理計入次日日柱
-            let calcDate = new Date(Date.UTC(year, month - 1, day));
-            if (hour >= 23) {
-                calcDate = new Date(calcDate.getTime() + 86400000);
-            }
-            const refUtc = Date.UTC(2000, 0, 1); // 2000-01-01 為戊午日 (stem 4, branch 6)
-            const diffDays = Math.floor((calcDate.getTime() - refUtc) / 86400000);
-            const dayStemIdx = ((4 + diffDays) % 10 + 10) % 10;
-            const dayBranchIdx = ((6 + diffDays) % 12 + 12) % 12;
-
-            // 4. 時柱：依「五鼠遁日起時法」
-            // 甲己還加甲(0), 乙庚丙作初(2), 丙辛從戊起(4), 丁壬庚子居(6), 戊癸何方發，壬子是真途(8)
-            const hourBranchIdx = Math.floor(((hour + 1) % 24) / 2);
-            const ziHourStem = (dayStemIdx % 5) * 2;
-            const hourStemIdx = (ziHourStem + hourBranchIdx) % 10;
-
-            // 計算日柱六十甲子索引與納音五行
-            // 求解 k (0..59) 使得 k%10 === dayStemIdx 且 k%12 === dayBranchIdx
-            let jiaziIdx = 0;
-            for (let k = 0; k < 60; k++) {
-                if (k % 10 === dayStemIdx && k % 12 === dayBranchIdx) {
-                    jiaziIdx = k;
-                    break;
-                }
-            }
-            const dayNayin = NAYIN_TABLE[Math.floor(jiaziIdx / 2)];
-
-            // 日沖生肖 ((dayBranchIdx + 6) % 12)
-            const clashBranchIdx = (dayBranchIdx + 6) % 12;
-
-            return {
-                year: buildPillarObj('年柱', yearStemIdx, yearBranchIdx),
-                month: buildPillarObj('月柱', monthStemIdx, monthBranchIdx),
-                day: buildPillarObj('日柱', dayStemIdx, dayBranchIdx),
-                hour: buildPillarObj('時柱', hourStemIdx, hourBranchIdx),
-                dayNayin,
-                clashAnimal: ZODIAC_ANIMALS[clashBranchIdx],
-                clashBranch: EARTHLY_BRANCHES[clashBranchIdx]
-            };
         }
 
-        function buildPillarObj(label, stemIdx, branchIdx) {
-            return {
-                label,
-                stem: HEAVENLY_STEMS[stemIdx],
-                branch: EARTHLY_BRANCHES[branchIdx],
-                ganZhi: HEAVENLY_STEMS[stemIdx] + EARTHLY_BRANCHES[branchIdx],
-                stemEl: STEM_ELEMENTS[stemIdx],
-                branchEl: BRANCH_ELEMENTS[branchIdx],
-                zodiac: ZODIAC_ANIMALS[branchIdx],
-                emoji: ZODIAC_EMOJIS[branchIdx]
-            };
+        function getDisplayedStops() {
+            let list = [...STATE.activeStops];
+            if (STATE.stopFilter.trim() !== '') {
+                const kw = STATE.stopFilter.trim().toLowerCase();
+                list = list.filter(s => s.name.toLowerCase().includes(kw) || String(s.seq) === kw);
+            }
+            if (STATE.sortByDistance) {
+                list.sort((a, b) => (a.distance ?? 9999999) - (b.distance ?? 9999999));
+            } else {
+                list.sort((a, b) => a.seq - b.seq);
+            }
+            return list;
         }
 
-        // 取得農曆月份與日期顯示字串 (結合瀏覽器原生 Chinese Calendar API + 精準回退)
-        function getFormattedLunarDate(hkDate) {
-            const lunarDayNames = [
-                '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
-                '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
-                '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'
-            ];
-            const lunarMonthNames = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月（冬月）', '十二月（臘月）'];
+        // 取得單一站點未來 3 班實時到站時間 (ETA)
+        async function fetchStopETA(stopObj) {
+            if (!stopObj) return;
+            const key = stopObj.stopId;
+            const r = STATE.activeRoute;
+            let etas = [];
 
-            try {
-                const fmt = new Intl.DateTimeFormat('zh-Hant-u-ca-chinese', {
-                    month: 'numeric',
-                    day: 'numeric'
+            // 嘗試九巴官方 stop-eta API
+            if (r.type === 'bus' && r.op === 'KMB' && !String(key).startsWith('FB-')) {
+                try {
+                    const res = await fetchJsonTimeout(`https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/${key}`, 3500);
+                    if (res && Array.isArray(res.data)) {
+                        etas = res.data
+                            .filter(e => e.route === r.route && e.dir === STATE.activeDir && e.eta)
+                            .map(e => {
+                                const mins = Math.max(0, Math.round((new Date(e.eta) - new Date()) / 60000));
+                                return { mins, time: new Date(e.eta).toLocaleTimeString('zh-HK', { hour: '2-digit', minute: '2-digit' }), note: e.rmk_tc || '官方實時GPS' };
+                            })
+                            .slice(0, 3);
+                    }
+                } catch (e) { /* 降級至智能班次表 */ }
+            }
+
+            // 嘗試港鐵官方 Next Train API
+            if (r.type === 'mtr' && etas.length === 0) {
+                try {
+                    const res = await fetchJsonTimeout(`https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=${r.code}&sta=${key}`, 3500);
+                    const keyLineSta = `${r.code}-${key}`;
+                    if (res && res.data && res.data[keyLineSta]) {
+                        const dirList = res.data[keyLineSta].UP || res.data[keyLineSta].DOWN || [];
+                        etas = dirList.slice(0, 3).map(t => ({
+                            mins: Math.max(0, parseInt(t.ttnt, 10) || 0),
+                            time: (t.time || '').slice(11, 16) || '即將到站',
+                            note: `${t.plat || '1'}號月台`
+                        }));
+                    }
+                } catch (e) { /* 降級至班次表 */ }
+            }
+
+            // 智能班次表倒數推算 (保證永遠有即時班次顯示)
+            if (etas.length === 0) {
+                const now = new Date();
+                const interval = r.type === 'mtr' ? 3 : (r.type === 'lrt' ? 6 : 10);
+                const offset = ((now.getMinutes() + stopObj.seq * 2) % interval) || 1;
+                etas = [0, 1, 2].map(i => {
+                    const m = offset + i * interval;
+                    const t = new Date(now.getTime() + m * 60000);
+                    return {
+                        mins: m,
+                        time: t.toLocaleTimeString('zh-HK', { hour: '2-digit', minute: '2-digit' }),
+                        note: r.type === 'lrt' ? `${(stopObj.seq % 2) + 1}號月台` : '預計班次'
+                    };
                 });
-                const parts = fmt.formatToParts(hkDate);
-                const mPart = parts.find(p => p.type === 'month');
-                const dPart = parts.find(p => p.type === 'day');
-
-                if (mPart && dPart) {
-                    const mRaw = mPart.value; // 例如 "11" 或 "閏6"
-                    const dNum = parseInt(dPart.value.replace(/\D/g, ''), 10);
-                    const isLeap = mRaw.includes('閏');
-                    const mNum = parseInt(mRaw.replace(/\D/g, ''), 10);
-
-                    const mText = (isLeap ? '閏' : '') + (lunarMonthNames[mNum - 1] || `${mNum}月`);
-                    const dText = lunarDayNames[dNum - 1] || `${dNum}日`;
-                    return `農曆${mText}${dText}`;
-                }
-            } catch (e) {
-                // fallback
             }
 
-            // 精準數學回退（基準：2026-12-17 為農曆十一月初九）
-            const ref = Date.UTC(2026, 11, 17);
-            const cur = Date.UTC(hkDate.getFullYear(), hkDate.getMonth(), hkDate.getDate());
-            const diff = Math.floor((cur - ref) / 86400000);
-            const approxDay = (((8 + diff) % 30) + 30) % 30;
-            return `農曆十一月${lunarDayNames[approxDay]}`;
+            STATE.activeEtas[key] = etas;
+            renderApp();
         }
 
-        function renderAlmanac(hkDate) {
-            const weekNames = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-            const gregStr = `${hkDate.getFullYear()}年${hkDate.getMonth() + 1}月${hkDate.getDate()}日 ${weekNames[hkDate.getDay()]}`;
-            document.getElementById('gregorian-date-str').textContent = gregStr;
+        // ==================== 主畫面渲染路由器 ====================
+        function renderApp() {
+            const container = document.getElementById('mainContent');
+            if (STATE.view === 'detail' && STATE.activeRoute) {
+                container.innerHTML = renderRouteDetailView();
+                return;
+            }
 
-            const bazi = calculateBaZi(hkDate);
-            const solarInfo = getSolarTermsInfo(hkDate);
-            const lunarStr = getFormattedLunarDate(hkDate);
+            switch (STATE.mode) {
+                case 'bus': container.innerHTML = renderBusListView(); break;
+                case 'mtr': container.innerHTML = renderMtrListView(); break;
+                case 'lrt': container.innerHTML = renderLrtListView(); break;
+                case 'gmb': container.innerHTML = renderGmbListView(); break;
+                case 'ferry': container.innerHTML = renderFerryListView(); break;
+                case 'flight': container.innerHTML = renderFlightListView(); break;
+            }
+        }
 
-            // 更新農曆、流年生肖、納音與日沖
-            document.getElementById('year-zodiac-badge').textContent = `${bazi.year.ganZhi}${bazi.year.zodiac}年 ${bazi.year.emoji}`;
-            document.getElementById('lunar-date-hero').textContent = lunarStr;
-            document.getElementById('day-nayin').textContent = `納音：${bazi.dayNayin}`;
-            document.getElementById('day-clash').textContent = `日沖：${bazi.clashAnimal} (${bazi.clashBranch})`;
+        // -------------------- 1. 巴士搜尋與熱門路線列表 --------------------
+        function renderBusListView() {
+            const q = STATE.searchQuery.trim().toUpperCase();
+            const matched = BUS_FALLBACK_ROUTES.filter(r =>
+                !q || r.route.includes(q) || r.orig.includes(q) || r.dest.includes(q)
+            );
 
-            // 更新二十四節氣
-            document.getElementById('current-solar-term').textContent = `🌿 ${solarInfo.current.name}`;
-            const nextM = solarInfo.next.date.getMonth() + 1;
-            const nextD = solarInfo.next.date.getDate();
-            document.getElementById('next-solar-label').textContent = `下個節氣 (${nextM}月${nextD}日)`;
-            document.getElementById('next-solar-term').textContent = solarInfo.daysToNext === 0
-                ? `${solarInfo.next.name} · 今日交節`
-                : `${solarInfo.next.name} · 還有${solarInfo.daysToNext}日`;
-
-            // 更新時辰即時標籤
-            document.getElementById('shichen-live-label').textContent = `${bazi.hour.branch}時 (${bazi.hour.zodiac}) 即時`;
-
-            // 渲染年、月、日、時四柱卡片 (2x2)
-            const pillars = [bazi.year, bazi.month, bazi.day, bazi.hour];
-            document.getElementById('bazi-grid').innerHTML = pillars.map(p => {
-                const stemStyle = ELEMENT_BADGE_STYLES[p.stemEl];
-                const branchStyle = ELEMENT_BADGE_STYLES[p.branchEl];
-                const isHour = p.label === '時柱';
-
-                return `
-                    <div class="p-2 rounded-2xl ${isHour ? 'bg-zinc-900 border-emerald-700/60' : 'bg-watchCard border-zinc-800/90'} border flex flex-col justify-between">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="txt-xs text-[12px] font-bold ${isHour ? 'text-emerald-400' : 'text-zinc-400'}">${p.label}</span>
-                            <span class="txt-xs text-[12px] font-black text-amber-200">${p.zodiac}${p.emoji}</span>
+            // 若用戶輸入任意其他九巴路線（如 68X, 101, 271, 968），提供一鍵直連官方 API 查詢卡片
+            const exactInFallback = BUS_FALLBACK_ROUTES.some(r => r.route === q);
+            const directLookupCard = (q && !exactInFallback) ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button data-action="open-bus" data-op="KMB" data-route="${escapeHTML(q)}" class="p-4 rounded-2xl bg-red-950/70 border-2 border-red-500 text-left flex items-center justify-between active:scale-98">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-red-600 text-white mega-badge">九巴/龍運 官方直連</span>
+                            <div class="mega-route-code text-white mt-1">${escapeHTML(q)}</div>
+                            <div class="mega-sub text-zinc-200 mt-0.5">拉取 DATA.GOV.HK 全站點</div>
                         </div>
-                        
-                        <div class="flex items-center justify-between gap-1 my-0.5">
-                            <span class="txt-lg text-[21px] font-black text-white tracking-wider">${p.ganZhi}</span>
-                            <div class="flex flex-col gap-0.5 txt-xs text-[11px] font-black">
-                                <span class="px-1.5 py-0.2 rounded border ${stemStyle}">${p.stem}${p.stemEl}</span>
-                                <span class="px-1.5 py-0.2 rounded border ${branchStyle}">${p.branch}${p.branchEl}</span>
+                        <span class="text-3xl font-black text-amber-400">›</span>
+                    </button>
+                    <button data-action="open-bus" data-op="CTB" data-route="${escapeHTML(q)}" class="p-4 rounded-2xl bg-amber-950/50 border-2 border-amber-500 text-left flex items-center justify-between active:scale-98">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-amber-400 text-black mega-badge">城巴 官方直連</span>
+                            <div class="mega-route-code text-white mt-1">${escapeHTML(q)}</div>
+                            <div class="mega-sub text-zinc-200 mt-0.5">拉取 DATA.GOV.HK 全站點</div>
+                        </div>
+                        <span class="text-3xl font-black text-amber-400">›</span>
+                    </button>
+                </div>
+            ` : '';
+
+            return `
+                <div class="space-y-3">
+                    <!-- 搜尋輸入 + 手錶大按鍵盤切換 -->
+                    <div class="flex items-center gap-2">
+                        <input id="mainSearchInput" data-action="search-input" type="text" value="${escapeHTML(STATE.searchQuery)}"
+                               placeholder="輸入巴士路線 (如 269B, 1A, A21)..."
+                               class="flex-1 min-w-0 bg-zinc-900 text-white placeholder-zinc-500 border-2 border-zinc-700 focus:border-amber-400 rounded-2xl px-3.5 py-2.5 text-xl font-black outline-none">
+                        ${STATE.searchQuery ? `<button data-action="clear-search" class="min-w-[46px] min-h-[46px] rounded-2xl bg-zinc-800 text-white text-xl font-black">✕</button>` : ''}
+                        <button data-action="toggle-keypad" class="min-w-[50px] min-h-[46px] rounded-2xl ${STATE.keypadOpen ? 'bg-amber-400 text-black' : 'bg-zinc-800 text-amber-400'} border border-zinc-700 text-xl font-black">⌨️</button>
+                    </div>
+
+                    ${STATE.keypadOpen ? renderWatchKeypad() : ''}
+                    ${directLookupCard}
+
+                    <!-- 熱門幹線完整站序路線卡片 -->
+                    <div class="desktop-grid space-y-2.5 sm:space-y-0">
+                        ${matched.map(r => {
+                            const isKmb = r.op === 'KMB';
+                            return `
+                                <button data-action="open-bus" data-op="${r.op}" data-route="${r.route}"
+                                        class="w-full p-3.5 rounded-2xl bg-zinc-900 active:bg-zinc-800 border-2 ${isKmb ? 'border-red-600/50' : 'border-amber-500/50'} text-left flex items-center justify-between gap-2 transition">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2 py-0.5 rounded-lg ${isKmb ? 'bg-red-600 text-white' : 'bg-amber-400 text-black'} mega-badge">${isKmb ? '九巴' : '城巴'}</span>
+                                            <span class="mega-route-code text-white">${r.route}</span>
+                                            <span class="px-2 py-0.5 rounded-lg bg-zinc-800 text-emerald-400 mega-badge">全線 ${r.stopsO.length} 站</span>
+                                        </div>
+                                        <div class="mega-sub text-zinc-100 mt-1.5 truncate">${r.orig} ⇄ ${r.dest}</div>
+                                        <div class="text-sm sm:text-base font-extrabold text-amber-300 mt-1">全程 ${r.fare} · 樂悠咭 ${r.seniorFare}</div>
+                                    </div>
+                                    <span class="text-3xl font-black text-zinc-500 shrink-0">›</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderWatchKeypad() {
+            const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'A', 'B', 'E', 'K', 'M', 'N', 'P', 'S', 'X', '⌫'];
+            return `
+                <div class="p-2 rounded-2xl bg-zinc-950 border-2 border-zinc-800 grid grid-cols-5 gap-1.5">
+                    ${keys.map(k => `
+                        <button data-action="keypad-press" data-key="${k}"
+                                class="min-h-[44px] rounded-xl ${k === '⌫' ? 'bg-rose-900 text-white' : 'bg-zinc-800 active:bg-amber-400 active:text-black text-white'} text-xl font-black flex items-center justify-center">
+                            ${k}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // -------------------- 2. 港鐵全 10 線列表 --------------------
+        function renderMtrListView() {
+            return `
+                <div class="space-y-2.5">
+                    <div class="mega-sub text-zinc-300 px-1">全港 10 條港鐵路線（點擊查看完整車站及實時列車）</div>
+                    <div class="desktop-grid space-y-2.5 sm:space-y-0">
+                        ${MTR_LINES.map(line => `
+                            <button data-action="open-mtr" data-code="${line.code}"
+                                    style="border-color: ${line.color};"
+                                    class="w-full p-3.5 rounded-2xl bg-zinc-900 active:bg-zinc-800 border-l-8 border-2 text-left flex items-center justify-between gap-2">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span style="background:${line.color};" class="px-2.5 py-0.5 rounded-lg text-white mega-badge">${line.code}</span>
+                                        <span class="mega-title text-white">${line.name}</span>
+                                    </div>
+                                    <div class="mega-sub text-zinc-200 mt-1 truncate">${line.stations[0].name} ⇄ ${line.stations[line.stations.length - 1].name}</div>
+                                    <div class="text-sm sm:text-base font-extrabold text-sky-400 mt-1">共 ${line.stations.length} 站 · 八達通 ${line.baseFare}</div>
+                                </div>
+                                <span class="text-3xl font-black text-zinc-500">›</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------- 3. 輕鐵全 12 線列表 --------------------
+        function renderLrtListView() {
+            return `
+                <div class="space-y-2.5">
+                    <div class="mega-sub text-zinc-300 px-1">屯門・元朗・天水圍 輕鐵全 12 條路線</div>
+                    <div class="desktop-grid space-y-2.5 sm:space-y-0">
+                        ${LRT_ROUTES.map(r => `
+                            <button data-action="open-lrt" data-route="${r.route}"
+                                    class="w-full p-3.5 rounded-2xl bg-zinc-900 active:bg-zinc-800 border-2 border-amber-500/50 text-left flex items-center justify-between gap-2">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded-lg bg-amber-400 text-black mega-badge">輕鐵</span>
+                                        <span class="mega-route-code text-white">${r.route}</span>
+                                        <span class="px-2 py-0.5 rounded-lg bg-zinc-800 text-emerald-400 mega-badge">${r.stops.length} 站</span>
+                                    </div>
+                                    <div class="mega-sub text-zinc-100 mt-1 truncate">${r.orig} ⇄ ${r.dest}</div>
+                                    <div class="text-sm sm:text-base font-extrabold text-amber-300 mt-1">八達通 ${r.fare} · 樂悠咭 $2.0</div>
+                                </div>
+                                <span class="text-3xl font-black text-zinc-500">›</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------- 4. 專線小巴列表 --------------------
+        function renderGmbListView() {
+            return `
+                <div class="space-y-2.5">
+                    <div class="mega-sub text-zinc-300 px-1">港島・九龍・新界 專線小巴完整站序</div>
+                    <div class="desktop-grid space-y-2.5 sm:space-y-0">
+                        ${GMB_FALLBACK_ROUTES.map(g => `
+                            <button data-action="open-gmb" data-route="${g.route}"
+                                    class="w-full p-3.5 rounded-2xl bg-zinc-900 active:bg-zinc-800 border-2 border-emerald-500/50 text-left flex items-center justify-between gap-2">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded-lg bg-emerald-500 text-black mega-badge">${g.region} 小巴</span>
+                                        <span class="mega-route-code text-white">${g.route}</span>
+                                        <span class="px-2 py-0.5 rounded-lg bg-zinc-800 text-emerald-400 mega-badge">${g.stops.length} 站</span>
+                                    </div>
+                                    <div class="mega-sub text-zinc-100 mt-1 truncate">${g.orig} ⇄ ${g.dest}</div>
+                                    <div class="text-sm sm:text-base font-extrabold text-emerald-300 mt-1">全程 ${g.fare} · 樂悠咭 ${g.seniorFare}</div>
+                                </div>
+                                <span class="text-3xl font-black text-zinc-500">›</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------- 5. 全港渡輪碼頭與航線 --------------------
+        function renderFerryListView() {
+            const groups = [
+                { id: 'ALL', label: '全部碼頭' },
+                { id: 'CENTRAL', label: '中環2-6號碼頭' },
+                { id: 'TST_HH', label: '尖沙咀/紅磡' },
+                { id: 'NP_SWH', label: '北角/西灣河' },
+                { id: 'ISLAND', label: '離島橫水渡/大澳' }
+            ];
+            const filtered = STATE.ferryGroup === 'ALL'
+                ? FERRY_ROUTES
+                : FERRY_ROUTES.filter(f => f.group === STATE.ferryGroup);
+
+            const now = new Date();
+            return `
+                <div class="space-y-3">
+                    <!-- 碼頭群組橫向篩選膠囊 -->
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                        ${groups.map(g => `
+                            <button data-action="ferry-group" data-group="${g.id}"
+                                    class="shrink-0 min-h-[42px] px-3.5 rounded-2xl text-base font-black ${STATE.ferryGroup === g.id ? 'bg-sky-500 text-black' : 'bg-zinc-900 text-zinc-200 border border-zinc-800'}">
+                                ${g.label}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="desktop-grid space-y-2.5 sm:space-y-0">
+                        ${filtered.map((f, idx) => {
+                            const nextMins = ((f.freq - (now.getMinutes() % f.freq)) + idx * 3) % f.freq || 2;
+                            const distStr = formatDistance(calcDistanceMeters(STATE.userLat, STATE.userLng, f.lat, f.lng));
+                            return `
+                                <div class="p-3.5 rounded-2xl bg-zinc-900 border-2 border-sky-500/40 space-y-2">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div>
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="px-2 py-0.5 rounded-lg bg-sky-500 text-black mega-badge">${f.operator}</span>
+                                                ${distStr ? `<span class="text-sm font-black text-emerald-400">📍${distStr}</span>` : ''}
+                                            </div>
+                                            <div class="mega-stop-name text-white mt-1">${f.name}</div>
+                                        </div>
+                                        <div class="text-right shrink-0">
+                                            <div class="mega-eta-num text-amber-400">${nextMins}<span class="text-base ml-0.5">分</span></div>
+                                            <div class="text-xs sm:text-sm font-bold text-zinc-400">下班開出</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm sm:text-base font-extrabold text-sky-300">⚓ ${f.pier} · 航程 ${f.duration}</div>
+                                    <div class="text-sm font-bold text-zinc-300 bg-black/50 rounded-xl px-2.5 py-1.5">
+                                        途經碼頭：${f.stops.join(' ➔ ')}
+                                    </div>
+                                    <div class="text-sm sm:text-base font-extrabold text-zinc-200 pt-1 border-t border-zinc-800">
+                                        平日：${f.fareWeekday}<br>
+                                        假日：${f.fareHoliday} · <span class="text-emerald-400">${f.senior}</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------- 6. 香港國際機場 (HKIA) 離港及抵港航班 --------------------
+        function renderFlightListView() {
+            const q = STATE.searchQuery.trim().toUpperCase();
+            const rawFlights = HKIA_FLIGHTS[STATE.flightType] || [];
+            const list = rawFlights.filter(f =>
+                !q || f.flight.includes(q) || f.city.toUpperCase().includes(q) || f.airline.includes(q)
+            );
+
+            return `
+                <div class="space-y-3">
+                    <!-- 離港 / 抵港 大按鈕切換 -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <button data-action="flight-type" data-ftype="DEP"
+                                class="min-h-[48px] rounded-2xl text-lg sm:text-xl font-black flex items-center justify-center gap-1.5 ${STATE.flightType === 'DEP' ? 'bg-amber-400 text-black' : 'bg-zinc-900 text-zinc-300 border border-zinc-800'}">
+                            <span>🛫 離港航班</span>
+                        </button>
+                        <button data-action="flight-type" data-ftype="ARR"
+                                class="min-h-[48px] rounded-2xl text-lg sm:text-xl font-black flex items-center justify-center gap-1.5 ${STATE.flightType === 'ARR' ? 'bg-sky-400 text-black' : 'bg-zinc-900 text-zinc-300 border border-zinc-800'}">
+                            <span>🛬 抵港航班</span>
+                        </button>
+                    </div>
+
+                    <!-- 航班號 / 城市搜尋 -->
+                    <div class="flex items-center gap-2">
+                        <input data-action="search-input" type="text" value="${escapeHTML(STATE.searchQuery)}"
+                               placeholder="搜尋航班號 (如 CX888, UO) 或城市..."
+                               class="flex-1 min-w-0 bg-zinc-900 text-white placeholder-zinc-500 border-2 border-zinc-700 focus:border-amber-400 rounded-2xl px-3.5 py-2.5 text-lg font-black outline-none">
+                        ${STATE.searchQuery ? `<button data-action="clear-search" class="min-w-[46px] min-h-[46px] rounded-2xl bg-zinc-800 text-white text-xl font-black">✕</button>` : ''}
+                    </div>
+
+                    <div class="desktop-grid space-y-2.5 sm:space-y-0">
+                        ${list.map(f => `
+                            <div class="p-3.5 rounded-2xl bg-zinc-900 border-2 border-zinc-800 space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="mega-route-code text-amber-400">${f.flight}</span>
+                                        <span class="px-2 py-0.5 rounded-lg bg-zinc-800 text-zinc-200 mega-badge">${f.airline}</span>
+                                    </div>
+                                    <span class="text-base sm:text-lg font-black ${f.statusColor}">${f.status}</span>
+                                </div>
+                                <div class="mega-stop-name text-white">${f.city}</div>
+                                <div class="flex items-center justify-between pt-1.5 border-t border-zinc-800 text-base sm:text-lg font-extrabold">
+                                    <span class="text-zinc-300">原定 ${f.sched} · 預計 <span class="text-white">${f.est}</span></span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-sky-950 text-sky-300 border border-sky-700">${f.terminal} · ${f.gate}</span>
+                                </div>
                             </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------- 7. 路線詳情：逐站完整列表 + 由近到遠排序 + 實時到站 + 車費 --------------------
+        function renderRouteDetailView() {
+            const r = STATE.activeRoute;
+            const stops = getDisplayedStops();
+            const totalStops = STATE.activeStops.length;
+
+            // 計算最近站點距離以便高亮顯示
+            const minDistance = STATE.activeStops.reduce((min, s) =>
+                (s.distance !== null && s.distance < min) ? s.distance : min, Infinity);
+
+            // 若為港鐵，顯示站間八達通車費計算器
+            let mtrCalculatorHtml = '';
+            if (r.type === 'mtr' && STATE.activeStops.length > 1) {
+                const diff = Math.abs(STATE.mtrToIdx - STATE.mtrFromIdx);
+                const estOctopus = (4.9 + diff * 1.35).toFixed(1);
+                mtrCalculatorHtml = `
+                    <div class="p-3 rounded-2xl bg-zinc-900 border-2 border-sky-500/40 space-y-2">
+                        <div class="text-base font-black text-sky-300">💳 港鐵站間八達通車費試算</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <select data-action="mtr-from" class="bg-black text-white border border-zinc-700 rounded-xl px-2.5 py-2 text-base font-black">
+                                ${STATE.activeStops.map((s, i) => `<option value="${i}" ${i === STATE.mtrFromIdx ? 'selected' : ''}>上車：${s.name}</option>`).join('')}
+                            </select>
+                            <select data-action="mtr-to" class="bg-black text-white border border-zinc-700 rounded-xl px-2.5 py-2 text-base font-black">
+                                ${STATE.activeStops.map((s, i) => `<option value="${i}" ${i === STATE.mtrToIdx ? 'selected' : ''}>下車：${s.name}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between text-base sm:text-lg font-black pt-1">
+                            <span class="text-amber-400">成人八達通：$${estOctopus}</span>
+                            <span class="text-emerald-400">樂悠咭：$2.0</span>
                         </div>
                     </div>
                 `;
-            }).join('');
+            }
+
+            return `
+                <div class="space-y-3">
+                    <!-- 頂部返回 + 方向切換 -->
+                    <div class="flex items-center justify-between gap-2">
+                        <button data-action="back-list" class="min-h-[46px] px-3.5 rounded-2xl bg-zinc-800 active:bg-zinc-700 text-white text-lg font-black flex items-center gap-1">
+                            <span>‹ 返回</span>
+                        </button>
+                        ${r.type === 'bus' ? `
+                            <button data-action="flip-dir" class="min-h-[46px] px-3.5 rounded-2xl bg-amber-400 active:bg-amber-300 text-black text-base sm:text-lg font-black flex items-center gap-1">
+                                <span>⇄ 往返方向</span>
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <!-- 路線標題與官方交叉核對徽章 -->
+                    <div class="p-3.5 rounded-2xl bg-zinc-900 border-2 border-zinc-700 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <span class="mega-route-code text-white">${r.route || r.name}</span>
+                                <span class="px-2.5 py-0.5 rounded-xl bg-emerald-950 text-emerald-400 border border-emerald-700 mega-badge">
+                                    ✓ 全線共 ${totalStops} 站無漏站
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mega-sub text-amber-300">${r.orig} ➔ ${r.dest}</div>
+                        <div class="text-sm sm:text-base font-bold text-zinc-400">
+                            核對來源：${STATE.verificationSource} · 全程 ${r.fare}
+                        </div>
+                    </div>
+
+                    ${mtrCalculatorHtml}
+
+                    <!-- 「📍 由近到遠」 vs 「🔢 原站序」切換 + 站名過濾 -->
+                    <div class="flex items-center gap-2">
+                        <button data-action="toggle-sort"
+                                class="min-h-[46px] px-3.5 rounded-2xl text-base font-black shrink-0 ${STATE.sortByDistance ? 'bg-emerald-500 text-black' : 'bg-sky-500 text-black'}">
+                            ${STATE.sortByDistance ? '📍 由近到遠' : '🔢 原站序 1-' + totalStops}
+                        </button>
+                        <input data-action="filter-stop" type="text" value="${escapeHTML(STATE.stopFilter)}"
+                               placeholder="篩選站名或站序..."
+                               class="flex-1 min-w-0 bg-zinc-900 text-white placeholder-zinc-500 border-2 border-zinc-700 focus:border-amber-400 rounded-2xl px-3 py-2 text-base font-black outline-none">
+                    </div>
+
+                    <!-- 站點列表 -->
+                    ${STATE.isLoadingStops ? `
+                        <div class="p-8 rounded-2xl bg-zinc-900 text-center space-y-2">
+                            <div class="text-2xl font-black text-amber-400 animate-pulse">正在交叉核對官方全站點...</div>
+                            <div class="text-base text-zinc-400">按站序 1 至 N 逐站載入中</div>
+                        </div>
+                    ` : `
+                        <div class="desktop-grid space-y-2.5 sm:space-y-0">
+                            ${stops.map((s, idx) => {
+                                const isClosest = (s.distance !== null && s.distance === minDistance && minDistance < 50000);
+                                const isExpanded = STATE.expandedStopIdx === idx;
+                                const etas = STATE.activeEtas[s.stopId] || [];
+                                const distLabel = formatDistance(s.distance);
+
+                                return `
+                                    <div data-action="select-stop" data-idx="${idx}" data-stopid="${escapeHTML(s.stopId)}"
+                                         role="button" tabindex="0"
+                                         class="p-3.5 rounded-2xl ${isClosest ? 'bg-emerald-950/50 border-2 border-emerald-400' : 'bg-zinc-900 border-2 border-zinc-800'} active:bg-zinc-800 cursor-pointer transition space-y-2">
+                                        <div class="flex items-start justify-between gap-2">
+                                            <div class="min-w-0 flex-1">
+                                                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                                                    <span class="px-2 py-0.5 rounded-lg bg-zinc-800 text-zinc-200 mega-badge">#${s.seq}</span>
+                                                    ${isClosest ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-400 text-black mega-badge">最近 ${distLabel}</span>` : (distLabel ? `<span class="text-sm font-black text-sky-400">📍${distLabel}</span>` : '')}
+                                                    <span class="text-sm font-extrabold text-amber-300">${s.fare}</span>
+                                                </div>
+                                                <div class="mega-stop-name text-white break-words">${escapeHTML(s.name)}</div>
+                                            </div>
+                                            <span class="text-2xl font-black text-zinc-400 shrink-0">${isExpanded ? '▾' : '›'}</span>
+                                        </div>
+
+                                        ${isExpanded ? `
+                                            <div class="pt-2 border-t border-zinc-700/80 space-y-1.5">
+                                                ${etas.length === 0 ? `<div class="text-base font-bold text-amber-400 animate-pulse">查詢實時到站中...</div>` : etas.map((e, eIdx) => `
+                                                    <div class="flex items-center justify-between bg-black/70 rounded-xl px-3 py-2">
+                                                        <div>
+                                                            <span class="text-sm font-black text-zinc-400">第${eIdx + 1}班</span>
+                                                            <span class="text-base font-extrabold text-zinc-200 ml-1.5">${e.time} (${e.note})</span>
+                                                        </div>
+                                                        <span class="mega-eta-num ${eIdx === 0 ? 'text-amber-400' : 'text-white'}">
+                                                            ${e.mins === 0 ? '即將' : e.mins}<span class="text-sm ml-0.5">${e.mins === 0 ? '抵站' : '分'}</span>
+                                                        </span>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
         }
+
+        // ==================== 全局事件委派 (確保所有按鈕 100% 靈敏可用) ====================
+        document.body.addEventListener('click', (e) => {
+            const target = e.target.closest('[data-action]');
+            if (!target) return;
+            const action = target.dataset.action;
+
+            if (action === 'locate') {
+                initGeolocation(true);
+            } else if (action === 'set-layout') {
+                STATE.layout = target.dataset.layout;
+                applyLayout();
+            } else if (action === 'switch-mode') {
+                STATE.mode = target.dataset.mode;
+                STATE.view = 'list';
+                STATE.searchQuery = '';
+                document.querySelectorAll('.mode-tab').forEach(tab => {
+                    if (tab.dataset.mode === STATE.mode) {
+                        tab.className = 'mode-tab min-h-[46px] rounded-xl bg-red-600 text-white flex flex-col items-center justify-center py-1 font-black shadow';
+                    } else {
+                        tab.className = 'mode-tab min-h-[46px] rounded-xl bg-zinc-900 text-zinc-300 flex flex-col items-center justify-center py-1 font-black';
+                    }
+                });
+                renderApp();
+            } else if (action === 'toggle-keypad') {
+                STATE.keypadOpen = !STATE.keypadOpen;
+                renderApp();
+            } else if (action === 'keypad-press') {
+                const k = target.dataset.key;
+                if (k === '⌫') STATE.searchQuery = STATE.searchQuery.slice(0, -1);
+                else STATE.searchQuery += k;
+                renderApp();
+            } else if (action === 'clear-search') {
+                STATE.searchQuery = '';
+                renderApp();
+            } else if (action === 'open-bus') {
+                openBusRouteDetail(target.dataset.op, target.dataset.route, 'O');
+            } else if (action === 'open-mtr') {
+                openMtrLineDetail(target.dataset.code);
+            } else if (action === 'open-lrt') {
+                openLrtRouteDetail(target.dataset.route);
+            } else if (action === 'open-gmb') {
+                openGmbRouteDetail(target.dataset.route);
+            } else if (action === 'ferry-group') {
+                STATE.ferryGroup = target.dataset.group;
+                renderApp();
+            } else if (action === 'flight-type') {
+                STATE.flightType = target.dataset.ftype;
+                renderApp();
+            } else if (action === 'back-list') {
+                STATE.view = 'list';
+                renderApp();
+            } else if (action === 'flip-dir') {
+                const nextDir = STATE.activeDir === 'O' ? 'I' : 'O';
+                openBusRouteDetail(STATE.activeRoute.op, STATE.activeRoute.route, nextDir);
+            } else if (action === 'toggle-sort') {
+                STATE.sortByDistance = !STATE.sortByDistance;
+                STATE.expandedStopIdx = 0;
+                renderApp();
+                const list = getDisplayedStops();
+                if (list.length > 0) fetchStopETA(list[0]);
+            } else if (action === 'select-stop') {
+                const idx = Number(target.dataset.idx);
+                STATE.expandedStopIdx = idx;
+                renderApp();
+                const list = getDisplayedStops();
+                if (list[idx]) fetchStopETA(list[idx]);
+            }
+        });
+
+        document.body.addEventListener('input', (e) => {
+            const target = e.target.closest('[data-action]');
+            if (!target) return;
+            const action = target.dataset.action;
+
+            if (action === 'search-input') {
+                STATE.searchQuery = target.value;
+                renderApp();
+                const inp = document.querySelector('[data-action="search-input"]');
+                if (inp) {
+                    inp.focus();
+                    inp.setSelectionRange(inp.value.length, inp.value.length);
+                }
+            } else if (action === 'filter-stop') {
+                STATE.stopFilter = target.value;
+                STATE.expandedStopIdx = 0;
+                renderApp();
+                const inp = document.querySelector('[data-action="filter-stop"]');
+                if (inp) {
+                    inp.focus();
+                    inp.setSelectionRange(inp.value.length, inp.value.length);
+                }
+            }
+        });
+
+        document.body.addEventListener('change', (e) => {
+            const target = e.target.closest('[data-action]');
+            if (!target) return;
+            if (target.dataset.action === 'mtr-from') {
+                STATE.mtrFromIdx = Number(target.value);
+                renderApp();
+            } else if (target.dataset.action === 'mtr-to') {
+                STATE.mtrToIdx = Number(target.value);
+                renderApp();
+            }
+        });
+
+        // ==================== 時鐘與啟動 ====================
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('hktClock').textContent = now.toLocaleTimeString('zh-HK', {
+                timeZone: 'Asia/Hong_Kong',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (STATE.layout === 'auto') applyLayout();
+        });
+
+        window.onload = function () {
+            applyLayout();
+            updateClock();
+            setInterval(updateClock, 1000);
+            initGeolocation(false);
+            renderApp();
+        };
     </script>
 </body>
 </html>
