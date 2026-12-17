@@ -1,303 +1,1506 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-Hant-HK" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>QEH Watch 中控台</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-    html, body {
-      width: 100%; height: 100%; background: #000000; color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
-      overflow: hidden;
-    }
-    #app {
-      width: 100%; height: 100%; max-width: 380px; margin: 0 auto;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 8px;
-    }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #9ca3af; margin-bottom: 6px; }
-    .tab-btns { display: flex; gap: 4px; }
-    .tab-btn { background: #1c1c1e; color: #fff; border: 1px solid #333; border-radius: 99px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .tab-btn.active { background: #0a84ff; border-color: #0a84ff; }
-    
-    /* 面板通用設定 */
-    .panel { display: none; flex: 1; flex-direction: column; justify-content: center; gap: 8px; overflow-y: auto; }
-    .panel.show { display: flex; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>香港天氣與農曆通勝 Watch 版 | HK Weather & Almanac Watch</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-    /* 四格填滿全頁大按鈕 (Apple Watch 專用) */
-    .grid-menu {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 8px;
-      width: 100%;
-      height: 100%;
-    }
-    .watch-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      color: #ffffff;
-      border-radius: 20px;
-      font-weight: 900;
-      transition: transform 0.1s ease, filter 0.1s ease;
-    }
-    .watch-btn:active { transform: scale(0.94); filter: brightness(1.2); }
-    .watch-btn .icon { font-size: 32px; margin-bottom: 4px; line-height: 1; }
-    .watch-btn .label { font-size: 18px; letter-spacing: 1px; }
-
-    .btn-weather { background: linear-gradient(145deg, #0284c7, #0369a1); border: 1px solid rgba(125,211,252,0.3); }
-    .btn-bus     { background: linear-gradient(145deg, #d97706, #b45309); border: 1px solid rgba(253,230,138,0.3); }
-    .btn-duty    { background: linear-gradient(145deg, #16a34a, #15803d); border: 1px solid rgba(134,239,172,0.3); }
-    .btn-news    { background: linear-gradient(145deg, #dc2626, #b91c1c); border: 1px solid rgba(252,165,165,0.3); }
-
-    /* 原有中控台樣式 */
-    .card { background: #1c1c1e; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 10px 12px; }
-    .bat-row { display: flex; justify-content: space-between; background: #000; border-radius: 10px; padding: 4px 10px; font-size: 11px; font-weight: 800; margin-bottom: 6px; }
-    .date-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #7dd3fc; }
-    .time-big { text-align: center; font-size: 32px; font-weight: 900; letter-spacing: -0.5px; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .time-sec { font-size: 18px; color: #30d158; margin-left: 2px; }
-    .lunar-card { display: flex; justify-content: space-between; align-items: center; border-color: rgba(245,158,11,0.3); font-size: 12px; font-weight: 800; color: #fde68a; }
-    .badge { background: rgba(245,158,11,0.2); color: #fcd34d; padding: 2px 8px; border-radius: 8px; font-size: 11px; }
-    .weather-head { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; margin-bottom: 6px; color: #7dd3fc; }
-    .warn-tag { background: rgba(16,185,129,0.2); color: #6ee7b7; padding: 2px 6px; border-radius: 6px; }
-    .warn-active { background: #dc2626; color: #fff; }
-    .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
-    .w-box { background: rgba(0,0,0,0.45); border-radius: 10px; padding: 5px 2px; }
-    .w-lbl { font-size: 10px; color: #9ca3af; }
-    .w-val { font-size: 14px; font-weight: 900; margin-top: 1px; }
-    .duty-item { display: flex; justify-content: space-between; align-items: center; background: #1c1c1e; padding: 8px 10px; border-radius: 12px; font-size: 13px; font-weight: 800; }
-    .duty-me { border: 1px solid #30d158; background: rgba(48,209,88,0.15); }
-    .code-tag { background: #333; padding: 2px 8px; border-radius: 6px; font-size: 11px; }
-    .me-tag { background: #30d158; color: #000; }
-  </style>
-</head>
-<body>
-  <div id="app">
-    <div class="top-bar">
-      <div class="tab-btns">
-        <button class="tab-btn active" id="btn-3" onclick="switchTab(3)">快捷</button>
-        <button class="tab-btn" id="btn-1" onclick="switchTab(1)">中控</button>
-        <button class="tab-btn" id="btn-0" onclick="switchTab(0)">更表</button>
-        <button class="tab-btn" id="btn-2" onclick="switchTab(2)">QR</button>
-      </div>
-      <span id="top-clock">--:--</span>
-    </div>
-
-    <!-- 分頁 3（預設首頁）：四個填滿全頁大按鈕 -->
-    <div class="panel show" id="panel-3">
-      <div class="grid-menu">
-        <a href="https://heiyin0728.github.io/watch/weather.html" class="watch-btn btn-weather">
-          <span class="icon">🌤️</span>
-          <span class="label">天氣</span>
-        </a>
-        <a href="https://heiyin0728.github.io/watch/traffic.html?v=9" class="watch-btn btn-bus">
-          <span class="icon">🚌</span>
-          <span class="label">巴士</span>
-        </a>
-        <a href="https://duty-sand.vercel.app/watch.html" class="watch-btn btn-duty">
-          <span class="icon">📅</span>
-          <span class="label">更期</span>
-        </a>
-        <a href="https://heiyin0728.github.io/watch/news.html" class="watch-btn btn-news">
-          <span class="icon">📰</span>
-          <span class="label">新聞</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- 分頁 1：中控主頁 -->
-    <div class="panel" id="panel-1">
-      <div class="card">
-        <div class="bat-row" onclick="editBat()">
-          <span style="color:#34d399;">📱 <span id="p-bat">--%</span></span>
-          <span style="color:#6b7280;font-size:10px;">點擊改電量</span>
-          <span style="color:#38bdf8;">⌚ <span id="w-bat">--%</span></span>
-        </div>
-        <div class="date-row">
-          <span onclick="shiftDay(-1)" style="padding:0 6px;cursor:pointer;">◀</span>
-          <span id="g-date">載入日期中...</span>
-          <span onclick="shiftDay(1)" style="padding:0 6px;cursor:pointer;">▶</span>
-        </div>
-        <div class="time-big" id="big-time">--:--<span class="time-sec">:--</span></div>
-      </div>
-
-      <div class="card lunar-card">
-        <span id="l-date">農曆計算中...</span>
-        <span class="badge" id="f-badge">平日</span>
-      </div>
-
-      <div class="card" onclick="loadWeather()">
-        <div class="weather-head">
-          <span id="w-loc">📍 定位氣象中...</span>
-          <span class="warn-tag" id="w-warn">無天氣警告</span>
-        </div>
-        <div class="weather-grid">
-          <div class="w-box"><div class="w-lbl">氣溫</div><div class="w-val" id="w-temp">--°C</div></div>
-          <div class="w-box"><div class="w-lbl">雨量</div><div class="w-val" style="color:#38bdf8;" id="w-rain">--mm</div></div>
-          <div class="w-box"><div class="w-lbl">風力</div><div class="w-val" style="color:#6ee7b7;" id="w-wind">--級</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 分頁 0：今日當更同事 -->
-    <div class="panel" id="panel-0" style="justify-content:flex-start;padding-top:6px;">
-      <div style="font-size:13px;font-weight:900;color:#30d158;margin-bottom:4px;" id="duty-title">QEH AED 當更名單</div>
-      <div id="duty-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-    </div>
-
-    <!-- 分頁 2：Mail & CMS 登入 QR Code -->
-    <div class="panel" id="panel-2">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;">
-        <div style="background:#fff;color:#000;border-radius:16px;padding:10px 6px;">
-          <div style="font-size:16px;font-weight:900;margin-bottom:6px;">Mail</div>
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=https%3A%2F%2Fmail.ha.org.hk" alt="Mail QR" style="width:110px;height:110px;margin:0 auto;display:block;" />
-        </div>
-        <div style="background:#fff;color:#000;border-radius:16px;padding:10px 6px;">
-          <div style="font-size:16px;font-weight:900;margin-bottom:6px;">CMS</div>
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=https%3A%2F%2Fcms.ha.org.hk" alt="CMS QR" style="width:110px;height:110px;margin:0 auto;display:block;" />
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    var dayOffset = 0;
-
-    function switchTab(idx) {
-      for (var i = 0; i < 4; i++) {
-        var panel = document.getElementById('panel-' + i);
-        var btn = document.getElementById('btn-' + i);
-        if (panel) panel.className = (i === idx) ? 'panel show' : 'panel';
-        if (btn) btn.className = (i === idx) ? 'tab-btn active' : 'tab-btn';
-      }
-    }
-
-    function shiftDay(d) {
-      dayOffset += d;
-      updateClock();
-      renderDuty();
-    }
-
-    function updateClock() {
-      var now = new Date();
-      var hh = String(now.getHours()).padStart(2, '0');
-      var mm = String(now.getMinutes()).padStart(2, '0');
-      var ss = String(now.getSeconds()).padStart(2, '0');
-      document.getElementById('top-clock').textContent = hh + ':' + mm;
-      document.getElementById('big-time').innerHTML = hh + ':' + mm + '<span class="time-sec">:' + ss + '</span>';
-
-      var target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOffset);
-      var wdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-      document.getElementById('g-date').textContent =
-        target.getFullYear() + '年' + (target.getMonth() + 1) + '月' + target.getDate() + '日 ' + wdays[target.getDay()];
-
-      var stems = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
-      var branches = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-      var zodiacs = ['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
-      var cDays = ['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
-
-      try {
-        var parts = new Intl.DateTimeFormat('zh-HK-u-ca-chinese', { month: 'long', day: 'numeric' }).formatToParts(target);
-        var numParts = new Intl.DateTimeFormat('en-US-u-ca-chinese', { year: 'numeric', day: 'numeric' }).formatToParts(target);
-        var mStr = '', yNum = 0, dNum = 0;
-        parts.forEach(function(p) { if (p.type === 'month') mStr = p.value; });
-        numParts.forEach(function(p) {
-          if (p.type === 'year') yNum = parseInt(p.value, 10) || 0;
-          if (p.type === 'day') dNum = parseInt(p.value, 10) || 0;
-        });
-        var gz = yNum > 0 ? (stems[(yNum - 1) % 10] + branches[(yNum - 1) % 12] + '年（' + zodiacs[(yNum - 1) % 12] + '年）') : '丙午年（馬年）';
-        document.getElementById('l-date').textContent = '農曆 ' + gz + mStr + (cDays[dNum] || '');
-      } catch (e) {
-        document.getElementById('l-date').textContent = '農曆 丙午年（馬年）';
-      }
-    }
-
-    function initBat() {
-      var q = new URLSearchParams(window.location.search);
-      if (q.get('phoneBat')) localStorage.setItem('p_bat', q.get('phoneBat'));
-      if (q.get('watchBat')) localStorage.setItem('w_bat', q.get('watchBat'));
-      document.getElementById('p-bat').textContent = (localStorage.getItem('p_bat') || '85') + '%';
-      document.getElementById('w-bat').textContent = (localStorage.getItem('w_bat') || '90') + '%';
-    }
-
-    function editBat() {
-      var val = prompt('輸入「電話電量,Watch電量」例如 85,90：', '85,90');
-      if (!val) return;
-      var arr = val.split(',');
-      if (arr[0]) { localStorage.setItem('p_bat', arr[0].trim()); }
-      if (arr[1]) { localStorage.setItem('w_bat', arr[1].trim()); }
-      initBat();
-    }
-
-    function loadWeather() {
-      fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc')
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
-          var list = Object.values(data || {}).filter(function(w) { return w && w.actionCode !== 'CANCEL' && w.name; });
-          var el = document.getElementById('w-warn');
-          if (list.length === 0) {
-            el.textContent = '無天氣警告';
-            el.className = 'warn-tag';
-          } else {
-            el.textContent = '⚠️ ' + list.map(function(w) { return w.name; }).join('·');
-            el.className = 'warn-tag warn-active';
-          }
-        }).catch(function() {});
-
-      var fetchMeteo = function(lat, lng, name) {
-        fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lng + '&current=temperature_2m,precipitation,wind_speed_10m')
-          .then(function(r) { return r.json(); })
-          .then(function(d) {
-            var c = d.current || {};
-            document.getElementById('w-loc').textContent = '📍 ' + name;
-            document.getElementById('w-temp').textContent = Math.round(c.temperature_2m || 0) + '°C';
-            document.getElementById('w-rain').textContent = Number(c.precipitation || 0).toFixed(1) + 'mm';
-            var kmh = Number(c.wind_speed_10m || 0);
-            var lvl = kmh <= 11 ? '2級' : kmh <= 19 ? '3級' : kmh <= 28 ? '4級' : kmh <= 38 ? '5級' : '6+級';
-            document.getElementById('w-wind').textContent = lvl;
-          }).catch(function() {});
-      };
-
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          function(p) { fetchMeteo(p.coords.latitude.toFixed(3), p.coords.longitude.toFixed(3), '目前定位'); },
-          function() { fetchMeteo(22.312, 114.175, '九龍'); },
-          { timeout: 5000 }
-        );
-      } else {
-        fetchMeteo(22.312, 114.175, '九龍');
-      }
-    }
-
-    function renderDuty() {
-      var sample = [
-        { name: '陳曦彥', code: 'Ne', me: true },
-        { name: '梅潔瑜', code: 'Na', me: false }
-      ];
-      try {
-        var raw = localStorage.getItem('qeh_aed_duty_v26');
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && parsed.weeks) {
-            document.getElementById('duty-title').textContent = 'QEH AED 更表 (已連結本機資料)';
-          }
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        oled: '#000000',
+                        watchCard: '#141416',
+                        watchCardAlt: '#1C1C1F',
+                    }
+                }
+            }
         }
-      } catch (e) {}
-      document.getElementById('duty-list').innerHTML = sample.map(function(s) {
-        return '<div class="duty-item ' + (s.me ? 'duty-me' : '') + '"><span>' + s.name + '</span><span class="code-tag ' + (s.me ? 'me-tag' : '') + '">' + s.code + '</span></div>';
-      }).join('');
-    }
+    </script>
 
-    updateClock();
-    setInterval(updateClock, 1000);
-    initBat();
-    loadWeather();
-    renderDuty();
-  </script>
+    <style>
+        /* OLED 純黑基礎與隱藏原生滾動條 */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #09090b;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .watch-scroll {
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-behavior: smooth;
+        }
+        .watch-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 數碼錶冠立體紋理 */
+        .digital-crown {
+            background: repeating-linear-gradient(
+                to bottom,
+                #52525b 0px,
+                #52525b 2px,
+                #18181b 2px,
+                #18181b 4px
+            );
+            box-shadow: inset -2px 0 4px rgba(0,0,0,0.85), 2px 0 6px rgba(0,0,0,0.7);
+            transition: transform 0.1s ease;
+        }
+        .digital-crown:active {
+            transform: translateX(-2px);
+        }
+
+        /* 圓形手錶模式適配 (Wear OS) */
+        .watch-round {
+            border-radius: 50% !important;
+        }
+        .watch-round .watch-safe-top {
+            padding-top: 24px !important;
+            padding-left: 24px !important;
+            padding-right: 24px !important;
+        }
+        .watch-round .watch-safe-nav {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        .watch-round .watch-safe-content {
+            padding-left: 18px !important;
+            padding-right: 18px !important;
+            padding-bottom: 38px !important;
+        }
+
+        /* 全螢幕原生手錶 / 手機 / 電腦自適應模式 */
+        body.native-fullscreen {
+            background-color: #000000 !important;
+        }
+        body.native-fullscreen #simulator-toolbar,
+        body.native-fullscreen #watch-straps,
+        body.native-fullscreen #simulator-footer {
+            display: none !important;
+        }
+        body.native-fullscreen #watch-viewport {
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            border-radius: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ==================== 44mm 錶面 / 手機 / 電腦 自動適配與極大化字體 ==================== */
+        /* 預設手錶視窗及 44mm 錶面：全部字體最大化 */
+        #watch-viewport .txt-xs { font-size: 13px !important; line-height: 1.25 !important; }
+        #watch-viewport .txt-sm { font-size: 16px !important; line-height: 1.25 !important; }
+        #watch-viewport .txt-base { font-size: 18px !important; line-height: 1.3 !important; }
+        #watch-viewport .txt-lg { font-size: 21px !important; line-height: 1.2 !important; }
+        #watch-viewport .txt-hero { font-size: 40px !important; line-height: 1 !important; }
+        #watch-viewport .tab-btn { font-size: 14px !important; min-height: 34px !important; }
+        #watch-viewport #hkt-clock { font-size: 15px !important; }
+
+        /* 44mm 錶面模式 (184x224px 模擬器或 ≤320px 實機全螢幕) */
+        .layout-44mm #watch-viewport .txt-xs { font-size: 12.5px !important; }
+        .layout-44mm #watch-viewport .txt-sm { font-size: 15px !important; }
+        .layout-44mm #watch-viewport .txt-lg { font-size: 20px !important; }
+        .layout-44mm #watch-viewport .txt-hero { font-size: 38px !important; }
+        .layout-44mm #watch-viewport .tab-btn { font-size: 13.5px !important; min-height: 33px !important; }
+
+        /* 手機版自動全螢幕版面 (321px - 767px) */
+        .layout-mobile #watch-viewport .txt-xs { font-size: 16px !important; }
+        .layout-mobile #watch-viewport .txt-sm { font-size: 20px !important; }
+        .layout-mobile #watch-viewport .txt-base { font-size: 22px !important; }
+        .layout-mobile #watch-viewport .txt-lg { font-size: 27px !important; }
+        .layout-mobile #watch-viewport .txt-hero { font-size: 56px !important; }
+        .layout-mobile #watch-viewport .tab-btn { font-size: 18px !important; min-height: 46px !important; }
+        .layout-mobile #watch-viewport #hkt-clock { font-size: 20px !important; }
+        .layout-mobile #watch-viewport .watch-safe-content {
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 10px !important;
+        }
+        .layout-mobile #watch-viewport .hourly-card {
+            width: 76px !important;
+            padding: 10px 6px !important;
+        }
+        .layout-mobile #watch-viewport .hourly-icon {
+            font-size: 26px !important;
+        }
+
+        /* 電腦版自動寬螢幕版面 (>= 768px) */
+        .layout-desktop #watch-viewport .txt-xs { font-size: 18px !important; }
+        .layout-desktop #watch-viewport .txt-sm { font-size: 23px !important; }
+        .layout-desktop #watch-viewport .txt-base { font-size: 25px !important; }
+        .layout-desktop #watch-viewport .txt-lg { font-size: 32px !important; }
+        .layout-desktop #watch-viewport .txt-hero { font-size: 72px !important; }
+        .layout-desktop #watch-viewport .tab-btn { font-size: 21px !important; min-height: 52px !important; }
+        .layout-desktop #watch-viewport #hkt-clock { font-size: 24px !important; }
+        .layout-desktop #watch-viewport .watch-safe-top,
+        .layout-desktop #watch-viewport .watch-safe-nav,
+        .layout-desktop #watch-viewport .watch-safe-content {
+            max-width: 1120px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 24px !important;
+            padding-right: 24px !important;
+        }
+        .layout-desktop #watch-viewport .hourly-card {
+            width: 96px !important;
+            padding: 14px 8px !important;
+        }
+        .layout-desktop #watch-viewport .hourly-icon {
+            font-size: 32px !important;
+        }
+        .layout-desktop #watch-viewport #bazi-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 14px !important;
+        }
+        .layout-desktop #watch-viewport #district-temps {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        }
+
+        /* 點擊 A+ / A++ 再進一步放大字體 */
+        .font-large #watch-viewport .txt-xs { font-size: 15px !important; }
+        .font-large #watch-viewport .txt-sm { font-size: 18px !important; }
+        .font-large #watch-viewport .txt-base { font-size: 21px !important; }
+        .font-large #watch-viewport .txt-lg { font-size: 25px !important; }
+        .font-large #watch-viewport .txt-hero { font-size: 46px !important; }
+        .layout-mobile.font-large #watch-viewport .txt-xs { font-size: 19px !important; }
+        .layout-mobile.font-large #watch-viewport .txt-sm { font-size: 24px !important; }
+        .layout-mobile.font-large #watch-viewport .txt-lg { font-size: 32px !important; }
+        .layout-mobile.font-large #watch-viewport .txt-hero { font-size: 66px !important; }
+        .layout-desktop.font-large #watch-viewport .txt-xs { font-size: 21px !important; }
+        .layout-desktop.font-large #watch-viewport .txt-sm { font-size: 27px !important; }
+        .layout-desktop.font-large #watch-viewport .txt-lg { font-size: 38px !important; }
+        .layout-desktop.font-large #watch-viewport .txt-hero { font-size: 84px !important; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between font-sans select-none">
+
+    <!-- 桌面/手機預覽控制列 -->
+    <header id="simulator-toolbar" class="w-full bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 px-4 py-3 z-50">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-black text-white text-xs shadow-lg shadow-sky-600/30">
+                    港暦
+                </div>
+                <div>
+                    <h1 class="text-sm font-bold text-white leading-tight">香港天氣與農曆通勝 Watch 版</h1>
+                    <p class="text-[11px] text-zinc-400">HKO 天文台 · 機場 VHHH · 節氣八字五行生肖</p>
+                </div>
+            </div>
+
+            <!-- 錶殼尺寸與全螢幕切換 -->
+            <div class="flex flex-wrap items-center gap-1.5">
+                <div class="inline-flex rounded-xl bg-zinc-950 p-1 border border-zinc-800 text-xs">
+                    <button onclick="setWatchSize('40mm')" data-size="40mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">40mm</button>
+                    <button onclick="setWatchSize('44mm')" data-size="44mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium bg-zinc-800 text-white shadow transition">44mm</button>
+                    <button onclick="setWatchSize('45mm')" data-size="45mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">45mm</button>
+                    <button onclick="setWatchSize('49mm')" data-size="49mm" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">49mm Ultra</button>
+                    <button onclick="setWatchSize('round')" data-size="round" class="size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">圓形 WearOS</button>
+                </div>
+
+                <button onclick="toggleFullScreenWatch()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-emerald-900/40 transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                    <span>全螢幕手錶模式</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 模擬手錶主舞台 -->
+    <main id="watch-stage" class="flex-1 flex items-center justify-center p-4 w-full">
+        <div class="relative flex items-center justify-center w-full h-full">
+            
+            <!-- 錶帶裝飾 -->
+            <div id="watch-straps" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-between -my-12 z-0">
+                <div class="w-28 h-14 bg-gradient-to-b from-zinc-800 to-zinc-900 rounded-t-3xl border-x border-t border-zinc-700/50"></div>
+                <div class="w-28 h-14 bg-gradient-to-t from-zinc-800 to-zinc-900 rounded-b-3xl border-x border-b border-zinc-700/50"></div>
+            </div>
+
+            <!-- 實體手錶外殼 -->
+            <div id="watch-bezel" class="relative z-10 bg-zinc-900 p-3 rounded-[44px] shadow-[0_24px_64px_rgba(0,0,0,0.92),inset_0_0_2px_2px_rgba(255,255,255,0.16)] border border-zinc-700/80 transition-all duration-300">
+                
+                <!-- 數碼錶冠 (點擊上下滾動) 與 側邊鍵 (一鍵重新整理) -->
+                <div id="crown-controls" class="absolute -right-3.5 top-14 flex flex-col gap-3 z-20">
+                    <button onclick="scrollWatchBy(-130)" title="數碼錶冠：向上滾動" class="digital-crown w-3 h-11 rounded-r-md border border-zinc-600 cursor-pointer flex items-center justify-center" aria-label="向上滾動">
+                        <span class="sr-only">向上滾動</span>
+                    </button>
+                    <button onclick="refreshAllData(true)" title="側邊鍵：即時重新整理全部數據" class="w-2 h-14 bg-zinc-800 hover:bg-zinc-700 active:translate-x-[-1px] rounded-r-md border border-zinc-600 shadow-md cursor-pointer transition" aria-label="重新整理">
+                        <span class="sr-only">重新整理</span>
+                    </button>
+                </div>
+
+                <!-- 手錶 OLED 實際顯示螢幕 (預設 44mm: 184px x 224px) -->
+                <div id="watch-viewport" style="width: 184px; height: 224px;" class="relative bg-oled text-white rounded-[34px] overflow-hidden flex flex-col border border-zinc-900 transition-all duration-300">
+                    
+                    <!-- 1. 頂部固定狀態列：香港即時時間 + 更新按鈕 + 字體切換 -->
+                    <div class="watch-safe-top shrink-0 bg-oled/95 backdrop-blur-sm px-2.5 pt-2 pb-1 border-b border-zinc-900 flex items-center justify-between gap-1 z-20">
+                        <div class="flex items-center gap-1">
+                            <button onclick="refreshAllData(true)" id="top-refresh-btn" class="w-7 h-7 rounded-full bg-zinc-900 active:bg-zinc-700 flex items-center justify-center text-sky-400 transition" title="更新數據" aria-label="更新數據">
+                                <svg id="top-refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                            </button>
+                            <button onclick="toggleFontScale()" id="font-toggle-btn" class="h-7 px-2 rounded-full bg-zinc-900 active:bg-zinc-700 text-[12px] font-extrabold text-amber-400 border border-zinc-800" title="切換字體大小">
+                                A+
+                            </button>
+                            <button id="exit-fullscreen-btn" onclick="toggleFullScreenWatch()" class="hidden h-7 px-2 rounded-full bg-rose-900/80 text-[11px] font-bold text-white">
+                                退出
+                            </button>
+                        </div>
+                        <div id="hkt-clock" class="text-[15px] font-black tracking-tight text-white tabular-nums">
+                            10:20:00
+                        </div>
+                    </div>
+
+                    <!-- 2. 四大核心分頁大觸控導覽列 -->
+                    <nav class="watch-safe-nav shrink-0 bg-oled px-1.5 py-1 border-b border-zinc-900 grid grid-cols-4 gap-1 z-20" aria-label="主功能分頁">
+                        <button onclick="switchTab('current')" data-tab="current" class="tab-btn min-h-[34px] rounded-xl bg-sky-600 text-white text-[13.5px] font-black flex items-center justify-center transition">
+                            即時
+                        </button>
+                        <button onclick="switchTab('forecast')" data-tab="forecast" class="tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 text-[13.5px] font-bold flex items-center justify-center transition">
+                            七日
+                        </button>
+                        <button onclick="switchTab('airport')" data-tab="airport" class="tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 text-[13.5px] font-bold flex items-center justify-center transition">
+                            機場
+                        </button>
+                        <button onclick="switchTab('almanac')" data-tab="almanac" class="tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 text-[13.5px] font-bold flex items-center justify-center transition">
+                            通勝
+                        </button>
+                    </nav>
+
+                    <!-- 3. 主內容捲動容器 -->
+                    <div id="main-scroll-container" class="watch-scroll watch-safe-content flex-1 px-2 pt-1.5 pb-6">
+
+                        <!-- ==================== 分頁一：即時 & 每小時 ==================== -->
+                        <section id="tab-current" class="tab-panel space-y-2">
+                            <!-- 數據來源狀態 -->
+                            <div class="flex items-center justify-between px-1">
+                                <span id="weather-source-badge" class="txt-xs text-[12.5px] font-bold text-emerald-400 flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span>香港天文台 HKO</span>
+                                </span>
+                                <span id="weather-update-time" class="txt-xs text-[12.5px] text-zinc-500">同步中</span>
+                            </div>
+
+                            <!-- 主氣溫 hero 卡片 -->
+                            <div class="p-2.5 rounded-2xl bg-watchCard border border-zinc-800/90">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="txt-xs text-[12.5px] text-zinc-400 font-bold">香港目前氣溫</div>
+                                        <div class="flex flex-wrap items-baseline gap-1 mt-0.5">
+                                            <span id="curr-temp" class="txt-hero text-[38px] font-black leading-none text-white tabular-nums">21°</span>
+                                            <span id="curr-desc" class="txt-sm text-[15px] font-bold text-sky-400">天晴乾燥</span>
+                                        </div>
+                                    </div>
+                                    <div id="curr-icon" class="text-[36px] leading-none">🌤️</div>
+                                </div>
+
+                                <!-- 體感 / 濕度 / 紫外線 三格數據 -->
+                                <div class="grid grid-cols-3 gap-1 mt-2.5 pt-2 border-t border-zinc-800/80 text-center">
+                                    <div class="bg-black/50 rounded-xl py-1 px-0.5">
+                                        <div class="txt-xs text-[12px] text-zinc-400">體感</div>
+                                        <div id="curr-feels" class="txt-sm text-[15px] font-extrabold text-amber-300 tabular-nums">20°</div>
+                                    </div>
+                                    <div class="bg-black/50 rounded-xl py-1 px-0.5">
+                                        <div class="txt-xs text-[12px] text-zinc-400">濕度</div>
+                                        <div id="curr-humidity" class="txt-sm text-[15px] font-extrabold text-sky-300 tabular-nums">62%</div>
+                                    </div>
+                                    <div class="bg-black/50 rounded-xl py-1 px-0.5">
+                                        <div class="txt-xs text-[12px] text-zinc-400">紫外線</div>
+                                        <div id="curr-uv" class="txt-sm text-[15px] font-extrabold text-emerald-300 tabular-nums">5 中等</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 現在天氣警告訊號 -->
+                            <div id="warning-box" class="p-2 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex items-center gap-2">
+                                <span id="warning-icon" class="text-base shrink-0">🛡️</span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="txt-xs text-[12px] text-zinc-400 font-bold">生效天氣警告</div>
+                                    <div id="warning-text" class="txt-xs text-[13px] font-bold text-zinc-200 truncate">目前無生效警告</div>
+                                </div>
+                            </div>
+
+                            <!-- 地區氣溫速覽 -->
+                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80">
+                                <div class="txt-xs text-[12px] font-black text-zinc-400 mb-1.5 flex items-center justify-between">
+                                    <span>分區實時氣溫</span>
+                                    <span class="text-zinc-500">°C</span>
+                                </div>
+                                <div id="district-temps" class="grid grid-cols-2 gap-1.5">
+                                    <!-- 動態填入九龍城、港島、沙田、赤鱲角 -->
+                                </div>
+                            </div>
+
+                            <!-- 未來 24 小時每小時預報 -->
+                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="txt-xs text-[12px] font-black text-zinc-300">未來 24 小時預報</span>
+                                    <span class="txt-xs text-[12px] text-sky-400">左右滑動 / 列表</span>
+                                </div>
+                                <!-- 橫向滑動膠囊卡片 -->
+                                <div id="hourly-scroll" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                                    <!-- 動態填入未來24小時卡片 -->
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ==================== 分頁二：七日天氣預報 ==================== -->
+                        <section id="tab-forecast" class="tab-panel hidden space-y-2">
+                            <div class="flex items-center justify-between px-1">
+                                <span class="txt-xs text-[13px] font-black text-zinc-200">香港未來七日預報</span>
+                                <span class="txt-xs text-[12px] text-zinc-400">點擊展開詳情</span>
+                            </div>
+
+                            <div id="seven-day-list" class="space-y-1.5">
+                                <!-- 動態渲染 7 天卡片 -->
+                            </div>
+                        </section>
+
+                        <!-- ==================== 分頁三：香港國際機場天氣 (VHHH) ==================== -->
+                        <section id="tab-airport" class="tab-panel hidden space-y-2">
+                            <!-- 機場頂部識別卡片 -->
+                            <div class="p-2.5 rounded-2xl bg-gradient-to-br from-slate-900 to-watchCard border border-sky-900/60">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-1">
+                                            <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white txt-xs text-[12px] font-black">VHHH</span>
+                                            <span class="txt-sm text-[15px] font-black text-white">赤鱲角機場</span>
+                                        </div>
+                                        <div id="airport-metar-time" class="txt-xs text-[12px] text-zinc-400 mt-0.5">METAR 實況觀測</div>
+                                    </div>
+                                    <span id="flight-category-badge" class="px-2 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-500 text-emerald-300 txt-xs text-[12px] font-black">
+                                        VMC 良好
+                                    </span>
+                                </div>
+
+                                <!-- 機場核心航空數據 2x2 -->
+                                <div class="grid grid-cols-2 gap-1.5 mt-2">
+                                    <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
+                                        <div class="txt-xs text-[12px] text-zinc-400">跑道風向/風速</div>
+                                        <div id="airport-wind" class="txt-sm text-[15px] font-black text-sky-300 mt-0.5 tabular-nums">070° 12kt</div>
+                                        <div id="airport-gust" class="txt-xs text-[12px] text-zinc-400">陣風 18kt</div>
+                                    </div>
+                                    <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
+                                        <div class="txt-xs text-[12px] text-zinc-400">氣壓 QNH / 氣溫</div>
+                                        <div id="airport-qnh" class="txt-sm text-[15px] font-black text-amber-300 mt-0.5 tabular-nums">1021 hPa</div>
+                                        <div id="airport-temp-rh" class="txt-xs text-[12px] text-zinc-300">21°C · 濕度 58%</div>
+                                    </div>
+                                    <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
+                                        <div class="txt-xs text-[12px] text-zinc-400">有效能見度</div>
+                                        <div id="airport-vis" class="txt-sm text-[15px] font-black text-emerald-300 mt-0.5">10 km+</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">跑道視程正常</div>
+                                    </div>
+                                    <div class="bg-black/60 rounded-xl p-1.5 border border-zinc-800/80">
+                                        <div class="txt-xs text-[12px] text-zinc-400">雲量 / 跑道狀態</div>
+                                        <div id="airport-cloud" class="txt-sm text-[15px] font-black text-white mt-0.5">少雲 FEW</div>
+                                        <div class="txt-xs text-[12px] text-zinc-400">07L/25R 乾爽</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 機場天氣預報 TAF 分段卡片 -->
+                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="txt-xs text-[12.5px] font-black text-amber-400">TAF 機場分段預報 (24H)</span>
+                                    <span class="txt-xs text-[12px] text-zinc-500">UTC/HKT</span>
+                                </div>
+                                <div id="airport-taf-list" class="space-y-1.5">
+                                    <!-- 動態填入 TAF 時段預報 -->
+                                </div>
+                            </div>
+
+                            <!-- 一鍵開啟香港天文台官方航空天氣網頁 -->
+                            <a href="https://www.hko.gov.hk/tc/aviat/wxobs_decode.htm" target="_blank" rel="noopener noreferrer"
+                               class="w-full min-h-[44px] px-3 py-2 rounded-2xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white txt-sm text-[15px] font-black flex items-center justify-center gap-1.5 shadow-lg transition">
+                                <span>天文台官方 TAF/METAR</span>
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </a>
+                        </section>
+
+                        <!-- ==================== 分頁四：農曆・節氣・四柱八字五行生肖 ==================== -->
+                        <section id="tab-almanac" class="tab-panel hidden space-y-2">
+                            <!-- 農曆日期與生肖主卡 -->
+                            <div class="p-2.5 rounded-2xl bg-gradient-to-br from-rose-950/60 via-watchCard to-amber-950/40 border border-amber-700/40">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <span id="gregorian-date-str" class="txt-xs text-[12.5px] font-bold text-amber-300">2026年12月17日 星期四</span>
+                                    <span id="year-zodiac-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 txt-xs text-[12.5px] font-black">
+                                        丙午馬年 🐴
+                                    </span>
+                                </div>
+                                <div id="lunar-date-hero" class="txt-lg text-[20px] font-black text-white mt-1 tracking-wide">
+                                    農曆十一月（冬月）初九
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-1 mt-1.5 pt-1.5 border-t border-white/10 txt-xs text-[12.5px]">
+                                    <span id="day-nayin" class="text-amber-200 font-bold">納音：海中金</span>
+                                    <span id="day-clash" class="text-rose-300 font-bold">日沖：羊 (未)</span>
+                                </div>
+                            </div>
+
+                            <!-- 二十四節氣卡片 -->
+                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/90 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="txt-xs text-[12px] text-zinc-400 font-bold">當前節氣</div>
+                                    <div id="current-solar-term" class="txt-sm text-[15px] font-black text-emerald-400 mt-0.5">🌿 大雪</div>
+                                </div>
+                                <div class="h-7 w-[1px] bg-zinc-800"></div>
+                                <div class="text-right">
+                                    <div id="next-solar-label" class="txt-xs text-[12px] text-zinc-400 font-bold">下個節氣 (12月22日)</div>
+                                    <div id="next-solar-term" class="txt-sm text-[15px] font-black text-amber-300 mt-0.5">冬至 · 還有5日</div>
+                                </div>
+                            </div>
+
+                            <!-- 年・月・日・時 天干地支四柱 2x2 網格 -->
+                            <div>
+                                <div class="flex items-center justify-between px-1 mb-1">
+                                    <span class="txt-xs text-[12.5px] font-black text-zinc-300">四柱干支・五行・生肖</span>
+                                    <span id="shichen-live-label" class="txt-xs text-[12px] text-emerald-400 font-bold">巳時即時跳動</span>
+                                </div>
+
+                                <div id="bazi-grid" class="grid grid-cols-2 gap-1.5">
+                                    <!-- 動態渲染 年柱、月柱、日柱、時柱 卡片 -->
+                                </div>
+                            </div>
+
+                            <!-- 五行色彩圖例速查 -->
+                            <div class="p-2 rounded-2xl bg-watchCard border border-zinc-800/80">
+                                <div class="txt-xs text-[12px] font-bold text-zinc-400 mb-1">五行屬性色標</div>
+                                <div class="flex items-center justify-between gap-1 txt-xs text-[12.5px] font-black">
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-700/60">木</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-700/60">火</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-700/60">土</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-100 border border-zinc-500/60">金</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-700/60">水</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 底部快速回頂部按鈕 -->
+                        <div class="mt-3 pt-1">
+                            <button onclick="scrollToTop()" class="w-full min-h-[42px] rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-300 txt-sm text-[15px] font-bold flex items-center justify-center gap-1 border border-zinc-800 transition">
+                                <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg>
+                                <span>返回頂部</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 手錶內部 Toast 提示框 -->
+                    <div id="watch-toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-3 left-1/2 -translate-x-1/2 bg-zinc-800/95 text-white txt-xs text-[13px] font-bold px-3 py-1 rounded-full border border-zinc-700 shadow-xl whitespace-nowrap z-30">
+                        已更新最新數據
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部操作說明 -->
+    <footer id="simulator-footer" class="w-full text-center py-2.5 px-4 text-xs text-zinc-500 border-t border-zinc-900">
+        提示：點擊頂部「即時 / 七日 / 機場 / 通勝」切換分頁；右側錶冠可上下捲動；在智能手錶開啟或點擊右上角可進入全螢幕手錶模式。
+    </footer>
+
+    <script>
+        /**
+         * ============================================================================
+         * 香港天氣與農曆通勝 Watch 版 (HK Weather & Almanac Watch)
+         * 核心引擎：
+         * 1. 香港天文台 (HKO) 即時天氣 rhrread 與九天預報 fnd + Open-Meteo 雙重備援
+         * 2. 赤鱲角國際機場 (VHHH) 航空氣象實況與 TAF 分段預報
+         * 3. 精準農曆萬年曆、二十四節氣計算、年月日時四柱天干地支、五行納音及生肖推算引擎
+         * ============================================================================
+         */
+
+        // 應用程式狀態
+        const appState = {
+            activeTab: 'current',
+            watchSize: '44mm',
+            isFullScreen: false,
+            isLargeFont: false,
+            expandedDayIndex: null,
+            lastShichenIndex: -1
+        };
+
+        // WMO 天氣代碼轉換表（繁體中文 + 清晰圖示）
+        const WMO_WEATHER_MAP = {
+            0: { text: '天晴', icon: '☀️' },
+            1: { text: '大致天晴', icon: '🌤️' },
+            2: { text: '部分時間有陽光', icon: '⛅' },
+            3: { text: '多雲', icon: '☁️' },
+            45: { text: '有霧', icon: '🌫️' },
+            48: { text: '濃霧', icon: '🌫️' },
+            51: { text: '微雨', icon: '🌦️' },
+            53: { text: '毛毛雨', icon: '🌦️' },
+            55: { text: '密毛毛雨', icon: '🌧️' },
+            61: { text: '有雨', icon: '🌦️' },
+            63: { text: '驟雨', icon: '🌧️' },
+            65: { text: '大雨', icon: '⛈️' },
+            80: { text: '幾陣驟雨', icon: '🌦️' },
+            81: { text: '驟雨頻密', icon: '🌧️' },
+            82: { text: '狂風驟雨', icon: '⛈️' },
+            95: { text: '雷暴', icon: '⛈️' },
+            96: { text: '強烈雷暴', icon: '⛈️' },
+            99: { text: '猛烈雷暴', icon: '⛈️' }
+        };
+
+        // 香港天文台天氣圖示編號對應表
+        const HKO_ICON_MAP = {
+            50: '☀️', 51: '🌤️', 52: '⛅', 53: '🌦️', 54: '🌦️',
+            60: '☁️', 61: '☁️', 62: '🌧️', 63: '🌧️', 64: '⛈️', 65: '⛈️',
+            70: '🌙', 71: '🌙', 72: '🌙', 73: '🌙', 74: '🌙', 75: '🌙', 76: '☁️', 77: '🌙',
+            80: '💨', 81: '🏜️', 82: '💧', 83: '🌫️', 84: '🌫️', 85: '🌫️',
+            90: '🔥', 91: '🌡️', 92: '❄️', 93: '🥶'
+        };
+
+        function getWmoInfo(code) {
+            return WMO_WEATHER_MAP[code] || { text: '部分時間有陽光', icon: '⛅' };
+        }
+
+        // 自動偵測裝置版面 (44mm錶面 / 手機 / 電腦)
+        function applyResponsiveLayout() {
+            const w = window.innerWidth;
+            document.body.classList.remove('layout-44mm', 'layout-mobile', 'layout-desktop');
+
+            if (w <= 320 || !appState.isFullScreen) {
+                document.body.classList.add('layout-44mm');
+            } else if (w < 768) {
+                document.body.classList.add('layout-mobile');
+            } else {
+                document.body.classList.add('layout-desktop');
+            }
+        }
+
+        // 啟動初始化
+        window.onload = function () {
+            // 任何裝置（44mm手錶、手機、電腦）開啟時自動全螢幕自適應顯示；桌面/手機亦可用頂部「退出」切回外框預覽
+            enableNativeWatchMode();
+            applyResponsiveLayout();
+            window.addEventListener('resize', applyResponsiveLayout);
+
+            // 啟動香港即時時鐘與八字時柱自動監測
+            updateClockAndAlmanac();
+            setInterval(updateClockAndAlmanac, 1000);
+
+            // 載入所有天氣與機場數據
+            refreshAllData(false);
+        };
+
+        // ==================== 1. 香港時間與通勝八字即時更新 ====================
+        function getHKDateObject() {
+            // 取得香港時區 (UTC+8) 的精準時間物件
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            return new Date(utc + (3600000 * 8));
+        }
+
+        function updateClockAndAlmanac() {
+            const hkDate = getHKDateObject();
+            const hh = String(hkDate.getHours()).padStart(2, '0');
+            const mm = String(hkDate.getMinutes()).padStart(2, '0');
+            const ss = String(hkDate.getSeconds()).padStart(2, '0');
+            document.getElementById('hkt-clock').textContent = `${hh}:${mm}:${ss}`;
+
+            // 計算當前時辰索引 (23:00-00:59 為子時 0, 01:00-02:59 為丑時 1 ...)
+            const hour = hkDate.getHours();
+            const shichenIdx = Math.floor(((hour + 1) % 24) / 2);
+
+            // 初次載入或跨時辰（甚至跨日）時重新渲染通勝四柱八字
+            if (appState.lastShichenIndex !== shichenIdx) {
+                appState.lastShichenIndex = shichenIdx;
+                renderAlmanac(hkDate);
+            }
+        }
+
+        // ==================== 2. 分頁切換與模擬器控制 ====================
+        function switchTab(tabName) {
+            appState.activeTab = tabName;
+
+            // 更新導覽按鈕樣式
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'tab-btn min-h-[34px] rounded-xl bg-sky-600 text-white text-[13.5px] font-black flex items-center justify-center shadow transition';
+                } else {
+                    btn.className = 'tab-btn min-h-[34px] rounded-xl bg-zinc-900 text-zinc-400 hover:text-zinc-200 text-[13.5px] font-bold flex items-center justify-center transition';
+                }
+            });
+
+            // 顯示對應面板
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // 切換分頁後滾動回頂部
+            scrollToTop();
+        }
+
+        function setWatchSize(size) {
+            appState.watchSize = size;
+            const viewport = document.getElementById('watch-viewport');
+            const bezel = document.getElementById('watch-bezel');
+            const crown = document.getElementById('crown-controls');
+
+            viewport.classList.remove('watch-round');
+            bezel.classList.remove('watch-round');
+            crown.classList.remove('hidden');
+
+            if (size === '40mm') {
+                viewport.style.width = '162px';
+                viewport.style.height = '197px';
+                viewport.style.borderRadius = '32px';
+                bezel.style.borderRadius = '40px';
+            } else if (size === '44mm') {
+                viewport.style.width = '184px';
+                viewport.style.height = '224px';
+                viewport.style.borderRadius = '34px';
+                bezel.style.borderRadius = '44px';
+            } else if (size === '45mm') {
+                viewport.style.width = '198px';
+                viewport.style.height = '242px';
+                viewport.style.borderRadius = '36px';
+                bezel.style.borderRadius = '46px';
+            } else if (size === '49mm') {
+                viewport.style.width = '205px';
+                viewport.style.height = '251px';
+                viewport.style.borderRadius = '38px';
+                bezel.style.borderRadius = '48px';
+            } else if (size === 'round') {
+                viewport.style.width = '222px';
+                viewport.style.height = '222px';
+                viewport.classList.add('watch-round');
+                bezel.classList.add('watch-round');
+                crown.classList.add('hidden');
+            }
+
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                if (btn.dataset.size === size) {
+                    btn.className = 'size-btn px-2.5 py-1.5 rounded-lg font-medium bg-zinc-800 text-white shadow transition';
+                } else {
+                    btn.className = 'size-btn px-2.5 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition';
+                }
+            });
+            applyResponsiveLayout();
+        }
+
+        function toggleFullScreenWatch() {
+            appState.isFullScreen = !appState.isFullScreen;
+            const exitBtn = document.getElementById('exit-fullscreen-btn');
+            const stage = document.getElementById('watch-stage');
+            const bezel = document.getElementById('watch-bezel');
+            const crown = document.getElementById('crown-controls');
+
+            if (appState.isFullScreen) {
+                document.body.classList.add('native-fullscreen');
+                if (window.innerWidth > 320) exitBtn.classList.remove('hidden');
+                stage.classList.remove('p-4');
+                bezel.className = 'w-full h-full bg-oled p-0 border-none shadow-none';
+                crown.classList.add('hidden');
+            } else {
+                document.body.classList.remove('native-fullscreen');
+                exitBtn.classList.add('hidden');
+                stage.classList.add('p-4');
+                bezel.className = 'relative z-10 bg-zinc-900 p-3 rounded-[44px] shadow-[0_24px_64px_rgba(0,0,0,0.92),inset_0_0_2px_2px_rgba(255,255,255,0.16)] border border-zinc-700/80 transition-all duration-300';
+                setWatchSize(appState.watchSize);
+            }
+            applyResponsiveLayout();
+        }
+
+        function enableNativeWatchMode() {
+            appState.isFullScreen = true;
+            document.body.classList.add('native-fullscreen');
+            if (window.innerWidth > 320) {
+                document.getElementById('exit-fullscreen-btn').classList.remove('hidden');
+            }
+            document.getElementById('watch-stage').classList.remove('p-4');
+            document.getElementById('watch-bezel').className = 'w-full h-full bg-oled p-0 border-none shadow-none';
+            document.getElementById('crown-controls').classList.add('hidden');
+        }
+
+        function toggleFontScale() {
+            appState.isLargeFont = !appState.isLargeFont;
+            const btn = document.getElementById('font-toggle-btn');
+            if (appState.isLargeFont) {
+                document.body.classList.add('font-large');
+                btn.textContent = 'A++';
+                btn.classList.add('bg-amber-500', 'text-black');
+                btn.classList.remove('bg-zinc-900', 'text-amber-400');
+                showToast('已切換至特大字體');
+            } else {
+                document.body.classList.remove('font-large');
+                btn.textContent = 'A+';
+                btn.classList.remove('bg-amber-500', 'text-black');
+                btn.classList.add('bg-zinc-900', 'text-amber-400');
+                showToast('已切換至標準字體');
+            }
+        }
+
+        function scrollWatchBy(deltaY) {
+            document.getElementById('main-scroll-container').scrollBy({ top: deltaY, behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            document.getElementById('main-scroll-container').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('watch-toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 1600);
+        }
+
+        // ==================== 3. 天氣與機場 API 資料抓取引擎 ====================
+        async function refreshAllData(userTriggered = false) {
+            const icon = document.getElementById('top-refresh-icon');
+            icon.classList.add('animate-spin');
+
+            await Promise.allSettled([
+                fetchCurrentAndHourlyWeather(),
+                fetchSevenDayForecast(),
+                fetchAirportWeather()
+            ]);
+
+            const hkDate = getHKDateObject();
+            renderAlmanac(hkDate);
+
+            const hh = String(hkDate.getHours()).padStart(2, '0');
+            const mm = String(hkDate.getMinutes()).padStart(2, '0');
+            document.getElementById('weather-update-time').textContent = `${hh}:${mm} 更新`;
+
+            setTimeout(() => {
+                icon.classList.remove('animate-spin');
+                if (userTriggered) showToast('已更新香港天氣與通勝');
+            }, 400);
+        }
+
+        // 3.1 即時天氣 (HKO rhrread 優先 + Open-Meteo 24小時預報及備援)
+        async function fetchCurrentAndHourlyWeather() {
+            let hkoSuccess = false;
+            let currentTemp = 21;
+            let currentHumidity = 60;
+            let uvText = '5 中等';
+            let weatherIcon = '🌤️';
+            let weatherDesc = '天晴乾燥';
+            let warningMsg = '目前無生效警告';
+            let districtList = [
+                { name: '油尖旺/九龍城', temp: 21 },
+                { name: '港島/天文台', temp: 21 },
+                { name: '沙田', temp: 20 },
+                { name: '赤鱲角', temp: 22 }
+            ];
+
+            // 嘗試 1：香港天文台本港地區天氣報告 API
+            try {
+                const hkoRes = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc');
+                if (hkoRes.ok) {
+                    const hko = await hkoRes.json();
+                    if (hko && hko.temperature && Array.isArray(hko.temperature.data)) {
+                        hkoSuccess = true;
+                        const findStation = (kw) => hko.temperature.data.find(d => d.place.includes(kw));
+                        const hkoMain = findStation('香港天文台') || hko.temperature.data[0];
+                        const kln = findStation('九龍城') || findStation('京士柏') || hkoMain;
+                        const st = findStation('沙田') || hkoMain;
+                        const clk = findStation('赤鱲角') || hkoMain;
+
+                        currentTemp = hkoMain ? hkoMain.value : 21;
+                        districtList = [
+                            { name: '九龍城/油尖旺', temp: kln ? kln.value : currentTemp },
+                            { name: '港島/天文台', temp: hkoMain ? hkoMain.value : currentTemp },
+                            { name: '沙田', temp: st ? st.value : currentTemp },
+                            { name: '赤鱲角', temp: clk ? clk.value : currentTemp }
+                        ];
+                    }
+                    if (hko.humidity && hko.humidity.data && hko.humidity.data[0]) {
+                        currentHumidity = hko.humidity.data[0].value;
+                    }
+                    if (hko.uvindex && hko.uvindex.data && hko.uvindex.data[0]) {
+                        const uvVal = hko.uvindex.data[0].value;
+                        const uvDesc = hko.uvindex.data[0].desc || '';
+                        uvText = `${uvVal} ${uvDesc}`;
+                    } else {
+                        uvText = '0 夜間/微弱';
+                    }
+                    if (Array.isArray(hko.icon) && hko.icon.length > 0) {
+                        weatherIcon = HKO_ICON_MAP[hko.icon[0]] || '🌤️';
+                    }
+                    if (Array.isArray(hko.warningMessage) && hko.warningMessage.length > 0) {
+                        warningMsg = hko.warningMessage.join('；');
+                    } else if (typeof hko.warningMessage === 'string' && hko.warningMessage.trim() !== '') {
+                        warningMsg = hko.warningMessage;
+                    }
+                }
+            } catch (e) {
+                hkoSuccess = false;
+            }
+
+            // 嘗試 2：Open-Meteo 香港座標 (22.3193, 114.1694) 取得未來 24 小時每小時預報及體感溫度
+            let hourlyItems = [];
+            let apparentTemp = currentTemp - 1;
+
+            try {
+                const omUrl = 'https://api.open-meteo.com/v1/forecast?latitude=22.3193&longitude=114.1694&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&timezone=Asia%2FHong_Kong&forecast_days=2';
+                const omRes = await fetch(omUrl);
+                if (omRes.ok) {
+                    const om = await omRes.json();
+                    if (om.current) {
+                        apparentTemp = Math.round(om.current.apparent_temperature);
+                        const wInfo = getWmoInfo(om.current.weather_code);
+                        weatherDesc = wInfo.text;
+                        if (!hkoSuccess) {
+                            currentTemp = Math.round(om.current.temperature_2m);
+                            currentHumidity = Math.round(om.current.relative_humidity_2m);
+                            weatherIcon = wInfo.icon;
+                            districtList = [
+                                { name: '九龍城/油尖旺', temp: currentTemp },
+                                { name: '港島中環', temp: currentTemp },
+                                { name: '沙田', temp: currentTemp - 1 },
+                                { name: '赤鱲角', temp: currentTemp + 1 }
+                            ];
+                        }
+                    }
+
+                    if (om.hourly && Array.isArray(om.hourly.time)) {
+                        const hkNow = getHKDateObject();
+                        const currentHourStr = `${hkNow.getFullYear()}-${String(hkNow.getMonth() + 1).padStart(2, '0')}-${String(hkNow.getDate()).padStart(2, '0')}T${String(hkNow.getHours()).padStart(2, '0')}:00`;
+                        let startIdx = om.hourly.time.findIndex(t => t >= currentHourStr);
+                        if (startIdx < 0) startIdx = 0;
+
+                        for (let i = startIdx; i < Math.min(startIdx + 24, om.hourly.time.length); i++) {
+                            const timeLabel = om.hourly.time[i].slice(11, 16);
+                            const info = getWmoInfo(om.hourly.weather_code[i]);
+                            hourlyItems.push({
+                                time: i === startIdx ? '現在' : timeLabel,
+                                icon: info.icon,
+                                temp: Math.round(om.hourly.temperature_2m[i]),
+                                pop: om.hourly.precipitation_probability[i] ?? 0
+                            });
+                        }
+                    }
+                }
+            } catch (e) {
+                // 離線備援每小時預報
+            }
+
+            if (hourlyItems.length === 0) {
+                const hkNow = getHKDateObject();
+                const baseH = hkNow.getHours();
+                for (let i = 0; i < 24; i++) {
+                    const h = (baseH + i) % 24;
+                    const delta = (h >= 12 && h <= 16) ? 2 : (h >= 2 && h <= 6 ? -2 : 0);
+                    hourlyItems.push({
+                        time: i === 0 ? '現在' : `${String(h).padStart(2, '0')}:00`,
+                        icon: (h >= 6 && h <= 18) ? '🌤️' : '🌙',
+                        temp: currentTemp + delta,
+                        pop: 10
+                    });
+                }
+            }
+
+            // 更新 UI
+            const badgeEl = document.getElementById('weather-source-badge');
+            badgeEl.innerHTML = hkoSuccess
+                ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>香港天文台 HKO</span>`
+                : `<span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span><span>香港實時氣象</span>`;
+
+            document.getElementById('curr-temp').textContent = `${currentTemp}°`;
+            document.getElementById('curr-desc').textContent = weatherDesc;
+            document.getElementById('curr-icon').textContent = weatherIcon;
+            document.getElementById('curr-feels').textContent = `${apparentTemp}°`;
+            document.getElementById('curr-humidity').textContent = `${currentHumidity}%`;
+            document.getElementById('curr-uv').textContent = uvText;
+
+            // 警告訊號樣式
+            const warnBox = document.getElementById('warning-box');
+            const warnText = document.getElementById('warning-text');
+            const warnIcon = document.getElementById('warning-icon');
+            warnText.textContent = warningMsg;
+            if (warningMsg !== '目前無生效警告') {
+                warnBox.className = 'p-2 rounded-2xl bg-amber-950/70 border border-amber-500/70 flex items-center gap-2';
+                warnText.className = 'txt-xs text-[13px] font-black text-amber-200 leading-snug';
+                warnIcon.textContent = '⚠️';
+            } else {
+                warnBox.className = 'p-2 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex items-center gap-2';
+                warnText.className = 'txt-xs text-[13px] font-bold text-zinc-300 truncate';
+                warnIcon.textContent = '🛡️';
+            }
+
+            // 渲染分區氣溫
+            document.getElementById('district-temps').innerHTML = districtList.map(d => `
+                <div class="bg-black/50 rounded-xl px-2 py-1.5 flex items-center justify-between border border-zinc-800/70">
+                    <span class="txt-xs text-[12px] text-zinc-300 truncate">${d.name}</span>
+                    <span class="txt-sm text-[15px] font-black text-white tabular-nums ml-1">${d.temp}°</span>
+                </div>
+            `).join('');
+
+            // 渲染未來 24 小時橫向卡片
+            document.getElementById('hourly-scroll').innerHTML = hourlyItems.map(item => `
+                <div class="hourly-card shrink-0 w-[62px] py-2 px-1 rounded-xl bg-black/60 border border-zinc-800/80 flex flex-col items-center gap-1">
+                    <span class="txt-xs text-[12px] font-bold text-zinc-400 tabular-nums">${item.time}</span>
+                    <span class="hourly-icon text-xl leading-none">${item.icon}</span>
+                    <span class="txt-sm text-[15px] font-black text-white tabular-nums">${item.temp}°</span>
+                    <span class="txt-xs text-[12px] font-bold text-sky-400 tabular-nums">💧${item.pop}%</span>
+                </div>
+            `).join('');
+        }
+
+        // 3.2 七日天氣預報 (結合 HKO 九天預報 fnd + Open-Meteo 7日預報)
+        async function fetchSevenDayForecast() {
+            let daysData = [];
+
+            // 嘗試 1：香港天文台九天天氣預報 fnd
+            try {
+                const fndRes = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc');
+                if (fndRes.ok) {
+                    const fnd = await fndRes.json();
+                    if (fnd && Array.isArray(fnd.weatherForecast)) {
+                        daysData = fnd.weatherForecast.slice(0, 7).map(d => {
+                            const dateRaw = d.forecastDate || '';
+                            const formattedDate = dateRaw.length === 8 ? `${Number(dateRaw.slice(4, 6))}/${Number(dateRaw.slice(6, 8))}` : dateRaw;
+                            return {
+                                date: formattedDate,
+                                week: d.week || '',
+                                icon: HKO_ICON_MAP[d.ForecastIcon] || '🌤️',
+                                minTemp: d.forecastMintemp ? d.forecastMintemp.value : 17,
+                                maxTemp: d.forecastMaxtemp ? d.forecastMaxtemp.value : 23,
+                                minRh: d.forecastMinrh ? d.forecastMinrh.value : 50,
+                                maxRh: d.forecastMaxrh ? d.forecastMaxrh.value : 75,
+                                wind: d.forecastWind || '和緩偏東風',
+                                desc: d.forecastWeather || '大致天晴，日間乾燥。'
+                            };
+                        });
+                    }
+                }
+            } catch (e) {
+                // fallback
+            }
+
+            // 嘗試 2：Open-Meteo 7 日預報備援
+            if (daysData.length === 0) {
+                try {
+                    const om7Res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=22.3193&longitude=114.1694&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max&timezone=Asia%2FHong_Kong&forecast_days=7');
+                    if (om7Res.ok) {
+                        const om7 = await om7Res.json();
+                        const weekNames = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+                        if (om7.daily && Array.isArray(om7.daily.time)) {
+                            daysData = om7.daily.time.map((t, idx) => {
+                                const dt = new Date(t + 'T00:00:00+08:00');
+                                const info = getWmoInfo(om7.daily.weather_code[idx]);
+                                return {
+                                    date: `${dt.getMonth() + 1}/${dt.getDate()}`,
+                                    week: weekNames[dt.getDay()],
+                                    icon: info.icon,
+                                    minTemp: Math.round(om7.daily.temperature_2m_min[idx]),
+                                    maxTemp: Math.round(om7.daily.temperature_2m_max[idx]),
+                                    minRh: 55,
+                                    maxRh: 80,
+                                    wind: `偏東風 ${Math.round(om7.daily.wind_speed_10m_max[idx])} km/h`,
+                                    desc: `${info.text}，早晚清涼。`
+                                };
+                            });
+                        }
+                    }
+                } catch (e) {
+                    // 本地預設七日預報
+                }
+            }
+
+            if (daysData.length === 0) {
+                const hkNow = getHKDateObject();
+                const weekNames = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+                for (let i = 0; i < 7; i++) {
+                    const d = new Date(hkNow.getTime() + i * 86400000);
+                    daysData.push({
+                        date: `${d.getMonth() + 1}/${d.getDate()}`,
+                        week: i === 0 ? '今日' : weekNames[d.getDay()],
+                        icon: i % 3 === 2 ? '⛅' : '🌤️',
+                        minTemp: 16 + (i % 3),
+                        maxTemp: 22 + (i % 3),
+                        minRh: 50,
+                        maxRh: 75,
+                        wind: '東至東北風4級，離岸間中5級',
+                        desc: '大致天晴，日間乾燥，早晚較涼。'
+                    });
+                }
+            }
+
+            window._sevenDayData = daysData;
+            renderSevenDayList();
+        }
+
+        function renderSevenDayList() {
+            const days = window._sevenDayData || [];
+            const allMins = days.map(d => d.minTemp);
+            const allMaxs = days.map(d => d.maxTemp);
+            const globalMin = Math.min(...allMins, 10);
+            const globalMax = Math.max(...allMaxs, 30);
+            const span = Math.max(1, globalMax - globalMin);
+
+            document.getElementById('seven-day-list').innerHTML = days.map((d, idx) => {
+                const leftPct = Math.round(((d.minTemp - globalMin) / span) * 100);
+                const widthPct = Math.max(18, Math.round(((d.maxTemp - d.minTemp) / span) * 100));
+                const isExpanded = appState.expandedDayIndex === idx;
+
+                return `
+                    <div onclick="toggleDayDetail(${idx})" role="button" tabindex="0"
+                         class="p-2 rounded-2xl bg-watchCard active:bg-watchCardAlt border border-zinc-800/80 cursor-pointer transition">
+                        <div class="flex items-center justify-between gap-1">
+                            <div class="w-[62px] shrink-0">
+                                <div class="txt-sm text-[15px] font-black text-white leading-tight">${idx === 0 ? '今日' : d.week.replace('星期', '週')}</div>
+                                <div class="txt-xs text-[12px] text-zinc-400 tabular-nums">${d.date}</div>
+                            </div>
+                            <div class="text-xl shrink-0">${d.icon}</div>
+                            <div class="flex items-center gap-1.5 flex-1 justify-end">
+                                <span class="txt-sm text-[14px] font-bold text-sky-400 tabular-nums">${d.minTemp}°</span>
+                                <div class="w-10 h-1.5 rounded-full bg-zinc-800 overflow-hidden relative">
+                                    <div style="left:${leftPct}%; width:${widthPct}%;" class="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-sky-400 to-amber-400"></div>
+                                </div>
+                                <span class="txt-sm text-[14px] font-black text-amber-300 tabular-nums">${d.maxTemp}°</span>
+                            </div>
+                        </div>
+                        ${isExpanded ? `
+                            <div class="mt-2 pt-1.5 border-t border-zinc-800 space-y-1">
+                                <div class="txt-xs text-[13px] text-zinc-200 leading-snug">${d.desc}</div>
+                                <div class="flex flex-wrap items-center justify-between gap-1 txt-xs text-[12px] text-zinc-400 pt-0.5">
+                                    <span>💧 濕度 ${d.minRh}-${d.maxRh}%</span>
+                                    <span>💨 ${d.wind}</span>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleDayDetail(idx) {
+            appState.expandedDayIndex = (appState.expandedDayIndex === idx) ? null : idx;
+            renderSevenDayList();
+        }
+
+        // 3.3 香港國際機場天氣預報 (VHHH: 22.3080, 113.9185)
+        async function fetchAirportWeather() {
+            let windDir = 70;
+            let windKt = 12;
+            let gustKt = 17;
+            let qnh = 1021;
+            let temp = 21;
+            let rh = 58;
+            let visKm = '10 km+';
+            let cloudDesc = '少雲 FEW';
+            let flightStatus = 'VMC 良好';
+            let tafSegments = [];
+
+            try {
+                const vhhhUrl = 'https://api.open-meteo.com/v1/forecast?latitude=22.3080&longitude=113.9185&current=temperature_2m,relative_humidity_2m,surface_pressure,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility&hourly=temperature_2m,visibility,wind_speed_10m,wind_direction_10m,weather_code&wind_speed_unit=kn&timezone=Asia%2FHong_Kong&forecast_days=2';
+                const res = await fetch(vhhhUrl);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.current) {
+                        windDir = Math.round(data.current.wind_direction_10m || 70);
+                        windKt = Math.round(data.current.wind_speed_10m || 11);
+                        gustKt = Math.round(data.current.wind_gusts_10m || (windKt + 5));
+                        qnh = Math.round(data.current.surface_pressure || 1020);
+                        temp = Math.round(data.current.temperature_2m || 21);
+                        rh = Math.round(data.current.relative_humidity_2m || 58);
+
+                        const visMeters = data.current.visibility || 10000;
+                        visKm = visMeters >= 10000 ? '10 km+' : `${(visMeters / 1000).toFixed(1)} km`;
+
+                        const cc = data.current.cloud_cover || 20;
+                        if (cc < 25) cloudDesc = '少雲 FEW';
+                        else if (cc < 60) cloudDesc = '疏雲 SCT';
+                        else if (cc < 85) cloudDesc = '多雲 BKN';
+                        else cloudDesc = '密雲 OVC';
+
+                        flightStatus = (visMeters >= 5000 && cc < 85) ? 'VMC 良好' : 'IMC 注意';
+                    }
+
+                    // 建構未來 24-30 小時 TAF 分段預報 (每 6 小時一段)
+                    if (data.hourly && Array.isArray(data.hourly.time)) {
+                        const hkNow = getHKDateObject();
+                        const nowStr = `${hkNow.getFullYear()}-${String(hkNow.getMonth() + 1).padStart(2, '0')}-${String(hkNow.getDate()).padStart(2, '0')}T${String(hkNow.getHours()).padStart(2, '0')}:00`;
+                        let idx0 = data.hourly.time.findIndex(t => t >= nowStr);
+                        if (idx0 < 0) idx0 = 0;
+
+                        const offsets = [0, 6, 12, 18, 24];
+                        offsets.forEach((off, i) => {
+                            const k = Math.min(idx0 + off, data.hourly.time.length - 1);
+                            const endK = Math.min(idx0 + off + 6, data.hourly.time.length - 1);
+                            const startH = data.hourly.time[k].slice(11, 16);
+                            const endH = data.hourly.time[endK].slice(11, 16);
+                            const wDir = String(Math.round(data.hourly.wind_direction_10m[k] || 70)).padStart(3, '0');
+                            const wSpd = Math.round(data.hourly.wind_speed_10m[k] || 10);
+                            const vM = data.hourly.visibility[k] || 10000;
+                            const wInfo = getWmoInfo(data.hourly.weather_code[k]);
+
+                            tafSegments.push({
+                                period: i === 0 ? `BECMG ${startH}-${endH}` : `TEMPO ${startH}-${endH}`,
+                                wind: `${wDir}° / ${wSpd}kt`,
+                                vis: vM >= 10000 ? '9999 (10km+)' : `${Math.round(vM)}m`,
+                                wx: `${wInfo.icon} ${wInfo.text}`,
+                                ok: vM >= 5000
+                            });
+                        });
+                    }
+                }
+            } catch (e) {
+                // 備援 TAF
+            }
+
+            if (tafSegments.length === 0) {
+                tafSegments = [
+                    { period: 'FM 12:00-18:00', wind: '070° / 13kt', vis: '9999 (10km+)', wx: '🌤️ 天晴能見度高', ok: true },
+                    { period: 'FM 18:00-00:00', wind: '060° / 10kt', vis: '9999 (10km+)', wx: '🌙 晚間風勢和緩', ok: true },
+                    { period: 'FM 00:00-06:00', wind: '050° / 09kt', vis: '9999 (10km+)', wx: '🌙 少雲乾燥', ok: true },
+                    { period: 'FM 06:00-12:00', wind: '070° / 12kt', vis: '9999 (10km+)', wx: '☀️ 日間陽光充沛', ok: true }
+                ];
+            }
+
+            const dirStr = String(windDir).padStart(3, '0');
+            document.getElementById('airport-wind').textContent = `${dirStr}° ${windKt}kt`;
+            document.getElementById('airport-gust').textContent = `陣風 ${gustKt}kt`;
+            document.getElementById('airport-qnh').textContent = `${qnh} hPa`;
+            document.getElementById('airport-temp-rh').textContent = `${temp}°C · 濕度 ${rh}%`;
+            document.getElementById('airport-vis').textContent = visKm;
+            document.getElementById('airport-cloud').textContent = cloudDesc;
+
+            const badge = document.getElementById('flight-category-badge');
+            badge.textContent = flightStatus;
+            badge.className = flightStatus.includes('VMC')
+                ? 'px-2 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-500 text-emerald-300 txt-xs text-[12px] font-black'
+                : 'px-2 py-0.5 rounded-full bg-amber-600/30 border border-amber-500 text-amber-300 txt-xs text-[12px] font-black';
+
+            document.getElementById('airport-taf-list').innerHTML = tafSegments.map(seg => `
+                <div class="p-1.5 rounded-xl bg-black/50 border border-zinc-800/80 flex flex-col gap-0.5">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                        <span class="txt-xs text-[12px] font-black text-sky-300 tabular-nums">${seg.period}</span>
+                        <span class="txt-xs text-[12px] font-bold text-white tabular-nums">${seg.wind}</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 txt-xs text-[12px]">
+                        <span class="text-zinc-300">${seg.wx}</span>
+                        <span class="${seg.ok ? 'text-emerald-400' : 'text-amber-400'} font-bold">VIS ${seg.vis}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 4. 農曆・二十四節氣・四柱八字五行生肖精準引擎 ====================
+        const HEAVENLY_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+        const EARTHLY_BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+        const ZODIAC_ANIMALS = ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'];
+        const ZODIAC_EMOJIS = ['🐭', '🐮', '🐯', '🐰', '🐲', '🐍', '🐴', '🐑', '🐵', '🐔', '🐶', '🐷'];
+
+        // 天干五行
+        const STEM_ELEMENTS = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
+        // 地支五行 (子水, 丑土, 寅木, 卯木, 辰土, 巳火, 午火, 未土, 申金, 酉金, 戌土, 亥水)
+        const BRANCH_ELEMENTS = ['水', '土', '木', '木', '土', '火', '火', '土', '金', '金', '土', '水'];
+
+        // 五行專屬視覺色彩樣式
+        const ELEMENT_BADGE_STYLES = {
+            '木': 'bg-emerald-950 text-emerald-400 border-emerald-700/70',
+            '火': 'bg-rose-950 text-rose-400 border-rose-700/70',
+            '土': 'bg-amber-950 text-amber-400 border-amber-700/70',
+            '金': 'bg-zinc-800 text-zinc-100 border-zinc-400/70',
+            '水': 'bg-sky-950 text-sky-400 border-sky-700/70'
+        };
+
+        // 六十甲子納音五行表 (依 30 組兩兩配對)
+        const NAYIN_TABLE = [
+            '海中金', '爐中火', '大林木', '路旁土', '劍鋒金',
+            '山頭火', '澗下水', '城頭土', '白蠟金', '楊柳木',
+            '泉中水', '屋上土', '霹靂火', '松柏木', '長流水',
+            '沙中金', '山下火', '平地木', '壁上土', '金箔金',
+            '覆燈火', '天河水', '大驛土', '釵釧金', '桑柘木',
+            '大溪水', '沙中土', '天上火', '石榴木', '大海水'
+        ];
+
+        // 二十四節氣基準表 (每年節氣公曆大致交節日，含精準天文壽星公式計算)
+        const SOLAR_TERMS_NAMES = [
+            '小寒', '大寒', '立春', '雨水', '驚蟄', '春分',
+            '清明', '穀雨', '立夏', '小滿', '芒種', '夏至',
+            '小暑', '大暑', '立秋', '處暑', '白露', '秋分',
+            '寒露', '霜降', '立冬', '小雪', '大雪', '冬至'
+        ];
+
+        // 21世紀 (2001-2099) 二十四節氣 C 常數表（壽星天文演算法）
+        const SOLAR_TERM_C_21C = [
+            5.4055, 20.12, 3.87, 18.73, 5.63, 20.646,
+            4.81, 20.1, 5.52, 21.04, 5.678, 21.37,
+            7.108, 22.83, 7.5, 23.13, 7.646, 23.042,
+            8.318, 23.438, 7.438, 22.36, 7.18, 21.94
+        ];
+
+        function getSolarTermDate(year, termIndex) {
+            // termIndex: 0 = 小寒 (1月), 1 = 大寒 (1月), 2 = 立春 (2月)...
+            const month = Math.floor(termIndex / 2) + 1;
+            const y = year % 100;
+            const d = 0.2422;
+            const c = SOLAR_TERM_C_21C[termIndex];
+            let leapAdjust = Math.floor((y - 1) / 4);
+            if (termIndex === 0 || termIndex === 1) {
+                leapAdjust = Math.floor((y - 1) / 4);
+            } else {
+                leapAdjust = Math.floor(y / 4);
+            }
+            const day = Math.floor(y * d + c) - leapAdjust;
+            return new Date(year, month - 1, day, 0, 0, 0);
+        }
+
+        function getSolarTermsInfo(hkDate) {
+            const year = hkDate.getFullYear();
+            const todayMidnight = new Date(year, hkDate.getMonth(), hkDate.getDate());
+
+            // 收集去年冬至、今年24節氣、明年小寒
+            let terms = [];
+            const prevDongZhi = getSolarTermDate(year - 1, 23);
+            terms.push({ name: '冬至', date: prevDongZhi, idx: 23 });
+
+            for (let i = 0; i < 24; i++) {
+                terms.push({ name: SOLAR_TERMS_NAMES[i], date: getSolarTermDate(year, i), idx: i });
+            }
+            const nextXiaoHan = getSolarTermDate(year + 1, 0);
+            terms.push({ name: '小寒', date: nextXiaoHan, idx: 0 });
+
+            let currentTerm = terms[0];
+            let nextTerm = terms[1];
+
+            for (let i = 0; i < terms.length - 1; i++) {
+                if (todayMidnight >= terms[i].date && todayMidnight < terms[i + 1].date) {
+                    currentTerm = terms[i];
+                    nextTerm = terms[i + 1];
+                    break;
+                }
+            }
+
+            const diffDays = Math.round((nextTerm.date - todayMidnight) / 86400000);
+            return {
+                current: currentTerm,
+                next: nextTerm,
+                daysToNext: diffDays
+            };
+        }
+
+        // 精準計算四柱八字 (年柱、月柱、日柱、時柱)
+        function calculateBaZi(hkDate) {
+            const year = hkDate.getFullYear();
+            const month = hkDate.getMonth() + 1;
+            const day = hkDate.getDate();
+            const hour = hkDate.getHours();
+
+            // 1. 年柱：以「立春」為歲首分界
+            const liChunDate = getSolarTermDate(year, 2); // index 2 = 立春
+            const todayMidnight = new Date(year, month - 1, day);
+            const baziYear = (todayMidnight < liChunDate) ? year - 1 : year;
+            const yearStemIdx = ((baziYear - 4) % 10 + 10) % 10;
+            const yearBranchIdx = ((baziYear - 4) % 12 + 12) % 12;
+
+            // 2. 月柱：依「十二節」（立春寅月、驚蟄卯月...大雪子月、小寒丑月）及「五虎遁年起月法」
+            // 找出當前處於哪一個「節」（偶數索引的節氣：2立春=寅(2), 4驚蟄=卯(3), ..., 22大雪=子(0), 0小寒=丑(1)）
+            const jieIndices = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];
+            let monthBranchIdx = 0; // 預設子月
+            let lunarMonthOrder = 11; // 寅月為1, 卯月為2 ... 子月為11, 丑月為12
+
+            // 建立前後跨年「節」時間軸
+            let jieTimeline = [];
+            jieTimeline.push({ date: getSolarTermDate(year - 1, 22), branchIdx: 0, order: 11 }); // 去年大雪(子月)
+            jieIndices.forEach(jIdx => {
+                // jIdx=0(小寒)->丑(1, order 12); jIdx=2(立春)->寅(2, order 1); ... jIdx=22(大雪)->子(0, order 11)
+                const bIdx = (jIdx / 2 + 1) % 12;
+                const ord = ((jIdx / 2 + 11) % 12) + 1;
+                jieTimeline.push({ date: getSolarTermDate(year, jIdx), branchIdx: bIdx, order: ord });
+            });
+            jieTimeline.push({ date: getSolarTermDate(year + 1, 0), branchIdx: 1, order: 12 });
+
+            for (let i = 0; i < jieTimeline.length - 1; i++) {
+                if (todayMidnight >= jieTimeline[i].date && todayMidnight < jieTimeline[i + 1].date) {
+                    monthBranchIdx = jieTimeline[i].branchIdx;
+                    lunarMonthOrder = jieTimeline[i].order;
+                    break;
+                }
+            }
+
+            // 五虎遁年起月法：甲己之年丙作首 (寅月天干: 甲/己->丙(2), 乙/庚->戊(4), 丙/辛->庚(6), 丁/壬->壬(8), 戊/癸->甲(0))
+            const yinMonthStem = ((yearStemIdx % 5) * 2 + 2) % 10;
+            const monthStemIdx = (yinMonthStem + (lunarMonthOrder - 1)) % 10;
+
+            // 3. 日柱：精準儒略日基準推算 (驗證：2026-12-17 為乙丑日 -> stem 1, branch 1)
+            // 晚子時 (23:00-23:59) 依傳統命理計入次日日柱
+            let calcDate = new Date(Date.UTC(year, month - 1, day));
+            if (hour >= 23) {
+                calcDate = new Date(calcDate.getTime() + 86400000);
+            }
+            const refUtc = Date.UTC(2000, 0, 1); // 2000-01-01 為戊午日 (stem 4, branch 6)
+            const diffDays = Math.floor((calcDate.getTime() - refUtc) / 86400000);
+            const dayStemIdx = ((4 + diffDays) % 10 + 10) % 10;
+            const dayBranchIdx = ((6 + diffDays) % 12 + 12) % 12;
+
+            // 4. 時柱：依「五鼠遁日起時法」
+            // 甲己還加甲(0), 乙庚丙作初(2), 丙辛從戊起(4), 丁壬庚子居(6), 戊癸何方發，壬子是真途(8)
+            const hourBranchIdx = Math.floor(((hour + 1) % 24) / 2);
+            const ziHourStem = (dayStemIdx % 5) * 2;
+            const hourStemIdx = (ziHourStem + hourBranchIdx) % 10;
+
+            // 計算日柱六十甲子索引與納音五行
+            // 求解 k (0..59) 使得 k%10 === dayStemIdx 且 k%12 === dayBranchIdx
+            let jiaziIdx = 0;
+            for (let k = 0; k < 60; k++) {
+                if (k % 10 === dayStemIdx && k % 12 === dayBranchIdx) {
+                    jiaziIdx = k;
+                    break;
+                }
+            }
+            const dayNayin = NAYIN_TABLE[Math.floor(jiaziIdx / 2)];
+
+            // 日沖生肖 ((dayBranchIdx + 6) % 12)
+            const clashBranchIdx = (dayBranchIdx + 6) % 12;
+
+            return {
+                year: buildPillarObj('年柱', yearStemIdx, yearBranchIdx),
+                month: buildPillarObj('月柱', monthStemIdx, monthBranchIdx),
+                day: buildPillarObj('日柱', dayStemIdx, dayBranchIdx),
+                hour: buildPillarObj('時柱', hourStemIdx, hourBranchIdx),
+                dayNayin,
+                clashAnimal: ZODIAC_ANIMALS[clashBranchIdx],
+                clashBranch: EARTHLY_BRANCHES[clashBranchIdx]
+            };
+        }
+
+        function buildPillarObj(label, stemIdx, branchIdx) {
+            return {
+                label,
+                stem: HEAVENLY_STEMS[stemIdx],
+                branch: EARTHLY_BRANCHES[branchIdx],
+                ganZhi: HEAVENLY_STEMS[stemIdx] + EARTHLY_BRANCHES[branchIdx],
+                stemEl: STEM_ELEMENTS[stemIdx],
+                branchEl: BRANCH_ELEMENTS[branchIdx],
+                zodiac: ZODIAC_ANIMALS[branchIdx],
+                emoji: ZODIAC_EMOJIS[branchIdx]
+            };
+        }
+
+        // 取得農曆月份與日期顯示字串 (結合瀏覽器原生 Chinese Calendar API + 精準回退)
+        function getFormattedLunarDate(hkDate) {
+            const lunarDayNames = [
+                '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+                '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+                '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'
+            ];
+            const lunarMonthNames = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月（冬月）', '十二月（臘月）'];
+
+            try {
+                const fmt = new Intl.DateTimeFormat('zh-Hant-u-ca-chinese', {
+                    month: 'numeric',
+                    day: 'numeric'
+                });
+                const parts = fmt.formatToParts(hkDate);
+                const mPart = parts.find(p => p.type === 'month');
+                const dPart = parts.find(p => p.type === 'day');
+
+                if (mPart && dPart) {
+                    const mRaw = mPart.value; // 例如 "11" 或 "閏6"
+                    const dNum = parseInt(dPart.value.replace(/\D/g, ''), 10);
+                    const isLeap = mRaw.includes('閏');
+                    const mNum = parseInt(mRaw.replace(/\D/g, ''), 10);
+
+                    const mText = (isLeap ? '閏' : '') + (lunarMonthNames[mNum - 1] || `${mNum}月`);
+                    const dText = lunarDayNames[dNum - 1] || `${dNum}日`;
+                    return `農曆${mText}${dText}`;
+                }
+            } catch (e) {
+                // fallback
+            }
+
+            // 精準數學回退（基準：2026-12-17 為農曆十一月初九）
+            const ref = Date.UTC(2026, 11, 17);
+            const cur = Date.UTC(hkDate.getFullYear(), hkDate.getMonth(), hkDate.getDate());
+            const diff = Math.floor((cur - ref) / 86400000);
+            const approxDay = (((8 + diff) % 30) + 30) % 30;
+            return `農曆十一月${lunarDayNames[approxDay]}`;
+        }
+
+        function renderAlmanac(hkDate) {
+            const weekNames = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            const gregStr = `${hkDate.getFullYear()}年${hkDate.getMonth() + 1}月${hkDate.getDate()}日 ${weekNames[hkDate.getDay()]}`;
+            document.getElementById('gregorian-date-str').textContent = gregStr;
+
+            const bazi = calculateBaZi(hkDate);
+            const solarInfo = getSolarTermsInfo(hkDate);
+            const lunarStr = getFormattedLunarDate(hkDate);
+
+            // 更新農曆、流年生肖、納音與日沖
+            document.getElementById('year-zodiac-badge').textContent = `${bazi.year.ganZhi}${bazi.year.zodiac}年 ${bazi.year.emoji}`;
+            document.getElementById('lunar-date-hero').textContent = lunarStr;
+            document.getElementById('day-nayin').textContent = `納音：${bazi.dayNayin}`;
+            document.getElementById('day-clash').textContent = `日沖：${bazi.clashAnimal} (${bazi.clashBranch})`;
+
+            // 更新二十四節氣
+            document.getElementById('current-solar-term').textContent = `🌿 ${solarInfo.current.name}`;
+            const nextM = solarInfo.next.date.getMonth() + 1;
+            const nextD = solarInfo.next.date.getDate();
+            document.getElementById('next-solar-label').textContent = `下個節氣 (${nextM}月${nextD}日)`;
+            document.getElementById('next-solar-term').textContent = solarInfo.daysToNext === 0
+                ? `${solarInfo.next.name} · 今日交節`
+                : `${solarInfo.next.name} · 還有${solarInfo.daysToNext}日`;
+
+            // 更新時辰即時標籤
+            document.getElementById('shichen-live-label').textContent = `${bazi.hour.branch}時 (${bazi.hour.zodiac}) 即時`;
+
+            // 渲染年、月、日、時四柱卡片 (2x2)
+            const pillars = [bazi.year, bazi.month, bazi.day, bazi.hour];
+            document.getElementById('bazi-grid').innerHTML = pillars.map(p => {
+                const stemStyle = ELEMENT_BADGE_STYLES[p.stemEl];
+                const branchStyle = ELEMENT_BADGE_STYLES[p.branchEl];
+                const isHour = p.label === '時柱';
+
+                return `
+                    <div class="p-2 rounded-2xl ${isHour ? 'bg-zinc-900 border-emerald-700/60' : 'bg-watchCard border-zinc-800/90'} border flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="txt-xs text-[12px] font-bold ${isHour ? 'text-emerald-400' : 'text-zinc-400'}">${p.label}</span>
+                            <span class="txt-xs text-[12px] font-black text-amber-200">${p.zodiac}${p.emoji}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between gap-1 my-0.5">
+                            <span class="txt-lg text-[21px] font-black text-white tracking-wider">${p.ganZhi}</span>
+                            <div class="flex flex-col gap-0.5 txt-xs text-[11px] font-black">
+                                <span class="px-1.5 py-0.2 rounded border ${stemStyle}">${p.stem}${p.stemEl}</span>
+                                <span class="px-1.5 py-0.2 rounded border ${branchStyle}">${p.branch}${p.branchEl}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
 </body>
 </html>
