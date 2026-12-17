@@ -15,12 +15,47 @@
     #app {
       width: 100%; height: 100%; max-width: 380px; margin: 0 auto;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 12px 10px 10px 10px;
+      padding: 8px;
     }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #9ca3af; }
-    .tab-btns { display: flex; gap: 6px; }
-    .tab-btn { background: #1c1c1e; color: #fff; border: 1px solid #333; border-radius: 99px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #9ca3af; margin-bottom: 6px; }
+    .tab-btns { display: flex; gap: 4px; }
+    .tab-btn { background: #1c1c1e; color: #fff; border: 1px solid #333; border-radius: 99px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .tab-btn.active { background: #0a84ff; border-color: #0a84ff; }
+    
+    /* 面板通用設定 */
+    .panel { display: none; flex: 1; flex-direction: column; justify-content: center; gap: 8px; overflow-y: auto; }
+    .panel.show { display: flex; }
+
+    /* 四格填滿全頁大按鈕 (Apple Watch 專用) */
+    .grid-menu {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      height: 100%;
+    }
+    .watch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      border-radius: 20px;
+      font-weight: 900;
+      transition: transform 0.1s ease, filter 0.1s ease;
+    }
+    .watch-btn:active { transform: scale(0.94); filter: brightness(1.2); }
+    .watch-btn .icon { font-size: 32px; margin-bottom: 4px; line-height: 1; }
+    .watch-btn .label { font-size: 18px; letter-spacing: 1px; }
+
+    .btn-weather { background: linear-gradient(145deg, #0284c7, #0369a1); border: 1px solid rgba(125,211,252,0.3); }
+    .btn-bus     { background: linear-gradient(145deg, #d97706, #b45309); border: 1px solid rgba(253,230,138,0.3); }
+    .btn-duty    { background: linear-gradient(145deg, #16a34a, #15803d); border: 1px solid rgba(134,239,172,0.3); }
+    .btn-news    { background: linear-gradient(145deg, #dc2626, #b91c1c); border: 1px solid rgba(252,165,165,0.3); }
+
+    /* 原有中控台樣式 */
     .card { background: #1c1c1e; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 10px 12px; }
     .bat-row { display: flex; justify-content: space-between; background: #000; border-radius: 10px; padding: 4px 10px; font-size: 11px; font-weight: 800; margin-bottom: 6px; }
     .date-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #7dd3fc; }
@@ -35,8 +70,6 @@
     .w-box { background: rgba(0,0,0,0.45); border-radius: 10px; padding: 5px 2px; }
     .w-lbl { font-size: 10px; color: #9ca3af; }
     .w-val { font-size: 14px; font-weight: 900; margin-top: 1px; }
-    .panel { display: none; flex: 1; flex-direction: column; justify-content: center; gap: 8px; overflow-y: auto; }
-    .panel.show { display: flex; }
     .duty-item { display: flex; justify-content: space-between; align-items: center; background: #1c1c1e; padding: 8px 10px; border-radius: 12px; font-size: 13px; font-weight: 800; }
     .duty-me { border: 1px solid #30d158; background: rgba(48,209,88,0.15); }
     .code-tag { background: #333; padding: 2px 8px; border-radius: 6px; font-size: 11px; }
@@ -47,15 +80,38 @@
   <div id="app">
     <div class="top-bar">
       <div class="tab-btns">
+        <button class="tab-btn active" id="btn-3" onclick="switchTab(3)">快捷</button>
+        <button class="tab-btn" id="btn-1" onclick="switchTab(1)">中控</button>
         <button class="tab-btn" id="btn-0" onclick="switchTab(0)">更表</button>
-        <button class="tab-btn active" id="btn-1" onclick="switchTab(1)">主頁</button>
-        <button class="tab-btn" id="btn-2" onclick="switchTab(2)">QR碼</button>
+        <button class="tab-btn" id="btn-2" onclick="switchTab(2)">QR</button>
       </div>
       <span id="top-clock">--:--</span>
     </div>
 
+    <!-- 分頁 3（預設首頁）：四個填滿全頁大按鈕 -->
+    <div class="panel show" id="panel-3">
+      <div class="grid-menu">
+        <a href="https://heiyin0728.github.io/watch/weather.html" class="watch-btn btn-weather">
+          <span class="icon">🌤️</span>
+          <span class="label">天氣</span>
+        </a>
+        <a href="https://heiyin0728.github.io/watch/traffic.html?v=9" class="watch-btn btn-bus">
+          <span class="icon">🚌</span>
+          <span class="label">巴士</span>
+        </a>
+        <a href="https://duty-sand.vercel.app/watch.html" class="watch-btn btn-duty">
+          <span class="icon">📅</span>
+          <span class="label">更期</span>
+        </a>
+        <a href="https://heiyin0728.github.io/watch/news.html" class="watch-btn btn-news">
+          <span class="icon">📰</span>
+          <span class="label">新聞</span>
+        </a>
+      </div>
+    </div>
+
     <!-- 分頁 1：中控主頁 -->
-    <div class="panel show" id="panel-1">
+    <div class="panel" id="panel-1">
       <div class="card">
         <div class="bat-row" onclick="editBat()">
           <span style="color:#34d399;">📱 <span id="p-bat">--%</span></span>
@@ -107,17 +163,17 @@
         </div>
       </div>
     </div>
-
-    <div style="text-align:center;font-size:10px;color:#6b7280;">QEH AED Watch · 點擊上方按鈕切換頁面</div>
   </div>
 
   <script>
     var dayOffset = 0;
 
     function switchTab(idx) {
-      for (var i = 0; i < 3; i++) {
-        document.getElementById('panel-' + i).className = (i === idx) ? 'panel show' : 'panel';
-        document.getElementById('btn-' + i).className = (i === idx) ? 'tab-btn active' : 'tab-btn';
+      for (var i = 0; i < 4; i++) {
+        var panel = document.getElementById('panel-' + i);
+        var btn = document.getElementById('btn-' + i);
+        if (panel) panel.className = (i === idx) ? 'panel show' : 'panel';
+        if (btn) btn.className = (i === idx) ? 'tab-btn active' : 'tab-btn';
       }
     }
 
