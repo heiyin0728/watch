@@ -1,17 +1,47 @@
 {
-  "updatedAt": "2026-12-18T14:16:55.705Z",
+  "updatedAt": "2026-12-18T19:03:48.666Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
-    "stheadline": 20,
     "oncc": 0,
     "am730": 0,
+    "stheadline": 20,
     "headline": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882098-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "入境處連日打擊非法勞工行動 突擊600多處地點拘逾百人",
+      "summary": "入境處本月7日起一連11日打擊非法勞工，針對裝修、建造、飲食等行業，突擊巡查全港673個地點，共拘捕103人，包括73名非法勞工、27名涉嫌聘用非法勞工的僱主和3名協助及教唆者。 部分被捕的非法勞工，亦涉嫌行使及管有懷疑偽造身份證或他人身份",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882098-20261219.htm",
+      "pubDate": 1797610185000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882097-20261218.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "發展局局長指示支援及服務局向交驗樓顧問預審名單公司發招標文件",
+      "summary": "政府日前完成樓宇維修支援及服務局的公司註冊，爭取月底前完成董事會任命。發展局局長作為支援及服務局的首任董事，指示支援及服務局向早前遞交驗樓顧問「預審名單」的公司發出招標文件，邀請它們就「樓宇公用部分驗樓顧問服務定期合約」提交標書，招標期為期",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882097-20261218.htm",
+      "pubDate": 1797609592000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882093-20261218.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "友邦嘉年華強調配合檢查及審批程序 取得許可後才開放機動遊戲",
+      "summary": "提供機動遊戲設施的友邦嘉年華，下周二起在中環海濱舉行。政府表示，據了解，部分機動遊戲組件昨日才運抵現場，公眾安全是政府首要考慮，在機電署完成審批前，該些機動遊戲不能提供給市民使用。 友邦嘉年華主辦機構發言人表示，受全球船期延誤影響，部分機動",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882093-20261218.htm",
+      "pubDate": 1797605371000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882086-20261218.htm",
       "sourceId": "rthk",
@@ -118,7 +148,7 @@
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
       "title": "中學文憑試實施防作弊措施不得佩戴智慧眼鏡 違規將取消全部成績",
-      "summary": "考評局公布，由2027年香港中學文憑試起 (DSE)，所有本地及內地文憑試試場將實施強化防作弊措施，包括考生不得在試場範圍內佩戴智慧眼鏡，例如配備人工智能或擴增實境等功能的眼鏡或者其他智能穿戴式裝置，亦不得將有關裝置放在桌上、抽屜內或身上。",
+      "summary": "考評局公布，由2027年香港中學文憑試起，所有本地及內地文憑試試場將實施強化防作弊措施，包括考生不得在試場範圍內佩戴智慧眼鏡，例如配備人工智能或擴增實境等功能的眼鏡或者其他智能穿戴式裝置，亦不得將有關裝置放在桌上、抽屜內或身上。不論裝置是否",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882070-20261218.htm",
       "pubDate": 1797590171000
     },
@@ -181,36 +211,6 @@
       "summary": "18名分間單位業主因違反《業主與租客（綜合）條例》規定，在東區裁判法院承認控罪，被判處罰款介乎700元至26000元，合計罰款共約11萬元。自《條例》生效以來，差餉物業估價署合共檢控1674宗個案，而就法庭已處理的1502宗個案均全數成功定",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882064-20261218.htm",
       "pubDate": 1797587037000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882063-20261218.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "沙田小瀝源學生宿舍用地下周四起招標",
-      "summary": "政府下周四起招標出售沙田小瀝源學生宿舍用地，明年1月22日截標。 地皮位於沙田小瀝源源順圍與源康街交界，面積約1.18萬平方呎，指定作學生宿舍用途；最低及最高樓面面積分別約6.75萬平方呎及11.25萬平方呎。 編輯：宋家樑",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882063-20261218.htm",
-      "pubDate": 1797586734000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882061-20261218.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "地政總署：沙田石門大涌橋路住宅地收到7份標書",
-      "summary": "地政總署公布，中午截標的沙田石門大涌橋路住宅地，合共收到7份標書。 遞交標書現場所見，華懋、長實、中國海外、嘉華及信置等都有入標競投。 項目是今季賣地表內唯一地皮，市場估值分歧，預計介乎約24.1億元至42.8億元，相當於每平方呎樓面地價4",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882061-20261218.htm",
-      "pubDate": 1797586267000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882056-20261218.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "本港二手樓價按星期反彈逾0.5% 中原料樓價調整未結束",
-      "summary": "反映本港二手樓價走勢的中原城市領先指數（CCL）最新報157.74，按星期升0.52%，自近7個月低位反彈；今年累計升約9.5%。 中原指，港股偏軟、內地收緊資金管制、加息陰霾，以及臨近聖誕節長假等因素影響，成交明顯減慢，認為樓價調整仍未結",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882056-20261218.htm",
-      "pubDate": 1797584186000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
