@@ -1,17 +1,27 @@
 {
-  "updatedAt": "2026-12-17T22:35:29.156Z",
+  "updatedAt": "2026-12-18T01:45:41.097Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "stheadline": 20,
-    "headline": 0,
     "mingpao": 0,
     "oncc": 0,
     "am730": 0,
+    "stheadline": 20,
+    "headline": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881988-20261218.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "任志剛建議制定機制讓大部分股票可用人民幣買賣",
+      "summary": "金管局首任總裁任志剛接受本台節目《廣播道會客室》訪問時表示，香港作為國際金融中心，目前排在全球第三，位列紐約、倫敦之後，未來是否可以「做強做大」，視乎國家會否放寬內地投資者的限制。 任志剛表示，目前已經有「南向通」的「互聯互通」安排，但內地",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881988-20261218.htm",
+      "pubDate": 1797552902000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881954-20261218.htm",
       "sourceId": "rthk",
@@ -201,16 +211,6 @@
       "summary": "東盟香港經貿中心舉行開幕典禮。東盟秘書長高金洪在香港出席活動致辭時重申，支持香港加入《區域全面經濟夥伴關係協定》（RCEP），強調東盟成員國立場明確，相信香港加入可為雙方帶來實質利益。 高金洪表示，希望新成立的東盟香港經貿中心可3方面發揮策",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1881916-20261217.htm",
       "pubDate": 1797503539000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881915-20261217.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "中間人行賄法團秘書圖奪7000萬元大維修合約 被判監7個月",
-      "summary": "廉政公署早前起訴一名曾任職物業顧問的中間人，行賄一名私人住宅大廈時任業主立案法團秘書，以圖協助一間工程承建商取得大廈逾7000萬元的大維修合約，賄款為工程利潤的3成，即約210萬元。被告在區域法院被判入獄7個月。 被告現年78歲。案情指，被",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881915-20261217.htm",
-      "pubDate": 1797503145000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
