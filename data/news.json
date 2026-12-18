@@ -1,216 +1,216 @@
 {
-  "updatedAt": "2026-12-18T07:22:40.515Z",
+  "updatedAt": "2026-12-18T14:16:55.705Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "stheadline": 20,
-    "headline": 0,
     "mingpao": 0,
+    "stheadline": 20,
     "oncc": 0,
     "am730": 0,
+    "headline": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882033-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882086-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "廉署起訴賽馬會護士涉嫌以假單據申請報銷醫療及電子用品開支",
-      "summary": "廉政公署落案起訴一名時任賽馬會註冊護士，涉嫌使用虛假單據申請報銷醫療及電子用品採購開支，涉款共逾27000元。 被告42歲，是賽馬會馬房醫療團隊時任註冊護士，被控13項代理人意圖欺騙其主事人而使用文件罪名。被告獲准保釋，下星期一在沙田裁判法",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882033-20261218.htm",
-      "pubDate": 1797573150000
+      "title": "醫衞局轄下研究基金系統本月初疑遭入侵 約5千個帳戶受影響",
+      "summary": "醫務衞生局公布，該局轄下研究基金秘書處的研究項目管理電腦系統，本月2日發生系統保安事件，系統帳戶及資料懷疑遭到未經授權取用，受影響帳戶約5000個，涉及姓名、辦公室地址、電郵、電話號碼等。另外大約2600名為基金評審申請或項目報告的非本地評",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882086-20261218.htm",
+      "pubDate": 1797599336000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882031-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882083-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "​律政司發布第二版支援「出海」香港法律專業服務提供者名冊",
-      "summary": "律政司發布第二版《支援「出海」香港法律專業服務提供者名冊》，為內地企業提供更詳盡、精準的香港法律服務資訊，助力企業「走出去」。 律政司副司長張國鈞表示，發布第二版《名冊》適逢出海平台成立一周年，別具意義。第二版《名冊》除了延續首版的核心特色",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882031-20261218.htm",
-      "pubDate": 1797572983000
+      "title": "為有保障 政府提醒內地來港看演唱會人士切勿乘非法跨境出租車",
+      "summary": "運輸署提醒內地來港觀看演唱會的人士，切勿乘坐非法跨境出租車，否則萬一發生意外，第三者保險可能失效無保障。 署方表示，合法車車頭及車尾均會貼有「過境出租車」標誌，乘客在上車前可到運輸署網頁查核車牌，確認安全再出發。 署方指，在本月20日，宋皇",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882083-20261218.htm",
+      "pubDate": 1797596423000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882030-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882082-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "鄧炳強：打擊非法轉注燃油會賦權消防處人員截停搜查及拘捕",
-      "summary": "立法會法案委員會審議消防修訂條例草案及定額罰款消防條例草案。 保安局局長鄧炳強表示，在加強執法權力及打擊非法轉注燃油方面，會賦予消防處人員截停、搜查、拘捕和檢取車輛等權力。 議員林筱魯關注會提供甚麼裝備予相關執法人員。鄧炳強說，相關消防人員",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882030-20261218.htm",
-      "pubDate": 1797572871000
+      "title": "甄沾記椰子雪糕有樣本大腸菌群超標 食安中心籲業界停售相關批次",
+      "summary": "食物安全中心從銅鑼灣一個展覽的食品攤檔抽取甄沾記椰子雪糕樣本檢測，發現該雪糕樣本的大腸菌群含量為每克240個，超出每克100個法例上限。 涉事的雪糕產自香港，淨容量473毫升，生產商為森永貿易有限公司。 食安中心表示，業界如持有受影響批次的",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882082-20261218.htm",
+      "pubDate": 1797596028000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882029-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882081-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "恒指下午初段升逾150點",
-      "summary": "恒指下午初段升逾150點，較早時報22026點，升153點，升幅0.7%。 科技指數報3555點，升1點。 編輯：宋家樑",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882029-20261218.htm",
-      "pubDate": 1797571283000
+      "title": "香港非遺代表名錄傳承人及群體 將獲頒證書並拍片介紹技藝",
+      "summary": "非物質文化遺產辦事處早前公布首批「香港非物質文化遺產代表作名錄」，共確認21名個人及15個群體為傳承人，涵蓋非遺代表作名錄18個項目，包括粵劇、大澳端午龍舟遊涌、香港潮人盂蘭勝會、長洲太平清醮、中秋節大坑舞火龍等。非遺辦總監吳雪君表示，將向",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882081-20261218.htm",
+      "pubDate": 1797595508000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882027-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882079-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "洪水橋綠色集體運輸系統招標 洪水橋近田心路用地獲批作財務資助",
-      "summary": "政府公布，行政長官會同行政會議已批准洪水橋/厦村新發展區智慧綠色集體運輸系統、洪水橋西線項目的財務安排，今日就項目公開招標。營運商會負責融資、設計、建造、營運和維修系統。由於項目在扣除預計總開支後的預計總收入現值會少於預期資本回報，政府將透",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882027-20261218.htm",
-      "pubDate": 1797570358000
+      "title": "屯馬綫洪水橋站主體結構明年接駁高架橋",
+      "summary": "港鐵於屯馬綫天水圍站與兆康站之間加建的洪水橋站，屬全球首次以「先建站、後平移」方式，在營運中的鐵路高架橋加建車站。港鐵表示，往烏溪沙方向的車站主體結構，已經成形，準備明年平移接駁入屯馬綫高架橋。 至於整個工程項目，目標於2030年完成。 編",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882079-20261218.htm",
+      "pubDate": 1797594643000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882026-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882080-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "下學年自資學士學位課程學生免審查資助額 每年35120元",
-      "summary": "教育局公布，2027/28學年「為修讀香港自資學士學位課程學生提供的免入息審查資助計劃」的資助金額為每年35120元。 資助金額適用於符合資格的新生和舊生，資助會在相關課程的正常修業期內發放。合資格學生只須支付扣除資助後的學費，有需要的學生",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882026-20261218.htm",
-      "pubDate": 1797570348000
+      "title": "任志剛：可於大灣區試行閉環管理不同互聯互通",
+      "summary": "金管局首任總裁任志剛接受本台節目《廣播道會客室》訪問，指香港作為國際金融中心，未來能否做大做強，視乎國家會否放寬對內地投資者參與香港市場的限制。 任志剛又建議，在粵港澳大灣區試行閉環管理不同的互聯互通渠道，認為有助推動香港經濟發展。 編輯：",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882080-20261218.htm",
+      "pubDate": 1797594598000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882024-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882078-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "林定國於維也納出席聯合國貿法委周年活動 將續加強國際交流合作",
-      "summary": "律政司司長林定國在奧地利維也納繼續歐洲訪問行程。他出席聯合國國際貿易法委員會成立六十周年誌慶壓軸活動，並與不同法律機構代表會面。 林定國在當地時間星期四，出席貿法委成立六十周年慶祝酒會，並在專題討論環節發表演說，表示特區一直通過不同方式持續",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882024-20261218.htm",
-      "pubDate": 1797569826000
+      "title": "洪水橋／厦村智慧綠色集運系統招標",
+      "summary": "行政長官會同行政會議，批准洪水橋／厦村新發展區智慧綠色集體運輸系統洪水橋西線項目的財務安排，項目今日起公開招標，明年6月18日中午12時截止。 招標合約包括為該運輸系統進行融資、設計、建造、測試和運作，以及在20年的專營期內營運和維修系統。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882078-20261218.htm",
+      "pubDate": 1797594556000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882023-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882077-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "銀行公會發現網站異常情況 已暫停服務並採取額外保安措施",
-      "summary": "香港銀行公會表示，發現網站出現異常情況，已即時暫停網站服務，並正採取額外保安措施，以便儘快恢復網站運作。 公會說，公眾可透過財資市場公會網站 (https://benchmark.tma.org.hk/benchmark/history/h",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882023-20261218.htm",
-      "pubDate": 1797569759000
+      "title": "政府推出「長者健齡服務」 80元可接受健康篩查",
+      "summary": "基層醫療署本月30日起，在地區康健中心推出「長者健齡服務」，65至69歲長者及衞生署長者健康中心會員，支付80元就可以接受認知、行動、泌尿問題及心理等方面的初步篩查及評估，計劃首年提供12萬個名額。 編輯：梁家奇",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882077-20261218.htm",
+      "pubDate": 1797594535000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882021-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882072-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "政府展開洪水橋西線（第一階段）採購及營運合約公開招標",
-      "summary": "運輸及物流局局長陳美寶宣布，政府今日展開洪水橋/厦村新發展區內的智慧綠色集體運輸系統，即洪水橋西線（第一階段）的採購和營運合約公開招標，涉及融資、設計、建造和營運，招標期至明年6月18日。 局方提交立法會的文件指出，洪水橋西線項目全長約7公",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882021-20261218.htm",
-      "pubDate": 1797568458000
+      "title": "【重溫】2026年12月18日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882072-20261218.htm",
+      "pubDate": 1797594292000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882019-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882073-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "古洞北公共運輸交匯處周日啟用",
-      "summary": "運輸署表示，位於古洞北第25區鄉梓路29號的古洞北公共運輸交匯處，將於星期日啓用，以配合古洞北新發展區的房屋發展項目帶來的交通需求。 發言人說，署方因應古洞北新發展區分階段入伙，已規劃開辦全新專營巴士路線及調整現有路線，便利接駁至鐵路站及區",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882019-20261218.htm",
-      "pubDate": 1797567941000
+      "title": "友邦嘉年華下周二舉行 政府稱未完成審批前機動遊戲不予使用",
+      "summary": "友邦嘉年華下周二起在中環海濱舉行，主辦單位上月的新聞稿表示設有機動遊戲。政府發言人回應傳媒查詢時說，據了解，部分組件昨天才運抵現場。當局說，公眾安全是政府的首要考慮。現時距離活動開幕日期只有數天，機電工程署已向主辦單位表明，在活動開幕日期前",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882073-20261218.htm",
+      "pubDate": 1797592411000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882018-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882070-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "沙田石門住宅地截標 最少收到7份標書",
-      "summary": "沙田石門大涌橋路與安心街交界住宅地截標，最少收到7份標書，發展商包括長實、中國海外、嘉華及信置，華懋亦獨資入標。 嘉華國際發展及租務總監（香港地產）尹紫薇表示，近日美國聯儲局進一步加息，但項目發展長達4-5年，出價不會只考慮目前市況，預計樓",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882018-20261218.htm",
-      "pubDate": 1797567857000
+      "title": "中學文憑試實施防作弊措施不得佩戴智慧眼鏡 違規將取消全部成績",
+      "summary": "考評局公布，由2027年香港中學文憑試起 (DSE)，所有本地及內地文憑試試場將實施強化防作弊措施，包括考生不得在試場範圍內佩戴智慧眼鏡，例如配備人工智能或擴增實境等功能的眼鏡或者其他智能穿戴式裝置，亦不得將有關裝置放在桌上、抽屜內或身上。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882070-20261218.htm",
+      "pubDate": 1797590171000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882017-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882069-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "基層醫療署推長者健齡服務 為長者提供認知及泌尿等7大範疇檢查",
-      "summary": "基層醫療署本月30日起，在地區康健中心推出長者健齡服務，為65至69歲長者，以及衞生署長者健康中心會員，提供跨專業身心健康篩查及評估。 基層醫療署表示，地區康健中心的跨專業團隊在篩查階段，會按需要為長者提供7大範疇檢查，包括認知、行動、視覺",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882017-20261218.htm",
-      "pubDate": 1797567684000
+      "title": "國泰與快運上月客運量按年升4% 對聖誕旅遊高峰需求前景樂觀",
+      "summary": "國泰航空與香港快運11月合共接載乘客超過320萬人次，按年增加4%。 國泰航空上月載客量近260.7萬人次，按年增3%；首11個月載客量2932.8萬人次，按年增長12.2%。快運上月載客量67.8萬人次，按年增長6%；首11個月載客量近7",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882069-20261218.htm",
+      "pubDate": 1797588736000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882013-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882066-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "沙田石門住宅地暫收最少7份標書 嘉華料樓市後續保持平穩",
-      "summary": "沙田石門大涌橋路住宅地中午截標。在遞交標書現場所見，暫時收到7份標書，發展商包括華懋、長實、中國海外、嘉華及信置。 嘉華國際發展及租務總監（香港地產）尹紫薇表示，沙田區內供應較少但需求大，近日美國聯儲局進一步加息，但項目發展長達4-5年，集",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882013-20261218.htm",
-      "pubDate": 1797565353000
+      "title": "鴻昇證券交易系統遭入侵 暫停網上交易平台操作",
+      "summary": "鴻昇證券表示，由於交易系統發生未經授權的第三方入侵安全事故，已即時啟動緊急應變機制。經進一步檢視及評估，現階段將實施臨時交易安排，直至系統核查完成，包括暫停帳戶線上操作，所有客戶的網上交易平台及流動應用程式操作功能繼續暫時停止。 在系統核查",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882066-20261218.htm",
+      "pubDate": 1797588560000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882011-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882068-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "港鐵已完成洪水橋站所有地基工程 目標2030年竣工",
-      "summary": "港鐵正在屯馬綫天水圍與兆康站之間，加建洪水橋站，是全球首次運用「平移建造法」將車站結構嵌入營運中的鐵路高架橋。港鐵說，已完成洪水橋站所有地基工程，正組裝車站主體，預計明年第一季將往烏溪沙方向的下行線平移，下半年將往屯門方向的上行線平移，目標",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882011-20261218.htm",
-      "pubDate": 1797565039000
+      "title": "除夕羅湖口岸延長清關至元旦凌晨3時 深圳灣旅客和客車通宵服務",
+      "summary": "政府因應今年除夕跨年倒數活動舉行，與內地方面達成共識，屆時將延長羅湖口岸旅客清關服務至元旦日凌晨3時，港鐵東鐵綫會相應延長服務時間。深圳灣口岸的旅客和客車清關服務亦改為通宵運作，港珠澳大橋香港口岸及皇崗口岸在除夕夜會如常24小時通關。 陳國",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882068-20261218.htm",
+      "pubDate": 1797588379000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882010-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882067-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "食環署人員擅離職守 袁旭健：不排除進行紀律程序最嚴重包括革職",
-      "summary": "13名食環署人員涉嫌騙取部門批准參與工會事務而擅離職守事件，食環署署長袁旭健透露，署方配合警方刑事調查，亦正審視相關證據，不排除會根據《公務人員（管理）命令》第10條，下令進行紀律程序，對於嚴重失當行為的個案，最嚴重的懲處包括革職。 袁旭健",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882010-20261218.htm",
-      "pubDate": 1797564096000
+      "title": "食環署就涉嫌騙取離崗批准及擅離職守事件下令開展紀律處分程序",
+      "summary": "食環署公布，就早前13 名小販管理主任職系人員涉嫌以參與工會事務為由，騙取部門批准及擅離職守事件，署方經審視相關證據及人員的申述後，今日根據《公務人員（管理）命令》第10條，下令就其中11名人員開展紀律處分程序。 該條款適用於嚴重不當行為的",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882067-20261218.htm",
+      "pubDate": 1797588131000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882009-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882065-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "立法會審議消防修訂條例草案 鄧炳強：相信不會出現誤墮法網",
-      "summary": "立法會法案委員會審議消防修訂條例草案及定額罰款消防條例草案。 議員方國珊關注，不少大廈的大堂有擺放並非抗火物料的梳化，或臨近節日會放置聖誕樹、年桔等，詢問當局的執法標準。保安局局長鄧炳強回應說，執法準則要視乎是否阻礙走火通道，如果阻礙屬於違",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882009-20261218.htm",
-      "pubDate": 1797563917000
+      "title": "新增一宗外地傳入登革熱個案 病人潛伏期曾到越南",
+      "summary": "衞生防護中心錄得一宗外地傳入的登革熱感染個案，病人潛伏期內到過越南。中心表示，登革熱在不少鄰近旅遊地點一直普遍流行。其中，越南近月正爆發登革熱，今年至今已錄得超過20萬宗個案。孟加拉、柬埔寨等分別錄得超過10萬宗個案。廣東省今年截至上月錄得",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882065-20261218.htm",
+      "pubDate": 1797587215000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882007-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882064-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "沙田石門住宅地暫收最少3份標書",
-      "summary": "沙田石門大涌橋路住宅地將在中午截標。在遞交標書現場所見，暫收3份標書，當中華懋獨資入標。 項目是今季賣地表內唯一地皮，市場估值分歧，預計介乎約24.1億元至42.8億元，相當於每平方呎樓面地價4500至8000元。 地盤面積約8.63萬平方",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882007-20261218.htm",
-      "pubDate": 1797562774000
+      "title": "18名分間單位規管租賃業主因違反相關法例規定而被定罪",
+      "summary": "18名分間單位業主因違反《業主與租客（綜合）條例》規定，在東區裁判法院承認控罪，被判處罰款介乎700元至26000元，合計罰款共約11萬元。自《條例》生效以來，差餉物業估價署合共檢控1674宗個案，而就法庭已處理的1502宗個案均全數成功定",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882064-20261218.htm",
+      "pubDate": 1797587037000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882001-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882063-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "鄧炳強：修訂消防條例涵蓋六大範疇 強化消防裝置規管及責任人制",
-      "summary": "立法會審議消防修訂條例草案及定額罰款消防條例草案，保安局局長鄧炳強表示，政府非常重視消防安全，而自宏福苑大火後，成立由他領導的「強化消防安全治理工作組」，從制度層面改革，避免同類事件再發生，又說今次是本港回歸以來，最全面的一次相關條例修訂。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882001-20261218.htm",
-      "pubDate": 1797559652000
+      "title": "沙田小瀝源學生宿舍用地下周四起招標",
+      "summary": "政府下周四起招標出售沙田小瀝源學生宿舍用地，明年1月22日截標。 地皮位於沙田小瀝源源順圍與源康街交界，面積約1.18萬平方呎，指定作學生宿舍用途；最低及最高樓面面積分別約6.75萬平方呎及11.25萬平方呎。 編輯：宋家樑",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882063-20261218.htm",
+      "pubDate": 1797586734000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881999-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882061-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "特區政府強烈不滿及反對美國「國會及行政當局中國委員會」報告",
-      "summary": "特區政府就美國「國會及行政當局中國委員會」發表的所謂「二○二六年報告」，針對香港特區各方面情況的失實詆毀和污衊抹黑，表示強烈譴責，並必須嚴厲直斥其非。 發言人表示，特區政府強烈不滿和堅決反對美國「國會及行政當局中國委員會」故技重施，一再通過",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881999-20261218.htm",
-      "pubDate": 1797558949000
+      "title": "地政總署：沙田石門大涌橋路住宅地收到7份標書",
+      "summary": "地政總署公布，中午截標的沙田石門大涌橋路住宅地，合共收到7份標書。 遞交標書現場所見，華懋、長實、中國海外、嘉華及信置等都有入標競投。 項目是今季賣地表內唯一地皮，市場估值分歧，預計介乎約24.1億元至42.8億元，相當於每平方呎樓面地價4",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882061-20261218.htm",
+      "pubDate": 1797586267000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1881997-20261218.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882056-20261218.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月18日《社評摘要》",
-      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1881997-20261218.htm",
-      "pubDate": 1797558356000
+      "title": "本港二手樓價按星期反彈逾0.5% 中原料樓價調整未結束",
+      "summary": "反映本港二手樓價走勢的中原城市領先指數（CCL）最新報157.74，按星期升0.52%，自近7個月低位反彈；今年累計升約9.5%。 中原指，港股偏軟、內地收緊資金管制、加息陰霾，以及臨近聖誕節長假等因素影響，成交明顯減慢，認為樓價調整仍未結",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882056-20261218.htm",
+      "pubDate": 1797584186000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
