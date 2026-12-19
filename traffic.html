@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- hk-transit-watch v2026-12-19-1700 -->
 <html lang="zh-Hant-HK" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -118,6 +119,8 @@
         .layout-watch .mode-tab span:last-child { font-size: 1rem; margin-top: 2px; }
         /* 輸入時收起分頁列，搜尋+鍵盤一版睇晒，唔使上下捲 */
         .layout-watch.keypad-open header { display: none; }
+        /* 詳情頁/搜尋鍵盤開啟時隱藏上方交通工具按鈕，騰出畫面（錶面尤其重要） */
+        #appShell.tabs-hidden header { display: none; }
         .layout-watch #mainContent { padding: 6px 6px 40px; }
         .layout-watch #fixedRouteHeader { padding: 6px 6px 4px; }
         .layout-watch input { font-size: 1.25rem; min-height: 52px; }
@@ -255,43 +258,81 @@
             return `${ftype}-${op || ''}-${code}`;
         }
 
+        // 收藏只收錄路線，唔收錄方向：標題一律「起點 ⇄ 終點」，
+        // 儲存資料唔帶方向；點按時先按站點距離即時揀方向。
+        function ferryBaseRouteId(code) {
+            return String(code || '').replace(/-\d+$/, '');
+        }
+
+        function routeTerminiTitle(ftype, op, code) {
+            try {
+                const upper = String(code || '').toUpperCase();
+                if (ftype === 'bus') {
+                    const cat = (STATE.allBusCatalog || []).find(r => r.route === upper && (!op || r.op === op || r.isJoint));
+                    if (cat) return `${cat.orig} ⇄ ${cat.dest}`;
+                    const fb = BUS_FALLBACK_ROUTES.find(r => r.route.toUpperCase() === upper);
+                    if (fb) return `${fb.orig} ⇄ ${fb.dest}`;
+                } else if (ftype === 'gmb') {
+                    const term = (GMB_TERMINI[op] || {})[upper];
+                    if (term) return `${term[0]} ⇄ ${term[1]}`;
+                    const fb = GMB_FALLBACK_ROUTES.find(g => g.route.toUpperCase() === upper && (!op || g.region === op));
+                    if (fb) return `${fb.orig} ⇄ ${fb.dest}`;
+                } else if (ftype === 'mtr') {
+                    const line = MTR_LINES.find(l => l.code === code);
+                    if (line) return `${line.stations[0].name} ⇄ ${line.stations[line.stations.length - 1].name}`;
+                } else if (ftype === 'lrt') {
+                    const rt = LRT_ROUTES.find(r => r.route === code);
+                    if (rt) return `${rt.orig} ⇄ ${rt.dest}`;
+                } else if (ftype === 'ferry') {
+                    const base = ferryBaseRouteId(code);
+                    const dirs = FERRY_ROUTES.filter(x => ferryBaseRouteId(x.id) === base);
+                    if (dirs.length > 0) {
+                        const parts = dirs[0].name.split('→').map(x => x.trim());
+                        if (parts.length >= 2) return `${parts[0]} ⇄ ${parts[parts.length - 1]}`;
+                        return dirs[0].name;
+                    }
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        function normalizeFavoriteItem(f) {
+            if (!f || !f.ftype || !f.code) return null;
+            const item = { ...f };
+            // 移除任何方向欄位，收藏唔記方向
+            delete item.dir;
+            delete item.direction;
+            delete item.bound;
+            if (String(item.id || '').startsWith('stop-')) {
+                item.badge = item.badge ? String(item.badge).split('·')[0].trim() : item.code;
+                item.subtitle = '';
+                item.lat = null;
+                item.lng = null;
+            }
+            if (item.ftype === 'ferry') {
+                // 渡輪收藏以整條航線為單位（唔分方向）
+                item.code = ferryBaseRouteId(item.code);
+                item.subtitle = '';
+                item.lat = null;
+                item.lng = null;
+            }
+            item.id = routeFavIdFor(item.ftype, item.op, item.code);
+            const termini = routeTerminiTitle(item.ftype, item.op, item.code);
+            if (termini) {
+                item.title = termini;
+            } else if (item.title) {
+                // 舊標題「A ➔ B」/「A → B」轉做雙向「A ⇄ B」
+                item.title = String(item.title).replace(/\s*[➔→]\s*/g, ' ⇄ ');
+            }
+            return item;
+        }
+
         function migrateFavoritesToRoutes(list) {
             const seen = new Set();
             const out = [];
             (Array.isArray(list) ? list : []).forEach(f => {
-                if (!f || !f.ftype || !f.code) return;
-                let item = f;
-                if (String(f.id || '').startsWith('stop-')) {
-                    let title = f.subtitle || f.title || '';
-                    try {
-                        if (f.ftype === 'bus') {
-                            const fb = BUS_FALLBACK_ROUTES.find(r => r.route.toUpperCase() === String(f.code).toUpperCase());
-                            if (fb) title = `${fb.orig} ⇄ ${fb.dest}`;
-                        } else if (f.ftype === 'mtr') {
-                            const line = MTR_LINES.find(l => l.code === f.code);
-                            if (line) title = `${line.stations[0].name} ⇄ ${line.stations[line.stations.length - 1].name}`;
-                        } else if (f.ftype === 'lrt') {
-                            const rt = LRT_ROUTES.find(r => r.route === f.code);
-                            if (rt) title = `${rt.orig} ⇄ ${rt.dest}`;
-                        } else if (f.ftype === 'gmb') {
-                            const term = (GMB_TERMINI[f.op] || {})[String(f.code).toUpperCase()];
-                            if (term) title = `${term[0]} ⇄ ${term[1]}`;
-                        }
-                    } catch (e) {}
-                    item = {
-                        id: routeFavIdFor(f.ftype, f.op, f.code),
-                        ftype: f.ftype,
-                        op: f.op || '',
-                        code: f.code,
-                        badge: f.badge ? String(f.badge).split('·')[0].trim() : f.code,
-                        title: title,
-                        subtitle: '',
-                        lat: null,
-                        lng: null,
-                        addedAt: f.addedAt || Date.now()
-                    };
-                }
-                if (seen.has(item.id)) return;
+                const item = normalizeFavoriteItem(f);
+                if (!item || seen.has(item.id)) return;
                 seen.add(item.id);
                 out.push(item);
             });
@@ -334,13 +375,15 @@
         }
 
         function toggleFavoriteItem(itemObj) {
-            const idx = STATE.favorites.findIndex(f => f.id === itemObj.id);
+            const normalizedId = (normalizeFavoriteItem(itemObj) || itemObj).id;
+            const idx = STATE.favorites.findIndex(f => f.id === normalizedId);
             if (idx >= 0) {
                 STATE.favorites.splice(idx, 1);
                 showToast('已從收藏移除');
             } else {
+                const normalized = normalizeFavoriteItem(itemObj) || itemObj;
                 STATE.favorites.unshift({
-                    ...itemObj,
+                    ...normalized,
                     addedAt: Date.now()
                 });
                 showToast('⭐ 已加入收藏');
@@ -401,10 +444,27 @@
         // 每段最少 0.4 分鐘並封頂異常跳升，累計到總站必然一直增加。
         function estimateSegmentMinutes(stopA, stopB) {
             const rType = STATE.activeRoute ? STATE.activeRoute.type : 'bus';
-            const metersPerMin = rType === 'mtr' ? 720 : (rType === 'lrt' ? 400 : 440);
-            const dwellPerStop = rType === 'mtr' ? 0.5 : 0.45;
+            const dwellPerStop = rType === 'mtr' ? 0.5 : 0.4;
             const dist = calcDistanceMeters(stopA.lat, stopA.lng, stopB.lat, stopB.lng);
-            const distMins = (dist !== null && dist > 0) ? (dist / metersPerMin) + dwellPerStop : null;
+            // 距離下限：就算 ETA 差幾細，站段時間都唔可以快過最高合理車速。
+            // 長站段多數係高速公路（大欖隧道等），最高約 70km/h；市區站段較慢。
+            // 例：佐敦道高鐵站→大欖隧道轉車站約 16km，下限約 14 分鐘，唔可能係 1 分鐘。
+            let floorMins = 0.4;
+            let typicalMins = null;
+            if (dist !== null && dist > 0) {
+                const maxMetersPerMin = rType === 'mtr' ? 1300
+                    : dist > 3000 ? 1167      // 約 70km/h（高速公路）
+                    : dist > 1000 ? 833       // 約 50km/h
+                    : 500;                    // 約 30km/h（市區）
+                const typicalMetersPerMin = rType === 'mtr' ? 720
+                    : rType === 'lrt' ? 400
+                    : dist > 5000 ? 917       // 約 55km/h
+                    : dist > 2000 ? 667       // 約 40km/h
+                    : dist > 800 ? 467        // 約 28km/h
+                    : 333;                    // 約 20km/h
+                floorMins = Math.max(0.4, dist / maxMetersPerMin + dwellPerStop);
+                typicalMins = dist / typicalMetersPerMin + dwellPerStop;
+            }
 
             const etasA = STATE.activeEtas[stopA.stopId] || [];
             const etasB = STATE.activeEtas[stopB.stopId] || [];
@@ -413,17 +473,18 @@
                 etasB.forEach(eb => {
                     const diff = eb.mins - ea.mins;
                     if (diff < 0) return;
-                    // 封頂：單段唔可以離譜地長（配錯下一班車嘅典型症狀）
-                    const cap = distMins !== null ? Math.max(8, distMins * 2 + 4) : 12;
+                    // 封頂：單段唔可以離譜地長（配錯下一班車嘅典型症狀），
+                    // 但封頂要跟距離走，唔可以壓扁長距離站段
+                    const cap = typicalMins !== null ? Math.max(10, typicalMins * 2.2 + 5) : 12;
                     if (diff > cap) return;
-                    // 長距離站段 ETA 差太細亦唔合理（配錯車）
-                    if (distMins !== null && dist > 1500 && diff < distMins * 0.35) return;
+                    // ETA 差細過距離下限 = 配錯車/數據不一致，唔採用
+                    if (diff < floorMins * 0.9) return;
                     if (bestDiff === null || diff < bestDiff) bestDiff = diff;
                 });
             });
-            if (bestDiff !== null) return Math.max(0.4, bestDiff);
-            if (distMins !== null) return Math.max(0.4, distMins);
-            return 2;
+            if (bestDiff !== null) return Math.max(floorMins, bestDiff);
+            if (typicalMins !== null) return Math.max(floorMins, typicalMins);
+            return Math.max(0.4, floorMins === 0.4 ? 2 : floorMins);
         }
 
         function buildCumulativeTravelMinutes(fromStop, orderedStops) {
@@ -454,6 +515,7 @@
             if (STATE.watchId !== null) navigator.geolocation.clearWatch(STATE.watchId);
 
             STATE.watchId = navigator.geolocation.watchPosition((pos) => {
+                const isFirstGpsFix = !STATE.hasRealGps;
                 STATE.userLat = pos.coords.latitude;
                 STATE.userLng = pos.coords.longitude;
                 STATE.hasRealGps = true;
@@ -467,7 +529,7 @@
                 } else if (STATE.view === 'list' && STATE.mode === 'ferry') {
                     // 渡輪碼頭按距離排序：移動超過 50 米先重排，避免畫面不停跳
                     const moved = calcDistanceMeters(STATE._ferryGpsLat, STATE._ferryGpsLng, STATE.userLat, STATE.userLng);
-                    if (moved === null || moved > 50) {
+                    if (isFirstGpsFix || moved === null || moved > 50) {
                         STATE._ferryGpsLat = STATE.userLat;
                         STATE._ferryGpsLng = STATE.userLng;
                         renderApp();
@@ -1674,6 +1736,8 @@
             STATE.activeStops = loadedOfficialStops;
             recomputeStopDistances();
             STATE.isLoadingStops = false;
+            // 站點一齊就先顯示並捲去最近站，ETA 之後先補上
+            renderApp();
 
             await fetchAllRouteStopETAs(token);
             if (token === STATE.detailFetchToken) {
@@ -1898,6 +1962,7 @@
             STATE.activeStops = loadedStops;
             recomputeStopDistances();
             STATE.isLoadingStops = false;
+            renderApp();
 
             await fetchAllRouteStopETAs(token);
             if (token === STATE.detailFetchToken) {
@@ -2146,7 +2211,7 @@
                 return `
                     <div class="pt-1.5 border-t border-zinc-800">
                         <div class="bg-black/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
-                            <span class="text-sm font-black text-zinc-400">官方暫無未來60分鐘班次</span>
+                            <span class="text-sm font-black text-zinc-400">${STATE.isLoadingAllEtas ? '正在載入班次...' : '官方暫無未來60分鐘班次'}</span>
                         </div>
                     </div>
                 `;
@@ -2201,7 +2266,7 @@
                             data-op="${r.op || r.region || ''}"
                             data-code="${r.route || r.code}"
                             data-badge="${escapeHTML(r.route || r.name)}"
-                            data-title="${escapeHTML(r.orig)} ➔ ${escapeHTML(r.dest)}"
+                            data-title="${escapeHTML(r.orig)} ⇄ ${escapeHTML(r.dest)}"
                             data-subtitle=""
                             class="min-w-[40px] min-h-[40px] rounded-xl ${routeFavActive ? 'bg-amber-400 text-black' : 'bg-zinc-800 text-amber-400 border border-zinc-700'} text-lg font-black flex items-center justify-center shrink-0">
                         <span>${routeFavActive ? '★' : '☆'}</span>
@@ -2216,13 +2281,25 @@
             const container = document.getElementById('mainContent');
             const prevScrollTop = container.scrollTop;
             const shell = document.getElementById('appShell');
-            if (shell) shell.classList.toggle('keypad-open', !!STATE.keypadOpen);
+            if (shell) {
+                shell.classList.toggle('keypad-open', !!STATE.keypadOpen);
+                // 點按路線入詳情、或開啟搜尋鍵盤時，隱藏上方交通工具按鈕；
+                // 滑動返回列表 / 再按鍵盤掣關閉鍵盤後自動重新顯示
+                shell.classList.toggle('tabs-hidden', STATE.view === 'detail' || !!STATE.keypadOpen);
+            }
 
             if (STATE.view === 'detail' && STATE.activeRoute) {
                 container.innerHTML = renderRouteDetailStopsView();
-                if (STATE.shouldScrollToNearest && !STATE.isLoadingStops && !STATE.isLoadingAllEtas && STATE.activeStops.length > 0) {
-                    STATE.shouldScrollToNearest = false;
-                    scrollToNearestStopCard();
+                if (STATE.shouldScrollToNearest && !STATE.isLoadingStops && STATE.activeStops.length > 0) {
+                    // 站點一出就即刻捲去最近站，唔等全部 ETA；
+                    // 同步捲動先，下一幀再校正，避免先見頂部再跳
+                    if (scrollToNearestStopCard(true)) {
+                        STATE.shouldScrollToNearest = false;
+                    }
+                    requestAnimationFrame(() => scrollToNearestStopCard(true));
+                } else {
+                    // ETA/GPS 更新重繪時保留捲動位置，唔好彈返頂部
+                    container.scrollTop = prevScrollTop;
                 }
                 return;
             }
@@ -2240,24 +2317,24 @@
         }
 
         // ==================== 精準將已高亮最近站點置中於頁面中央（上下顯示前後兩站） ====================
-        function scrollToNearestStopCard() {
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    const container = document.getElementById('mainContent');
-                    const nearestEl = document.getElementById('nearestStopCard');
-                    if (!container || !nearestEl) return;
-
-                    const containerRect = container.getBoundingClientRect();
-                    const elRect = nearestEl.getBoundingClientRect();
-                    const offsetInsideContainer = (elRect.top - containerRect.top) + container.scrollTop;
-                    const targetScrollTop = offsetInsideContainer - (container.clientHeight / 2) + (nearestEl.offsetHeight / 2);
-
-                    container.scrollTo({
-                        top: Math.max(0, targetScrollTop),
-                        behavior: 'auto'
-                    });
+        function scrollToNearestStopCard(immediate) {
+            const doScroll = () => {
+                const container = document.getElementById('mainContent');
+                const nearestEl = document.getElementById('nearestStopCard');
+                if (!container || !nearestEl) return false;
+                const containerRect = container.getBoundingClientRect();
+                const elRect = nearestEl.getBoundingClientRect();
+                const offsetInsideContainer = (elRect.top - containerRect.top) + container.scrollTop;
+                const targetScrollTop = offsetInsideContainer - (container.clientHeight / 2) + (nearestEl.offsetHeight / 2);
+                container.scrollTo({
+                    top: Math.max(0, targetScrollTop),
+                    behavior: 'auto'
                 });
-            });
+                return true;
+            };
+            if (immediate) return doScroll();
+            requestAnimationFrame(() => requestAnimationFrame(doScroll));
+            return true;
         }
 
         function getFavBusNearestDistance(favItem) {
@@ -2832,15 +2909,43 @@
                 || null;
         }
 
+        // 部分碼頭資料無座標，補返出發碼頭座標，距離排序先準確
+        const FERRY_PIER_COORDS = {
+            '尖沙咀一號梯台（星光大道對出）': [22.2939, 114.1755],
+            '西九碼頭（M+對出；視乎海面情況或遷往油麻地避風塘二號梯台）': [22.3005, 114.1590],
+            '西貢大廟灣公眾碼頭': [22.2775, 114.2855]
+        };
+
+        function ferryPierCoords(f) {
+            if (f && f.lat && f.lng) return [f.lat, f.lng];
+            return (f && FERRY_PIER_COORDS[f.pier]) || [null, null];
+        }
+
+        function ferryPierDistance(f) {
+            const c = ferryPierCoords(f);
+            return calcDistanceMeters(STATE.userLat, STATE.userLng, c[0], c[1]);
+        }
+
         function renderFerryCard(f, now, flipKey, favItem) {
             const flippedId = STATE.ferryFlipped[flipKey];
-            const shown = flippedId ? (FERRY_ROUTES.find(x => x.id === flippedId) || f) : f;
+            let shown = flippedId ? (FERRY_ROUTES.find(x => x.id === flippedId) || f) : f;
+            if (favItem && !flippedId) {
+                // 收藏唔記方向：自動顯示出發碼頭最近嗰個方向
+                const candidates = FERRY_ROUTES.filter(x => ferryBaseRouteId(x.id) === ferryBaseRouteId(f.id));
+                let best = null;
+                let bestDist = Infinity;
+                candidates.forEach(x => {
+                    const d = ferryPierDistance(x);
+                    if (d !== null && d < bestDist) { bestDist = d; best = x; }
+                });
+                if (best) shown = best;
+            }
             const info = getFerryNextInfo(shown, now);
             const next = info.upcoming[0] || null;
             const showHeadway = info.todayHeadway && (!next || next.dayOffset > 0);
-            const dist = calcDistanceMeters(STATE.userLat, STATE.userLng, shown.lat, shown.lng);
+            const dist = ferryPierDistance(shown);
             const distStr = formatDistance(dist);
-            const favId = `ferry-${shown.id}`;
+            const favId = `ferry-${ferryBaseRouteId(shown.id)}`;
             const favActive = isFavorited(favId);
             let timeLeft = '';
             let timeRight = '';
@@ -2880,12 +2985,12 @@
                         <button data-action="toggle-fav-route"
                                 data-favid="${favId}"
                                 data-ftype="ferry"
-                                data-code="${shown.id}"
+                                data-code="${ferryBaseRouteId(shown.id)}"
                                 data-badge="${escapeHTML(shown.operator)}"
-                                data-title="${escapeHTML(shown.name)}"
-                                data-subtitle="${escapeHTML(shown.pier)} → ${escapeHTML(shown.destPier)}"
-                                data-lat="${shown.lat || ''}"
-                                data-lng="${shown.lng || ''}"
+                                data-title="${escapeHTML(routeTerminiTitle('ferry', '', shown.id) || shown.name)}"
+                                data-subtitle=""
+                                data-lat=""
+                                data-lng=""
                                 class="min-w-[38px] min-h-[38px] rounded-xl ${favActive ? 'bg-amber-400 text-black' : 'bg-zinc-800 text-zinc-300'} text-lg font-black flex items-center justify-center shrink-0">
                             ${favActive ? '★' : '☆'}
                         </button>
@@ -2917,7 +3022,7 @@
 
             // 收藏渡輪路線（可拖曳排序）顯示喺最前
             const ferryFavs = STATE.favorites.filter(f => f.ftype === 'ferry')
-                .map(fav => ({ fav, route: FERRY_ROUTES.find(x => x.id === fav.code) }))
+                .map(fav => ({ fav, route: FERRY_ROUTES.find(x => ferryBaseRouteId(x.id) === ferryBaseRouteId(fav.code)) }))
                 .filter(x => x.route && (STATE.ferryGroup === 'ALL' || x.route.group === STATE.ferryGroup));
             const ferryFavHtml = ferryFavs.length === 0 ? '' : `
                 <div class="desktop-grid space-y-2 sm:space-y-0">
@@ -2932,10 +3037,13 @@
                 pierMap.get(f.pier).push(f);
             });
             const pierSections = Array.from(pierMap.entries()).map(([pier, routes]) => {
+                // 用出發碼頭座標計距離（唔係目的地/航線中點），同一碼頭距離一致，
+                // 碼頭區嚴格按距離近至遠排列，顯示距離必然一路增加
                 let dist = null;
                 routes.forEach(f => {
-                    const d = calcDistanceMeters(STATE.userLat, STATE.userLng, f.lat, f.lng);
-                    if (d !== null && (dist === null || d < dist)) dist = d;
+                    if (dist !== null) return;
+                    const d = ferryPierDistance(f);
+                    if (d !== null) dist = d;
                 });
                 const sortedRoutes = [...routes].sort((a, b) => {
                     const na = getFerryNextInfo(a, now).upcoming[0];
@@ -3063,7 +3171,7 @@
                 ? stops.find(st => st.seq === STATE.selectedOriginStopSeq)
                 : null;
 
-            if (STATE.isLoadingStops || STATE.isLoadingAllEtas) {
+            if (STATE.isLoadingStops) {
                 return `
                     <div class="p-8 rounded-2xl bg-zinc-900 text-center space-y-2">
                         <div class="text-xl font-black text-amber-400 animate-pulse">正在一次過整理全線所有站點班次...</div>
@@ -3153,7 +3261,8 @@
         async function chooseBusDirection(op, routeCode) {
             const upperRoute = String(routeCode).toUpperCase();
             const fb = BUS_FALLBACK_ROUTES.find(r => r.route.toUpperCase() === upperRoute);
-            if (fb && fb.stopsO && fb.stopsI && fb.stopsI.length > 0) {
+            const fbUsable = fb && fb.stopsO && fb.stopsI && fb.stopsI.length >= Math.max(3, fb.stopsO.length / 2);
+            if (fbUsable) {
                 const dO = nearestDistanceOfStops(fb.stopsO);
                 const dI = nearestDistanceOfStops(fb.stopsI);
                 if (dO !== null && dI !== null) return dI < dO ? 'I' : 'O';
@@ -3174,6 +3283,14 @@
                         if (dO !== null && dI !== null) return dI < dO ? 'I' : 'O';
                     }
                 } catch (e) {}
+            }
+            if (fb && fb.stopsO && fb.stopsO.length > 0) {
+                // 用兩邊總站距離判斷：近邊個總站就開邊個方向
+                const first = fb.stopsO[0];
+                const last = fb.stopsO[fb.stopsO.length - 1];
+                const dFirst = calcDistanceMeters(STATE.userLat, STATE.userLng, first.lat, first.lng);
+                const dLast = calcDistanceMeters(STATE.userLat, STATE.userLng, last.lat, last.lng);
+                if (dFirst !== null && dLast !== null) return dLast < dFirst ? 'I' : 'O';
             }
             return 'O';
         }
@@ -3214,7 +3331,7 @@
                         const d = calcDistanceMeters(STATE.userLat, STATE.userLng, st.lat, st.lng);
                         if (d !== null && d < minD) { minD = d; nearestIdx = idx; }
                     });
-                    if (nearestIdx === line.stations.length - 1) dir = 'I';
+                    if (nearestIdx > (line.stations.length - 1) / 2) dir = 'I';
                 }
                 openMtrLineDetail(code, dir);
             } else if (ftype === 'lrt') {
@@ -3228,16 +3345,18 @@
                         const d = calcDistanceMeters(STATE.userLat, STATE.userLng, c.lat, c.lng);
                         if (d !== null && d < minD) { minD = d; nearestIdx = idx; }
                     });
-                    if (nearestIdx === coords.length - 1) dir = 'I';
+                    if (nearestIdx > (coords.length - 1) / 2) dir = 'I';
                 }
                 openLrtRouteDetail(code, dir);
             } else if (ftype === 'gmb') {
                 const fb = GMB_FALLBACK_ROUTES.find(g => g.route.toUpperCase() === String(code).toUpperCase() && (!op || g.region === op));
                 let dir = 'O';
                 if (fb && fb.stops && fb.stops.length > 0) {
-                    const dO = nearestDistanceOfStops(fb.stops);
-                    const dI = nearestDistanceOfStops([...fb.stops].reverse());
-                    if (dO !== null && dI !== null && dI < dO) dir = 'I';
+                    const first = fb.stops[0];
+                    const last = fb.stops[fb.stops.length - 1];
+                    const dFirst = calcDistanceMeters(STATE.userLat, STATE.userLng, first.lat, first.lng);
+                    const dLast = calcDistanceMeters(STATE.userLat, STATE.userLng, last.lat, last.lng);
+                    if (dFirst !== null && dLast !== null && dLast < dFirst) dir = 'I';
                 }
                 await openGmbRouteDetail(op, code, dir);
                 enrichGmbStopCoords();
