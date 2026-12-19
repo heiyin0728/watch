@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-transit-watch v2026-12-19-1700 -->
+<!-- hk-transit-watch v2026-12-20-0233 -->
 <html lang="zh-Hant-HK" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -207,9 +207,12 @@
             searchQuery: '',
             keypadOpen: false,
             keypadPage: 'num',   // 手錶鍵盤分頁：'num' | 'abc'
-            userLat: 22.3193,
-            userLng: 114.1694,
+            // 未取得真實 GPS 前唔可以用預設座標扮定位（舊版預設旺角，
+            // 用戶喺伊利沙伯醫院都會將麥花臣遊樂場標做「最近 409m」）
+            userLat: null,
+            userLng: null,
             hasRealGps: false,
+            gpsErrorShown: false,
             gpsAccuracy: null,
             watchId: null,
 
@@ -394,7 +397,8 @@
 
         // ==================== 工具函式 ====================
         function calcDistanceMeters(lat1, lon1, lat2, lon2) {
-            if (!lat1 || !lon1 || !lat2 || !lon2) return null;
+            if (lat1 == null || lon1 == null || lat2 == null || lon2 == null) return null;
+            if (!isFinite(lat1) || !isFinite(lon1) || !isFinite(lat2) || !isFinite(lon2)) return null;
             const R = 6371000;
             const toRad = d => d * Math.PI / 180;
             const dLat = toRad(lat2 - lat1);
@@ -511,34 +515,63 @@
 
         // ==================== 背景即時 GPS 追蹤 ====================
         function startRealtimeGeolocation() {
-            if (!('geolocation' in navigator)) return;
+            if (!('geolocation' in navigator)) {
+                if (!STATE.gpsErrorShown) {
+                    STATE.gpsErrorShown = true;
+                    showToast('📍 此裝置不支援定位，距離暫不顯示');
+                }
+                return;
+            }
             if (STATE.watchId !== null) navigator.geolocation.clearWatch(STATE.watchId);
 
-            STATE.watchId = navigator.geolocation.watchPosition((pos) => {
+            const onPosition = (pos) => {
                 const isFirstGpsFix = !STATE.hasRealGps;
+                const moved = isFirstGpsFix ? null
+                    : calcDistanceMeters(STATE.userLat, STATE.userLng, pos.coords.latitude, pos.coords.longitude);
                 STATE.userLat = pos.coords.latitude;
                 STATE.userLng = pos.coords.longitude;
                 STATE.hasRealGps = true;
                 STATE.gpsAccuracy = Math.round(pos.coords.accuracy);
 
                 if (STATE.view === 'detail' && STATE.activeStops.length > 0) {
-                    recomputeStopDistances();
-                    renderApp();
+                    // 第一次定位成功先捲去真正最近站；之後移動超過 25 米先重繪
+                    if (isFirstGpsFix) STATE.shouldScrollToNearest = true;
+                    if (isFirstGpsFix || moved === null || moved > 25) {
+                        recomputeStopDistances();
+                        renderApp();
+                    }
                 } else if (STATE.view === 'list' && (STATE.mode === 'bus' || STATE.mode === 'mtr' || STATE.mode === 'lrt' || STATE.mode === 'gmb')) {
-                    renderApp();
+                    if (isFirstGpsFix || moved === null || moved > 25) renderApp();
                 } else if (STATE.view === 'list' && STATE.mode === 'ferry') {
                     // 渡輪碼頭按距離排序：移動超過 50 米先重排，避免畫面不停跳
-                    const moved = calcDistanceMeters(STATE._ferryGpsLat, STATE._ferryGpsLng, STATE.userLat, STATE.userLng);
-                    if (isFirstGpsFix || moved === null || moved > 50) {
+                    const ferryMoved = calcDistanceMeters(STATE._ferryGpsLat, STATE._ferryGpsLng, STATE.userLat, STATE.userLng);
+                    if (isFirstGpsFix || ferryMoved === null || ferryMoved > 50) {
                         STATE._ferryGpsLat = STATE.userLat;
                         STATE._ferryGpsLng = STATE.userLng;
                         renderApp();
                     }
                 }
-            }, () => {}, {
+            };
+            const onError = () => {
+                // 定位失敗/被拒：唔好用預設座標扮最近站，距離留空並提示一次
+                if (!STATE.hasRealGps && !STATE.gpsErrorShown) {
+                    STATE.gpsErrorShown = true;
+                    showToast('📍 定位失敗：請允許定位，先會顯示最近站距離');
+                    if (STATE.view === 'detail') renderApp();
+                }
+            };
+
+            // 室內（醫院等）GPS 慢：先攞一次可接受 30 秒內快取位置，
+            // 再持續 watch 更新；timeout 放寬到 15-20 秒
+            navigator.geolocation.getCurrentPosition(onPosition, onError, {
                 enableHighAccuracy: true,
-                timeout: 6000,
-                maximumAge: 2000
+                timeout: 15000,
+                maximumAge: 30000
+            });
+            STATE.watchId = navigator.geolocation.watchPosition(onPosition, onError, {
+                enableHighAccuracy: true,
+                timeout: 20000,
+                maximumAge: 5000
             });
         }
 
@@ -1458,7 +1491,7 @@
             throw lastErr;
         }
 
-        const GMB_DETAIL_CACHE_KEY = 'hk_transit_watch_gmb_detail_v1';
+        const GMB_DETAIL_CACHE_KEY = 'hk_transit_watch_gmb_detail_v2';
         function readGmbDetailCache(key) {
             try {
                 const all = JSON.parse(localStorage.getItem(GMB_DETAIL_CACHE_KEY) || '{}');
@@ -1982,6 +2015,7 @@
         }
 
         function getNearestStopSeq() {
+            if (!STATE.hasRealGps) return null;
             let minD = Infinity;
             let nearestSeq = null;
             STATE.activeStops.forEach(s => {
@@ -3193,6 +3227,7 @@
                 : new Map();
 
             return `
+                ${STATE.hasRealGps ? '' : '<div class="px-3 py-2 rounded-2xl bg-amber-950/80 border-2 border-amber-500/70 text-amber-200 text-sm font-black text-center">📍 定位中…允許定位後顯示最近站同距離</div>'}
                 <div class="desktop-grid space-y-2 sm:space-y-0">
                     ${stops.map(s => {
                         const isNearest = (nearestSeq !== null && s.seq === nearestSeq);
