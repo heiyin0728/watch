@@ -1,10 +1,26 @@
 <!DOCTYPE html>
-<!-- hk-watch-news v2026-12-19-2145 -->
+<!-- hk-watch-news v2026-12-19-2238 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HK Watch News | 香港新聞</title>
+<script>
+(function(){
+ try{
+  var sw=screen.width||0,sh=screen.height||0,iw=window.innerWidth||0;
+  var touch=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
+  var ratio=sw&&sh?Math.min(sw,sh)/Math.max(sw,sh):1;
+  var watch=(iw>0&&iw<=340)||(Math.max(sw,sh)>0&&Math.max(sw,sh)<=520&&Math.min(sw,sh)<=460)||(touch&&Math.max(sw,sh)<=560&&ratio>0.7&&ratio<0.92);
+  if(watch){
+    document.documentElement.classList.add('watch');
+    var scale=Math.max(1,Math.min(2.2,(iw||200)/200));
+    window.__watchScale=scale;
+    document.documentElement.style.fontSize=(16*scale)+'px';
+  }
+ }catch(e){}
+})();
+</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#000;color:#fff;font-family:"Noto Sans TC","PingFang HK",-apple-system,"Microsoft JhengHei",sans-serif}
@@ -17,8 +33,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.96);border-bottom
 #refreshBtn{margin-left:auto;min-height:48px;min-width:96px;border:0;border-radius:14px;background:#e11d48;color:#fff;font-size:17px;font-weight:900;padding:10px 16px}
 #refreshBtn:disabled{opacity:.55}
 #status{max-width:1100px;margin:6px auto 0;color:#a1a1aa;font-size:13px;line-height:1.45}
-nav#cats{max-width:1100px;margin:10px auto 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.cat{min-height:48px;border-radius:14px;border:1px solid #3f3f46;background:#18181b;color:#e4e4e7;font-size:17px;font-weight:900}
+nav#cats{max-width:1100px;margin:0 auto;padding:8px 12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cat .count{font-size:11px;opacity:.65;font-weight:800;margin-left:3px}
+.cat{min-height:38px;border-radius:11px;border:1px solid #3f3f46;background:#18181b;color:#e4e4e7;font-size:15px;font-weight:900;padding:4px 2px}
 .cat.active{background:#fff;color:#000;border-color:#fff}
 main{max-width:1100px;margin:0 auto;padding:12px}
 #list{display:grid;grid-template-columns:1fr;gap:10px}
@@ -32,8 +49,9 @@ main{max-width:1100px;margin:0 auto;padding:12px}
 .empty{padding:36px 16px;text-align:center;color:#a1a1aa;font-size:17px;line-height:1.6}
 #reader{display:none;max-width:760px;margin:0 auto;padding:14px}
 #reader.open{display:block}
-.reader-bar{display:flex;gap:10px;margin-bottom:14px}
-.reader-bar button{min-height:48px;flex:1;border-radius:14px;border:1px solid #3f3f46;background:#18181b;color:#fff;font-size:16px;font-weight:900}
+.reader-bar{display:flex;gap:8px;margin-bottom:10px}
+#swipeHint{display:none;text-align:center;color:#71717a;font-size:13px;margin:0 0 8px}
+.reader-bar button{min-height:42px;flex:1;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#fff;font-size:15px;font-weight:900}
 #rTitle{font-size:24px;line-height:1.4;margin:10px 0}
 #rBody{font-size:18px;line-height:1.75;color:#f4f4f5}
 #rBody p{margin:0 0 14px}
@@ -43,18 +61,41 @@ main{max-width:1100px;margin:0 auto;padding:12px}
   header{padding:6px 8px}.logo{font-size:18px}#clock{font-size:15px}
   #refreshBtn{min-height:48px;min-width:84px;font-size:17px;padding:8px 10px}
   #status{font-size:12px}
-  nav#cats{grid-template-columns:repeat(3,1fr);gap:7px}
-  .cat{min-height:48px;font-size:18px}
+  nav#cats{grid-template-columns:repeat(3,1fr);gap:5px;padding:6px 8px 0}
+  .cat{min-height:40px;font-size:15px;border-radius:10px}
   main{padding:8px}
   .card{padding:13px;border-radius:16px}
   .card h2{font-size:18px}
   .card p{font-size:16px}
   .badge{font-size:12px}.time{font-size:13px}
   #reader{padding:10px}#rTitle{font-size:22px}#rBody{font-size:17px}
-  .reader-bar button{min-height:48px;font-size:16px}
+  .reader-bar button{min-height:42px;font-size:15px}
 }
+html.watch header{padding:.4rem .5rem}
+html.watch .logo{font-size:1.35rem}
+html.watch #clock{font-size:1.05rem}
+html.watch #refreshBtn{min-height:3.4rem;min-width:6.2rem;font-size:1.15rem;border-radius:.9rem;padding:.5rem .7rem}
+html.watch #status{font-size:.9rem;line-height:1.4}
+html.watch nav#cats{grid-template-columns:repeat(3,1fr);gap:.3rem;padding:.4rem .5rem 0}
+html.watch .cat{min-height:2.2rem;font-size:.95rem;border-radius:.7rem;padding:.25rem .1rem}
+html.watch .cat .count{display:none}
+html.watch main{padding:.55rem .5rem}
+html.watch #list{grid-template-columns:1fr;gap:.6rem}
+html.watch .card{padding:.8rem;border-radius:1rem}
+html.watch .card h2{font-size:1.28rem;line-height:1.42}
+html.watch .card p{font-size:1.02rem;line-height:1.5;-webkit-line-clamp:2}
+html.watch .badge{font-size:.82rem;padding:.18rem .5rem}
+html.watch .time{font-size:.88rem}
+html.watch .empty{font-size:1.05rem}
+html.watch #reader{padding:.6rem .55rem}
+html.watch .reader-bar button{min-height:2.6rem;font-size:.98rem;border-radius:.8rem}
+html.watch #swipeHint{display:block;font-size:.82rem;margin-bottom:.45rem}
+html.watch #rLink{min-height:3.4rem;font-size:1.1rem}
+html.watch #toast{font-size:1rem}
 @media (min-width:769px){
   #list{grid-template-columns:repeat(3,1fr)}
+  nav#cats{grid-template-columns:repeat(12,1fr);gap:6px}
+  .cat{min-height:36px;font-size:14px}
   .card h2{font-size:18px}
   #rTitle{font-size:30px}
 }
@@ -69,21 +110,29 @@ main{max-width:1100px;margin:0 auto;padding:12px}
     <button id="refreshBtn" type="button">↻ 更新</button>
   </div>
   <div id="status">準備載入新聞…</div>
-  <nav id="cats" aria-label="新聞分類">
-    <button type="button" class="cat active" data-cat="latest">即時</button>
-    <button type="button" class="cat" data-cat="local">港聞</button>
-    <button type="button" class="cat" data-cat="world">國際</button>
-    <button type="button" class="cat" data-cat="traffic">交通</button>
-    <button type="button" class="cat" data-cat="weather">天氣</button>
-  </nav>
   <noscript><div id="status">呢個預覽封鎖咗 JavaScript，新聞載入唔到。請將檔案部署到網站（例如 GitHub Pages）再用瀏覽器開啟。</div></noscript>
 </header>
+<nav id="cats" aria-label="新聞來源">
+  <button type="button" class="cat active" data-source="all">全部<span class="count"></span></button>
+  <button type="button" class="cat" data-source="HK01">HK01<span class="count"></span></button>
+  <button type="button" class="cat" data-source="Now新聞">Now<span class="count"></span></button>
+  <button type="button" class="cat" data-source="有線新聞">有線<span class="count"></span></button>
+  <button type="button" class="cat" data-source="星島日報">星島<span class="count"></span></button>
+  <button type="button" class="cat" data-source="東方日報">東方<span class="count"></span></button>
+  <button type="button" class="cat" data-source="RTHK">港台<span class="count"></span></button>
+  <button type="button" class="cat" data-source="明報">明報<span class="count"></span></button>
+  <button type="button" class="cat" data-source="Yahoo">Yahoo<span class="count"></span></button>
+  <button type="button" class="cat" data-source="政府新聞處">政府<span class="count"></span></button>
+  <button type="button" class="cat" data-source="天文台">天文台<span class="count"></span></button>
+  <button type="button" class="cat" data-source="運輸署">運輸署<span class="count"></span></button>
+</nav>
 <main id="listWrap"><section id="list"><div class="empty">載入緊新聞…</div></section></main>
 <article id="reader">
   <div class="reader-bar">
     <button id="backBtn" type="button">‹ 返回列表</button>
     <button id="fontBtn" type="button">字體：標準</button>
   </div>
+  <div id="swipeHint">向右滑動返回列表 →</div>
   <div class="meta"><span id="rBadge" class="badge"></span><span id="rTime" class="time"></span></div>
   <h1 id="rTitle"></h1>
   <div id="rBody"></div>
@@ -92,6 +141,13 @@ main{max-width:1100px;margin:0 auto;padding:12px}
 <div id="toast"></div>
 <script>
 'use strict';
+var SOURCE_TABS=[{id:'all',label:'全部'},{id:'HK01',label:'HK01'},{id:'Now新聞',label:'Now'},{id:'有線新聞',label:'有線'},{id:'星島日報',label:'星島'},{id:'東方日報',label:'東方'},{id:'RTHK',label:'港台'},{id:'明報',label:'明報'},{id:'Yahoo',label:'Yahoo'},{id:'政府新聞處',label:'政府'},{id:'天文台',label:'天文台'},{id:'運輸署',label:'運輸署'}];
+function isReturnSwipe(dx,dy){return dx>50&&Math.abs(dy)<dx*0.6;}
+function isWatchLayout(sw,sh,iw,touch){
+  var ratio=sw&&sh?Math.min(sw,sh)/Math.max(sw,sh):1;
+  return (iw>0&&iw<=340)||(Math.max(sw,sh)>0&&Math.max(sw,sh)<=520&&Math.min(sw,sh)<=460)||(!!touch&&Math.max(sw,sh)<=560&&ratio>0.7&&ratio<0.92);
+}
+function watchScale(iw){return Math.max(1,Math.min(2.2,(iw||200)/200));}
 var CATEGORIES=[{id:'latest',label:'即時'},{id:'local',label:'港聞'},{id:'world',label:'國際'},{id:'traffic',label:'交通'},{id:'weather',label:'天氣'}];
 var SOURCES={
  'HK01':{label:'HK01',color:'#0060ff'},'有線新聞':{label:'有線新聞',color:'#7c3aed'},
@@ -319,36 +375,42 @@ function fetchFeed(feed){
   return raceRoutes(proxyRoutes(feed.url),function(text){return parse(text,feed);},feed);
 }
 if(typeof module!=='undefined'&&module.exports){
-  module.exports={CATEGORIES:CATEGORIES,FEEDS:FEEDS,classify:classify,dedupeSort:dedupeSort,relTime:relTime,clockTime:clockTime,parseDate:parseDate,parseBknDate:parseBknDate,isExcluded:isExcluded,fetchFeed:fetchFeed};
+  module.exports={SOURCE_TABS:SOURCE_TABS,isWatchLayout:isWatchLayout,watchScale:watchScale,CATEGORIES:CATEGORIES,FEEDS:FEEDS,classify:classify,dedupeSort:dedupeSort,relTime:relTime,clockTime:clockTime,parseDate:parseDate,parseBknDate:parseBknDate,isExcluded:isExcluded,fetchFeed:fetchFeed,isReturnSwipe:isReturnSwipe};
 }
 if(typeof document!=='undefined'){
 var store={
   get:function(k){try{return window.localStorage.getItem(k);}catch(e){return null;}},
   set:function(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
 };
-var state={cat:'latest',items:[],loading:false,font:parseInt(store.get('hknews-font')||'0',10)||0};
+var state={source:'all',items:[],loading:false,font:parseInt(store.get('hknews-font')||'0',10)||0};
 var FONT=[{n:'標準',t:22,b:17},{n:'特大',t:26,b:20},{n:'超大',t:30,b:23}];
 var $=function(id){return document.getElementById(id);};
 function toast(msg){var t=$('toast');t.textContent=msg;t.style.opacity=1;setTimeout(function(){t.style.opacity=0;},1800);}
 function updateClock(){$('clock').textContent=clockTime(Date.now());}
+function isWatch(){return document.documentElement.classList.contains('watch');}
+function setStatus(full,short){$('status').textContent=(isWatch()&&short)?short:full;}
 function renderCats(){
   var btns=document.querySelectorAll('.cat');
   if(!btns.length){
-    $('cats').innerHTML=CATEGORIES.map(function(c){
-      return '<button type="button" class="cat" data-cat="'+c.id+'">'+c.label+'</button>';
+    $('cats').innerHTML=SOURCE_TABS.map(function(c){
+      return '<button type="button" class="cat" data-source="'+c.id+'">'+c.label+'<span class="count"></span></button>';
     }).join('');
     btns=document.querySelectorAll('.cat');
   }
   Array.prototype.forEach.call(btns,function(b){
-    b.classList.toggle('active',b.dataset.cat===state.cat);
+    var id=b.dataset.source;
+    b.classList.toggle('active',id===state.source);
+    var n=id==='all'?state.items.length:state.items.filter(function(i){return i.source===id;}).length;
+    var c=b.querySelector('.count');if(c)c.textContent=n?' '+n:'';
     if(!b.dataset.bound){b.dataset.bound='1';
-      b.addEventListener('click',function(){state.cat=b.dataset.cat;renderCats();renderList();window.scrollTo(0,0);});}
+      b.addEventListener('click',function(){state.source=id;renderCats();renderList();window.scrollTo(0,0);});}
   });
 }
 function renderList(){
-  var items=state.cat==='latest'?state.items:state.items.filter(function(i){return i.cat===state.cat;});
+  renderCats();
+  var items=state.source==='all'?state.items:state.items.filter(function(i){return i.source===state.source;});
   if(!items.length){
-    $('list').innerHTML='<div class="empty">'+(state.loading?'載入緊新聞…':'呢個分類暫時無最新消息。<br>㩒「更新」再試。')+'</div>';return;
+    $('list').innerHTML='<div class="empty">'+(state.loading?'載入緊新聞…':'呢個來源暫時無最新消息。<br>㩒「更新」再試。')+'</div>';return;
   }
   $('list').innerHTML=items.map(function(it,idx){
     var s=SOURCES[it.source]||{label:it.source,color:'#52525b'};
@@ -369,11 +431,14 @@ function renderList(){
 function applyFont(){
   var f=FONT[state.font%3];
   $('fontBtn').textContent='字體：'+f.n;
-  $('rTitle').style.fontSize=f.t+'px';$('rBody').style.fontSize=f.b+'px';
+  var sc=isWatch()?(window.__watchScale||1):1;$('rTitle').style.fontSize=(f.t*sc)+'px';$('rBody').style.fontSize=(f.b*sc)+'px';
   store.set('hknews-font',String(state.font%3));
 }
+var listScrollY=0;
 function openReader(it){
   if(!it)return;
+  listScrollY=window.scrollY||window.pageYOffset||0;
+  swipeSuppressClick=false;
   var s=SOURCES[it.source]||{label:it.source,color:'#52525b'};
   $('rBadge').textContent=s.label;$('rBadge').style.background=s.color;
   $('rTime').textContent=relTime(it.ts)+' · '+clockTime(it.ts);
@@ -383,7 +448,31 @@ function openReader(it){
   var link=$('rLink');link.href=it.link||'#';link.style.display=it.link?'flex':'none';
   $('listWrap').style.display='none';$('reader').classList.add('open');applyFont();window.scrollTo(0,0);
 }
-function closeReader(){$('reader').classList.remove('open');$('listWrap').style.display='';}
+function closeReader(){
+  if(!$('reader').classList.contains('open'))return;
+  $('reader').classList.remove('open');$('listWrap').style.display='';
+  window.scrollTo(0,listScrollY);
+}
+var swipeSuppressClick=false;
+function bindReaderSwipe(){
+  var el=$('reader'),sx=0,sy=0,tracking=false;
+  function start(x,y){sx=x;sy=y;tracking=true;}
+  function end(x,y){
+    if(!tracking)return;tracking=false;
+    if(isReturnSwipe(x-sx,y-sy)){
+      swipeSuppressClick=true;
+      setTimeout(function(){swipeSuppressClick=false;},350);
+      closeReader();
+    }
+  }
+  el.addEventListener('touchstart',function(e){start(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  el.addEventListener('touchend',function(e){var t=e.changedTouches[0];end(t.clientX,t.clientY);},{passive:true});
+  el.addEventListener('mousedown',function(e){start(e.clientX,e.clientY);});
+  el.addEventListener('mouseup',function(e){end(e.clientX,e.clientY);});
+  el.addEventListener('click',function(e){
+    if(swipeSuppressClick){e.preventDefault();e.stopPropagation();swipeSuppressClick=false;}
+  },true);
+}
 function saveCache(){
   store.set('hknews-cache2',JSON.stringify({at:Date.now(),items:state.items.slice(0,150)}));
 }
@@ -391,28 +480,27 @@ function loadCache(){
   try{
     var d=JSON.parse(store.get('hknews-cache2')||'null');
     if(d&&d.items&&d.items.length){state.items=d.items;
-      $('status').textContent='顯示上次快取（'+clockTime(d.at)+' 更新），同時載入最新新聞…';renderList();}
+      setStatus('顯示上次快取（'+clockTime(d.at)+' 更新），同時載入最新新聞…','快取 '+clockTime(d.at)+' · 載入最新…');renderList();}
   }catch(e){}
 }
 function refresh(manual){
   if(state.loading)return;state.loading=true;
   var btn=$('refreshBtn');btn.disabled=true;btn.textContent='更新中…';
-  if(!state.items.length)$('status').textContent='載入緊各新聞來源…';
+  if(!state.items.length)setStatus('載入緊各新聞來源…','載入緊…');
   renderList();
   var okSources={},failSources={},all=[],done=0,finished=false;
   var watchdog=setTimeout(function(){
     if(finished)return;finished=true;state.loading=false;
     btn.disabled=false;btn.textContent='↻ 更新';
     if(all.length){state.items=dedupeSort(all).slice(0,200);saveCache();}
-    $('status').textContent=all.length?
-      '部分來源回應較慢，已顯示 '+state.items.length+' 則新聞。㩒「更新」可再試。':
-      '載入逾時，未能連接新聞來源。請檢查網絡後㩒「更新」再試；如果喺檔案預覽入面開啟，請部署到網站再用瀏覽器開。';
+    if(all.length)setStatus('部分來源回應較慢，已顯示 '+state.items.length+' 則新聞。㩒「更新」可再試。','最新 '+clockTime(state.items[0].ts)+' · '+state.items.length+'則');
+    else setStatus('載入逾時，未能連接新聞來源。請檢查網絡後㩒「更新」再試；如果喺檔案預覽入面開啟，請部署到網站再用瀏覽器開。','未能連接，㩒更新再試');
     renderList();
   },15000);
   function progress(){
     if(all.length){
       state.items=dedupeSort(all).slice(0,200);
-      $('status').textContent='載入緊…已收到 '+Object.keys(okSources).length+' 個來源、'+state.items.length+' 則新聞';
+      setStatus('載入緊…已收到 '+Object.keys(okSources).length+' 個來源、'+state.items.length+' 則新聞','載入緊… '+state.items.length+'則');
       renderList();
     }
   }
@@ -429,13 +517,14 @@ function refresh(manual){
     var ok=Object.keys(okSources),fail=Object.keys(failSources).filter(function(s){return !okSources[s];});
     if(all.length){
       state.items=dedupeSort(all).slice(0,200);saveCache();
-      $('status').textContent='最後更新 '+clockTime(Date.now())+
+      setStatus('最後更新 '+clockTime(Date.now())+
         (state.items.length?' · 最新一則 '+clockTime(state.items[0].ts)+'（'+relTime(state.items[0].ts)+'）':'')+
         ' · 成功來源 '+ok.length+' 個'+
-        (fail.length?' · 未能連接：'+fail.join('、'):'')+' · 共 '+state.items.length+' 則';
+        (fail.length?' · 未能連接：'+fail.join('、'):'')+' · 共 '+state.items.length+' 則',
+        '最新 '+clockTime(state.items[0].ts)+'（'+relTime(state.items[0].ts)+'）· '+state.items.length+'則');
       if(manual)toast('新聞已更新');
     }else{
-      $('status').textContent='未能連接新聞來源'+(state.items.length?'，繼續顯示上次快取。':'，請檢查網絡後㩒「更新」再試；如果喺檔案預覽入面開啟，請部署到網站再用瀏覽器開。');
+      setStatus('未能連接新聞來源'+(state.items.length?'，繼續顯示上次快取。':'，請檢查網絡後㩒「更新」再試；如果喺檔案預覽入面開啟，請部署到網站再用瀏覽器開。'),'未能連接，㩒更新再試');
       if(manual)toast('更新失敗，請再試');
     }
     renderList();
@@ -449,6 +538,7 @@ function init(){
     renderCats();loadCache();renderList();
     $('refreshBtn').addEventListener('click',function(){refresh(true);});
     $('backBtn').addEventListener('click',closeReader);
+    bindReaderSwipe();
     $('fontBtn').addEventListener('click',function(){state.font=(state.font+1)%3;applyFont();});
     refresh(false);
   }catch(e){
