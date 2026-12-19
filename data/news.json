@@ -1,17 +1,37 @@
 {
-  "updatedAt": "2026-12-19T17:42:45.700Z",
+  "updatedAt": "2026-12-19T20:36:24.964Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
-    "stheadline": 20,
     "oncc": 0,
     "am730": 0,
     "headline": 0,
+    "stheadline": 20,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882181-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "李家超今赴北京向國家領導人述職 匯報香港各方面最新情況",
+      "summary": "行政長官李家超今日至星期二前往北京述職，向國家領導人匯報香港各方面最新情況，特首辦主任葉文娟將會隨行。李家超離港期間，由政務司司長陳國基署理行政長官職務。 今次是李家超上任後第五次述職，上次是在去年12月16日，當時國家主席習近平在中南海，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882181-20261220.htm",
+      "pubDate": 1797709604000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882176-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "強烈季候風信號生效 長洲錄得最高陣風為每小時97公里",
+      "summary": "強烈季候風信號生效，預料本港吹偏北強風，平均風速每小時超過40公里，陣風間中達烈風程度。 天文台表示，在凌晨1時30分的過去一小時，長洲錄得的最高持續風速為每小時59公里，最高陣風為每小時97公里。 編輯：許敬軒",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882176-20261220.htm",
+      "pubDate": 1797704286000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882170-20261220.htm",
       "sourceId": "rthk",
@@ -191,26 +211,6 @@
       "summary": "行政長官李家超將於明日至下星期二到北京述職，向國家領導人匯報香港各方面的最新情況。行政長官辦公室主任葉文娟將會隨行。 在李家超離港期間，由政務司司長陳國基署理行政長官職務。 編輯：鍾慧儀",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882136-20261219.htm",
       "pubDate": 1797649461000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882135-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港鐵今天起加強東鐵綫港島綫班次 平安夜除夕大部分路綫通宵行駛",
-      "summary": "港鐵今天起至明年一月三日，將加強東鐵綫及港島綫列車班次，並於冬至、平安夜及除夕的下午逐步加密八條本地鐵路綫的班次。平安夜及除夕當晚，大部分鐵路綫及部分輕鐵綫會通宵行駛。除夕亦會延長東鐵綫來往羅湖站的過境列車服務。 港鐵表示，東鐵綫今天起會於",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882135-20261219.htm",
-      "pubDate": 1797649187000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882134-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "兒童醫院女童疑被錯餵配方奶 院方初步調查職員未有核對病人資料",
-      "summary": "一名有自身疾病、在兒童醫院深切治療部留醫的3歲女童，前晚被錯誤注輸另一病童的配方奶，經詳細臨床檢查及抽血化驗，結果並無異常，現時情況穩定，並無任何不良臨床徵狀。 院方回覆查詢說，女童當晚11時許經胃造口以儀器注輸配方奶，大約兩小時後，病房職",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882134-20261219.htm",
-      "pubDate": 1797648558000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
