@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<!-- hk-watch-news v2026-12-19-2302 -->
+<!-- hk-watch-news v2026-12-20-0009 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>HK Watch News | 香港新聞</title>
+<title>HK News</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <script>
 (function(){
  try{
@@ -14,11 +16,9 @@
   var watch=(iw>0&&iw<=340)||(Math.max(sw,sh)>0&&Math.max(sw,sh)<=520&&Math.min(sw,sh)<=460)||(touch&&Math.max(sw,sh)<=560&&ratio>0.7&&ratio<0.92);
   if(watch){
     document.documentElement.classList.add('watch');
-    var scale=Math.max(2,Math.min(4.4,(iw||200)/100));
+    var scale=Math.max(1.8,Math.min(2.4,(iw||200)/180));
     window.__watchScale=scale;
     document.documentElement.style.fontSize=(16*scale)+'px';
-    var mv=document.querySelector('meta[name=viewport]');
-    if(mv&&sw>0)mv.setAttribute('content','width='+sw+', initial-scale=1.0, viewport-fit=cover');
   }
  }catch(e){}
 })();
@@ -28,98 +28,97 @@
 html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:#000;color:#fff;font-family:"Noto Sans TC","PingFang HK",-apple-system,"Microsoft JhengHei",sans-serif}
 button{font-family:inherit;cursor:pointer}
 a{color:#38bdf8}
-header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.96);border-bottom:1px solid #27272a;padding:8px 12px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.96);border-bottom:1px solid #27272a;padding:8px 12px}
 .head-row{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
 .logo{font-weight:900;font-size:20px;white-space:nowrap}.logo span{color:#f43f5e}
-#clock{font-weight:800;font-variant-numeric:tabular-nums;color:#e4e4e7}
+#updated{color:#a1a1aa;font-size:12px;font-weight:700;white-space:nowrap}
+#clock{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;color:#e4e4e7}
 #refreshBtn{margin-left:auto;min-height:48px;min-width:96px;border:0;border-radius:14px;background:#e11d48;color:#fff;font-size:17px;font-weight:900;padding:10px 16px}
 #refreshBtn:disabled{opacity:.55}
-#status{max-width:1100px;margin:6px auto 0;color:#a1a1aa;font-size:13px;line-height:1.45}
-nav#cats{max-width:1100px;margin:0 auto;padding:8px 12px 0;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-nav#cats::-webkit-scrollbar{display:none}
+#cats{max-width:1100px;margin:0 auto;padding:8px 12px 0;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+#cats::-webkit-scrollbar{display:none}
 .cat .count{font-size:11px;opacity:.65;font-weight:800;margin-left:3px}
 .cat{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;min-height:38px;border-radius:11px;border:1px solid #3f3f46;background:#18181b;color:#e4e4e7;font-size:15px;font-weight:900;padding:4px 14px}
 .cat.active{background:#fff;color:#000;border-color:#fff}
-main{max-width:1100px;margin:0 auto;padding:12px}
+#listWrap{max-width:1100px;margin:0 auto;padding:12px}
 #list{display:grid;grid-template-columns:1fr;gap:10px}
 .card{background:#141416;border:1px solid #27272a;border-radius:18px;padding:14px;text-align:left;color:#fff;width:100%}
 .card:active{background:#1f1f23}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .badge{font-size:12px;font-weight:900;border-radius:8px;padding:3px 8px;color:#fff}
 .time{font-size:13px;color:#a1a1aa;font-weight:700}
-.card h2{margin:0;font-size:19px;line-height:1.45;font-weight:800}
-.card p{margin:8px 0 0;color:#d4d4d8;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .ttl{display:block;margin:0;overflow-wrap:anywhere;word-break:break-word;font-size:19px;line-height:1.45;font-weight:800}
+.card .sum{overflow-wrap:anywhere;word-break:break-word;margin:8px 0 0;color:#d4d4d8;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .empty{padding:36px 16px;text-align:center;color:#a1a1aa;font-size:17px;line-height:1.6}
-body.reading header,body.reading nav#cats,body.reading #toast{display:none!important}
-.reader-bar,#swipeHint{display:none!important}
-#reader{display:none;max-width:760px;margin:0 auto;padding:14px}
-#reader.open{display:block}
-.reader-bar{display:flex;gap:8px;margin-bottom:10px}
+body.reading .topbar,body.reading #cats,body.reading #toast{display:none!important}
+.pane-bar,#swipeHint{display:none!important}
+#pane{display:none;max-width:760px;margin:0 auto;padding:14px}
+#pane.open{display:block}
+.pane-bar{display:flex;gap:8px;margin-bottom:10px}
 #swipeHint{display:none;text-align:center;color:#71717a;font-size:13px;margin:0 0 8px}
-.reader-bar button{min-height:42px;flex:1;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#fff;font-size:15px;font-weight:900}
+.pane-bar button{min-height:42px;flex:1;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#fff;font-size:15px;font-weight:900}
 #rTitle{font-size:24px;line-height:1.4;margin:10px 0}
 #rBody{font-size:18px;line-height:1.75;color:#f4f4f5}
-#rBody p{margin:0 0 14px}
+#rBody .para{margin:0 0 14px}
 #rLink{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#0284c7;color:#fff;text-decoration:none;font-weight:900;font-size:17px;margin-top:18px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#27272a;color:#fff;border:1px solid #52525b;border-radius:999px;padding:10px 16px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;white-space:nowrap}
 @media (max-width:300px){
-  header{padding:6px 8px}.logo{font-size:18px}#clock{font-size:15px}
+  .topbar{padding:6px 8px}.logo{font-size:18px}#clock{font-size:15px}
   #refreshBtn{min-height:48px;min-width:84px;font-size:17px;padding:8px 10px}
-  #status{font-size:12px}
-  nav#cats{gap:5px;padding:6px 8px 0}
+  #cats{gap:5px;padding:6px 8px 0}
   .cat{min-height:44px;font-size:17px;border-radius:10px;padding:4px 14px}
-  main{padding:8px}
+  #listWrap{padding:8px}
   .card{padding:13px;border-radius:16px}
-  .card h2{font-size:18px}
-  .card p{font-size:16px}
+  .card .ttl{font-size:18px}
+  .card .sum{font-size:16px}
   .badge{font-size:12px}.time{font-size:13px}
-  #reader{padding:10px}#rTitle{font-size:22px}#rBody{font-size:17px}
-  .reader-bar button{min-height:42px;font-size:15px}
+  #pane{padding:10px}#rTitle{font-size:22px}#rBody{font-size:17px}
+  .pane-bar button{min-height:42px;font-size:15px}
 }
-html.watch header{padding:.35rem .45rem}
-html.watch .logo{font-size:1.35rem}
-html.watch #clock{font-size:1.05rem}
-html.watch #refreshBtn{min-height:2.4rem;min-width:4.6rem;font-size:1.05rem;border-radius:.9rem;padding:.5rem .7rem}
-html.watch #status{font-size:.9rem;line-height:1.4}
-html.watch header,html.watch nav#cats,html.watch main,html.watch #reader{width:100%;max-width:100%;margin-left:0;margin-right:0}
-html.watch .head-row,html.watch #status{max-width:100%}
-html.watch nav#cats{gap:.25rem;padding:.35rem .4rem 0}
+html.watch .topbar{padding:.35rem .45rem}
+html.watch .logo{font-size:1.1rem}
+html.watch #clock{font-size:.95rem}
+html.watch #updated{font-size:.72rem}
+html.watch #refreshBtn{min-height:2rem;min-width:4rem;font-size:.92rem;border-radius:.9rem;padding:.5rem .7rem}
+html.watch .topbar,html.watch #cats,html.watch #listWrap,html.watch #pane{width:100%;max-width:100%;margin-left:0;margin-right:0}
+html.watch .head-row{max-width:100%}
+html.watch #cats{gap:.25rem;padding:.35rem .4rem 0}
 html.watch .cat{min-height:1.7rem;font-size:.85rem;border-radius:.7rem;padding:.2rem .55rem}
 html.watch .cat .count{display:none}
-html.watch main{padding:.45rem .4rem}
+html.watch #listWrap{padding:.45rem .4rem}
 html.watch #list{grid-template-columns:1fr;gap:.6rem}
 html.watch .card{padding:.55rem;border-radius:.8rem;width:100%}
-html.watch .card h2{font-size:1.28rem;line-height:1.42}
-html.watch .card p{font-size:1.02rem;line-height:1.5;-webkit-line-clamp:2}
+html.watch .card .ttl{font-size:1.28rem;line-height:1.42}
+html.watch .card .sum{font-size:1.02rem;line-height:1.5;-webkit-line-clamp:2}
 html.watch .badge{font-size:.82rem;padding:.18rem .5rem}
 html.watch .time{font-size:.88rem}
 html.watch .empty{font-size:1.05rem}
-html.watch #reader{padding:.5rem .45rem}
-html.watch .reader-bar button{min-height:2.6rem;font-size:.98rem;border-radius:.8rem}
+html.watch #pane{padding:.5rem .45rem}
+html.watch .pane-bar button{min-height:2.6rem;font-size:.98rem;border-radius:.8rem}
 html.watch #swipeHint{display:block;font-size:.82rem;margin-bottom:.45rem}
 html.watch #rLink{min-height:3.4rem;font-size:1.1rem}
 html.watch #toast{font-size:1rem}
 @media (min-width:769px){
   #list{grid-template-columns:repeat(3,1fr)}
-  nav#cats{gap:6px}
+  #cats{gap:6px}
   .cat{min-height:36px;font-size:14px}
-  .card h2{font-size:18px}
+  .card .ttl{font-size:18px}
   #rTitle{font-size:30px}
 }
 @media (min-width:481px) and (max-width:768px){#list{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header>
+<div class="topbar">
   <div class="head-row">
     <div class="logo">HK <span>News</span></div>
     <div id="clock">--:--</div>
+    <div id="updated"></div>
     <button id="refreshBtn" type="button">↻ 更新</button>
   </div>
-  <div id="status"></div>
-  <noscript><div id="status">呢個預覽封鎖咗 JavaScript，新聞載入唔到。請將檔案部署到網站（例如 GitHub Pages）再用瀏覽器開啟。</div></noscript>
-</header>
-<nav id="cats" aria-label="新聞來源">
+  <noscript><div class="empty">呢個預覽封鎖咗 JavaScript，新聞載入唔到。請將檔案部署到網站（例如 GitHub Pages）再用瀏覽器開啟。</div></noscript>
+</div>
+<div id="cats" role="toolbar" aria-label="新聞來源">
   <button type="button" class="cat active" data-source="all">全部<span class="count"></span></button>
   <button type="button" class="cat" data-source="HK01">HK01<span class="count"></span></button>
   <button type="button" class="cat" data-source="Now新聞">Now<span class="count"></span></button>
@@ -132,19 +131,19 @@ html.watch #toast{font-size:1rem}
   <button type="button" class="cat" data-source="政府新聞處">政府<span class="count"></span></button>
   <button type="button" class="cat" data-source="天文台">天文台<span class="count"></span></button>
   <button type="button" class="cat" data-source="運輸署">運輸署<span class="count"></span></button>
-</nav>
-<main id="listWrap"><section id="list"><div class="empty"></div></section></main>
-<article id="reader">
-  <div class="reader-bar">
+</div>
+<div id="listWrap"><div id="list"><div class="empty"></div></div></div>
+<div id="pane">
+  <div class="pane-bar">
     <button id="backBtn" type="button">‹ 返回列表</button>
     <button id="fontBtn" type="button">字體：標準</button>
   </div>
   <div id="swipeHint">向右滑動返回列表 →</div>
   <div class="meta"><span id="rBadge" class="badge"></span><span id="rTime" class="time"></span></div>
-  <h1 id="rTitle"></h1>
+  <div id="rTitle"></div>
   <div id="rBody"></div>
   <a id="rLink" href="#" target="_blank" rel="noopener">開啟原文 ↗</a>
-</article>
+</div>
 <div id="toast"></div>
 <script>
 'use strict';
@@ -154,7 +153,7 @@ function isWatchLayout(sw,sh,iw,touch){
   var ratio=sw&&sh?Math.min(sw,sh)/Math.max(sw,sh):1;
   return (iw>0&&iw<=340)||(Math.max(sw,sh)>0&&Math.max(sw,sh)<=520&&Math.min(sw,sh)<=460)||(!!touch&&Math.max(sw,sh)<=560&&ratio>0.7&&ratio<0.92);
 }
-function watchScale(iw){return Math.max(2,Math.min(4.4,(iw||200)/100));}
+function watchScale(iw){return Math.max(1.8,Math.min(2.4,(iw||200)/180));}
 var CATEGORIES=[{id:'latest',label:'即時'},{id:'local',label:'港聞'},{id:'world',label:'國際'},{id:'traffic',label:'交通'},{id:'weather',label:'天氣'}];
 var SOURCES={
  'HK01':{label:'HK01',color:'#0060ff'},'有線新聞':{label:'有線新聞',color:'#7c3aed'},
@@ -395,7 +394,7 @@ var $=function(id){return document.getElementById(id);};
 function toast(msg){var t=$('toast');t.textContent=msg;t.style.opacity=1;setTimeout(function(){t.style.opacity=0;},1800);}
 function updateClock(){$('clock').textContent=clockTime(Date.now());}
 function isWatch(){return document.documentElement.classList.contains('watch');}
-function setStatus(full,short){$('status').textContent=(isWatch()&&short)?short:full;}
+function setUpdated(ts){var u=$('updated');if(u)u.textContent=ts?('更新 '+clockTime(ts)):'更新失敗';}
 function renderCats(){
   var btns=document.querySelectorAll('.cat');
   if(!btns.length){
@@ -425,7 +424,7 @@ function renderList(){
     return '<button type="button" class="card" data-idx="'+state.items.indexOf(it)+'">'+
       '<span class="meta"><span class="badge" style="background:'+s.color+'">'+esc(s.label)+'</span>'+
       '<span class="time">'+esc(relTime(it.ts))+' · '+esc(clockTime(it.ts))+'</span></span>'+
-      '<h2>'+esc(it.title)+'</h2>'+(it.desc?'<p>'+esc(it.desc)+'</p>':'')+'</button>';
+      '<span class="ttl">'+esc(it.title)+'</span>'+(it.desc?'<span class="sum">'+esc(it.desc)+'</span>':'')+'</button>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.card'),function(card){
     var sx=0,sy=0,moved=false;
@@ -458,18 +457,18 @@ function openReader(it){
   $('rTime').textContent=relTime(it.ts)+' · '+clockTime(it.ts);
   $('rTitle').textContent=it.title;
   var paras=(it.desc||'（呢則新聞無提供摘要，請開啟原文閱讀。）').split(/\n+/).filter(Boolean);
-  $('rBody').innerHTML=paras.map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+  $('rBody').innerHTML=paras.map(function(p){return '<div class="para">'+esc(p)+'</div>';}).join('');
   var link=$('rLink');link.href=it.link||'#';link.style.display=it.link?'flex':'none';
-  $('listWrap').style.display='none';document.body.classList.add('reading');$('reader').classList.add('open');applyFont();window.scrollTo(0,0);
+  $('listWrap').style.display='none';document.body.classList.add('reading');$('pane').classList.add('open');applyFont();window.scrollTo(0,0);
 }
 function closeReader(){
-  if(!$('reader').classList.contains('open'))return;
-  $('reader').classList.remove('open');document.body.classList.remove('reading');$('listWrap').style.display='';
+  if(!$('pane').classList.contains('open'))return;
+  $('pane').classList.remove('open');document.body.classList.remove('reading');$('listWrap').style.display='';
   window.scrollTo(0,listScrollY);
 }
 var swipeSuppressClick=false;
 function bindReaderSwipe(){
-  var el=$('reader'),sx=0,sy=0,tracking=false;
+  var el=$('pane'),sx=0,sy=0,tracking=false;
   function start(x,y){sx=x;sy=y;tracking=true;}
   function end(x,y){
     if(!tracking)return;tracking=false;
@@ -494,21 +493,20 @@ function loadCache(){
   try{
     var d=JSON.parse(store.get('hknews-cache2')||'null');
     if(d&&d.items&&d.items.length){state.items=d.items;
-      setStatus('顯示上次快取（'+clockTime(d.at)+' 更新）','快取 '+clockTime(d.at));renderList();}
+      setUpdated(d.at);renderList();}
   }catch(e){}
 }
 function refresh(manual){
   if(state.loading)return;state.loading=true;
   var btn=$('refreshBtn');btn.disabled=true;btn.textContent='更新中…';
-  if(!state.items.length)setStatus('','');
-  renderList();
+    renderList();
   var okSources={},failSources={},all=[],done=0,finished=false;
   var watchdog=setTimeout(function(){
     if(finished)return;finished=true;state.loading=false;
     btn.disabled=false;btn.textContent='↻ 更新';
     if(all.length){state.items=dedupeSort(all).slice(0,200);saveCache();}
-    if(all.length)setStatus('部分來源回應較慢，已顯示 '+state.items.length+' 則新聞。㩒「更新」可再試。','最新 '+clockTime(state.items[0].ts)+' · '+state.items.length+'則');
-    else setStatus('載入逾時，未能連接新聞來源。請檢查網絡後㩒「更新」再試；如果喺檔案預覽入面開啟，請部署到網站再用瀏覽器開。','未能連接，㩒更新再試');
+    if(all.length)setUpdated(Date.now());
+    else{setUpdated(0);toast('未能連接，㩒更新再試');}
     renderList();
   },15000);
   function progress(){
@@ -530,14 +528,10 @@ function refresh(manual){
     var ok=Object.keys(okSources),fail=Object.keys(failSources).filter(function(s){return !okSources[s];});
     if(all.length){
       state.items=dedupeSort(all).slice(0,200);saveCache();
-      setStatus('最後更新 '+clockTime(Date.now())+
-        (state.items.length?' · 最新一則 '+clockTime(state.items[0].ts)+'（'+relTime(state.items[0].ts)+'）':'')+
-        ' · 成功來源 '+ok.length+' 個'+
-        (fail.length?' · 未能連接：'+fail.join('、'):'')+' · 共 '+state.items.length+' 則',
-        '最新 '+clockTime(state.items[0].ts)+'（'+relTime(state.items[0].ts)+'）· '+state.items.length+'則');
+      setUpdated(Date.now());
       if(manual)toast('新聞已更新');
     }else{
-      setStatus('未能連接新聞來源'+(state.items.length?'，繼續顯示上次快取。':'，請檢查網絡後㩒「更新」再試；如果喺檔案預覽入面開啟，請部署到網站再用瀏覽器開。'),'未能連接，㩒更新再試');
+      setUpdated(0);
       if(manual)toast('更新失敗，請再試');
     }
     renderList();
@@ -555,8 +549,7 @@ function init(){
     $('fontBtn').addEventListener('click',function(){state.font=(state.font+1)%3;applyFont();});
     refresh(false);
   }catch(e){
-    var st=$('status');
-    if(st)st.textContent='載入出錯：'+(e&&e.message?e.message:e)+'。請重新整理頁面，或者部署到網站再用瀏覽器開啟。';
+    setUpdated(0);toast('載入出錯，請重新整理');
   }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
