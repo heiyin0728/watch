@@ -1,17 +1,117 @@
 {
-  "updatedAt": "2026-12-19T07:03:50.764Z",
+  "updatedAt": "2026-12-19T13:12:14.255Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "mingpao": 0,
     "oncc": 0,
-    "am730": 0,
-    "headline": 0,
-    "hk01": 0,
+    "mingpao": 0,
     "stheadline": 20,
+    "headline": 0,
+    "am730": 0,
+    "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882160-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "友邦嘉年華預計如期周二開幕 部分機動遊戲組件較原定時間遲抵港",
+      "summary": "友邦嘉年華主辦單位公布，按目前進度，預計嘉年華如期於下星期二開幕。 主辦單位表示，受全球船期延誤影響，部分機動遊戲設施組件較原定時間遲抵港。目前場內組裝工作進展良好，亦已從世界各地調派額外技術人員來港，全力完成餘下的組裝及測試工作，並與機電",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882160-20261219.htm",
+      "pubDate": 1797682940000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882158-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月19日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882158-20261219.htm",
+      "pubDate": 1797679295000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882159-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "明年起議員提無立法效力議案須附初步調研成果",
+      "summary": "明年起，議員提出無立法效力議案時需要附上初步調研成果及具體倡議。立法會主席李慧琼表示，不認為會影響議員提交議案的意欲。 她又說，愛國者治港的議會告別過去「對抗式」政治，議員發言的「火花」少了，但不少議員在議會上的口頭質詢都有引起社會關注。 ",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882159-20261219.htm",
+      "pubDate": 1797677970000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882153-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "土木工程拓展署：啟德智慧綠色集體運輸系統有機制調整票價",
+      "summary": "啟德智慧綠色集體運輸系統項目預計2031年通車，土木工程拓展署東拓展處處長梁中立表示，會有機制調整票價，將考慮通脹、系統維修費用及市民承擔能力等因素。 運輸及物流局局長陳美寶表示，洪水橋／厦村新發展區的智慧綠色集體運輸系統中，第一期洪水橋西",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882153-20261219.htm",
+      "pubDate": 1797677817000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882157-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "民政事務總署已開放18間臨時避寒中心",
+      "summary": "民政事務總署已在各區開放共18間臨時避寒中心，供有需要的市民避寒。中心會於寒冷天氣警告持續生效期間繼續開放。 臨時避寒中心在開放期間會免費提供潔淨的墊褥和毛氈或棉被、熱食和熱水予入住人士使用。 為確保入住臨時避寒中心的人士可以在寧靜及不受干",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882157-20261219.htm",
+      "pubDate": 1797672949000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882155-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "麥美娟稱特區政府重視愛國主義教育 培育愛國愛港下一代",
+      "summary": "為紀念孫中山先生誕辰160周年，民政及青年事務局和公民教育委員會合辦親子問答比賽。民青局局長麥美娟在活動致辭時表示，孫中山先生是偉大的民族英雄、偉大的愛國主義者、中國民主革命的偉大先驅。他一生以革命為己任，立志救國救民，對中華民族所作貢獻青",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882155-20261219.htm",
+      "pubDate": 1797671844000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882152-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台：冷鋒已橫過廣東沿岸 本港下午氣溫普遍較昨日低5至7度",
+      "summary": "寒冷天氣警告及強烈季候風信號現正生效。天文台表示，一道冷鋒已橫過廣東沿岸，與其相關的強烈冬季季候風及雲雨帶正影響該區。本港下午各區氣溫普遍較昨日低5至7度。 天文台在特別天氣提示表示，明日及星期一早晚寒冷，市區最低氣溫在10、11度左右，新",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882152-20261219.htm",
+      "pubDate": 1797669792000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882149-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "14歲少女離開隆亨邨住所後懷疑失蹤 警方呼籲提供資料",
+      "summary": "一名14歲少女離開隆亨邨住所後懷疑失蹤，警方呼籲提供資料。 警方表示，14歲少女楊芯蕎本月13日上午離開其位於隆亨邨的住所後失蹤，其家人昨日向警方報案。 少女身高約1.6米，體重約55公斤，中等身材。她最後露面時身穿淺色長袖外套、白色短褲、",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882149-20261219.htm",
+      "pubDate": 1797667892000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882147-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "陳國基：建和諧共融社會及推動青年發展成長一直是政府施政重點",
+      "summary": "政務司司長陳國基表示，建立和諧共融的社會，以及推動青年發展成長，一直都是特區政府的施政重點。 陳國基在一個多元共融青少年短片創作比賽頒獎典禮上致辭指，香港是國際大都會，非華裔青年是香港大家庭重要一員，在本港生活、學習、追夢，並為香港這個家的",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882147-20261219.htm",
+      "pubDate": 1797665793000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882146-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "華貴邨華孝樓火警一度傳出爆炸聲 約10人疏散無人受傷",
+      "summary": "香港仔華貴邨華孝樓早上有單位發生火警，並傳出爆炸聲，初步調查指一部在睡房的抽濕機起火，無人受傷，約10人疏散。 警方早上10時50分接報，消防到場，早上約11時將火救熄。 編輯：任順熙",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882146-20261219.htm",
+      "pubDate": 1797665571000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882143-20261219.htm",
       "sourceId": "rthk",
@@ -111,106 +211,6 @@
       "summary": "政府昨日就洪水橋／厦村新發展區智慧綠色集體運輸系統第一期洪水橋西線的系統採購及營運合約公開招標。運輸及物流局局長陳美寶說，土木工程拓展署已於今年4月就洪水橋西線（第一階段）的擬議道路工程合約展開同步招標。政府計劃在立法會財委會批准撥款後批出",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882127-20261219.htm",
       "pubDate": 1797646995000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882122-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "有議員被指「刷發言」 李慧琼：已作提醒惟合理重複可以理解",
-      "summary": "立法會主席李慧琼表示，明年起議員提出無立法效力議案時，需要附上初步調研成果及具體倡議。有關做法是將提交調研成果制度化，亦不認為會影響議員提交議案的意欲，提交兩頁紙調研成果的要求，在有議員助理和AI協助之下，相信不會有太大難度。明年一月首次大",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882122-20261219.htm",
-      "pubDate": 1797644962000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882120-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台料今晚市區最低氣溫13度 多區寒冷氣溫再低兩三度",
-      "summary": "位於廣東內陸的一道冷鋒正逐漸向南移動，預料會在今日橫過沿岸地區，一道雲雨帶正覆蓋華南。 天文台預測，本港今日多雲，有幾陣雨。初時氣溫約19度。吹和緩偏北風，日間風勢增強，雨勢漸轉頻密，氣溫顯著下降，晚上市區最低約13度，多處地區寒冷，氣溫再",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882120-20261219.htm",
-      "pubDate": 1797642212000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882118-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "東壩破邊洲段聖誕節起引入預約懲罰機制 黎堅明冀減少爽約",
-      "summary": "西貢東壩破邊洲段今年九月起，實施首階段預約制，漁農自然護理署署長黎堅明形容效果非常好，人流由原先未有預約制時的大約2000人，到現時人流減少大約一半，認為令旅客欣賞及「打卡」都較以往舒適，但預約旅客「爽約率」亦達到約五至六成，署方將由本月2",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882118-20261219.htm",
-      "pubDate": 1797641727000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882098-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "入境處連日打擊非法勞工行動 突擊600多處地點拘逾百人",
-      "summary": "入境處本月7日起一連11日打擊非法勞工，針對裝修、建造、飲食等行業，突擊巡查全港673個地點，共拘捕103人，包括73名非法勞工、27名涉嫌聘用非法勞工的僱主和3名協助及教唆者。 部分被捕的非法勞工，亦涉嫌行使及管有懷疑偽造身份證或他人身份",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882098-20261219.htm",
-      "pubDate": 1797610185000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882097-20261218.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "發展局局長指示支援及服務局向交驗樓顧問預審名單公司發招標文件",
-      "summary": "政府日前完成樓宇維修支援及服務局的公司註冊，爭取月底前完成董事會任命。發展局局長作為支援及服務局的首任董事，指示支援及服務局向早前遞交驗樓顧問「預審名單」的公司發出招標文件，邀請它們就「樓宇公用部分驗樓顧問服務定期合約」提交標書，招標期為期",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882097-20261218.htm",
-      "pubDate": 1797609592000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882093-20261218.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "友邦嘉年華強調配合檢查及審批程序 取得許可後才開放機動遊戲",
-      "summary": "提供機動遊戲設施的友邦嘉年華，下周二起在中環海濱舉行。政府表示，據了解，部分機動遊戲組件昨日才運抵現場，公眾安全是政府首要考慮，在機電署完成審批前，該些機動遊戲不能提供給市民使用。 友邦嘉年華主辦機構發言人表示，受全球船期延誤影響，部分機動",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882093-20261218.htm",
-      "pubDate": 1797605371000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882086-20261218.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "醫衞局轄下研究基金系統本月初疑遭入侵 約5千個帳戶受影響",
-      "summary": "醫務衞生局公布，該局轄下研究基金秘書處的研究項目管理電腦系統，本月2日發生系統保安事件，系統帳戶及資料懷疑遭到未經授權取用，受影響帳戶約5000個，涉及姓名、辦公室地址、電郵、電話號碼等。另外大約2600名為基金評審申請或項目報告的非本地評",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882086-20261218.htm",
-      "pubDate": 1797599336000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882083-20261218.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "為有保障 政府提醒內地來港看演唱會人士切勿乘非法跨境出租車",
-      "summary": "運輸署提醒內地來港觀看演唱會的人士，切勿乘坐非法跨境出租車，否則萬一發生意外，第三者保險可能失效無保障。 署方表示，合法車車頭及車尾均會貼有「過境出租車」標誌，乘客在上車前可到運輸署網頁查核車牌，確認安全再出發。 署方指，在本月20日，宋皇",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882083-20261218.htm",
-      "pubDate": 1797596423000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882082-20261218.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "甄沾記椰子雪糕有樣本大腸菌群超標 食安中心籲業界停售相關批次",
-      "summary": "食物安全中心從銅鑼灣一個展覽的食品攤檔抽取甄沾記椰子雪糕樣本檢測，發現該雪糕樣本的大腸菌群含量為每克240個，超出每克100個法例上限。 涉事的雪糕產自香港，淨容量473毫升，生產商為森永貿易有限公司。 食安中心表示，業界如持有受影響批次的",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882082-20261218.htm",
-      "pubDate": 1797596028000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882081-20261218.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "香港非遺代表名錄傳承人及群體 將獲頒證書並拍片介紹技藝",
-      "summary": "非物質文化遺產辦事處早前公布首批「香港非物質文化遺產代表作名錄」，共確認21名個人及15個群體為傳承人，涵蓋非遺代表作名錄18個項目，包括粵劇、大澳端午龍舟遊涌、香港潮人盂蘭勝會、長洲太平清醮、中秋節大坑舞火龍等。非遺辦總監吳雪君表示，將向",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882081-20261218.htm",
-      "pubDate": 1797595508000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
