@@ -90,9 +90,47 @@
             font-weight: 900;
         }
 
-        .layout-watch .mega-route-code { font-size: 1.75rem; }
-        .layout-watch .mega-stop-name { font-size: 1.3rem; }
-        .layout-watch .mega-sub { font-size: 1rem; }
+        .layout-watch .mega-route-code { font-size: 2rem; }
+        .layout-watch .mega-stop-name { font-size: 1.45rem; }
+        .layout-watch .mega-sub { font-size: 1.1rem; }
+        .layout-watch .mega-badge { font-size: 0.9rem; }
+
+        /* 收藏拖曳排序手柄（所有版面） */
+        .fav-drag-handle {
+            touch-action: none;
+            cursor: grab;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .fav-drag-handle:active { cursor: grabbing; }
+        .fav-dragging {
+            opacity: 0.85;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            position: relative;
+            z-index: 30;
+        }
+
+        /* ===== Apple Watch 44mm（窄畫面）專用：放大文字/按鈕、簡化內容 ===== */
+        .layout-watch header { padding: 4px; }
+        .layout-watch header nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+        .layout-watch .mode-tab { min-height: 52px; border-radius: 14px; }
+        .layout-watch .mode-tab span:first-child { font-size: 1.35rem; }
+        .layout-watch .mode-tab span:last-child { font-size: 1rem; margin-top: 2px; }
+        /* 輸入時收起分頁列，搜尋+鍵盤一版睇晒，唔使上下捲 */
+        .layout-watch.keypad-open header { display: none; }
+        .layout-watch #mainContent { padding: 6px 6px 40px; }
+        .layout-watch #fixedRouteHeader { padding: 6px 6px 4px; }
+        .layout-watch input { font-size: 1.25rem; min-height: 52px; }
+        .layout-watch button { min-height: 48px; }
+        .layout-watch .watch-keypad { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 6px; }
+        .layout-watch .watch-keypad > div { grid-column: 1 / -1; border-left: none; padding-left: 0; }
+        .layout-watch .watch-keypad .keypad-nums { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .layout-watch .watch-keypad .keypad-letters { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+        .layout-watch .watch-keypad button { min-height: 42px; font-size: 1.15rem; border-radius: 10px; }
+        .layout-watch .fav-drag-handle { min-width: 44px; min-height: 52px; font-size: 1.3rem; }
+        .layout-watch .ferry-notes { display: none; }
+        .layout-watch .desktop-grid { display: block; }
+        .layout-watch .desktop-grid > * + * { margin-top: 8px; }
 
         .layout-desktop .desktop-grid {
             display: grid;
@@ -165,6 +203,7 @@
             view: 'list',        // 'list' | 'detail'
             searchQuery: '',
             keypadOpen: false,
+            keypadPage: 'num',   // 手錶鍵盤分頁：'num' | 'abc'
             userLat: 22.3193,
             userLng: 114.1694,
             hasRealGps: false,
@@ -184,6 +223,8 @@
             detailFetchToken: 0,
 
             ferryGroup: 'ALL',
+            ferryFlipped: {},   // 渡輪卡點按轉換方向狀態 {flipKey: oppositeId}
+            layout: 'mobile',
             flightType: 'DEP',
 
             // 巴士官方字典快取
@@ -203,13 +244,83 @@
         };
 
         // ==================== 收藏系統 ====================
+        // 收藏只收錄路線：舊版站點收藏（stop-...）自動轉為路線收藏並去重
+        function routeFavIdFor(ftype, op, code) {
+            if (ftype === 'bus') return `bus-${op || 'KMB'}-${code}`;
+            if (ftype === 'gmb') return `gmb-${op || 'NT'}-${code}`;
+            if (ftype === 'mtr') return `mtr-${code}`;
+            if (ftype === 'lrt') return `lrt-${code}`;
+            if (ftype === 'ferry') return `ferry-${code}`;
+            if (ftype === 'flight') return `flight-${code}`;
+            return `${ftype}-${op || ''}-${code}`;
+        }
+
+        function migrateFavoritesToRoutes(list) {
+            const seen = new Set();
+            const out = [];
+            (Array.isArray(list) ? list : []).forEach(f => {
+                if (!f || !f.ftype || !f.code) return;
+                let item = f;
+                if (String(f.id || '').startsWith('stop-')) {
+                    let title = f.subtitle || f.title || '';
+                    try {
+                        if (f.ftype === 'bus') {
+                            const fb = BUS_FALLBACK_ROUTES.find(r => r.route.toUpperCase() === String(f.code).toUpperCase());
+                            if (fb) title = `${fb.orig} ⇄ ${fb.dest}`;
+                        } else if (f.ftype === 'mtr') {
+                            const line = MTR_LINES.find(l => l.code === f.code);
+                            if (line) title = `${line.stations[0].name} ⇄ ${line.stations[line.stations.length - 1].name}`;
+                        } else if (f.ftype === 'lrt') {
+                            const rt = LRT_ROUTES.find(r => r.route === f.code);
+                            if (rt) title = `${rt.orig} ⇄ ${rt.dest}`;
+                        } else if (f.ftype === 'gmb') {
+                            const term = (GMB_TERMINI[f.op] || {})[String(f.code).toUpperCase()];
+                            if (term) title = `${term[0]} ⇄ ${term[1]}`;
+                        }
+                    } catch (e) {}
+                    item = {
+                        id: routeFavIdFor(f.ftype, f.op, f.code),
+                        ftype: f.ftype,
+                        op: f.op || '',
+                        code: f.code,
+                        badge: f.badge ? String(f.badge).split('·')[0].trim() : f.code,
+                        title: title,
+                        subtitle: '',
+                        lat: null,
+                        lng: null,
+                        addedAt: f.addedAt || Date.now()
+                    };
+                }
+                if (seen.has(item.id)) return;
+                seen.add(item.id);
+                out.push(item);
+            });
+            return out;
+        }
+
         function loadFavorites() {
             try {
                 const raw = localStorage.getItem(FAV_STORAGE_KEY);
-                STATE.favorites = raw ? JSON.parse(raw) : [];
+                STATE.favorites = migrateFavoritesToRoutes(raw ? JSON.parse(raw) : []);
+                saveFavorites();
             } catch (e) {
                 STATE.favorites = [];
             }
+        }
+
+        // 拖曳排序後按新次序重排收藏（只重排被拖曳嗰組，其他收藏相對次序不變）
+        function reorderFavoritesByIds(orderedIds) {
+            const idSet = new Set(orderedIds);
+            const byId = new Map(STATE.favorites.map(f => [f.id, f]));
+            const queue = orderedIds.filter(id => byId.has(id)).map(id => byId.get(id));
+            let qi = 0;
+            STATE.favorites = STATE.favorites.map(f => idSet.has(f.id) ? queue[qi++] : f);
+            saveFavorites();
+            return STATE.favorites.map(f => f.id);
+        }
+
+        function favDragHandleHtml(favId) {
+            return `<button type="button" data-fav-drag="${escapeHTML(favId)}" aria-label="拖曳排序" title="拖曳排序" class="fav-drag-handle min-w-[36px] min-h-[44px] rounded-xl bg-zinc-800 text-zinc-300 border border-zinc-700 text-lg font-black flex items-center justify-center shrink-0">☰</button>`;
         }
 
         function saveFavorites() {
@@ -284,51 +395,57 @@
             }
         }
 
-        // ==================== 計算兩站之間預計行車時間（分鐘） ====================
+        // ==================== 計算預計行車時間（逐站累計，永不倒退） ====================
+        // 舊版用起點第一班 ETA 去配對遠站 ETA，配錯車會跳出 65 分鐘、下一站又跌返 7 分鐘。
+        // 新版逐個站段累計：每段用同車 ETA 差（合理範圍內）或距離/車速+停站時間，
+        // 每段最少 0.4 分鐘並封頂異常跳升，累計到總站必然一直增加。
+        function estimateSegmentMinutes(stopA, stopB) {
+            const rType = STATE.activeRoute ? STATE.activeRoute.type : 'bus';
+            const metersPerMin = rType === 'mtr' ? 720 : (rType === 'lrt' ? 400 : 440);
+            const dwellPerStop = rType === 'mtr' ? 0.5 : 0.45;
+            const dist = calcDistanceMeters(stopA.lat, stopA.lng, stopB.lat, stopB.lng);
+            const distMins = (dist !== null && dist > 0) ? (dist / metersPerMin) + dwellPerStop : null;
+
+            const etasA = STATE.activeEtas[stopA.stopId] || [];
+            const etasB = STATE.activeEtas[stopB.stopId] || [];
+            let bestDiff = null;
+            etasA.forEach(ea => {
+                etasB.forEach(eb => {
+                    const diff = eb.mins - ea.mins;
+                    if (diff < 0) return;
+                    // 封頂：單段唔可以離譜地長（配錯下一班車嘅典型症狀）
+                    const cap = distMins !== null ? Math.max(8, distMins * 2 + 4) : 12;
+                    if (diff > cap) return;
+                    // 長距離站段 ETA 差太細亦唔合理（配錯車）
+                    if (distMins !== null && dist > 1500 && diff < distMins * 0.35) return;
+                    if (bestDiff === null || diff < bestDiff) bestDiff = diff;
+                });
+            });
+            if (bestDiff !== null) return Math.max(0.4, bestDiff);
+            if (distMins !== null) return Math.max(0.4, distMins);
+            return 2;
+        }
+
+        function buildCumulativeTravelMinutes(fromStop, orderedStops) {
+            const result = new Map();
+            if (!fromStop || !Array.isArray(orderedStops)) return result;
+            const startIdx = orderedStops.findIndex(st => st.seq === fromStop.seq);
+            if (startIdx < 0) return result;
+            let cumulative = 0;
+            let prevRounded = 0;
+            for (let i = startIdx; i < orderedStops.length - 1; i++) {
+                cumulative += estimateSegmentMinutes(orderedStops[i], orderedStops[i + 1]);
+                const rounded = Math.max(prevRounded, Math.max(1, Math.round(cumulative)));
+                prevRounded = rounded;
+                result.set(orderedStops[i + 1].seq, rounded);
+            }
+            return result;
+        }
+
         function estimateTravelMinutes(fromStop, toStop, orderedStops) {
             if (!fromStop || !toStop || toStop.seq <= fromStop.seq) return null;
-
-            const fromEtas = STATE.activeEtas[fromStop.stopId] || [];
-            const toEtas = STATE.activeEtas[toStop.stopId] || [];
-            if (fromEtas.length > 0 && toEtas.length > 0) {
-                const baseMins = fromEtas[0].mins;
-                const matchingEta = toEtas.find(e => e.mins >= baseMins);
-                const stopGap = Math.max(1, toStop.seq - fromStop.seq);
-                if (matchingEta) {
-                    const diff = matchingEta.mins - baseMins;
-                    if (diff >= Math.floor(stopGap * 0.6) && diff <= stopGap * 12) {
-                        return Math.max(1, diff);
-                    }
-                }
-            }
-
-            const startIdx = orderedStops.findIndex(s => s.seq === fromStop.seq);
-            const endIdx = orderedStops.findIndex(s => s.seq === toStop.seq);
-            if (startIdx >= 0 && endIdx > startIdx) {
-                let totalMeters = 0;
-                let validSegments = 0;
-                for (let i = startIdx; i < endIdx; i++) {
-                    const sA = orderedStops[i];
-                    const sB = orderedStops[i + 1];
-                    const d = calcDistanceMeters(sA.lat, sA.lng, sB.lat, sB.lng);
-                    if (d !== null && d > 0) {
-                        totalMeters += d;
-                        validSegments++;
-                    }
-                }
-
-                if (validSegments > 0 && totalMeters > 0) {
-                    const rType = STATE.activeRoute ? STATE.activeRoute.type : 'bus';
-                    const metersPerMin = rType === 'mtr' ? 720 : (rType === 'lrt' ? 400 : 440);
-                    const dwellPerStop = rType === 'mtr' ? 0.5 : 0.45;
-                    const stopCount = endIdx - startIdx;
-                    const mins = Math.round((totalMeters / metersPerMin) + (stopCount * dwellPerStop));
-                    return Math.max(1, mins);
-                }
-            }
-
-            const stopsDiff = Math.max(1, toStop.seq - fromStop.seq);
-            return stopsDiff * 2;
+            const cumulative = buildCumulativeTravelMinutes(fromStop, orderedStops);
+            return cumulative.has(toStop.seq) ? cumulative.get(toStop.seq) : null;
         }
 
         // ==================== 背景即時 GPS 追蹤 ====================
@@ -347,6 +464,14 @@
                     renderApp();
                 } else if (STATE.view === 'list' && (STATE.mode === 'bus' || STATE.mode === 'mtr' || STATE.mode === 'lrt' || STATE.mode === 'gmb')) {
                     renderApp();
+                } else if (STATE.view === 'list' && STATE.mode === 'ferry') {
+                    // 渡輪碼頭按距離排序：移動超過 50 米先重排，避免畫面不停跳
+                    const moved = calcDistanceMeters(STATE._ferryGpsLat, STATE._ferryGpsLng, STATE.userLat, STATE.userLng);
+                    if (moved === null || moved > 50) {
+                        STATE._ferryGpsLat = STATE.userLat;
+                        STATE._ferryGpsLng = STATE.userLng;
+                        renderApp();
+                    }
                 }
             }, () => {}, {
                 enableHighAccuracy: true,
@@ -359,12 +484,19 @@
             const shell = document.getElementById('appShell');
             const w = window.innerWidth;
             let effective = 'mobile';
-            if (w <= 420) effective = 'watch';
+            // Apple Watch 44mm 瀏覽器視窗約 184-220px 闊；手機最少約 320px，300 為分界
+            if (w <= 300) effective = 'watch';
             else if (w <= 900) effective = 'mobile';
             else effective = 'desktop';
 
             shell.classList.remove('layout-watch', 'layout-mobile', 'layout-desktop');
             shell.classList.add(`layout-${effective}`);
+            shell.classList.toggle('keypad-open', !!STATE.keypadOpen);
+            if (STATE.layout !== effective) {
+                STATE.layout = effective;
+                const container = document.getElementById('mainContent');
+                if (container && container.innerHTML) renderApp();
+            }
         }
 
         // ==================== 資料庫 1：巴士備援庫 ====================
@@ -2046,7 +2178,7 @@
             }
 
             const r = STATE.activeRoute;
-            const routeFavId = `${r.type}-${r.op || r.region || ''}-${r.route || r.code}`;
+            const routeFavId = routeFavIdFor(r.type, r.op || r.region || '', r.route || r.code);
             const routeFavActive = isFavorited(routeFavId);
             const opMeta = r.type === 'bus' ? getOperatorMeta(r.op) : null;
             const canFlipDir = (r.type === 'bus' || r.type === 'mtr' || r.type === 'gmb' || (r.type === 'lrt' && !r.circular));
@@ -2082,6 +2214,9 @@
         function renderApp() {
             renderFixedRouteHeader();
             const container = document.getElementById('mainContent');
+            const prevScrollTop = container.scrollTop;
+            const shell = document.getElementById('appShell');
+            if (shell) shell.classList.toggle('keypad-open', !!STATE.keypadOpen);
 
             if (STATE.view === 'detail' && STATE.activeRoute) {
                 container.innerHTML = renderRouteDetailStopsView();
@@ -2100,6 +2235,8 @@
                 case 'ferry': container.innerHTML = renderFerryListView(); break;
                 case 'flight': container.innerHTML = renderFlightListView(); break;
             }
+            // 即時更新/重排時保留捲動位置，唔好彈返頂
+            container.scrollTop = prevScrollTop;
         }
 
         // ==================== 精準將已高亮最近站點置中於頁面中央（上下顯示前後兩站） ====================
@@ -2213,20 +2350,30 @@
 
             let nearestFavHtml = '';
             if (!q && busFavs.length > 0) {
+                // 收藏按用戶拖曳編輯嘅手動次序顯示；最近嗰個加「★ 最近」標記
                 const enrichedFavs = busFavs.map(f => ({
                     ...f,
                     dist: getFavBusNearestDistance(f)
-                })).sort((a, b) => (a.dist ?? 99999999) - (b.dist ?? 99999999));
+                }));
+                let nearestFavId = null;
+                let nearestFavDist = Infinity;
+                enrichedFavs.forEach(f => {
+                    if (f.dist !== null && f.dist < nearestFavDist) {
+                        nearestFavDist = f.dist;
+                        nearestFavId = f.id;
+                    }
+                });
 
                 nearestFavHtml = `
                     <div class="desktop-grid space-y-2 sm:space-y-0">
-                        ${enrichedFavs.map((fav, favIdx) => {
+                        ${enrichedFavs.map((fav) => {
                             const opMeta = getOperatorMeta(fav.op || 'KMB');
                             const distStr = formatDistance(fav.dist);
                             return `
-                                <div class="px-3 py-2.5 rounded-2xl bg-zinc-900 border-2 border-amber-400/70 flex items-center justify-between gap-2">
-                                    <div data-action="open-bus" data-op="${fav.op || 'KMB'}" data-route="${escapeHTML(fav.code)}" class="min-w-0 flex-1 cursor-pointer flex items-center gap-2 flex-wrap">
-                                        <span class="px-1.5 py-0.5 rounded-lg bg-amber-400 text-black mega-badge shrink-0">${favIdx === 0 ? '★ 最近' : '★ 收藏'}</span>
+                                <div data-fav-card="${escapeHTML(fav.id)}" class="px-3 py-2.5 rounded-2xl bg-zinc-900 border-2 border-amber-400/70 flex items-center justify-between gap-2">
+                                    ${favDragHandleHtml(fav.id)}
+                                    <div data-action="open-bus" data-fav-open="1" data-op="${fav.op || 'KMB'}" data-route="${escapeHTML(fav.code)}" class="min-w-0 flex-1 cursor-pointer flex items-center gap-2 flex-wrap">
+                                        <span class="px-1.5 py-0.5 rounded-lg bg-amber-400 text-black mega-badge shrink-0">${fav.id === nearestFavId ? '★ 最近' : '★ 收藏'}</span>
                                         <span class="px-1.5 py-0.5 rounded-lg ${opMeta.bgClass} mega-badge shrink-0">${opMeta.shortLabel}</span>
                                         <span class="mega-route-code text-white shrink-0">${escapeHTML(fav.code)}</span>
                                         <span class="mega-sub text-zinc-100 truncate min-w-0 flex-1">${escapeHTML(fav.title)}</span>
@@ -2292,9 +2439,33 @@
                 'Y', 'Z'
             ];
 
+            // Apple Watch：鍵盤分數字/字母兩頁，大按鈕一版睇晒，唔使捲動
+            if (STATE.layout === 'watch') {
+                if (STATE.keypadPage === 'abc') {
+                    return `
+                        <div class="watch-keypad p-1.5 rounded-2xl bg-zinc-950 border-2 border-zinc-800">
+                            <div class="grid grid-cols-7 gap-1">
+                                ${rightLetters.map(k => `<button data-fastkey="${k}" class="min-h-[40px] rounded-lg bg-zinc-900 border border-zinc-700 text-amber-300 active:bg-amber-400 active:text-black text-lg font-black flex items-center justify-center select-none">${k}</button>`).join('')}
+                                <button data-fastkey="PAGE_NUM" class="col-span-2 min-h-[40px] rounded-lg bg-amber-400 text-black text-base font-black flex items-center justify-center select-none">123</button>
+                                <button data-fastkey="⌫" class="col-span-2 min-h-[40px] rounded-lg bg-rose-800 text-white text-lg font-black flex items-center justify-center select-none">⌫</button>
+                                <button data-fastkey="CLEAR" class="col-span-3 min-h-[40px] rounded-lg bg-zinc-700 text-amber-300 text-base font-black flex items-center justify-center select-none">清除</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="watch-keypad p-1.5 rounded-2xl bg-zinc-950 border-2 border-zinc-800">
+                        <div class="grid grid-cols-4 gap-1.5">
+                            ${leftNums.map(k => `<button data-fastkey="${k.val}" class="min-h-[50px] rounded-xl ${k.style} text-2xl font-black flex items-center justify-center select-none">${k.label}</button>`).join('')}
+                            <button data-fastkey="PAGE_ABC" class="col-span-4 min-h-[44px] rounded-xl bg-amber-400 text-black text-lg font-black flex items-center justify-center select-none">ABC 字母</button>
+                        </div>
+                    </div>
+                `;
+            }
+
             return `
-                <div class="p-1.5 rounded-2xl bg-zinc-950 border-2 border-zinc-800 grid grid-cols-12 gap-1.5">
-                    <div class="col-span-5 grid grid-cols-3 gap-1">
+                <div class="watch-keypad p-1.5 rounded-2xl bg-zinc-950 border-2 border-zinc-800 grid grid-cols-12 gap-1.5">
+                    <div class="keypad-nums col-span-5 grid grid-cols-3 gap-1">
                         ${leftNums.map(k => `
                             <button data-fastkey="${k.val}"
                                     class="min-h-[38px] rounded-xl ${k.style} text-base sm:text-xl font-black flex items-center justify-center select-none">
@@ -2303,7 +2474,7 @@
                         `).join('')}
                     </div>
 
-                    <div class="col-span-7 grid grid-cols-4 gap-1 border-l border-zinc-800 pl-1.5">
+                    <div class="keypad-letters col-span-7 grid grid-cols-4 gap-1 border-l border-zinc-800 pl-1.5">
                         ${rightLetters.map(k => `
                             <button data-fastkey="${k}"
                                     class="min-h-[32px] rounded-lg bg-zinc-900 border border-zinc-700 text-amber-300 active:bg-amber-400 active:text-black text-sm sm:text-base font-black flex items-center justify-center select-none">
@@ -2334,7 +2505,33 @@
                 };
             }).sort((a, b) => (a.nearestDist ?? 99999999) - (b.nearestDist ?? 99999999));
 
+
+            const mtrFavs = STATE.favorites.filter(f => f.ftype === 'mtr');
+            const mtrFavHtml = mtrFavs.length === 0 ? '' : `
+                <div class="desktop-grid space-y-2 sm:space-y-0">
+                    ${mtrFavs.map(f => {
+                        const line = MTR_LINES.find(l => l.code === f.code);
+                        const sorted = line ? sortedMtrLines.find(l => l.code === f.code) : null;
+                        const distStr = sorted ? formatDistance(sorted.nearestDist) : '';
+                        return `
+                            <div data-fav-card="${escapeHTML(f.id)}" ${line ? `style="border-color: ${line.color};"` : ''} class="px-3 py-2.5 rounded-2xl bg-zinc-900 border-l-8 border-2 border-amber-400/70 flex items-center justify-between gap-2">
+                                ${favDragHandleHtml(f.id)}
+                                <div data-action="open-mtr" data-fav-open="1" data-code="${escapeHTML(f.code)}" class="min-w-0 flex-1 cursor-pointer flex items-center gap-2 flex-wrap">
+                                    <span class="px-1.5 py-0.5 rounded-lg bg-amber-400 text-black mega-badge shrink-0">★ 收藏</span>
+                                    ${line ? `<span style="background:${line.color};" class="px-2 py-0.5 rounded-lg text-white mega-badge shrink-0">${line.name}</span>` : ''}
+                                    <span class="mega-sub text-zinc-100 truncate min-w-0 flex-1">${escapeHTML(f.title)}</span>
+                                    ${distStr ? `<span class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-400 mega-badge shrink-0">📍${distStr}</span>` : ''}
+                                </div>
+                                <button data-action="toggle-fav-route" data-favid="${escapeHTML(f.id)}" data-ftype="mtr" data-code="${escapeHTML(f.code)}" data-badge="${escapeHTML(f.badge || '')}" data-title="${escapeHTML(f.title || '')}" data-subtitle="" class="min-w-[40px] min-h-[40px] rounded-xl bg-amber-400 text-black text-lg font-black flex items-center justify-center shrink-0">★</button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
             return `
+                <div class="space-y-2.5">
+                ${mtrFavHtml}
                 <div class="desktop-grid space-y-2 sm:space-y-0">
                     ${sortedMtrLines.map(line => {
                         const favId = `mtr-${line.code}`;
@@ -2361,6 +2558,7 @@
                         `;
                     }).join('')}
                 </div>
+                </div>
             `;
         }
 
@@ -2379,7 +2577,32 @@
                 };
             }).sort((a, b) => (a.nearestDist ?? 99999999) - (b.nearestDist ?? 99999999));
 
+
+            const lrtFavs = STATE.favorites.filter(f => f.ftype === 'lrt');
+            const lrtFavHtml = lrtFavs.length === 0 ? '' : `
+                <div class="desktop-grid space-y-2 sm:space-y-0">
+                    ${lrtFavs.map(f => {
+                        const sorted = sortedLrtRoutes.find(r => r.route === f.code);
+                        const distStr = sorted ? formatDistance(sorted.nearestDist) : '';
+                        return `
+                            <div data-fav-card="${escapeHTML(f.id)}" class="px-3 py-2.5 rounded-2xl bg-zinc-900 border-2 border-amber-400/70 flex items-center justify-between gap-2">
+                                ${favDragHandleHtml(f.id)}
+                                <div data-action="open-lrt" data-fav-open="1" data-route="${escapeHTML(f.code)}" class="min-w-0 flex-1 cursor-pointer flex items-center gap-2 flex-wrap">
+                                    <span class="px-1.5 py-0.5 rounded-lg bg-amber-400 text-black mega-badge shrink-0">★ 收藏</span>
+                                    <span class="mega-route-code text-white shrink-0">${escapeHTML(f.code)}</span>
+                                    <span class="mega-sub text-zinc-100 truncate min-w-0 flex-1">${escapeHTML(f.title)}</span>
+                                    ${distStr ? `<span class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-400 mega-badge shrink-0">📍${distStr}</span>` : ''}
+                                </div>
+                                <button data-action="toggle-fav-route" data-favid="${escapeHTML(f.id)}" data-ftype="lrt" data-code="${escapeHTML(f.code)}" data-badge="${escapeHTML(f.badge || '')}" data-title="${escapeHTML(f.title || '')}" data-subtitle="" class="min-w-[40px] min-h-[40px] rounded-xl bg-amber-400 text-black text-lg font-black flex items-center justify-center shrink-0">★</button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
             return `
+                <div class="space-y-2.5">
+                ${lrtFavHtml}
                 <div class="desktop-grid space-y-2 sm:space-y-0">
                     ${sortedLrtRoutes.map(r => {
                         const favId = `lrt-${r.route}`;
@@ -2405,6 +2628,7 @@
                             </div>
                         `;
                     }).join('')}
+                </div>
                 </div>
             `;
         }
@@ -2480,8 +2704,9 @@
                             const favTerm = (GMB_TERMINI[reg] || {})[(f.code || '').toUpperCase()];
                             const favTitle = favTerm ? `${favTerm[0]} ⇄ ${favTerm[1]}` : f.title;
                             return `
-                                <div class="px-3 py-2.5 rounded-2xl bg-zinc-900 border-2 border-amber-400/70 flex items-center justify-between gap-2">
-                                    <div data-action="open-gmb" data-region="${escapeHTML(reg)}" data-route="${escapeHTML(f.code)}" class="min-w-0 flex-1 cursor-pointer flex items-center gap-2 flex-wrap">
+                                <div data-fav-card="${escapeHTML(f.id)}" class="px-3 py-2.5 rounded-2xl bg-zinc-900 border-2 border-amber-400/70 flex items-center justify-between gap-2">
+                                    ${favDragHandleHtml(f.id)}
+                                    <div data-action="open-gmb" data-fav-open="1" data-region="${escapeHTML(reg)}" data-route="${escapeHTML(f.code)}" class="min-w-0 flex-1 cursor-pointer flex items-center gap-2 flex-wrap">
                                         <span class="px-1.5 py-0.5 rounded-lg bg-amber-400 text-black mega-badge shrink-0">★ ${escapeHTML(regName)}</span>
                                         <span class="mega-route-code text-white shrink-0">${escapeHTML(f.code)}</span>
                                         <span class="mega-sub text-zinc-100 truncate min-w-0 flex-1">${escapeHTML(favTitle)}</span>
@@ -2598,6 +2823,84 @@
             return { upcoming: dedup, todayHeadway: todayHeadway };
         }
 
+        function findOppositeFerryDirection(f) {
+            const base = f.id.replace(/-\d+$/, '');
+            const sameRoute = FERRY_ROUTES.filter(x => x.id.replace(/-\d+$/, '') === base && x.id !== f.id);
+            return sameRoute.find(x => x.pier === f.destPier)
+                || sameRoute.find(x => x.destPier === f.pier)
+                || sameRoute[0]
+                || null;
+        }
+
+        function renderFerryCard(f, now, flipKey, favItem) {
+            const flippedId = STATE.ferryFlipped[flipKey];
+            const shown = flippedId ? (FERRY_ROUTES.find(x => x.id === flippedId) || f) : f;
+            const info = getFerryNextInfo(shown, now);
+            const next = info.upcoming[0] || null;
+            const showHeadway = info.todayHeadway && (!next || next.dayOffset > 0);
+            const dist = calcDistanceMeters(STATE.userLat, STATE.userLng, shown.lat, shown.lng);
+            const distStr = formatDistance(dist);
+            const favId = `ferry-${shown.id}`;
+            const favActive = isFavorited(favId);
+            let timeLeft = '';
+            let timeRight = '';
+            let followingHtml = '';
+            if (showHeadway) {
+                const sch = info.todayHeadway;
+                timeLeft = `🕒 ${escapeHTML(sch[4] || sch[5] || '')}`;
+                timeRight = sch[3] ? `班次${escapeHTML(sch[3])}` : '';
+            } else if (next) {
+                const dayLabel = next.dayOffset === 0 ? '' : (next.dayOffset === 1 ? '明日 ' : `${next.dateLabel} `);
+                timeLeft = `🕒 ${dayLabel}${next.time}${escapeHTML(next.mark)} 開出`;
+                timeRight = next.mins < 60
+                    ? `仲有 ${next.mins} 分鐘`
+                    : (next.mins < 1440
+                        ? `仲有 ${Math.floor(next.mins / 60)} 小時${next.mins % 60 ? ` ${next.mins % 60} 分鐘` : ''}`
+                        : `仲有 ${Math.floor(next.mins / 1440)} 日`);
+                const following = info.upcoming.slice(1, 4);
+                if (following.length > 0) {
+                    followingHtml = `<div class="text-sm font-bold text-zinc-400">之後班次：${following.map(u => `${u.dayOffset === 1 ? '明日 ' : (u.dayOffset > 1 ? u.dateLabel + ' ' : '')}${u.time}${escapeHTML(u.mark)}`).join('、')}</div>`;
+                }
+            } else {
+                timeLeft = `🕒 ${escapeHTML(shown.notes || '今日無班次')}`;
+                timeRight = escapeHTML(shown.duration || '');
+            }
+
+            return `
+                <div ${favItem ? `data-fav-card="${escapeHTML(favItem.id)}"` : ''} data-action="ferry-flip" data-flipkey="${escapeHTML(flipKey)}" data-routeid="${escapeHTML(f.id)}" class="p-3 rounded-2xl bg-zinc-900 border-2 ${favItem ? 'border-amber-400/70' : (dist !== null && dist <= 100 ? 'border-emerald-400' : 'border-sky-500/40')} space-y-1.5 cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                        ${favItem ? favDragHandleHtml(favItem.id) : ''}
+                        <div class="flex items-center gap-1.5 flex-wrap min-w-0 flex-1">
+                            ${favItem ? `<span class="px-1.5 py-0.5 rounded-lg bg-amber-400 text-black mega-badge shrink-0">★ 收藏</span>` : ''}
+                            <span class="px-1.5 py-0.5 rounded bg-sky-500 text-black mega-badge shrink-0">${escapeHTML(shown.operator)}</span>
+                            <span class="mega-stop-name text-white truncate">${escapeHTML(shown.name)}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-amber-400 text-xs font-black shrink-0">⇄ 轉方向</span>
+                            ${distStr ? `<span class="text-xs font-black ${dist <= 100 ? 'text-emerald-400' : 'text-sky-400'} shrink-0">📍${distStr}</span>` : ''}
+                        </div>
+                        <button data-action="toggle-fav-route"
+                                data-favid="${favId}"
+                                data-ftype="ferry"
+                                data-code="${shown.id}"
+                                data-badge="${escapeHTML(shown.operator)}"
+                                data-title="${escapeHTML(shown.name)}"
+                                data-subtitle="${escapeHTML(shown.pier)} → ${escapeHTML(shown.destPier)}"
+                                data-lat="${shown.lat || ''}"
+                                data-lng="${shown.lng || ''}"
+                                class="min-w-[38px] min-h-[38px] rounded-xl ${favActive ? 'bg-amber-400 text-black' : 'bg-zinc-800 text-zinc-300'} text-lg font-black flex items-center justify-center shrink-0">
+                            ${favActive ? '★' : '☆'}
+                        </button>
+                    </div>
+                    <div class="text-sm font-bold text-zinc-300 break-words">📍 ${escapeHTML(shown.pier)} → ${escapeHTML(shown.destPier)}${shown.duration ? ` · ${escapeHTML(shown.duration)}` : ''}</div>
+                    <div class="bg-black/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+                        <span class="text-sm sm:text-base font-black text-sky-300">${timeLeft}</span>
+                        <span class="text-base sm:text-lg font-black text-amber-400 shrink-0">${timeRight}</span>
+                    </div>
+                    ${followingHtml}
+                    ${shown.notes && (next || showHeadway) ? `<div class="ferry-notes text-xs font-bold text-zinc-500 break-words">${escapeHTML(shown.notes)}</div>` : ''}
+                </div>
+            `;
+        }
+
         function renderFerryListView() {
             const groups = [
                 { id: 'ALL', label: '全部' },
@@ -2611,6 +2914,37 @@
                 : FERRY_ROUTES.filter(f => f.group === STATE.ferryGroup);
 
             const now = new Date();
+
+            // 收藏渡輪路線（可拖曳排序）顯示喺最前
+            const ferryFavs = STATE.favorites.filter(f => f.ftype === 'ferry')
+                .map(fav => ({ fav, route: FERRY_ROUTES.find(x => x.id === fav.code) }))
+                .filter(x => x.route && (STATE.ferryGroup === 'ALL' || x.route.group === STATE.ferryGroup));
+            const ferryFavHtml = ferryFavs.length === 0 ? '' : `
+                <div class="desktop-grid space-y-2 sm:space-y-0">
+                    ${ferryFavs.map(x => renderFerryCard(x.route, now, `fav-${x.fav.id}`, x.fav)).join('')}
+                </div>
+            `;
+
+            // 全部碼頭分開顯示：按出發碼頭分組，碼頭按距離（近至遠）排序
+            const pierMap = new Map();
+            filtered.forEach(f => {
+                if (!pierMap.has(f.pier)) pierMap.set(f.pier, []);
+                pierMap.get(f.pier).push(f);
+            });
+            const pierSections = Array.from(pierMap.entries()).map(([pier, routes]) => {
+                let dist = null;
+                routes.forEach(f => {
+                    const d = calcDistanceMeters(STATE.userLat, STATE.userLng, f.lat, f.lng);
+                    if (d !== null && (dist === null || d < dist)) dist = d;
+                });
+                const sortedRoutes = [...routes].sort((a, b) => {
+                    const na = getFerryNextInfo(a, now).upcoming[0];
+                    const nb = getFerryNextInfo(b, now).upcoming[0];
+                    return (na ? na.mins : 999999) - (nb ? nb.mins : 999999);
+                });
+                return { pier, routes: sortedRoutes, dist };
+            }).sort((a, b) => (a.dist ?? 99999999) - (b.dist ?? 99999999));
+
             return `
                 <div class="space-y-2.5">
                     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
@@ -2622,71 +2956,19 @@
                         `).join('')}
                     </div>
 
-                    <div class="desktop-grid space-y-2 sm:space-y-0">
-                        ${filtered.map(f => {
-                            const info = getFerryNextInfo(f, now);
-                            const next = info.upcoming[0] || null;
-                            const showHeadway = info.todayHeadway && (!next || next.dayOffset > 0);
-                            const dist = calcDistanceMeters(STATE.userLat, STATE.userLng, f.lat, f.lng);
-                            const distStr = formatDistance(dist);
-                            const favId = `ferry-${f.id}`;
-                            const favActive = isFavorited(favId);
-                            let timeLeft = '';
-                            let timeRight = '';
-                            let followingHtml = '';
-                            if (showHeadway) {
-                                const sch = info.todayHeadway;
-                                timeLeft = `🕒 ${escapeHTML(sch[4] || sch[5] || '')}`;
-                                timeRight = sch[3] ? `班次${escapeHTML(sch[3])}` : '';
-                            } else if (next) {
-                                const dayLabel = next.dayOffset === 0 ? '' : (next.dayOffset === 1 ? '明日 ' : `${next.dateLabel} `);
-                                timeLeft = `🕒 ${dayLabel}${next.time}${escapeHTML(next.mark)} 開出`;
-                                timeRight = next.mins < 60
-                                    ? `仲有 ${next.mins} 分鐘`
-                                    : (next.mins < 1440
-                                        ? `仲有 ${Math.floor(next.mins / 60)} 小時${next.mins % 60 ? ` ${next.mins % 60} 分鐘` : ''}`
-                                        : `仲有 ${Math.floor(next.mins / 1440)} 日`);
-                                const following = info.upcoming.slice(1, 4);
-                                if (following.length > 0) {
-                                    followingHtml = `<div class="text-sm font-bold text-zinc-400">之後班次：${following.map(u => `${u.dayOffset === 1 ? '明日 ' : (u.dayOffset > 1 ? u.dateLabel + ' ' : '')}${u.time}${escapeHTML(u.mark)}`).join('、')}</div>`;
-                                }
-                            } else {
-                                timeLeft = `🕒 ${escapeHTML(f.notes || '今日無班次')}`;
-                                timeRight = escapeHTML(f.duration || '');
-                            }
+                    ${ferryFavHtml}
 
-                            return `
-                                <div class="p-3 rounded-2xl bg-zinc-900 border-2 ${dist !== null && dist <= 100 ? 'border-emerald-400' : 'border-sky-500/40'} space-y-1.5">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-1.5 flex-wrap min-w-0 flex-1">
-                                            <span class="px-1.5 py-0.5 rounded bg-sky-500 text-black mega-badge shrink-0">${escapeHTML(f.operator)}</span>
-                                            <span class="mega-stop-name text-white truncate">${escapeHTML(f.name)}</span>
-                                            ${distStr ? `<span class="text-xs font-black ${dist <= 100 ? 'text-emerald-400' : 'text-sky-400'} shrink-0">📍${distStr}</span>` : ''}
-                                        </div>
-                                        <button data-action="toggle-fav-route"
-                                                data-favid="${favId}"
-                                                data-ftype="ferry"
-                                                data-code="${f.id}"
-                                                data-badge="${escapeHTML(f.operator)}"
-                                                data-title="${escapeHTML(f.name)}"
-                                                data-subtitle="${escapeHTML(f.pier)} → ${escapeHTML(f.destPier)}"
-                                                data-lat="${f.lat || ''}"
-                                                data-lng="${f.lng || ''}"
-                                                class="min-w-[38px] min-h-[38px] rounded-xl ${favActive ? 'bg-amber-400 text-black' : 'bg-zinc-800 text-zinc-300'} text-lg font-black flex items-center justify-center shrink-0">
-                                            ${favActive ? '★' : '☆'}
-                                        </button>
-                                    </div>
-                                    <div class="text-sm font-bold text-zinc-300 break-words">📍 ${escapeHTML(f.pier)} → ${escapeHTML(f.destPier)}${f.duration ? ` · ${escapeHTML(f.duration)}` : ''}</div>
-                                    <div class="bg-black/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
-                                        <span class="text-sm sm:text-base font-black text-sky-300">${timeLeft}</span>
-                                        <span class="text-base sm:text-lg font-black text-amber-400 shrink-0">${timeRight}</span>
-                                    </div>
-                                    ${followingHtml}
-                                    ${f.notes && (next || showHeadway) ? `<div class="text-xs font-bold text-zinc-500 break-words">${escapeHTML(f.notes)}</div>` : ''}
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
+                    ${pierSections.map(section => `
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2 px-1 pt-1">
+                                <span class="mega-sub text-sky-300 truncate min-w-0">⚓ ${escapeHTML(section.pier)}</span>
+                                <span class="text-sm font-black text-zinc-400 shrink-0">${section.dist !== null ? `📍${formatDistance(section.dist)} · ` : ''}${section.routes.length} 個方向</span>
+                            </div>
+                            <div class="desktop-grid space-y-2 sm:space-y-0">
+                                ${section.routes.map(f => renderFerryCard(f, now, `pier-${f.id}`, null)).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
                 </div>
             `;
         }
@@ -2699,6 +2981,24 @@
                 !q || f.flight.includes(q) || f.city.toUpperCase().includes(q) || f.airline.includes(q)
             );
 
+
+            const flightFavs = STATE.favorites.filter(f => f.ftype === 'flight');
+            const flightFavHtml = flightFavs.length === 0 ? '' : `
+                    <div class="desktop-grid space-y-2 sm:space-y-0">
+                        ${flightFavs.map(f => `
+                            <div data-fav-card="${escapeHTML(f.id)}" class="p-3 rounded-2xl bg-zinc-900 border-2 border-amber-400/70 flex items-center justify-between gap-2">
+                                ${favDragHandleHtml(f.id)}
+                                <div class="min-w-0 flex-1 flex items-center gap-2 flex-wrap">
+                                    <span class="px-1.5 py-0.5 rounded-lg bg-amber-400 text-black mega-badge shrink-0">★ 收藏</span>
+                                    <span class="mega-route-code text-amber-400 shrink-0">${escapeHTML(f.code)}</span>
+                                    <span class="mega-sub text-white truncate min-w-0 flex-1">${escapeHTML(f.title)}</span>
+                                    ${f.subtitle ? `<span class="text-sm font-bold text-zinc-400 truncate">${escapeHTML(f.subtitle)}</span>` : ''}
+                                </div>
+                                <button data-action="toggle-fav-route" data-favid="${escapeHTML(f.id)}" data-ftype="flight" data-code="${escapeHTML(f.code)}" data-badge="${escapeHTML(f.badge || '')}" data-title="${escapeHTML(f.title || '')}" data-subtitle="${escapeHTML(f.subtitle || '')}" class="min-w-[40px] min-h-[40px] rounded-xl bg-amber-400 text-black text-lg font-black flex items-center justify-center shrink-0">★</button>
+                            </div>
+                        `).join('')}
+                    </div>
+            `;
             return `
                 <div class="space-y-2.5">
                     <div class="grid grid-cols-2 gap-1.5">
@@ -2719,6 +3019,7 @@
                         ${STATE.searchQuery ? `<button data-action="clear-search" class="min-w-[40px] min-h-[40px] rounded-2xl bg-zinc-800 text-white text-lg font-black">✕</button>` : ''}
                     </div>
 
+                    ${flightFavHtml}
                     <div class="desktop-grid space-y-2 sm:space-y-0">
                         ${list.map(f => {
                             const favId = `flight-${f.flight}`;
@@ -2779,18 +3080,20 @@
                 `;
             }
 
+            const cumulativeTravel = selectedOriginStop
+                ? buildCumulativeTravelMinutes(selectedOriginStop, stops)
+                : new Map();
+
             return `
                 <div class="desktop-grid space-y-2 sm:space-y-0">
                     ${stops.map(s => {
                         const isNearest = (nearestSeq !== null && s.seq === nearestSeq);
                         const isWithin100 = (s.distance !== null && s.distance <= 100);
                         const distLabel = formatDistance(s.distance);
-                        const stopFavId = `stop-${r.type}-${r.route || r.code}-${s.seq}`;
-                        const stopFavActive = isFavorited(stopFavId);
 
                         const isSelectedOrigin = (selectedOriginStop && s.seq === selectedOriginStop.seq);
                         const isAfterOrigin = (selectedOriginStop && s.seq > selectedOriginStop.seq);
-                        const travelMins = isAfterOrigin ? estimateTravelMinutes(selectedOriginStop, s, stops) : null;
+                        const travelMins = isAfterOrigin ? (cumulativeTravel.get(s.seq) ?? null) : null;
                         const stopDiff = isAfterOrigin ? (s.seq - selectedOriginStop.seq) : 0;
 
                         let cardBorderBg = 'bg-zinc-900 border-2 border-zinc-800';
@@ -2809,36 +3112,17 @@
                                  data-action="select-origin-stop"
                                  data-seq="${s.seq}"
                                  class="p-3 rounded-2xl ${cardBorderBg} space-y-1.5 cursor-pointer transition-colors">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="min-w-0 flex-1">
-                                        <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
-                                            <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-200 mega-badge">#${s.seq}</span>
-                                            ${isSelectedOrigin ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-black mega-badge">🚩 已選起點 (再按取消)</span>` : ''}
-                                            ${isNearest ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-black mega-badge">📍 最近 (${distLabel})</span>` : (distLabel ? `<span class="text-xs font-black text-sky-400">📍${distLabel}</span>` : '')}
-                                        </div>
-                                        <div class="mega-stop-name text-white break-words">${escapeHTML(s.name)}</div>
-                                    </div>
-                                    <div class="flex items-center gap-1 shrink-0">
-                                        <button data-action="refresh-all-etas"
-                                                aria-label="重新整理全線班次"
-                                                class="min-w-[38px] min-h-[38px] rounded-xl bg-zinc-800 active:bg-sky-500 active:text-black text-sky-400 border border-zinc-700 text-lg font-black flex items-center justify-center">
-                                            ↻
-                                        </button>
-                                        <button data-action="toggle-fav-stop"
-                                                data-favid="${escapeHTML(stopFavId)}"
-                                                data-ftype="${r.type}"
-                                                data-op="${r.op || r.region || ''}"
-                                                data-code="${r.route || r.code}"
-                                                data-badge="${escapeHTML(r.route || r.name)} · #${s.seq}"
-                                                data-title="${escapeHTML(s.name)}"
-                                                data-subtitle="往 ${escapeHTML(r.dest)}"
-                                                data-lat="${s.lat || ''}"
-                                                data-lng="${s.lng || ''}"
-                                                class="min-w-[38px] min-h-[38px] rounded-xl ${stopFavActive ? 'bg-amber-400 text-black' : 'bg-zinc-800 text-zinc-300'} text-lg font-black flex items-center justify-center">
-                                            ${stopFavActive ? '★' : '☆'}
-                                        </button>
-                                    </div>
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-200 mega-badge shrink-0">#${s.seq}</span>
+                                    <span class="mega-stop-name text-white truncate min-w-0 flex-1">${escapeHTML(s.name)}</span>
+                                    ${isNearest ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-black mega-badge shrink-0">📍最近 ${distLabel}</span>` : (distLabel ? `<span class="text-sm font-black text-sky-400 shrink-0">📍${distLabel}</span>` : '')}
+                                    <button data-action="refresh-all-etas"
+                                            aria-label="重新整理全線班次"
+                                            class="min-w-[38px] min-h-[38px] rounded-xl bg-zinc-800 active:bg-sky-500 active:text-black text-sky-400 border border-zinc-700 text-lg font-black flex items-center justify-center shrink-0">
+                                        ↻
+                                    </button>
                                 </div>
+                                ${isSelectedOrigin ? `<div><span class="px-1.5 py-0.5 rounded bg-amber-400 text-black mega-badge">🚩 已選起點 (再按取消)</span></div>` : ''}
 
                                 ${isAfterOrigin && travelMins !== null ? `
                                     <div class="px-2.5 py-1.5 rounded-xl bg-sky-950/90 border border-sky-400/80 flex items-center justify-between gap-2">
@@ -2853,6 +3137,111 @@
                     }).join('')}
                 </div>
             `;
+        }
+
+
+        // ==================== 收藏路線：自動開最近站點嗰個方向 ====================
+        function nearestDistanceOfStops(stopList) {
+            let minD = Infinity;
+            (stopList || []).forEach(st => {
+                const d = calcDistanceMeters(STATE.userLat, STATE.userLng, st.lat, st.lng);
+                if (d !== null && d < minD) minD = d;
+            });
+            return minD === Infinity ? null : minD;
+        }
+
+        async function chooseBusDirection(op, routeCode) {
+            const upperRoute = String(routeCode).toUpperCase();
+            const fb = BUS_FALLBACK_ROUTES.find(r => r.route.toUpperCase() === upperRoute);
+            if (fb && fb.stopsO && fb.stopsI && fb.stopsI.length > 0) {
+                const dO = nearestDistanceOfStops(fb.stopsO);
+                const dI = nearestDistanceOfStops(fb.stopsI);
+                if (dO !== null && dI !== null) return dI < dO ? 'I' : 'O';
+            }
+            if (op === 'KMB' || op === 'JOINT' || !op) {
+                try {
+                    await ensureKmbDictionaries();
+                    if (STATE.kmbStopsCache) {
+                        const fetchDir = async (dirStr) => {
+                            const res = await fetchJsonTimeout(`https://data.etabus.gov.hk/v1/transport/kmb/route-stop/${upperRoute}/${dirStr}/1`, 5500);
+                            const stops = (res && Array.isArray(res.data) ? res.data : []).map(item => {
+                                const info = STATE.kmbStopsCache.get(item.stop) || {};
+                                return { lat: parseFloat(info.lat) || null, lng: parseFloat(info.long) || null };
+                            });
+                            return nearestDistanceOfStops(stops);
+                        };
+                        const [dO, dI] = await Promise.all([fetchDir('outbound'), fetchDir('inbound')]);
+                        if (dO !== null && dI !== null) return dI < dO ? 'I' : 'O';
+                    }
+                } catch (e) {}
+            }
+            return 'O';
+        }
+
+        async function enrichGmbStopCoords() {
+            const stops = STATE.activeStops.filter(st => (!st.lat || !st.lng) && /^\d+$/.test(String(st.stopId)));
+            if (stops.length === 0) return;
+            const token = STATE.detailFetchToken;
+            for (let i = 0; i < stops.length; i += 10) {
+                if (token !== STATE.detailFetchToken) return;
+                await Promise.all(stops.slice(i, i + 10).map(async (st) => {
+                    try {
+                        const res = await fetchJsonTimeout(`https://data.etagmb.gov.hk/stop/${st.stopId}`, 4500);
+                        const d = (res && res.data) ? res.data : {};
+                        const lat = parseFloat(d.lat ?? d.latitude ?? (d.coordinates && d.coordinates.lat));
+                        const lng = parseFloat(d.long ?? d.lng ?? d.longitude ?? (d.coordinates && (d.coordinates.long ?? d.coordinates.lng)));
+                        if (!isNaN(lat) && !isNaN(lng)) { st.lat = lat; st.lng = lng; }
+                    } catch (e) {}
+                }));
+            }
+            if (token !== STATE.detailFetchToken) return;
+            recomputeStopDistances();
+            STATE.shouldScrollToNearest = true;
+            renderApp();
+        }
+
+        async function openFavouriteRoute(ftype, op, code) {
+            if (ftype === 'bus') {
+                const dir = await chooseBusDirection(op, code);
+                openBusRouteDetail(op, code, dir);
+            } else if (ftype === 'mtr') {
+                const line = MTR_LINES.find(l => l.code === code);
+                let dir = 'O';
+                if (line) {
+                    let nearestIdx = 0;
+                    let minD = Infinity;
+                    line.stations.forEach((st, idx) => {
+                        const d = calcDistanceMeters(STATE.userLat, STATE.userLng, st.lat, st.lng);
+                        if (d !== null && d < minD) { minD = d; nearestIdx = idx; }
+                    });
+                    if (nearestIdx === line.stations.length - 1) dir = 'I';
+                }
+                openMtrLineDetail(code, dir);
+            } else if (ftype === 'lrt') {
+                const rt = LRT_ROUTES.find(r => r.route === code);
+                let dir = 'O';
+                if (rt && !rt.circular) {
+                    const coords = rt.stops.map(stName => getLrtStopCoord(stName));
+                    let nearestIdx = 0;
+                    let minD = Infinity;
+                    coords.forEach((c, idx) => {
+                        const d = calcDistanceMeters(STATE.userLat, STATE.userLng, c.lat, c.lng);
+                        if (d !== null && d < minD) { minD = d; nearestIdx = idx; }
+                    });
+                    if (nearestIdx === coords.length - 1) dir = 'I';
+                }
+                openLrtRouteDetail(code, dir);
+            } else if (ftype === 'gmb') {
+                const fb = GMB_FALLBACK_ROUTES.find(g => g.route.toUpperCase() === String(code).toUpperCase() && (!op || g.region === op));
+                let dir = 'O';
+                if (fb && fb.stops && fb.stops.length > 0) {
+                    const dO = nearestDistanceOfStops(fb.stops);
+                    const dI = nearestDistanceOfStops([...fb.stops].reverse());
+                    if (dO !== null && dI !== null && dI < dO) dir = 'I';
+                }
+                await openGmbRouteDetail(op, code, dir);
+                enrichGmbStopCoords();
+            }
         }
 
         // ==================== 手勢滑動返回監聽 ====================
@@ -2879,31 +3268,115 @@
             }
         }, { passive: true });
 
-        // ==================== 鍵盤高靈敏度 pointerdown 監聽 ====================
-        document.body.addEventListener('pointerdown', (e) => {
-            const keyBtn = e.target.closest('[data-fastkey]');
-            if (!keyBtn) return;
-            e.preventDefault();
-            e.stopPropagation();
+        // ==================== 捲動防誤按 + 鍵盤點按 + 收藏拖曳排序 ====================
+        let pointerStartInfo = null;
+        let suppressClickUntil = 0;
+        let favDragState = null;
 
-            const k = keyBtn.dataset.fastkey;
-            if (k === '⌫') {
-                STATE.searchQuery = STATE.searchQuery.slice(0, -1);
-            } else if (k === 'CLEAR') {
-                STATE.searchQuery = '';
-            } else {
-                STATE.searchQuery += k;
+        document.body.addEventListener('pointerdown', (e) => {
+            pointerStartInfo = { x: e.clientX, y: e.clientY, time: Date.now() };
+            const handle = e.target.closest('[data-fav-drag]');
+            if (handle) {
+                const card = handle.closest('[data-fav-card]');
+                if (card && card.parentElement) {
+                    favDragState = {
+                        card: card,
+                        container: card.parentElement,
+                        startY: e.clientY,
+                        moved: false
+                    };
+                    card.classList.add('fav-dragging');
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
             }
-            renderApp();
         });
+
+        document.body.addEventListener('pointermove', (e) => {
+            if (pointerStartInfo) {
+                const dx = e.clientX - pointerStartInfo.x;
+                const dy = e.clientY - pointerStartInfo.y;
+                if (Math.hypot(dx, dy) > 10) {
+                    // 郁動超過 10px 視為捲動/拖曳，之後嘅 click 一律唔觸發按鈕
+                    suppressClickUntil = Date.now() + 450;
+                }
+            }
+            if (!favDragState) return;
+            const dy = e.clientY - favDragState.startY;
+            if (Math.abs(dy) > 4) favDragState.moved = true;
+            favDragState.card.style.transform = `translateY(${dy}px)`;
+            const siblings = Array.from(favDragState.container.querySelectorAll(':scope > [data-fav-card]'))
+                .filter(el => el !== favDragState.card);
+            for (const sib of siblings) {
+                const rect = sib.getBoundingClientRect();
+                const mid = rect.top + rect.height / 2;
+                if (dy > 0 && e.clientY > mid && sib.nextElementSibling !== favDragState.card) {
+                    favDragState.container.insertBefore(favDragState.card, sib.nextElementSibling);
+                    favDragState.startY = e.clientY;
+                    favDragState.card.style.transform = '';
+                    break;
+                }
+                if (dy < 0 && e.clientY < mid && sib.previousElementSibling !== favDragState.card) {
+                    favDragState.container.insertBefore(favDragState.card, sib);
+                    favDragState.startY = e.clientY;
+                    favDragState.card.style.transform = '';
+                    break;
+                }
+            }
+            e.preventDefault();
+        }, { passive: false });
+
+        function finishPointer(e) {
+            const start = pointerStartInfo;
+            pointerStartInfo = null;
+            if (favDragState) {
+                const drag = favDragState;
+                favDragState = null;
+                drag.card.classList.remove('fav-dragging');
+                drag.card.style.transform = '';
+                suppressClickUntil = Date.now() + 450;
+                if (drag.moved) {
+                    const orderedIds = Array.from(drag.container.querySelectorAll(':scope > [data-fav-card]'))
+                        .map(el => el.dataset.favCard);
+                    reorderFavoritesByIds(orderedIds);
+                    showToast('↕️ 收藏次序已儲存');
+                    renderApp();
+                }
+                return;
+            }
+            // 鍵盤：放手先入字，捲動經過鍵盤唔會誤按
+            const keyBtn = e.target.closest ? e.target.closest('[data-fastkey]') : null;
+            if (keyBtn && start && Math.hypot(e.clientX - start.x, e.clientY - start.y) <= 10) {
+                e.preventDefault();
+                e.stopPropagation();
+                const k = keyBtn.dataset.fastkey;
+                if (k === 'PAGE_ABC') {
+                    STATE.keypadPage = 'abc';
+                } else if (k === 'PAGE_NUM') {
+                    STATE.keypadPage = 'num';
+                } else if (k === '⌫') {
+                    STATE.searchQuery = STATE.searchQuery.slice(0, -1);
+                } else if (k === 'CLEAR') {
+                    STATE.searchQuery = '';
+                } else {
+                    STATE.searchQuery += k;
+                }
+                suppressClickUntil = Date.now() + 450;
+                renderApp();
+            }
+        }
+        document.body.addEventListener('pointerup', finishPointer);
+        document.body.addEventListener('pointercancel', finishPointer);
 
         // ==================== 全局點擊事件委派 ====================
         document.body.addEventListener('click', (e) => {
+            if (Date.now() < suppressClickUntil) return;
+            if (e.target.closest('[data-fav-drag]')) return;
             const target = e.target.closest('[data-action]');
             if (!target) return;
             const action = target.dataset.action;
 
-            if (action === 'toggle-fav-route' || action === 'toggle-fav-stop') {
+            if (action === 'toggle-fav-route') {
                 e.stopPropagation();
                 toggleFavoriteItem({
                     id: target.dataset.favid,
@@ -2953,13 +3426,30 @@
                 STATE.searchQuery = '';
                 renderApp();
             } else if (action === 'open-bus') {
-                openBusRouteDetail(target.dataset.op, target.dataset.route, 'O');
+                if (target.dataset.favOpen) openFavouriteRoute('bus', target.dataset.op, target.dataset.route);
+                else openBusRouteDetail(target.dataset.op, target.dataset.route, 'O');
             } else if (action === 'open-mtr') {
-                openMtrLineDetail(target.dataset.code, 'O');
+                if (target.dataset.favOpen) openFavouriteRoute('mtr', '', target.dataset.code);
+                else openMtrLineDetail(target.dataset.code, 'O');
             } else if (action === 'open-lrt') {
-                openLrtRouteDetail(target.dataset.route, 'O');
+                if (target.dataset.favOpen) openFavouriteRoute('lrt', '', target.dataset.route);
+                else openLrtRouteDetail(target.dataset.route, 'O');
             } else if (action === 'open-gmb') {
-                openGmbRouteDetail(target.dataset.region, target.dataset.route, 'O');
+                if (target.dataset.favOpen) openFavouriteRoute('gmb', target.dataset.region, target.dataset.route);
+                else openGmbRouteDetail(target.dataset.region, target.dataset.route, 'O');
+            } else if (action === 'ferry-flip') {
+                const flipKey = target.dataset.flipkey;
+                const route = FERRY_ROUTES.find(x => x.id === target.dataset.routeid);
+                if (route) {
+                    if (STATE.ferryFlipped[flipKey]) {
+                        delete STATE.ferryFlipped[flipKey];
+                    } else {
+                        const opposite = findOppositeFerryDirection(route);
+                        if (opposite) STATE.ferryFlipped[flipKey] = opposite.id;
+                        else showToast('此航線無回程方向');
+                    }
+                    renderApp();
+                }
             } else if (action === 'ferry-group') {
                 STATE.ferryGroup = target.dataset.group;
                 renderApp();
@@ -3014,6 +3504,10 @@
                     renderApp();
                 }
             }, 30000);
+            // 渡輪時間表即時更新：每 20 秒按官方時間表重計下一班/倒數（保留捲動同轉方向狀態）
+            setInterval(() => {
+                if (STATE.view === 'list' && STATE.mode === 'ferry') renderApp();
+            }, 20000);
             startRealtimeGeolocation();
             renderApp();
         };
