@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-watch-news v2026-12-19-2238 -->
+<!-- hk-watch-news v2026-12-19-2302 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
@@ -14,16 +14,18 @@
   var watch=(iw>0&&iw<=340)||(Math.max(sw,sh)>0&&Math.max(sw,sh)<=520&&Math.min(sw,sh)<=460)||(touch&&Math.max(sw,sh)<=560&&ratio>0.7&&ratio<0.92);
   if(watch){
     document.documentElement.classList.add('watch');
-    var scale=Math.max(1,Math.min(2.2,(iw||200)/200));
+    var scale=Math.max(2,Math.min(4.4,(iw||200)/100));
     window.__watchScale=scale;
     document.documentElement.style.fontSize=(16*scale)+'px';
+    var mv=document.querySelector('meta[name=viewport]');
+    if(mv&&sw>0)mv.setAttribute('content','width='+sw+', initial-scale=1.0, viewport-fit=cover');
   }
  }catch(e){}
 })();
 </script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#000;color:#fff;font-family:"Noto Sans TC","PingFang HK",-apple-system,"Microsoft JhengHei",sans-serif}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:#000;color:#fff;font-family:"Noto Sans TC","PingFang HK",-apple-system,"Microsoft JhengHei",sans-serif}
 button{font-family:inherit;cursor:pointer}
 a{color:#38bdf8}
 header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.96);border-bottom:1px solid #27272a;padding:8px 12px}
@@ -33,9 +35,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.96);border-bottom
 #refreshBtn{margin-left:auto;min-height:48px;min-width:96px;border:0;border-radius:14px;background:#e11d48;color:#fff;font-size:17px;font-weight:900;padding:10px 16px}
 #refreshBtn:disabled{opacity:.55}
 #status{max-width:1100px;margin:6px auto 0;color:#a1a1aa;font-size:13px;line-height:1.45}
-nav#cats{max-width:1100px;margin:0 auto;padding:8px 12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav#cats{max-width:1100px;margin:0 auto;padding:8px 12px 0;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+nav#cats::-webkit-scrollbar{display:none}
 .cat .count{font-size:11px;opacity:.65;font-weight:800;margin-left:3px}
-.cat{min-height:38px;border-radius:11px;border:1px solid #3f3f46;background:#18181b;color:#e4e4e7;font-size:15px;font-weight:900;padding:4px 2px}
+.cat{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;min-height:38px;border-radius:11px;border:1px solid #3f3f46;background:#18181b;color:#e4e4e7;font-size:15px;font-weight:900;padding:4px 14px}
 .cat.active{background:#fff;color:#000;border-color:#fff}
 main{max-width:1100px;margin:0 auto;padding:12px}
 #list{display:grid;grid-template-columns:1fr;gap:10px}
@@ -47,6 +50,8 @@ main{max-width:1100px;margin:0 auto;padding:12px}
 .card h2{margin:0;font-size:19px;line-height:1.45;font-weight:800}
 .card p{margin:8px 0 0;color:#d4d4d8;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .empty{padding:36px 16px;text-align:center;color:#a1a1aa;font-size:17px;line-height:1.6}
+body.reading header,body.reading nav#cats,body.reading #toast{display:none!important}
+.reader-bar,#swipeHint{display:none!important}
 #reader{display:none;max-width:760px;margin:0 auto;padding:14px}
 #reader.open{display:block}
 .reader-bar{display:flex;gap:8px;margin-bottom:10px}
@@ -61,8 +66,8 @@ main{max-width:1100px;margin:0 auto;padding:12px}
   header{padding:6px 8px}.logo{font-size:18px}#clock{font-size:15px}
   #refreshBtn{min-height:48px;min-width:84px;font-size:17px;padding:8px 10px}
   #status{font-size:12px}
-  nav#cats{grid-template-columns:repeat(3,1fr);gap:5px;padding:6px 8px 0}
-  .cat{min-height:40px;font-size:15px;border-radius:10px}
+  nav#cats{gap:5px;padding:6px 8px 0}
+  .cat{min-height:44px;font-size:17px;border-radius:10px;padding:4px 14px}
   main{padding:8px}
   .card{padding:13px;border-radius:16px}
   .card h2{font-size:18px}
@@ -71,30 +76,32 @@ main{max-width:1100px;margin:0 auto;padding:12px}
   #reader{padding:10px}#rTitle{font-size:22px}#rBody{font-size:17px}
   .reader-bar button{min-height:42px;font-size:15px}
 }
-html.watch header{padding:.4rem .5rem}
+html.watch header{padding:.35rem .45rem}
 html.watch .logo{font-size:1.35rem}
 html.watch #clock{font-size:1.05rem}
-html.watch #refreshBtn{min-height:3.4rem;min-width:6.2rem;font-size:1.15rem;border-radius:.9rem;padding:.5rem .7rem}
+html.watch #refreshBtn{min-height:2.4rem;min-width:4.6rem;font-size:1.05rem;border-radius:.9rem;padding:.5rem .7rem}
 html.watch #status{font-size:.9rem;line-height:1.4}
-html.watch nav#cats{grid-template-columns:repeat(3,1fr);gap:.3rem;padding:.4rem .5rem 0}
-html.watch .cat{min-height:2.2rem;font-size:.95rem;border-radius:.7rem;padding:.25rem .1rem}
+html.watch header,html.watch nav#cats,html.watch main,html.watch #reader{width:100%;max-width:100%;margin-left:0;margin-right:0}
+html.watch .head-row,html.watch #status{max-width:100%}
+html.watch nav#cats{gap:.25rem;padding:.35rem .4rem 0}
+html.watch .cat{min-height:1.7rem;font-size:.85rem;border-radius:.7rem;padding:.2rem .55rem}
 html.watch .cat .count{display:none}
-html.watch main{padding:.55rem .5rem}
+html.watch main{padding:.45rem .4rem}
 html.watch #list{grid-template-columns:1fr;gap:.6rem}
-html.watch .card{padding:.8rem;border-radius:1rem}
+html.watch .card{padding:.55rem;border-radius:.8rem;width:100%}
 html.watch .card h2{font-size:1.28rem;line-height:1.42}
 html.watch .card p{font-size:1.02rem;line-height:1.5;-webkit-line-clamp:2}
 html.watch .badge{font-size:.82rem;padding:.18rem .5rem}
 html.watch .time{font-size:.88rem}
 html.watch .empty{font-size:1.05rem}
-html.watch #reader{padding:.6rem .55rem}
+html.watch #reader{padding:.5rem .45rem}
 html.watch .reader-bar button{min-height:2.6rem;font-size:.98rem;border-radius:.8rem}
 html.watch #swipeHint{display:block;font-size:.82rem;margin-bottom:.45rem}
 html.watch #rLink{min-height:3.4rem;font-size:1.1rem}
 html.watch #toast{font-size:1rem}
 @media (min-width:769px){
   #list{grid-template-columns:repeat(3,1fr)}
-  nav#cats{grid-template-columns:repeat(12,1fr);gap:6px}
+  nav#cats{gap:6px}
   .cat{min-height:36px;font-size:14px}
   .card h2{font-size:18px}
   #rTitle{font-size:30px}
@@ -109,7 +116,7 @@ html.watch #toast{font-size:1rem}
     <div id="clock">--:--</div>
     <button id="refreshBtn" type="button">↻ 更新</button>
   </div>
-  <div id="status">準備載入新聞…</div>
+  <div id="status"></div>
   <noscript><div id="status">呢個預覽封鎖咗 JavaScript，新聞載入唔到。請將檔案部署到網站（例如 GitHub Pages）再用瀏覽器開啟。</div></noscript>
 </header>
 <nav id="cats" aria-label="新聞來源">
@@ -126,7 +133,7 @@ html.watch #toast{font-size:1rem}
   <button type="button" class="cat" data-source="天文台">天文台<span class="count"></span></button>
   <button type="button" class="cat" data-source="運輸署">運輸署<span class="count"></span></button>
 </nav>
-<main id="listWrap"><section id="list"><div class="empty">載入緊新聞…</div></section></main>
+<main id="listWrap"><section id="list"><div class="empty"></div></section></main>
 <article id="reader">
   <div class="reader-bar">
     <button id="backBtn" type="button">‹ 返回列表</button>
@@ -147,7 +154,7 @@ function isWatchLayout(sw,sh,iw,touch){
   var ratio=sw&&sh?Math.min(sw,sh)/Math.max(sw,sh):1;
   return (iw>0&&iw<=340)||(Math.max(sw,sh)>0&&Math.max(sw,sh)<=520&&Math.min(sw,sh)<=460)||(!!touch&&Math.max(sw,sh)<=560&&ratio>0.7&&ratio<0.92);
 }
-function watchScale(iw){return Math.max(1,Math.min(2.2,(iw||200)/200));}
+function watchScale(iw){return Math.max(2,Math.min(4.4,(iw||200)/100));}
 var CATEGORIES=[{id:'latest',label:'即時'},{id:'local',label:'港聞'},{id:'world',label:'國際'},{id:'traffic',label:'交通'},{id:'weather',label:'天氣'}];
 var SOURCES={
  'HK01':{label:'HK01',color:'#0060ff'},'有線新聞':{label:'有線新聞',color:'#7c3aed'},
@@ -403,14 +410,15 @@ function renderCats(){
     var n=id==='all'?state.items.length:state.items.filter(function(i){return i.source===id;}).length;
     var c=b.querySelector('.count');if(c)c.textContent=n?' '+n:'';
     if(!b.dataset.bound){b.dataset.bound='1';
-      b.addEventListener('click',function(){state.source=id;renderCats();renderList();window.scrollTo(0,0);});}
+      b.addEventListener('click',function(){if(navMoved)return;state.source=id;renderCats();renderList();window.scrollTo(0,0);
+        try{b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}});}
   });
 }
 function renderList(){
   renderCats();
   var items=state.source==='all'?state.items:state.items.filter(function(i){return i.source===state.source;});
   if(!items.length){
-    $('list').innerHTML='<div class="empty">'+(state.loading?'載入緊新聞…':'呢個來源暫時無最新消息。<br>㩒「更新」再試。')+'</div>';return;
+    $('list').innerHTML='<div class="empty">'+(state.loading?'':'呢個來源暫時無最新消息。<br>㩒「更新」再試。')+'</div>';return;
   }
   $('list').innerHTML=items.map(function(it,idx){
     var s=SOURCES[it.source]||{label:it.source,color:'#52525b'};
@@ -434,6 +442,12 @@ function applyFont(){
   var sc=isWatch()?(window.__watchScale||1):1;$('rTitle').style.fontSize=(f.t*sc)+'px';$('rBody').style.fontSize=(f.b*sc)+'px';
   store.set('hknews-font',String(state.font%3));
 }
+var navMoved=false,navSx=0,navSy=0;
+(function(){var nav=document.getElementById('cats');if(!nav)return;
+ nav.addEventListener('touchstart',function(e){navSx=e.touches[0].clientX;navSy=e.touches[0].clientY;navMoved=false;},{passive:true});
+ nav.addEventListener('touchmove',function(e){if(Math.abs(e.touches[0].clientX-navSx)>10||Math.abs(e.touches[0].clientY-navSy)>10)navMoved=true;},{passive:true});
+ nav.addEventListener('touchend',function(){setTimeout(function(){navMoved=false;},50);},{passive:true});
+})();
 var listScrollY=0;
 function openReader(it){
   if(!it)return;
@@ -446,11 +460,11 @@ function openReader(it){
   var paras=(it.desc||'（呢則新聞無提供摘要，請開啟原文閱讀。）').split(/\n+/).filter(Boolean);
   $('rBody').innerHTML=paras.map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
   var link=$('rLink');link.href=it.link||'#';link.style.display=it.link?'flex':'none';
-  $('listWrap').style.display='none';$('reader').classList.add('open');applyFont();window.scrollTo(0,0);
+  $('listWrap').style.display='none';document.body.classList.add('reading');$('reader').classList.add('open');applyFont();window.scrollTo(0,0);
 }
 function closeReader(){
   if(!$('reader').classList.contains('open'))return;
-  $('reader').classList.remove('open');$('listWrap').style.display='';
+  $('reader').classList.remove('open');document.body.classList.remove('reading');$('listWrap').style.display='';
   window.scrollTo(0,listScrollY);
 }
 var swipeSuppressClick=false;
@@ -480,13 +494,13 @@ function loadCache(){
   try{
     var d=JSON.parse(store.get('hknews-cache2')||'null');
     if(d&&d.items&&d.items.length){state.items=d.items;
-      setStatus('顯示上次快取（'+clockTime(d.at)+' 更新），同時載入最新新聞…','快取 '+clockTime(d.at)+' · 載入最新…');renderList();}
+      setStatus('顯示上次快取（'+clockTime(d.at)+' 更新）','快取 '+clockTime(d.at));renderList();}
   }catch(e){}
 }
 function refresh(manual){
   if(state.loading)return;state.loading=true;
   var btn=$('refreshBtn');btn.disabled=true;btn.textContent='更新中…';
-  if(!state.items.length)setStatus('載入緊各新聞來源…','載入緊…');
+  if(!state.items.length)setStatus('','');
   renderList();
   var okSources={},failSources={},all=[],done=0,finished=false;
   var watchdog=setTimeout(function(){
@@ -500,7 +514,6 @@ function refresh(manual){
   function progress(){
     if(all.length){
       state.items=dedupeSort(all).slice(0,200);
-      setStatus('載入緊…已收到 '+Object.keys(okSources).length+' 個來源、'+state.items.length+' 則新聞','載入緊… '+state.items.length+'則');
       renderList();
     }
   }
