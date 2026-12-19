@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-watch-news v2026-12-19-2131 -->
+<!-- hk-watch-news v2026-12-19-2145 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
@@ -98,15 +98,21 @@ var SOURCES={
  '星島日報':{label:'星島',color:'#b45309'},'東方日報':{label:'東方',color:'#dc2626'},
  'RTHK':{label:'香港電台',color:'#e11d48'},'明報':{label:'明報',color:'#0284c7'},
  'Yahoo':{label:'Yahoo新聞',color:'#6d28d9'},'政府新聞處':{label:'政府公報',color:'#059669'},
- '運輸署':{label:'運輸署',color:'#d97706'},'天文台':{label:'天文台',color:'#0891b2'}
+ '運輸署':{label:'運輸署',color:'#d97706'},'天文台':{label:'天文台',color:'#0891b2'},'Now新聞':{label:'Now新聞',color:'#65a30d'}
 };
-// type: rss | hk01 | td
+// type: rss | hk01 | now | oncc | td
+var GN=function(site){return 'https://news.google.com/rss/search?q='+encodeURIComponent('site:'+site+' when:1d')+'&hl=zh-HK&gl=HK&ceid=HK:zh-Hant';};
 var FEEDS=[
+ {source:'HK01',type:'hk01',url:'https://web-data.api.hk01.com/v2/feed/category/6',cat:'local'},
  {source:'HK01',type:'hk01',url:'https://web-data.api.hk01.com/v2/page/latest',cat:'latest'},
+ {source:'Now新聞',type:'now',url:'https://newsapi1.now.com/pccw-news-api/api/getNewsListv2?category=119&pageNo=1&pageSize=20',cat:'local'},
+ {source:'Now新聞',type:'now',url:'https://newsapi1.now.com/pccw-news-api/api/getNewsListv2?category=120&pageNo=1&pageSize=20',cat:'world'},
  {source:'有線新聞',type:'rss',url:'https://www.i-cable.com/feed/',cat:'latest'},
+ {source:'星島日報',type:'rss',url:GN('stheadline.com'),cat:'latest',strip:/\s*-\s*星島頭條.*$/},
  {source:'星島日報',type:'rss',url:'https://www.stheadline.com/rss',cat:'latest'},
- {source:'東方日報',type:'rss',url:'https://rsshub.app/oncc/zh-hant/news',cat:'local'},
- {source:'東方日報',type:'rss',url:'https://rsshub.app/oncc/zh-hant/intnews',cat:'world'},
+ {source:'東方日報',type:'oncc',url:'https://hk.on.cc/hk/news/index.html',cat:'local'},
+ {source:'東方日報',type:'oncc',url:'https://hk.on.cc/hk/intnews/index.html',cat:'world'},
+ {source:'東方日報',type:'rss',url:GN('hk.on.cc'),cat:'latest',strip:/\s*-\s*on\.cc.*$/i},
  {source:'RTHK',type:'rss',url:'https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml',cat:'local'},
  {source:'RTHK',type:'rss',url:'https://rthk.hk/rthk/news/rss/c_expressnews_cinternational.xml',cat:'world'},
  {source:'明報',type:'rss',url:'https://news.mingpao.com/rss/ins/s00001.xml',cat:'local'},
@@ -152,20 +158,79 @@ function clockTime(ts){
   try{return new Intl.DateTimeFormat('zh-HK',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ts));}
   catch(e){var d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 }
+
+// 日期解析：rss2json 的 pubDate 是無時區的 UTC 字串，必須當 UTC；
+// 運輸署/東網等本地來源的無時區時間是香港時間；有時區標示的一律照標示解析。
+function parseDate(v,hint){
+  if(v==null||v==='')return NaN;
+  if(typeof v==='number'||/^\d+$/.test(String(v).trim())){
+    var n=Number(v);
+    if(n>1e12)return n;            // 毫秒 epoch（Now新聞）
+    if(n>1e9)return n*1000;        // 秒 epoch（HK01 publishTime）
+    return NaN;
+  }
+  var str=String(v).trim();
+  var m=str.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if(m){
+    var utc=Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0));
+    return hint==='utc'?utc:utc-8*3600*1000; // 預設香港時間
+  }
+  var t=Date.parse(str); // RFC822 GMT/+0800、ISO 連時區
+  return isNaN(t)?NaN:t;
+}
+function parseBknDate(s){ // 東網 pubdate="20261219211125"（香港時間）
+  var m=String(s||'').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/);
+  if(!m)return NaN;
+  return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])-8*3600*1000;
+}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function stripHtml(html){
   if(typeof document!=='undefined'){var d=document.createElement('div');d.innerHTML=html||'';return (d.textContent||'').trim();}
   return String(html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 }
-function fetchTimeout(url,ms){
-  ms=ms||8000;
-  if(typeof AbortController!=='undefined'){
-    var c=new AbortController();var t=setTimeout(function(){c.abort();},ms);
-    return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r;},function(e){clearTimeout(t);throw e;});
-  }
-  return fetch(url).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r;});
+function bust(url){return url+(url.indexOf('?')>=0?'&':'?')+'_='+Date.now();}
+function fetchRoute(url,ms,ctrl){
+  var timer=setTimeout(function(){try{ctrl.abort();}catch(e){}},ms||8000);
+  return fetch(url,{signal:ctrl.signal,cache:'no-store'}).then(function(r){
+    clearTimeout(timer);if(!r.ok)throw new Error('HTTP '+r.status);return r;
+  },function(e){clearTimeout(timer);throw e;});
 }
-function viaAllOrigins(url){return 'https://api.allorigins.win/raw?url='+encodeURIComponent(url);}
+function proxyRoutes(url){
+  var b=bust(url);
+  return [b,
+    'https://corsproxy.link/?url='+encodeURIComponent(b),
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(b),
+    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(b)];
+}
+// 多路線並行競速：第一個回傳夠新鮮結果的路線勝出並取消其餘；
+// 若結果偏舊（如 rss2json 快取），等其他路線，取最新鮮的一份，上限 8 秒。
+function raceRoutes(routeUrls,parse,feed){
+  return new Promise(function(resolve,reject){
+    var ctrls=[],best=null,pending=routeUrls.length,done=false;
+    var deadline=setTimeout(finish,8000);
+    function finish(){
+      if(done)return;done=true;clearTimeout(deadline);
+      ctrls.forEach(function(c){try{c.abort();}catch(e){}});
+      if(best&&best.length)resolve(best);else reject(new Error('all routes failed'));
+    }
+    function newestAge(items){
+      var mx=0;items.forEach(function(i){if(i.ts>mx)mx=i.ts;});
+      return Date.now()-mx;
+    }
+    routeUrls.forEach(function(url){
+      var ctrl=(typeof AbortController!=='undefined')?new AbortController():{signal:undefined,abort:function(){}};
+      ctrls.push(ctrl);
+      fetchRoute(url,8000,ctrl).then(function(r){return r.text();}).then(function(text){
+        var items=fresh(parse(text)||[]);
+        if(items.length&&(!best||newestAge(items)<newestAge(best)))best=items;
+        var freshEnough=items.length&&(feed.cat==='weather'||feed.cat==='traffic'||newestAge(items)<3*3600*1000);
+        if(freshEnough){best=items;finish();return;}
+        if(--pending<=0)finish();
+      }).catch(function(){if(--pending<=0)finish();});
+    });
+    if(!routeUrls.length)finish();
+  });
+}
 function parseRssXml(xml,feed){
   var doc=new DOMParser().parseFromString(xml,'text/xml');
   var nodes=doc.querySelectorAll('item');var out=[];
@@ -174,67 +239,87 @@ function parseRssXml(xml,feed){
     var title=txt('title'),link=txt('link'),desc=txt('description')||txt('content:encoded');
     var cats=[];var cn=n.getElementsByTagName('category');
     for(var i=0;i<cn.length;i++)cats.push(cn[i].textContent.trim());
-    var ts=Date.parse(txt('pubDate')||txt('dc:date'))||Date.now();
-    if(title)out.push(mkItem(feed,title,link,desc,ts,cats));
+    var ts=parseDate(txt('pubDate')||txt('dc:date'),'hkt');
+    if(title)out.push(mkItem(feed,title,link,desc,isNaN(ts)?Date.now():ts,cats));
   });
   return out;
 }
 function mkItem(feed,title,link,desc,ts,cats){
+  title=String(title||'').trim();
+  if(feed.strip)title=title.replace(feed.strip,'').trim();
+  if(ts>Date.now()+5*60000)ts=Date.now(); // 未來時間夾到現在，避免置頂假新鮮
   return {source:feed.source,cat:classify(feed.cat,title,cats,link),title:title,link:link||'',
     desc:stripHtml(desc||'').slice(0,1200),ts:ts,excluded:isExcluded(title,cats,link)};
 }
 function fresh(items){var cut=Date.now()-72*3600*1000;return items.filter(function(i){return i.ts>=cut&&!i.excluded;});}
 function fetchRss(feed){
-  var rss2='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);
-  return fetchTimeout(rss2,5000).then(function(r){return r.json();}).then(function(d){
-    if(!d||d.status!=='ok'||!d.items||!d.items.length)throw new Error('rss2json empty');
-    return fresh(d.items.map(function(it){
-      return mkItem(feed,stripHtml(it.title),it.link,it.description||it.content,Date.parse(it.pubDate)||Date.now(),it.categories||[]);
-    }));
-  }).catch(function(){
-    return fetchTimeout(viaAllOrigins(feed.url),8000).then(function(r){return r.text();})
-      .then(function(xml){var items=fresh(parseRssXml(xml,feed));if(!items.length)throw new Error('empty');return items;});
+  var routes=['https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(bust(feed.url))]
+    .concat(proxyRoutes(feed.url));
+  return raceRoutes(routes,function(text){
+    if(text.charAt(0)==='{'){
+      var d=JSON.parse(text);
+      if(!d||d.status!=='ok'||!d.items)throw new Error('rss2json empty');
+      return d.items.map(function(it){
+        var ts=parseDate(it.pubDate,'utc'); // rss2json pubDate 為 UTC 無時區字串
+        return mkItem(feed,stripHtml(it.title),it.link,it.description||it.content,isNaN(ts)?Date.now():ts,it.categories||[]);
+      });
+    }
+    return parseRssXml(text,feed);
+  },feed);
+}
+function parseHk01(text,feed){
+  var d=JSON.parse(text);
+  if(!d||!Array.isArray(d.items))throw new Error('hk01 empty');
+  return d.items.map(function(x){
+    var a=x.data||x;var zone=(a.zone&&a.zone.name)||'';
+    var cat=feed.cat;
+    if(cat==='latest')cat=zone.indexOf('港聞')>=0?'local':((zone.indexOf('國際')>=0||zone.indexOf('中國')>=0||zone.indexOf('世界')>=0)?'world':'latest');
+    var ts=parseDate(a.publishTime);
+    return mkItem({source:feed.source,cat:cat},a.title,a.canonicalUrl||a.publishUrl,a.description,isNaN(ts)?Date.now():ts,[zone,a.mainCategory||'']);
   });
 }
-function fetchHk01(feed){
-  function parse(d){
-    if(!d||!Array.isArray(d.items))throw new Error('hk01 empty');
-    return fresh(d.items.map(function(x){
-      var a=x.data||x;var zone=(a.zone&&a.zone.name)||a.mainCategory||'';
-      var cat=zone.indexOf('港聞')>=0?'local':(zone.indexOf('國際')>=0||zone.indexOf('世界')>=0?'world':'latest');
-      var it=mkItem({source:feed.source,cat:cat},a.title,a.canonicalUrl||a.publishUrl,a.description,(a.publishTime||0)*1000||Date.now(),[zone,a.mainCategory||'']);
-      return it;
-    }));
-  }
-  return fetchTimeout(feed.url,5000).then(function(r){return r.json();}).then(parse)
-    .catch(function(){return fetchTimeout(viaAllOrigins(feed.url),8000).then(function(r){return r.json();}).then(parse);});
+function parseNow(text,feed){
+  var d=JSON.parse(text);
+  if(!Array.isArray(d))throw new Error('now empty');
+  return d.map(function(x){
+    var ts=parseDate(x.publishDate);
+    return mkItem(feed,x.title,x.webUrl||('https://news.now.com/home/local/player?newsId='+x.newsId),
+      x.newsContent||'',isNaN(ts)?Date.now():ts,[x.categoryName||'']);
+  });
 }
-function fetchTd(feed){
-  function parse(xml){
-    var doc=new DOMParser().parseFromString(xml,'text/xml');var out=[];
-    doc.querySelectorAll('message').forEach(function(n){
-      function txt(tag){var e=n.getElementsByTagName(tag)[0];return e?e.textContent.trim():'';}
-      var head=txt('INCIDENT_HEADING_CN')||'特別交通消息';
-      var loc=txt('LOCATION_CN'),dir=txt('DIRECTION_CN'),detail=txt('INCIDENT_DETAIL_CN');
-      var title=head+(loc?'：'+loc:'')+(dir?'（往'+dir+'）':'')+(detail&&detail!==head?' '+detail:'');
-      var ts=Date.parse(txt('ANNOUNCEMENT_DATE'))||Date.now();
-      out.push({source:feed.source,cat:'traffic',title:title,link:'https://www.td.gov.hk/tc/special_news/index.html',
-        desc:txt('CONTENT_CN'),ts:ts,excluded:false});
-    });
-    if(!out.length)throw new Error('td empty');
-    return out;
+function parseOncc(text,feed){
+  var out=[],seen={};
+  var re=/pubdate="(\d{14})"[^>]*edittime="(\d{14})"[^>]*url="([^"]+)"[\s\S]{0,900}?focusTitle"><span>([^<]+)<\/span>/g;
+  var m;
+  while((m=re.exec(text))!==null){
+    if(seen[m[3]])continue;seen[m[3]]=1;
+    var ts=parseBknDate(m[2]);if(isNaN(ts))ts=parseBknDate(m[1]);
+    out.push(mkItem(feed,stripHtml(m[4]),'https://hk.on.cc/hk'+m[3],'',isNaN(ts)?Date.now():ts,[]));
   }
-  return fetchTimeout(viaAllOrigins(feed.url),8000).then(function(r){return r.text();}).then(parse)
-    .catch(function(){return fetchTimeout(feed.url,5000).then(function(r){return r.text();}).then(parse);});
+  if(!out.length)throw new Error('oncc empty');
+  return out;
+}
+function parseTd(text,feed){
+  var doc=new DOMParser().parseFromString(text,'text/xml');var out=[];
+  doc.querySelectorAll('message').forEach(function(n){
+    function txt(tag){var e=n.getElementsByTagName(tag)[0];return e?e.textContent.trim():'';}
+    var head=txt('INCIDENT_HEADING_CN')||'特別交通消息';
+    var loc=txt('LOCATION_CN'),dir=txt('DIRECTION_CN'),detail=txt('INCIDENT_DETAIL_CN');
+    var title=head+(loc?'：'+loc:'')+(dir?'（往'+dir+'）':'')+(detail&&detail!==head?' '+detail:'');
+    var ts=parseDate(txt('ANNOUNCEMENT_DATE'),'hkt'); // 無時區香港時間
+    out.push({source:feed.source,cat:'traffic',title:title,link:'https://www.td.gov.hk/tc/special_news/index.html',
+      desc:txt('CONTENT_CN'),ts:isNaN(ts)?Date.now():ts,excluded:false});
+  });
+  if(!out.length)throw new Error('td empty');
+  return out;
 }
 function fetchFeed(feed){
-  var job=feed.type==='hk01'?fetchHk01(feed):(feed.type==='td'?fetchTd(feed):fetchRss(feed));
-  return Promise.race([job,new Promise(function(_,reject){
-    setTimeout(function(){reject(new Error('feed timeout'));},8000);
-  })]);
+  if(feed.type==='rss')return fetchRss(feed);
+  var parse=feed.type==='hk01'?parseHk01:(feed.type==='now'?parseNow:(feed.type==='oncc'?parseOncc:parseTd));
+  return raceRoutes(proxyRoutes(feed.url),function(text){return parse(text,feed);},feed);
 }
 if(typeof module!=='undefined'&&module.exports){
-  module.exports={CATEGORIES:CATEGORIES,FEEDS:FEEDS,classify:classify,dedupeSort:dedupeSort,relTime:relTime,isExcluded:isExcluded};
+  module.exports={CATEGORIES:CATEGORIES,FEEDS:FEEDS,classify:classify,dedupeSort:dedupeSort,relTime:relTime,clockTime:clockTime,parseDate:parseDate,parseBknDate:parseBknDate,isExcluded:isExcluded,fetchFeed:fetchFeed};
 }
 if(typeof document!=='undefined'){
 var store={
@@ -300,11 +385,11 @@ function openReader(it){
 }
 function closeReader(){$('reader').classList.remove('open');$('listWrap').style.display='';}
 function saveCache(){
-  store.set('hknews-cache',JSON.stringify({at:Date.now(),items:state.items.slice(0,150)}));
+  store.set('hknews-cache2',JSON.stringify({at:Date.now(),items:state.items.slice(0,150)}));
 }
 function loadCache(){
   try{
-    var d=JSON.parse(store.get('hknews-cache')||'null');
+    var d=JSON.parse(store.get('hknews-cache2')||'null');
     if(d&&d.items&&d.items.length){state.items=d.items;
       $('status').textContent='顯示上次快取（'+clockTime(d.at)+' 更新），同時載入最新新聞…';renderList();}
   }catch(e){}
@@ -344,7 +429,9 @@ function refresh(manual){
     var ok=Object.keys(okSources),fail=Object.keys(failSources).filter(function(s){return !okSources[s];});
     if(all.length){
       state.items=dedupeSort(all).slice(0,200);saveCache();
-      $('status').textContent='最後更新 '+clockTime(Date.now())+' · 成功來源 '+ok.length+' 個'+
+      $('status').textContent='最後更新 '+clockTime(Date.now())+
+        (state.items.length?' · 最新一則 '+clockTime(state.items[0].ts)+'（'+relTime(state.items[0].ts)+'）':'')+
+        ' · 成功來源 '+ok.length+' 個'+
         (fail.length?' · 未能連接：'+fail.join('、'):'')+' · 共 '+state.items.length+' 則';
       if(manual)toast('新聞已更新');
     }else{
