@@ -1,17 +1,57 @@
 {
-  "updatedAt": "2026-12-19T13:12:14.255Z",
+  "updatedAt": "2026-12-19T17:42:45.700Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "oncc": 0,
     "mingpao": 0,
     "stheadline": 20,
-    "headline": 0,
+    "oncc": 0,
     "am730": 0,
+    "headline": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882170-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "寒冷天氣警告生效 天文台下調今日最低氣溫至10度",
+      "summary": "寒冷天氣警告和強烈季候風信號生效，天文台下調今日的最低氣溫到10度。 天文台表示，受強烈冬季季候風影響，本港風勢頗大，今早有幾陣雨，今日及星期一早晚寒冷，市區最低氣溫10度左右，新界部分地區嚴寒，高地氣溫更有機會接近冰點，提醒市民注意保暖，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882170-20261220.htm",
+      "pubDate": 1797696736000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882167-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "海關在落馬洲支線管制站檢獲80隻非法進口活鳥 拘捕一名男子",
+      "summary": "海關在落馬洲支線管制站檢獲80隻懷疑非法進口活雀鳥，估計市值約16000元。 關員在管制站入境大堂截查一名40歲抵港內地男旅客，經檢查後在其個人行李內檢獲該批裝載於鳥籠的懷疑非法進口活雀鳥。該名男子隨即被捕，案件轉交漁護署跟進。 根據相關規",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882167-20261219.htm",
+      "pubDate": 1797687122000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882165-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "女司機被捕酒精超標近5倍 警聖誕元旦加強打擊酒後駕駛及藥駕等",
+      "summary": "一輛私家車昨日在大嶼山南一條無名路，懷疑在切線時撞向另一輛私家車。警方經初步調查，一名44歲外籍女司機未能通過酒精呼氣測試，涉嫌「酒後駕駛」及「不小心駕駛」被捕，正被扣查。 警方表示，被捕人的呼氣測試報告顯示體內酒精比例超過法定限度近5倍，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882165-20261219.htm",
+      "pubDate": 1797686667000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882163-20261219.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台：傍晚新界氣溫降至約12度 明早市區最低約11度",
+      "summary": "天文台表示，強烈冬季季候風正影響廣東沿岸。本港方面，傍晚新界氣溫下降至12度左右。 天文台科學主任李崇灝表示，預計今晚繼續轉冷，明早市區最低氣溫約11度，高地及新界部分地區達嚴寒水平、即是7度或以下。明日日間漸轉天晴乾燥，最高氣溫約15度。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882163-20261219.htm",
+      "pubDate": 1797685356000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882160-20261219.htm",
       "sourceId": "rthk",
@@ -171,46 +211,6 @@
       "summary": "一名有自身疾病、在兒童醫院深切治療部留醫的3歲女童，前晚被錯誤注輸另一病童的配方奶，經詳細臨床檢查及抽血化驗，結果並無異常，現時情況穩定，並無任何不良臨床徵狀。 院方回覆查詢說，女童當晚11時許經胃造口以儀器注輸配方奶，大約兩小時後，病房職",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882134-20261219.htm",
       "pubDate": 1797648558000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882132-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "李慧琼：某些政策政府無向議員「摸底」 冀行政立法更好良性互動",
-      "summary": "第八屆立法會的首個會期共舉行33次會議，審議時間超過320小時，通過18項政府法案。 立法會主席李慧琼出席一個電台節目時形容，行政立法關係普遍而言是暢順良好，她又解釋為何政府的法例全部都獲立法會通過，是因為政府提交條例草案前，一般會先向議員",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882132-20261219.htm",
-      "pubDate": 1797648406000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882129-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "eClass：昨早起分批恢復全港學校系統服務 今日仍持續進行",
-      "summary": "校園綜合網上平台eClass遭受網絡攻擊，大約50間學校受影響。平台表示，自昨天早上9時起已開始陸續分批恢復全港學校eClass系統服務，相關工作今日仍持續進行。 eClass指出，平台一直與第三方獨立網絡保安專家緊密合作，在每階段進行嚴密",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882129-20261219.htm",
-      "pubDate": 1797647911000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882128-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "政府擬修例收緊狗隻管束措施等 黎堅明：冀做到人寵共融",
-      "summary": "政府建議修例，收緊狗隻管束措施及打擊殘酷對待動物，提高多項最高罰則。漁農自然護理署署長黎堅明表示，目標是做到人寵共融，而前提是人及動物都覺得安全。 黎堅明出席一個電台節目時表示，針對有狗咬人及狗咬狗的事件，當局認為狗主有好大責任，必須加強狗",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882128-20261219.htm",
-      "pubDate": 1797647799000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882127-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "陳美寶稱洪水橋已建好低空經濟展示區 屬「北都速度」最佳示範",
-      "summary": "政府昨日就洪水橋／厦村新發展區智慧綠色集體運輸系統第一期洪水橋西線的系統採購及營運合約公開招標。運輸及物流局局長陳美寶說，土木工程拓展署已於今年4月就洪水橋西線（第一階段）的擬議道路工程合約展開同步招標。政府計劃在立法會財委會批准撥款後批出",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882127-20261219.htm",
-      "pubDate": 1797646995000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
