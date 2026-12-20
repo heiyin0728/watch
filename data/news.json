@@ -1,17 +1,137 @@
 {
-  "updatedAt": "2026-12-20T02:22:06.578Z",
+  "updatedAt": "2026-12-20T08:38:55.191Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
-    "am730": 0,
     "headline": 0,
+    "am730": 0,
     "stheadline": 20,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882220-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "梁榮武說風寒效應吹大風 加速人體熱力散發份外覺凍",
+      "summary": "寒冷天氣警告生效。天文台總部錄得最低氣溫10.3度，創入冬以來最低紀錄，預計今明兩日市區最低氣溫會降至9度左右。香港氣象學會發言人梁榮武表示，今次的寒潮來自內地北部，內陸冷空氣吹至本港，在風寒效應下，吹起大風，加速人體熱力散發，疊加低溫天氣",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882220-20261220.htm",
+      "pubDate": 1797751903000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882219-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "警方拘一男一女涉酒後駕駛 據悉二人體內酒精均超標近3倍",
+      "summary": "警方拘捕兩人涉嫌「酒後駕駛」、「危險駕駛」及「不小心駕駛」，他們正被扣查。 警方表示，昨日先後接獲兩宗報案，分別指有兩輛私家車在東涌和沙田撞向另一輛私家車，其中一宗案件涉及政府財物損毁。 警方其後拘捕一名41歲外籍男司機和一名49歲本地女司",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882219-20261220.htm",
+      "pubDate": 1797750999000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882216-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "運輸署稱汀九橋智慧公路結合AI技術 識別事故需時大減近9成",
+      "summary": "運輸署表示，汀九橋南行線智慧公路自2024年12月底起啟用，至今運作暢順。智慧公路結合AI技術與高解析度鏡頭自動偵測交通事故，即時向青馬管制區管控人員發出警示，大幅提升應變效率。 署方說，本月12日早上往青衣方向路段發生交通意外，智慧公路隨",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882216-20261220.htm",
+      "pubDate": 1797744394000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882215-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "發展局多個部門組織義工隊 甯漢豪冀將愛與正能量帶進社區每角落",
+      "summary": "聖誕節將至，發展局局長甯漢豪在網誌表示，局方轄下多個部門組織義工隊，不同職系人員以至部門首長也在工餘時間服務社群。她期望各部門人員秉持「莫以善小而不為」的精神，將愛與正能量帶進社區每個角落，將這份無私精神傳承下去。 甯漢豪提到，她參與了義工",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882215-20261220.htm",
+      "pubDate": 1797744203000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882214-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "陳國基：政府重視體育發展 撥款體院10億元培育逾千精英運動員",
+      "summary": "政務司司長陳國基表示，特區政府一直重視體育發展。過去5年，政府整體體育開支累計增加超過兩成，政府同期透過精英運動員發展基金，向香港體育學院的撥款增加3成半，增幅高於整體。於2026至27年度，投放在體育發展方面的資源超過80億元，包括向體院",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882214-20261220.htm",
+      "pubDate": 1797743938000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882213-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "李家超抵北京展開述職行程",
+      "summary": "行政長官李家超抵達北京，展開一連三日述職行程。 李家超的車隊下午1時許進入下榻的釣魚台國賓館。他在北京期間，將會向國家領導人匯報香港各方面的最新情況。 李家超離港期間，由政務司司長陳國基署理行政長官職務。 編輯：汪溟曦",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882213-20261220.htm",
+      "pubDate": 1797743669000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882210-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "寒冷天氣下市民街市買食材打邊爐 亦有市民提早做冬",
+      "summary": "寒冷天氣警告和強烈季候風信號生效。有市民趁天氣轉冷選擇打邊爐，在九龍城街市，專賣火鍋食品和牛肉的檔口大排長龍。 有市民表示，預算花大約1000至1500元購買蝦、魚及牛肉等食材於今晚打邊爐。 周二是冬至，有人提早做冬。有市民說，天氣很冷，有",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882210-20261220.htm",
+      "pubDate": 1797740189000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882208-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台料今晚明早寒冷市區最低9度左右 新界部分地區嚴寒",
+      "summary": "天文台表示，受強烈冬季季候風影響，本港風勢頗大。今晚及明早天氣寒冷，市區最低氣溫在9度左右，新界部分地區嚴寒，即7度或以下高地氣溫更會接近冰點。由於風勢大，預計高地及空曠地方風寒效應較明顯，市民體感溫度較實際溫度更低。 天文台說，隨著季候風",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882208-20261220.htm",
+      "pubDate": 1797739128000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882207-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "網絡攻擊 生產力局黎少斌籲企業設輪班制應對長假或周末事故",
+      "summary": "政府提出修訂《私隱修例》，設立強制個人資料外洩通報機制，建議資料使用者通報指明時限訂在48小時，違者可被罰款最高800萬元或全年營業額10%。 生產力局總裁黎少斌在一個電台節目表示，企業要考慮在周末或長假期時的應對，建議企業設輪班制度，即時",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882207-20261220.htm",
+      "pubDate": 1797737957000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882204-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "陳茂波：連接西九文化及大角咀海濱行人通道本月28日開放",
+      "summary": "財政司司長陳茂波表示，聖誕新年將至，維港兩岸已亮起節日燈飾。本月30日，紅磡海濱預計將首次動用5000架無人機舉行匯演，元旦當晚，有關匯演更會加入煙火元素，進一步豐富視覺層次和效果。市民亦可到灣仔海濱，體驗維港首個充氣水上匹克球場。 陳茂波",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882204-20261220.htm",
+      "pubDate": 1797736578000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882203-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "生產力局說網安事故續升 人均已流失一次個人資料數據",
+      "summary": "生產力促進局表示，根據公開資料，上月本港有25宗網絡安全事故，而本月截至中下旬已遠超上月數字，趨勢仍在上升。涉及個人資料人次已超過750多萬，每人平均已流失過一次數據。 政府為合資格中小企業及非政府機構的高風險系統，提供單次免費人工智能保安",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882203-20261220.htm",
+      "pubDate": 1797736188000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882200-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "大帽山低見1度 多區氣溫10度以下",
+      "summary": "強烈冬季季候風帶來寒冷天氣，天文台錄得最低氣溫10.3度，是入冬以來的最低紀錄。根據天文台網站，大帽山今早接近4時低見2.8度，至早上9時半左右更跌至1度。 本港多個地區在10度以下，大老山曾低至4.1度，昂坪最低4.5度，大美督最低7.7",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882200-20261220.htm",
+      "pubDate": 1797733176000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882193-20261220.htm",
       "sourceId": "rthk",
@@ -91,126 +211,6 @@
       "summary": "寒冷天氣警告和強烈季候風信號生效，天文台下調今日的最低氣溫到10度。 天文台表示，受強烈冬季季候風影響，本港風勢頗大，今早有幾陣雨，今日及星期一早晚寒冷，市區最低氣溫10度左右，新界部分地區嚴寒，高地氣溫更有機會接近冰點，提醒市民注意保暖，",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882170-20261220.htm",
       "pubDate": 1797696736000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882167-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "海關在落馬洲支線管制站檢獲80隻非法進口活鳥 拘捕一名男子",
-      "summary": "海關在落馬洲支線管制站檢獲80隻懷疑非法進口活雀鳥，估計市值約16000元。 關員在管制站入境大堂截查一名40歲抵港內地男旅客，經檢查後在其個人行李內檢獲該批裝載於鳥籠的懷疑非法進口活雀鳥。該名男子隨即被捕，案件轉交漁護署跟進。 根據相關規",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882167-20261219.htm",
-      "pubDate": 1797687122000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882165-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "女司機被捕酒精超標近5倍 警聖誕元旦加強打擊酒後駕駛及藥駕等",
-      "summary": "一輛私家車昨日在大嶼山南一條無名路，懷疑在切線時撞向另一輛私家車。警方經初步調查，一名44歲外籍女司機未能通過酒精呼氣測試，涉嫌「酒後駕駛」及「不小心駕駛」被捕，正被扣查。 警方表示，被捕人的呼氣測試報告顯示體內酒精比例超過法定限度近5倍，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882165-20261219.htm",
-      "pubDate": 1797686667000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882163-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台：傍晚新界氣溫降至約12度 明早市區最低約11度",
-      "summary": "天文台表示，強烈冬季季候風正影響廣東沿岸。本港方面，傍晚新界氣溫下降至12度左右。 天文台科學主任李崇灝表示，預計今晚繼續轉冷，明早市區最低氣溫約11度，高地及新界部分地區達嚴寒水平、即是7度或以下。明日日間漸轉天晴乾燥，最高氣溫約15度。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882163-20261219.htm",
-      "pubDate": 1797685356000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882160-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "友邦嘉年華預計如期周二開幕 部分機動遊戲組件較原定時間遲抵港",
-      "summary": "友邦嘉年華主辦單位公布，按目前進度，預計嘉年華如期於下星期二開幕。 主辦單位表示，受全球船期延誤影響，部分機動遊戲設施組件較原定時間遲抵港。目前場內組裝工作進展良好，亦已從世界各地調派額外技術人員來港，全力完成餘下的組裝及測試工作，並與機電",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882160-20261219.htm",
-      "pubDate": 1797682940000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882158-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月19日新聞天地",
-      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882158-20261219.htm",
-      "pubDate": 1797679295000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882159-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "明年起議員提無立法效力議案須附初步調研成果",
-      "summary": "明年起，議員提出無立法效力議案時需要附上初步調研成果及具體倡議。立法會主席李慧琼表示，不認為會影響議員提交議案的意欲。 她又說，愛國者治港的議會告別過去「對抗式」政治，議員發言的「火花」少了，但不少議員在議會上的口頭質詢都有引起社會關注。 ",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882159-20261219.htm",
-      "pubDate": 1797677970000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882153-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "土木工程拓展署：啟德智慧綠色集體運輸系統有機制調整票價",
-      "summary": "啟德智慧綠色集體運輸系統項目預計2031年通車，土木工程拓展署東拓展處處長梁中立表示，會有機制調整票價，將考慮通脹、系統維修費用及市民承擔能力等因素。 運輸及物流局局長陳美寶表示，洪水橋／厦村新發展區的智慧綠色集體運輸系統中，第一期洪水橋西",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882153-20261219.htm",
-      "pubDate": 1797677817000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882157-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "民政事務總署已開放18間臨時避寒中心",
-      "summary": "民政事務總署已在各區開放共18間臨時避寒中心，供有需要的市民避寒。中心會於寒冷天氣警告持續生效期間繼續開放。 臨時避寒中心在開放期間會免費提供潔淨的墊褥和毛氈或棉被、熱食和熱水予入住人士使用。 為確保入住臨時避寒中心的人士可以在寧靜及不受干",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882157-20261219.htm",
-      "pubDate": 1797672949000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882155-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "麥美娟稱特區政府重視愛國主義教育 培育愛國愛港下一代",
-      "summary": "為紀念孫中山先生誕辰160周年，民政及青年事務局和公民教育委員會合辦親子問答比賽。民青局局長麥美娟在活動致辭時表示，孫中山先生是偉大的民族英雄、偉大的愛國主義者、中國民主革命的偉大先驅。他一生以革命為己任，立志救國救民，對中華民族所作貢獻青",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882155-20261219.htm",
-      "pubDate": 1797671844000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882152-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台：冷鋒已橫過廣東沿岸 本港下午氣溫普遍較昨日低5至7度",
-      "summary": "寒冷天氣警告及強烈季候風信號現正生效。天文台表示，一道冷鋒已橫過廣東沿岸，與其相關的強烈冬季季候風及雲雨帶正影響該區。本港下午各區氣溫普遍較昨日低5至7度。 天文台在特別天氣提示表示，明日及星期一早晚寒冷，市區最低氣溫在10、11度左右，新",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882152-20261219.htm",
-      "pubDate": 1797669792000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882149-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "14歲少女離開隆亨邨住所後懷疑失蹤 警方呼籲提供資料",
-      "summary": "一名14歲少女離開隆亨邨住所後懷疑失蹤，警方呼籲提供資料。 警方表示，14歲少女楊芯蕎本月13日上午離開其位於隆亨邨的住所後失蹤，其家人昨日向警方報案。 少女身高約1.6米，體重約55公斤，中等身材。她最後露面時身穿淺色長袖外套、白色短褲、",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882149-20261219.htm",
-      "pubDate": 1797667892000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882147-20261219.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "陳國基：建和諧共融社會及推動青年發展成長一直是政府施政重點",
-      "summary": "政務司司長陳國基表示，建立和諧共融的社會，以及推動青年發展成長，一直都是特區政府的施政重點。 陳國基在一個多元共融青少年短片創作比賽頒獎典禮上致辭指，香港是國際大都會，非華裔青年是香港大家庭重要一員，在本港生活、學習、追夢，並為香港這個家的",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882147-20261219.htm",
-      "pubDate": 1797665793000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
