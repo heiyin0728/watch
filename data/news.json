@@ -1,17 +1,247 @@
 {
-  "updatedAt": "2026-12-20T08:38:55.191Z",
-  "total": 40,
+  "updatedAt": "2026-12-20T14:52:23.767Z",
+  "total": 60,
   "sourceCounts": {
     "hket": 0,
-    "mingpao": 0,
     "oncc": 0,
     "headline": 0,
     "am730": 0,
     "stheadline": 20,
+    "mingpao": 20,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882242-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "網傳遊客破邊洲爬過水馬闖圍封範圍 漁護署：有需要時果斷執法",
+      "summary": "內地社交平台近日流傳相片和片段，顯示多名男女在西貢萬宜水庫東壩的地質步道破邊洲段，爬過水馬和鐵閘，闖入圍封範圍。漁護署回覆查詢指，對任何違法行為，在有需要時會果斷執法。 漁護署回覆查詢時表示，根據網上流傳影片，涉事鐵閘及圍欄設於萬宜水庫東壩",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882242-20261220.htm",
+      "pubDate": 1797777269000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797773545887/%e4%bd%95%e6%96%87%e7%94%b0%e4%b8%83%e6%97%ac%e7%bf%81%e7%96%91%e9%af%81%e5%96%89%e6%9a%88%e5%80%92-%e6%98%8f%e8%bf%b7%e9%80%81%e9%99%a2",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "何文田七旬翁疑鯁喉暈倒 昏迷送院",
+      "summary": "警方今午（20日）4時許接獲職員報案，指何文田窩打老道86號一間護老中心，一名院友在進食時疑鯁喉暈倒。涉事75歲姓張男院友昏迷，由接報到場救護員即場為其急救，再由救護車送往廣華醫院治理。據了解，涉事院友進食橙期間被發現暈倒。",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797773545887/%e4%bd%95%e6%96%87%e7%94%b0%e4%b8%83%e6%97%ac%e7%bf%81%e7%96%91%e9%af%81%e5%96%89%e6%9a%88%e5%80%92-%e6%98%8f%e8%bf%b7%e9%80%81%e9%99%a2",
+      "pubDate": 1797772537000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882240-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "警方打擊跨境白牌車 拘捕一名本地男司機",
+      "summary": "警方打擊跨境白牌車，一名50歲本地男司機被捕，獲准保釋候查，明年1月中旬向警方報到。 警方近日在網上發現，有「白牌車」中介在社交平台招攬乘客從香港出發、經陸路口岸前往內地各個城市。今日採取行動，警員喬裝乘客在觀塘區截獲一輛懷疑涉及非法載客取",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882240-20261220.htm",
+      "pubDate": 1797772509000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797739537004/%e5%a4%a9%e6%96%87%e5%8f%b0%e6%96%99%e4%bb%8a%e6%99%9a%e6%98%8e%e6%97%a9%e5%b8%82%e5%8d%80%e6%9c%80%e4%bd%8e%e6%b0%a3%e6%ba%ab8-c",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "天文台料今晚明早市區最低氣溫8°C",
+      "summary": "【20:05】天文台晚上8時05分發出特別天氣提示：受強烈冬季季候風影響，今晚（20日）及明早（21日）天氣寒冷，市區最低氣溫在8°C左右，新界嚴寒，而高地氣溫顯著較低，並可能結冰。由於天朗氣清，晚間輻射冷卻頗為顯著，新界內陸地區有機會出現",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797739537004/%e5%a4%a9%e6%96%87%e5%8f%b0%e6%96%99%e4%bb%8a%e6%99%9a%e6%98%8e%e6%97%a9%e5%b8%82%e5%8d%80%e6%9c%80%e4%bd%8e%e6%b0%a3%e6%ba%ab8-c",
+      "pubDate": 1797768659000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882236-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台料今晚明早天氣寒冷市區最低氣溫約8度 新界嚴寒",
+      "summary": "天文台再調低天氣預測，今晚及明早天氣寒冷，市區最低氣溫約8度，新界嚴寒，而高地氣溫顯著較低，並可能結冰。天文台已發出寒冷天氣警告、霜凍警告、及強烈季候風信號。 天文台表示，受強烈冬季季候風影響，廣東沿岸天氣寒冷及乾燥，天色大致良好，明日日間",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882236-20261220.htm",
+      "pubDate": 1797768621000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882230-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月20日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882230-20261220.htm",
+      "pubDate": 1797766484000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797764041694/%e6%b6%89%e6%89%8b%e6%8f%90%e8%a1%8c%e6%9d%8e%e5%85%a7%e8%97%8f%e5%80%bc%e7%b4%84160%e8%90%ac%e5%a4%a7%e9%ba%bb%e8%8a%b1%e5%8f%8a%e7%a7%81%e7%85%99-%e5%85%a7%e5%9c%b0%e7%94%b7%e6%97%85%e5%ae%a2%e7%94%b1%e6%9b%bc%e8%b0%b7%e6%8a%b5%e6%b8%af%e5%be%8c%e8%a2%ab%e6%8d%95",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "涉手提行李內藏值約160萬大麻花及私煙 內地男旅客由曼谷抵港後被捕",
+      "summary": "香港海關今日（20日）在香港國際機場偵破一宗行李藏毒的販毒案件。一名46歲內地男旅客由從泰國曼谷飛抵香港，關員清關時，在其手提行李中檢獲約7.4公斤懷疑大麻花及179支未完稅香煙，估計市值約160萬元，遂將他拘捕。",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797764041694/%e6%b6%89%e6%89%8b%e6%8f%90%e8%a1%8c%e6%9d%8e%e5%85%a7%e8%97%8f%e5%80%bc%e7%b4%84160%e8%90%ac%e5%a4%a7%e9%ba%bb%e8%8a%b1%e5%8f%8a%e7%a7%81%e7%85%99-%e5%85%a7%e5%9c%b0%e7%94%b7%e6%97%85%e5%ae%a2%e7%94%b1%e6%9b%bc%e8%b0%b7%e6%8a%b5%e6%b8%af%e5%be%8c%e8%a2%ab%e6%8d%95",
+      "pubDate": 1797766200000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882235-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "海濱事務委員會主席料海濱攤檔餐飲價格在合理範圍",
+      "summary": "財政司司長陳茂波在網誌提到，正善用市場力量，在海濱引入餐飲和零售，首批4個加設的輕食飲品攤檔，聖誕前夕在中環和尖沙咀海濱試業。 海濱事務委員會主席何文堯接受本台訪問時透露，一個售賣咖啡及特式飲品的攤檔，星期一將在尖沙咀梳士巴利花園及藝術館之",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882235-20261220.htm",
+      "pubDate": 1797765789000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882234-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "飛鵝山行山期間失蹤男子尋回 疑低溫症送院",
+      "summary": "一名68歲男子昨日在飛鵝山行山期間失蹤，救援人員搜救10多小時後，凌晨將他尋回，當時他有低溫症症狀，清醒送往聯合醫院治理。 警方表示，男子的太太昨日下午1時許報案，指丈夫獨自行山期間失蹤，飛行服務隊亦有參與搜救，至今日凌晨1時許，該名男子在",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882234-20261220.htm",
+      "pubDate": 1797765621000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882233-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "市民到工展會購買冬至食材 有檔主指天氣轉冷生意倍增",
+      "summary": "不少市民到工展會購物，提早準備冬至食材，有攤檔就推出冬至優惠，希望刺激銷情。 有市民表示，已於工展會購買約2000至3000元的食材，包括瑤柱、花膠及蠔豉等，準備與家人共度佳節。亦有市民打算用5000至6000元買食材做節，預算與去年相約，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882233-20261220.htm",
+      "pubDate": 1797765542000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882232-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "6歲女童感染甲流併發腦病變情況危殆",
+      "summary": "一名6歲女童感染甲型流感併發腦病變，目前情況危殆。 衞生防護中心表示，女童過往健康良好，尚未接種季節性流感疫苗，星期四出現發燒和咳嗽帶痰，翌日出現嘔吐及疲倦，被帶到瑪嘉烈醫院急症室求診，同日入院，其後情況轉差，昨日被轉送到兒童深切治療部留醫",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882232-20261220.htm",
+      "pubDate": 1797765358000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797764631644/6%e6%ad%b2%e5%a5%b3%e7%ab%a5%e6%9f%93%e7%94%b2%e6%b5%81%e4%bd%b5%e7%99%bc%e8%85%a6%e7%97%85%e8%ae%8a%e6%83%85%e5%86%b5%e5%8d%b1%e6%ae%86-%e8%a1%9b%e7%94%9f%e9%98%b2%e8%ad%b7%e4%b8%ad%e5%bf%83-%e9%81%8e%e5%8e%bb%e6%95%b8%e5%91%a8%e6%b5%81%e6%84%9f%e6%b4%bb%e8%ba%8d%e7%a8%8b%e5%ba%a6%e5%9b%9e%e5%8d%87",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "6歲女童染甲流併發腦病變情况危殆 衛生防護中心：過去數周流感活躍程度回升",
+      "summary": "衛生防護中心今日（20日）公布，新增錄得一宗兒童感染流感嚴重個案。該名6歲女童過往健康良好，尚未接種季節性流感疫苗，臨牀診斷為甲型流感併發腦病變，目前情况危殆。中心說，本港整體流感活躍程度仍高於基線水平，隨着天氣漸趨寒冷，流感活躍程度自11",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797764631644/6%e6%ad%b2%e5%a5%b3%e7%ab%a5%e6%9f%93%e7%94%b2%e6%b5%81%e4%bd%b5%e7%99%bc%e8%85%a6%e7%97%85%e8%ae%8a%e6%83%85%e5%86%b5%e5%8d%b1%e6%ae%86-%e8%a1%9b%e7%94%9f%e9%98%b2%e8%ad%b7%e4%b8%ad%e5%bf%83-%e9%81%8e%e5%8e%bb%e6%95%b8%e5%91%a8%e6%b5%81%e6%84%9f%e6%b4%bb%e8%ba%8d%e7%a8%8b%e5%ba%a6%e5%9b%9e%e5%8d%87",
+      "pubDate": 1797764628000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797763784142/%e8%ad%a6%e6%9d%b1%e4%b9%9d%e9%be%8d%e3%80%8c%e6%94%be%e8%9b%87%e3%80%8d%e6%89%93%e6%93%8a%e7%99%bd%e7%89%8c%e8%bb%8a%e8%bc%89%e5%ae%a2-%e6%8b%98%e4%b8%80%e5%8f%b8%e6%a9%9f",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "警東九龍「放蛇」打擊白牌車載客 拘一司機",
+      "summary": "東九龍總區交通部執行及管制組人員今日（20日）上午在區內進行打擊白牌車載客，一名50歲男子涉案被捕。",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797763784142/%e8%ad%a6%e6%9d%b1%e4%b9%9d%e9%be%8d%e3%80%8c%e6%94%be%e8%9b%87%e3%80%8d%e6%89%93%e6%93%8a%e7%99%bd%e7%89%8c%e8%bb%8a%e8%bc%89%e5%ae%a2-%e6%8b%98%e4%b8%80%e5%8f%b8%e6%a9%9f",
+      "pubDate": 1797764194000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797736885029/%e5%af%92%e5%86%b7%e5%a4%a9%e6%b0%a3%e9%a3%9b%e9%b5%9d%e5%b1%b1%e8%a1%8c%e5%b1%b1%e5%a4%b1%e8%81%af-%e5%85%ad%e6%97%ac%e6%bc%a2%e9%80%be10%e5%b0%8f%e6%99%82%e5%ae%89%e5%85%a8%e5%b0%8b%e5%9b%9e",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "寒冷天氣飛鵝山行山失聯 六旬漢逾10小時安全尋回",
+      "summary": "【18:39更新】黃大仙一名女子昨日（19日）下午1時55分報案，指其68歲李姓丈夫早上獨自前往飛鵝山行山，其後在下午1時30分左右失去聯絡。救援人員接報到場，於下午2時28分一度成功聯絡到事主，惟事主隨後又失去聯絡。",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797736885029/%e5%af%92%e5%86%b7%e5%a4%a9%e6%b0%a3%e9%a3%9b%e9%b5%9d%e5%b1%b1%e8%a1%8c%e5%b1%b1%e5%a4%b1%e8%81%af-%e5%85%ad%e6%97%ac%e6%bc%a2%e9%80%be10%e5%b0%8f%e6%99%82%e5%ae%89%e5%85%a8%e5%b0%8b%e5%9b%9e",
+      "pubDate": 1797763143000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882228-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "4個輕食攤檔中環尖沙咀海濱試業 陳茂波冀「段段有特色」",
+      "summary": "財政司司長陳茂波表示，紅磡海濱本月底將首次動用5000架無人機舉行匯演，元旦夜將加入煙火元素。 陳茂波提到，正善用市場力量，在海濱引入餐飲和零售，4個輕食飲品攤檔聖誕前夕在中環和尖沙咀海濱試業。當局會按情況發展不同的海濱主題，務求做到「段段",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882228-20261220.htm",
+      "pubDate": 1797762666000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882227-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "林定國完成歐洲外訪 稱未來繼續走出去說好中國及香港故事",
+      "summary": "律政司司長林定國表示，羅馬、馬德里和維也納的歐洲三站外訪行程順利完成，未來會繼續主動走出去，積極與各界交朋友，讓香港「看得見、聽得到」，並全力配合國家的對外工作，說好中國故事、香港故事。 林定國在社交專頁表示，在今次行程中，先後拜會中國駐意",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882227-20261220.htm",
+      "pubDate": 1797761325000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882224-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "民政署開放18間臨時避寒中心",
+      "summary": "民政事務總署已在各區開放共18間臨時避寒中心予有需要的市民避寒。 臨時避寒中心會於寒冷天氣警告持續生效期間繼續開放。各中心在開放期間會免費提供潔淨的墊褥和毛氈、棉被、熱食和熱水。 編輯：陳曉慶",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882224-20261220.htm",
+      "pubDate": 1797759581000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882223-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "今晚及明早寒冷市區最低約9度 內陸或高地有機會結霜",
+      "summary": "天文台說，受強烈冬季季候風影響，今晚及明早天氣寒冷，市區最低氣溫在9度左右，新界部分地區及高地嚴寒。由於天朗氣清，晚間輻射冷卻頗為顯著，新界內陸地區及高地有機會出現結霜現象。 天文台呼籲市民注意保暖，並多關顧長者及慢性病患者，而進行戶外活動",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882223-20261220.htm",
+      "pubDate": 1797755753000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797756257974/%e5%a4%a9%e6%96%87%e5%8f%b0-%e6%96%b0%e7%95%8c%e6%9c%89%e6%a9%9f%e6%9c%83%e5%87%ba%e7%8f%be%e7%b5%90%e9%9c%9c",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "天文台：新界有機會出現結霜",
+      "summary": "天文台下午4時30分發出特別天氣提示：受強烈冬季季候風影響，今晚（20日）及明早（21日）天氣寒冷，市區最低氣溫在9°C左右，新界部分地區及高地嚴寒。由於天朗氣清，晚間輻射冷卻頗為顯著，新界內陸地區及高地有機會出現結霜現象。市民請注意保暖，",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797756257974/%e5%a4%a9%e6%96%87%e5%8f%b0-%e6%96%b0%e7%95%8c%e6%9c%89%e6%a9%9f%e6%9c%83%e5%87%ba%e7%8f%be%e7%b5%90%e9%9c%9c",
+      "pubDate": 1797755639000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882222-20261220.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "長沙灣致命工業意外 許澤森稱黏貼化學物有毒損害人體",
+      "summary": "長沙灣早前發生致命工業意外，一名工人在深約5米的深坑內鋪設物料時懷疑暈倒，最終不治。勞工處處長許澤森表示，初步調查發現，工人事發時進行黏貼工序，採用的化學物二氯甲烷有毒，揮發後對人體有害，當時工人沒有做足保護措施。他呼籲承建商檢查清楚工人使",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882222-20261220.htm",
+      "pubDate": 1797755598000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797754831308/%e6%b1%80%e4%b9%9d%e6%a9%8b%e6%99%ba%e6%85%a7%e5%85%ac%e8%b7%af%e5%95%9f%e7%94%a8%e5%85%a9%e5%b9%b4-%e9%81%8b%e8%bc%b8%e7%bd%b2-%e5%b7%b2%e5%81%b5%e6%b8%ac73%e5%ae%97%e4%ba%8b%e6%95%85-%e9%9c%80%e6%99%82%e8%bc%83%e4%bb%a5%e5%be%80%e7%b8%ae%e8%bf%91%e4%b9%9d%e6%88%90",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "汀九橋智慧公路啟用兩年 運輸署：已偵測73宗事故 需時較以往縮近九成",
+      "summary": "汀九橋南行線智慧公路自2024年12月底起啟用。運輸署說，系統至今運作暢順，截至今年11月底已偵測73宗事故，當中43宗在10秒內成功識別，比以往靠人手定時排查閉路電視畫面，識別事故時間大幅縮短近九成。",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797754831308/%e6%b1%80%e4%b9%9d%e6%a9%8b%e6%99%ba%e6%85%a7%e5%85%ac%e8%b7%af%e5%95%9f%e7%94%a8%e5%85%a9%e5%b9%b4-%e9%81%8b%e8%bc%b8%e7%bd%b2-%e5%b7%b2%e5%81%b5%e6%b8%ac73%e5%ae%97%e4%ba%8b%e6%95%85-%e9%9c%80%e6%99%82%e8%bc%83%e4%bb%a5%e5%be%80%e7%b8%ae%e8%bf%91%e4%b9%9d%e6%88%90",
+      "pubDate": 1797754808000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797752193733/%e7%94%9f%e7%94%a2%e5%8a%9b%e5%b1%80-%e6%9c%ac%e6%b8%af%e4%ba%ba%e5%9d%87%e5%b7%b2%e6%b5%81%e5%a4%b1%e4%b8%80%e6%ac%a1%e5%80%8b%e4%ba%ba%e8%b3%87%e6%96%99-%e5%91%bc%e7%b1%b2%e5%85%ac%e5%8f%b8%e5%81%9a%e5%a5%bd%e7%b6%b2%e5%ae%89%e5%9f%ba%e6%9c%ac%e6%ad%a5",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "生產力局：本港人均已流失一次個人資料 呼籲公司做好網安基本步",
+      "summary": "近月網絡安全事故頻生。生產力促進局表示，根據公開資料，本港上月錄得25次網絡安全事故，而本月的數字已遠超上月，持上升趨勢；涉及的個人資料人次已逾750萬，即本港平均每人曾流失過一次資料。生產力促進局總裁黎少斌說，局方發現不少公司沒有專門負責",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797752193733/%e7%94%9f%e7%94%a2%e5%8a%9b%e5%b1%80-%e6%9c%ac%e6%b8%af%e4%ba%ba%e5%9d%87%e5%b7%b2%e6%b5%81%e5%a4%b1%e4%b8%80%e6%ac%a1%e5%80%8b%e4%ba%ba%e8%b3%87%e6%96%99-%e5%91%bc%e7%b1%b2%e5%85%ac%e5%8f%b8%e5%81%9a%e5%a5%bd%e7%b6%b2%e5%ae%89%e5%9f%ba%e6%9c%ac%e6%ad%a5",
+      "pubDate": 1797752612000
+    },
+    {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797751708140/%e9%87%91%e9%90%98%e9%81%93%e7%9a%84%e5%a3%ab%e5%a4%b1%e6%8e%a7%e5%89%b7%e4%b8%8a%e8%8a%b1%e6%a7%bd-%e5%8f%b8%e6%a9%9f%e4%b8%80%e5%ba%a6%e8%a2%ab%e5%9b%b0",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "金鐘道的士失控剷上花槽 司機一度被困",
+      "summary": "下午1時49分，警方接報指一輛的士於金鐘正義道落斜時失事並剷上花槽，司機被困。消防及救護員到場前，司機已自行爬出車外，並無受傷。司機事後通過酒精呼氣測試，警方正調查意外原因。",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797751708140/%e9%87%91%e9%90%98%e9%81%93%e7%9a%84%e5%a3%ab%e5%a4%b1%e6%8e%a7%e5%89%b7%e4%b8%8a%e8%8a%b1%e6%a7%bd-%e5%8f%b8%e6%a9%9f%e4%b8%80%e5%ba%a6%e8%a2%ab%e5%9b%b0",
+      "pubDate": 1797752258000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882220-20261220.htm",
       "sourceId": "rthk",
@@ -73,6 +303,16 @@
       "pubDate": 1797743669000
     },
     {
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797740837970/%e9%95%b7%e6%b2%99%e7%81%a3%e9%81%93%e5%9c%b0%e7%9b%a4%e6%84%8f%e5%a4%96-%e8%a8%b1%e6%be%a4%e6%a3%ae-%e9%bb%8f%e8%91%97%e5%8a%91%e5%90%ab%e6%88%96%e6%9c%89%e6%af%92%e5%8c%96%e5%90%88%e7%89%a9-%e8%88%87%e6%84%8f%e5%a4%96%e9%97%9c%e4%bf%82%e5%be%85%e6%9f%a5",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "長沙灣道地盤意外 許澤森：黏著劑含或有毒化合物 與意外關係待查",
+      "summary": "深水埗長沙灣道282號地盤上周發生工業意外，一名工人在深約5米的水缸工作時暈倒後死亡，意外成因待查。勞工處長許澤森說，有關情况不常見，初步調查發現當時工人正進行黏貼工序，而工地使用的黏著劑溶液含有可能有毒的化合物「二氯甲烷」，其致害的徵象初",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797740837970/%e9%95%b7%e6%b2%99%e7%81%a3%e9%81%93%e5%9c%b0%e7%9b%a4%e6%84%8f%e5%a4%96-%e8%a8%b1%e6%be%a4%e6%a3%ae-%e9%bb%8f%e8%91%97%e5%8a%91%e5%90%ab%e6%88%96%e6%9c%89%e6%af%92%e5%8c%96%e5%90%88%e7%89%a9-%e8%88%87%e6%84%8f%e5%a4%96%e9%97%9c%e4%bf%82%e5%be%85%e6%9f%a5",
+      "pubDate": 1797740816000
+    },
+    {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882210-20261220.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
@@ -83,134 +323,94 @@
       "pubDate": 1797740189000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882208-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台料今晚明早寒冷市區最低9度左右 新界部分地區嚴寒",
-      "summary": "天文台表示，受強烈冬季季候風影響，本港風勢頗大。今晚及明早天氣寒冷，市區最低氣溫在9度左右，新界部分地區嚴寒，即7度或以下高地氣溫更會接近冰點。由於風勢大，預計高地及空曠地方風寒效應較明顯，市民體感溫度較實際溫度更低。 天文台說，隨著季候風",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882208-20261220.htm",
-      "pubDate": 1797739128000
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797738275917/%e6%b6%89%e6%9d%b1%e6%b6%8c%e5%8f%8a%e6%b2%99%e7%94%b0%e8%bb%8a%e7%a6%8d-%e5%85%a9%e5%90%8d%e7%a7%81%e5%ae%b6%e8%bb%8a%e5%8f%b8%e6%a9%9f%e9%85%92%e6%b8%ac%e8%b6%85%e6%a8%99%e8%bf%913%e5%80%8d%e8%a2%ab%e6%8d%95",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "涉東涌及沙田車禍 兩名私家車司機酒測超標近3倍被捕",
+      "summary": "警方昨日（19日）先後接獲兩宗報案，指兩輛私家車分別在東涌和沙田發生交通意外，其中一宗案件有涉及政府財物損毁。新界南總區交通部調查及支援組人員接報到場，經初步調查，一名41歲的外籍男司機和一名49歲本地女司機均未能通過酒精呼氣測試，該兩名被",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797738275917/%e6%b6%89%e6%9d%b1%e6%b6%8c%e5%8f%8a%e6%b2%99%e7%94%b0%e8%bb%8a%e7%a6%8d-%e5%85%a9%e5%90%8d%e7%a7%81%e5%ae%b6%e8%bb%8a%e5%8f%b8%e6%a9%9f%e9%85%92%e6%b8%ac%e8%b6%85%e6%a8%99%e8%bf%913%e5%80%8d%e8%a2%ab%e6%8d%95",
+      "pubDate": 1797738481000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882207-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "網絡攻擊 生產力局黎少斌籲企業設輪班制應對長假或周末事故",
-      "summary": "政府提出修訂《私隱修例》，設立強制個人資料外洩通報機制，建議資料使用者通報指明時限訂在48小時，違者可被罰款最高800萬元或全年營業額10%。 生產力局總裁黎少斌在一個電台節目表示，企業要考慮在周末或長假期時的應對，建議企業設輪班制度，即時",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882207-20261220.htm",
-      "pubDate": 1797737957000
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797735098139/%e9%80%a3%e6%8e%a5%e8%a5%bf%e4%b9%9d%e5%8f%8a%e5%a4%a7%e8%a7%92%e5%98%b4%e8%a1%8c%e4%ba%ba%e9%80%9a%e9%81%9312-28%e6%97%a5%e9%96%8b%e6%94%be-%e9%99%b3%e8%8c%82%e6%b3%a2-%e5%96%84%e7%94%a8%e5%b8%82%e5%a0%b4%e5%8a%9b%e9%87%8f%e6%96%bc%e6%b5%b7%e6%bf%b1%e5%bc%95%e5%85%a5%e9%a4%90%e9%a3%b2%e9%9b%b6%e5%94%ae",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "連接西九及大角嘴行人通道12.28日開放 陳茂波：善用市場力量於海濱引入餐飲零售",
+      "summary": "財政司長陳茂波今（20日）發表網誌，指出優化海濱的工作最新進展到九龍西，其中，連接西九文化區和大角嘴的行人通道將於12月28日開放。該通道近一公里長，步行約15分鐘，陳茂波說，可讓往來兩處海濱更加便捷，也為市民提供更多休憩和跑步的選擇。他亦",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797735098139/%e9%80%a3%e6%8e%a5%e8%a5%bf%e4%b9%9d%e5%8f%8a%e5%a4%a7%e8%a7%92%e5%98%b4%e8%a1%8c%e4%ba%ba%e9%80%9a%e9%81%9312-28%e6%97%a5%e9%96%8b%e6%94%be-%e9%99%b3%e8%8c%82%e6%b3%a2-%e5%96%84%e7%94%a8%e5%b8%82%e5%a0%b4%e5%8a%9b%e9%87%8f%e6%96%bc%e6%b5%b7%e6%bf%b1%e5%bc%95%e5%85%a5%e9%a4%90%e9%a3%b2%e9%9b%b6%e5%94%ae",
+      "pubDate": 1797734925000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882204-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "陳茂波：連接西九文化及大角咀海濱行人通道本月28日開放",
-      "summary": "財政司司長陳茂波表示，聖誕新年將至，維港兩岸已亮起節日燈飾。本月30日，紅磡海濱預計將首次動用5000架無人機舉行匯演，元旦當晚，有關匯演更會加入煙火元素，進一步豐富視覺層次和效果。市民亦可到灣仔海濱，體驗維港首個充氣水上匹克球場。 陳茂波",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882204-20261220.htm",
-      "pubDate": 1797736578000
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797724933412/%e5%a4%a9%e6%96%87%e5%8f%b0%e9%8c%84%e6%9c%80%e4%bd%8e%e6%b0%a3%e6%ba%ab10-3-c-%e5%85%a5%e5%86%ac%e4%bb%a5%e4%be%86%e6%9c%80%e4%bd%8e%e7%b4%80%e9%8c%84",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "天文台錄最低氣溫10.3°C 入冬以來最低紀錄",
+      "summary": "【07:45】強烈冬季季候風正為廣東沿岸帶來寒冷天氣。本港今早市區氣溫普遍下降至10°C左右，而新界再低一兩度。截至上午7時30分，天文台錄得最低氣溫10.3°C，是入冬以來最低紀錄。此外，覆蓋華南的雲雨帶正逐漸遠離珠江口一帶。（天文台）【",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797724933412/%e5%a4%a9%e6%96%87%e5%8f%b0%e9%8c%84%e6%9c%80%e4%bd%8e%e6%b0%a3%e6%ba%ab10-3-c-%e5%85%a5%e5%86%ac%e4%bb%a5%e4%be%86%e6%9c%80%e4%bd%8e%e7%b4%80%e9%8c%84",
+      "pubDate": 1797724259000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882203-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "生產力局說網安事故續升 人均已流失一次個人資料數據",
-      "summary": "生產力促進局表示，根據公開資料，上月本港有25宗網絡安全事故，而本月截至中下旬已遠超上月數字，趨勢仍在上升。涉及個人資料人次已超過750多萬，每人平均已流失過一次數據。 政府為合資格中小企業及非政府機構的高風險系統，提供單次免費人工智能保安",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882203-20261220.htm",
-      "pubDate": 1797736188000
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797687355861/%e5%8f%8b%e9%82%a6%e5%98%89%e5%b9%b4%e8%8f%af%e9%83%a8%e5%88%86%e6%a9%9f%e5%8b%95%e9%81%8a%e6%88%b2%e6%9c%aa%e8%b6%95%e5%8f%8a%e9%96%8b%e5%b9%95%e5%95%9f%e7%94%a8-%e4%b8%bb%e8%be%a6%e6%96%b9-%e5%91%a8%e4%ba%8c%e8%87%b3%e5%9b%9b%e9%96%80%e7%a5%a8%e5%bb%b6%e9%95%b7%e4%bd%bf%e7%94%a8%e6%9c%9f",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "友邦嘉年華部分機動遊戲未趕及開幕啟用 主辦方：周二至四門票延長使用期",
+      "summary": "友邦嘉年華將於下周二起在中環海濱舉行，但據悉部分機動遊戲組件昨天才運抵現場，機電署亦表明無法在開幕前完成場內機動遊戲機的使用及操作許可證審批，即該批機動遊戲在完成審批前不能開放予市民使用。主辦方Great China Entertainme",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797687355861/%e5%8f%8b%e9%82%a6%e5%98%89%e5%b9%b4%e8%8f%af%e9%83%a8%e5%88%86%e6%a9%9f%e5%8b%95%e9%81%8a%e6%88%b2%e6%9c%aa%e8%b6%95%e5%8f%8a%e9%96%8b%e5%b9%95%e5%95%9f%e7%94%a8-%e4%b8%bb%e8%be%a6%e6%96%b9-%e5%91%a8%e4%ba%8c%e8%87%b3%e5%9b%9b%e9%96%80%e7%a5%a8%e5%bb%b6%e9%95%b7%e4%bd%bf%e7%94%a8%e6%9c%9f",
+      "pubDate": 1797688347000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882200-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "大帽山低見1度 多區氣溫10度以下",
-      "summary": "強烈冬季季候風帶來寒冷天氣，天文台錄得最低氣溫10.3度，是入冬以來的最低紀錄。根據天文台網站，大帽山今早接近4時低見2.8度，至早上9時半左右更跌至1度。 本港多個地區在10度以下，大老山曾低至4.1度，昂坪最低4.5度，大美督最低7.7",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882200-20261220.htm",
-      "pubDate": 1797733176000
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797687746731/fv%e5%ad%97%e9%a0%ad%e7%b2%b5%e6%b8%af%e8%b7%a8%e5%a2%83%e8%bb%8a%e6%96%bc%e5%a4%a9%e6%b0%b4%e5%9c%8d%e9%a7%9b%e4%b8%8a%e8%a1%8c%e4%ba%ba%e8%b7%af-%e8%ad%a6%e6%96%b9%e7%a2%ba%e8%aa%8d%e6%8e%a5%e5%88%b0%e6%8a%95%e8%a8%b4%e5%a0%b1%e6%a1%88",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "FV字頭粵港跨境車於天水圍駛上行人路 警方確認接到投訴報案",
+      "summary": "今日（19日）下午3時許，警方接獲市民投訴，指一輛私家車於天水圍天秀路8號對開駛上行人路，威脅行人安全。警方正調查事件，暫未有人被捕。網上片段見到，涉事私家車車牌「FV」開頭，為粵港跨境車輛。",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797687746731/fv%e5%ad%97%e9%a0%ad%e7%b2%b5%e6%b8%af%e8%b7%a8%e5%a2%83%e8%bb%8a%e6%96%bc%e5%a4%a9%e6%b0%b4%e5%9c%8d%e9%a7%9b%e4%b8%8a%e8%a1%8c%e4%ba%ba%e8%b7%af-%e8%ad%a6%e6%96%b9%e7%a2%ba%e8%aa%8d%e6%8e%a5%e5%88%b0%e6%8a%95%e8%a8%b4%e5%a0%b1%e6%a1%88",
+      "pubDate": 1797687672000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882193-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "李家超抵達機場 啟程前往北京述職",
-      "summary": "行政長官李家超早上約8時抵達香港機場，準備前往北京述職，向國家領導人匯報香港各方面最新情況。特首辦主任葉文娟隨行。 李家超抵達機場時向在場的傳媒揮手，預計他會在北京逗留至星期二。李家超離港期間，由政務司司長陳國基署理行政長官職務。 今次是李",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882193-20261220.htm",
-      "pubDate": 1797725536000
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797674431333/%e9%86%ab%e7%ae%a1%e5%b1%80%e7%a0%94%e5%94%ae%e7%97%85%e4%ba%ba%e8%b3%87%e6%96%99%e4%be%9b%e5%a4%a7%e5%ad%b8%e4%bd%9c%e7%a7%91%e7%a0%94-%e9%99%b3%e5%81%a5%e6%b3%a2-%e6%95%b8%e6%93%9a%e5%8c%bf%e5%90%8d%e5%8c%96%e4%bb%a5%e4%bf%9d%e7%a7%81%e9%9a%b1%e5%ae%89%e5%85%a8",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "醫管局研售病人資料供大學作科研 陳健波：數據匿名化以保私隱安全",
+      "summary": "醫管局新任主席陳健波早前表示，會研究在保障私隱的條件下，將病人資料出售予大學作科研用途。陳健波今日（19）向本報表示，醫管局會按私隱條例規定，將有關數據「匿名化」處理，即隱去病人姓名、身分證號碼及地址電話等個人資料，強調不會泄露病人身分，呼",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797674431333/%e9%86%ab%e7%ae%a1%e5%b1%80%e7%a0%94%e5%94%ae%e7%97%85%e4%ba%ba%e8%b3%87%e6%96%99%e4%be%9b%e5%a4%a7%e5%ad%b8%e4%bd%9c%e7%a7%91%e7%a0%94-%e9%99%b3%e5%81%a5%e6%b3%a2-%e6%95%b8%e6%93%9a%e5%8c%bf%e5%90%8d%e5%8c%96%e4%bb%a5%e4%bf%9d%e7%a7%81%e9%9a%b1%e5%ae%89%e5%85%a8",
+      "pubDate": 1797675154000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882192-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "截至早上7時半天文台錄得最低10.3度 入冬以來最低紀錄",
-      "summary": "寒冷天氣警告及強烈季候風信號繼續生效。截至早上7時半，天文台錄得最低氣溫10.3度，是入冬以來的最低紀錄。 天文台預測，本港今早市區氣溫普遍下降至10度左右，而新界再低一、兩度。 明早仍然寒冷，高地及新界部分地區嚴寒，冬至早上相當清涼。 編",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882192-20261220.htm",
-      "pubDate": 1797724637000
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797673300118/%e6%b5%b7%e6%b4%8b%e5%85%ac%e5%9c%92%e6%b0%b4%e4%b8%8a%e6%a8%82%e5%9c%92%e6%8e%a8%e5%87%ba%e8%b2%b7%e5%85%92%e7%ab%a5%e7%a5%a8%e9%80%81%e6%88%90%e4%ba%ba%e7%a5%a8%e5%84%aa%e6%83%a0-%e5%a4%a7%e6%a8%b9%e7%81%a3%e7%b9%bd%e7%b4%9b%e5%98%89%e5%b9%b4%e8%8f%af%e4%bb%8a%e8%b5%b7%e8%88%89%e8%a1%8c",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "海洋公園水上樂園推出買兒童票送成人票優惠 大樹灣繽紛嘉年華今起舉行",
+      "summary": "海洋公園明年踏入50周年，雖然水上樂園連續三年虧損，但冬季如常開放，為吸引旅客入場，園方公布今日（19日）起至明年3月29日，推出「大樹灣繽紛嘉年華」，設多項陸上遊樂設施，並新增IP角色「肥波」。陸上設施包括無人機競技賽道、飛天「肥波」氣球",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797673300118/%e6%b5%b7%e6%b4%8b%e5%85%ac%e5%9c%92%e6%b0%b4%e4%b8%8a%e6%a8%82%e5%9c%92%e6%8e%a8%e5%87%ba%e8%b2%b7%e5%85%92%e7%ab%a5%e7%a5%a8%e9%80%81%e6%88%90%e4%ba%ba%e7%a5%a8%e5%84%aa%e6%83%a0-%e5%a4%a7%e6%a8%b9%e7%81%a3%e7%b9%bd%e7%b4%9b%e5%98%89%e5%b9%b4%e8%8f%af%e4%bb%8a%e8%b5%b7%e8%88%89%e8%a1%8c",
+      "pubDate": 1797674674000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882190-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "截至6時半天文台錄得最低氣溫10.4度 是入冬以來最低",
-      "summary": "寒冷天氣警告和強烈季候風信號生效。截至早上6時半，天文台錄得最低氣溫10.4度，是入冬以來的最低紀錄。 天文台表示，受強烈冬季季候風影響，本港風勢頗大，今明兩日早晚寒冷，市區最低氣溫10度左右，新界部分地區嚴寒，高地氣溫更有機會接近冰點，提",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882190-20261220.htm",
-      "pubDate": 1797720622000
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797669612860/%e9%a6%ac%e9%9e%8d%e5%b1%b114%e6%ad%b2%e5%a5%b3%e7%ab%a5%e5%a4%b1%e8%b9%a4-%e5%91%a8%e6%97%a5%e9%9b%a2%e5%ae%b6%e5%be%8c%e4%b8%8b%e8%90%bd%e4%b8%8d%e6%98%8e-%e8%ad%a6%e6%96%b9%e7%b1%b2%e5%b8%82%e6%b0%91%e6%8f%90%e4%be%9b%e6%b6%88%e6%81%af",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "馬鞍山14歲女童失蹤 周日離家後下落不明 警方籲市民提供消息",
+      "summary": "14歲女童楊芯蕎在馬鞍山失蹤，她在本周日（13日）上午離開其位於隆亨邨的住所後下落不明，她的家人昨日（18日）向警方報案，警方今日呼籲市民提供有關消息。",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797669612860/%e9%a6%ac%e9%9e%8d%e5%b1%b114%e6%ad%b2%e5%a5%b3%e7%ab%a5%e5%a4%b1%e8%b9%a4-%e5%91%a8%e6%97%a5%e9%9b%a2%e5%ae%b6%e5%be%8c%e4%b8%8b%e8%90%bd%e4%b8%8d%e6%98%8e-%e8%ad%a6%e6%96%b9%e7%b1%b2%e5%b8%82%e6%b0%91%e6%8f%90%e4%be%9b%e6%b6%88%e6%81%af",
+      "pubDate": 1797670161000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882188-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "截至清晨5時半 天文台錄得最低10.5度的入冬最低紀錄",
-      "summary": "寒冷天氣警告和強烈季候風信號生效。截至清晨5時半，天文台錄得最低氣溫10.5度，是入冬以來的最低紀錄。 天文台在特別天氣提示中表示，受強烈冬季季候風影響，本港風勢頗大，今明兩日早晚寒冷，市區最低氣溫10度左右，新界部分地區嚴寒，高地氣溫更有",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882188-20261220.htm",
-      "pubDate": 1797717331000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882184-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "強烈季候風信號生效 預料本港吹偏北強風",
-      "summary": "強烈季候風信號生效，預料本港吹偏北強風，平均風速每小時超過40公里，陣風間中達烈風程度。 天文台表示，在凌晨4時30分的過去一小時，長洲錄得的最高持續風速為每小時58公里，最高陣風為每小時89公里。 編輯：許敬軒",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882184-20261220.htm",
-      "pubDate": 1797713575000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882181-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "李家超今赴北京向國家領導人述職 匯報香港各方面最新情況",
-      "summary": "行政長官李家超今日至星期二前往北京述職，向國家領導人匯報香港各方面最新情況，特首辦主任葉文娟將會隨行。李家超離港期間，由政務司司長陳國基署理行政長官職務。 今次是李家超上任後第五次述職，上次是在去年12月16日，當時國家主席習近平在中南海，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882181-20261220.htm",
-      "pubDate": 1797709604000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882176-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "強烈季候風信號生效 長洲錄得最高陣風為每小時97公里",
-      "summary": "強烈季候風信號生效，預料本港吹偏北強風，平均風速每小時超過40公里，陣風間中達烈風程度。 天文台表示，在凌晨1時30分的過去一小時，長洲錄得的最高持續風速為每小時59公里，最高陣風為每小時97公里。 編輯：許敬軒",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882176-20261220.htm",
-      "pubDate": 1797704286000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882170-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "寒冷天氣警告生效 天文台下調今日最低氣溫至10度",
-      "summary": "寒冷天氣警告和強烈季候風信號生效，天文台下調今日的最低氣溫到10度。 天文台表示，受強烈冬季季候風影響，本港風勢頗大，今早有幾陣雨，今日及星期一早晚寒冷，市區最低氣溫10度左右，新界部分地區嚴寒，高地氣溫更有機會接近冰點，提醒市民注意保暖，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882170-20261220.htm",
-      "pubDate": 1797696736000
+      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797669021523/%e5%89%b5%e6%a5%ad%e8%bb%92%e8%81%96%e8%aa%95%e6%a8%82%e7%b9%bd%e7%b4%9b%e6%b4%bb%e5%8b%95-%e5%a4%9a%e9%96%93%e5%ba%b7%e5%be%a9%e6%a9%9f%e6%a7%8b%e5%94%ae%e6%89%8b%e5%b7%a5%e8%97%9d%e5%93%81-%e5%86%80%e6%8e%a8%e5%bb%a3%e6%ae%98%e7%96%be%e4%ba%ba%e5%a3%ab%e5%b7%a5%e4%bd%9c%e8%83%bd%e5%8a%9b",
+      "sourceId": "mingpao",
+      "sourceName": "明報",
+      "sourceColor": "#BF5AF2",
+      "title": "創業軒聖誕樂繽紛活動 多間康復機構售手工藝品 冀推廣殘疾人士工作能力",
+      "summary": "聖誕節即將來臨，幫助殘疾人士就業的「創業軒」於今日（19日）上午10時至下午5時在中環碼頭舉辦「創業軒聖誕樂繽紛2026」，讓15家康復機構的殘疾會員及員工參與展銷，售賣貨品包括布藝、黏土及陶瓷製品等。參與展銷的員工均指感到開心，其中有售賣",
+      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261219/s00001/1797669021523/%e5%89%b5%e6%a5%ad%e8%bb%92%e8%81%96%e8%aa%95%e6%a8%82%e7%b9%bd%e7%b4%9b%e6%b4%bb%e5%8b%95-%e5%a4%9a%e9%96%93%e5%ba%b7%e5%be%a9%e6%a9%9f%e6%a7%8b%e5%94%ae%e6%89%8b%e5%b7%a5%e8%97%9d%e5%93%81-%e5%86%80%e6%8e%a8%e5%bb%a3%e6%ae%98%e7%96%be%e4%ba%ba%e5%a3%ab%e5%b7%a5%e4%bd%9c%e8%83%bd%e5%8a%9b",
+      "pubDate": 1797670008000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
