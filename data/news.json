@@ -1,17 +1,27 @@
 {
-  "updatedAt": "2026-12-20T19:09:25.976Z",
+  "updatedAt": "2026-12-20T22:24:50.197Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
-    "am730": 0,
-    "stheadline": 20,
     "headline": 0,
+    "stheadline": 20,
+    "am730": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882259-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "截至清晨5時半 天文台錄得最低氣溫9.5度是入冬以來最低紀錄",
+      "summary": "寒冷天氣警告、強烈季候風信號和霜凍警告生效。 截至清晨5時半，天文台錄得最低氣溫9.5度，是入冬以來的最低紀錄。由於天朗氣清，新界部分地區的輻射冷卻較為明顯，氣溫降至7度或以下。 天文台在特別天氣提示中表示，受強烈冬季季候風影響，本港今早天",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882259-20261221.htm",
+      "pubDate": 1797803559000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882249-20261221.htm",
       "sourceId": "rthk",
@@ -201,16 +211,6 @@
       "summary": "寒冷天氣警告生效。天文台總部錄得最低氣溫10.3度，創入冬以來最低紀錄，預計今明兩日市區最低氣溫會降至9度左右。香港氣象學會發言人梁榮武表示，今次的寒潮來自內地北部，內陸冷空氣吹至本港，在風寒效應下，吹起大風，加速人體熱力散發，疊加低溫天氣",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882220-20261220.htm",
       "pubDate": 1797751903000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882219-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "警方拘一男一女涉酒後駕駛 據悉二人體內酒精均超標近3倍",
-      "summary": "警方拘捕兩人涉嫌「酒後駕駛」、「危險駕駛」及「不小心駕駛」，他們正被扣查。 警方表示，昨日先後接獲兩宗報案，分別指有兩輛私家車在東涌和沙田撞向另一輛私家車，其中一宗案件涉及政府財物損毁。 警方其後拘捕一名41歲外籍男司機和一名49歲本地女司",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882219-20261220.htm",
-      "pubDate": 1797750999000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
