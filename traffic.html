@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-transit-watch v2026-12-20-0902 -->
+<!-- hk-transit-watch v2026-12-20-0913 -->
 <html lang="zh-Hant-HK" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -199,7 +199,7 @@
         <!-- 主動態內容獨立滾動區 -->
         <main id="mainContent" class="p-2.5 space-y-2.5 pb-28"></main>
 
-        <div id="versionTag" class="pointer-events-none fixed bottom-1 right-2 z-40 text-[10px] font-black text-zinc-600">v0902</div>
+        <div id="versionTag" class="pointer-events-none fixed bottom-1 right-2 z-40 text-[10px] font-black text-zinc-600">v0913</div>
 
         <!-- 非侵入式 Toast 通知 -->
         <div id="toastBox" class="pointer-events-none opacity-0 transition-opacity duration-200 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 border-2 border-amber-400 text-white px-4 py-2 rounded-2xl text-base font-black shadow-2xl whitespace-nowrap">
@@ -1078,6 +1078,65 @@
             const m = String(stopStr).match(/\((\d{3})\)/);
             if (m && LRT_STOP_COORDS[m[1]]) return LRT_STOP_COORDS[m[1]];
             return { lat: 22.3953, lng: 113.9731 };
+        }
+
+        // 官方輕鐵 Next Train API station_id（港鐵 Data Dictionary v1.2，按站名對照；
+        // 注意天水圍一帶站號與舊內置座標編號不同，必須以站名為準）
+        const LRT_STATION_IDS = {
+            '屯門碼頭': 1, '美樂': 10, '蝴蝶': 15, '輕鐵車廠': 20, '龍門': 30, '青山村': 40, '青雲': 50,
+            '建安': 60, '河田': 70, '蔡意橋': 75, '澤豐': 80, '屯門醫院': 90, '兆康': 100, '麒麟': 110,
+            '青松': 120, '建生': 130, '田景': 140, '良景': 150, '新圍': 160, '石排': 170,
+            '山景(北)': 180, '山景(南)': 190, '鳴琴': 200, '大興(北)': 212, '大興(南)': 220, '銀圍': 230,
+            '兆禧': 240, '屯門泳池': 250, '海皇路': 250, '豐景園': 260, '兆麟': 265, '安定': 270, '友愛': 275,
+            '市中心': 280, '屯門': 295, '杯渡': 300, '何福堂': 310, '新墟': 320, '景峰': 330, '鳳地': 340,
+            '藍地': 350, '泥圍': 360, '鍾屋村': 370, '洪水橋': 380, '塘坊村': 390, '屏山': 400,
+            '坑尾村': 425, '天水圍': 430, '天慈': 435, '天耀': 445, '樂湖': 448, '天湖': 450, '銀座': 455,
+            '天瑞': 460, '頌富': 468, '天富': 480, '翠湖': 490, '天榮': 500, '天悅': 510, '天秀': 520,
+            '濕地公園': 530, '天恆': 540, '天恒': 540, '天逸': 550, '水邊圍': 560, '豐年路': 570,
+            '康樂路': 580, '大棠路': 590, '元朗': 600, '三聖': 920
+        };
+        function lrtStationIdForStop(stopStr) {
+            const name = String(stopStr || '').replace(/\(\d{3}\)\s*$/, '').trim();
+            return LRT_STATION_IDS[name] || null;
+        }
+        // 輕鐵即時班次快取（同一站短時間內共用，避免重複請求觸發限流）
+        const LRT_ETA_CACHE = new Map();
+        const LRT_ETA_TTL = 25000;
+        function parseLrtTimeCh(timeCh) {
+            const t = String(timeCh || '').trim();
+            if (t === '-' || t.includes('即將抵達') || t.includes('正在離開')) return 0;
+            const m = t.match(/(\d+)\s*分鐘/);
+            return m ? parseInt(m[1], 10) : null;
+        }
+        // 由官方回應篩出本路線、本方向（目的地為終點或下游站）嘅真實班次
+        function extractLrtEtas(res, route, destName, downstreamNames) {
+            const out = [];
+            const down = new Set((downstreamNames || []).map(n => String(n).trim()));
+            (res && Array.isArray(res.platform_list) ? res.platform_list : []).forEach(pf => {
+                (pf.route_list || []).forEach(e => {
+                    const routeNo = e.special ? String(e.additionalInfo1 || '').replace('*', '') : String(e.route_no || '');
+                    if (routeNo !== String(route)) return;
+                    if (Number(e.stop) === 1) return;
+                    const dest = String(e.dest_ch || '').trim();
+                    if (dest !== String(destName || '').trim() && !down.has(dest)) return;
+                    const mins = parseLrtTimeCh(e.time_ch);
+                    if (mins === null) return;
+                    out.push({ mins, dest });
+                });
+            });
+            out.sort((a, b) => a.mins - b.mins);
+            return out.slice(0, 3).map(e => ({
+                mins: e.mins,
+                time: new Date(Date.now() + e.mins * 60000).toLocaleTimeString('zh-HK', { timeZone: 'Asia/Hong_Kong', hour: '2-digit', minute: '2-digit', hour12: false })
+            }));
+        }
+        async function fetchLrtStationSchedule(stationId) {
+            const cached = LRT_ETA_CACHE.get(stationId);
+            if (cached && (Date.now() - cached.at) < LRT_ETA_TTL) return cached.promise;
+            const promise = fetchJsonRetry(`https://rt.data.gov.hk/v1/transport/mtr/lrt/getSchedule?station_id=${stationId}&with_special=1`, 2, 6000)
+                .catch(err => { LRT_ETA_CACHE.delete(stationId); throw err; });
+            LRT_ETA_CACHE.set(stationId, { at: Date.now(), promise });
+            return promise;
         }
 
         const LRT_ROUTES = [
@@ -2079,6 +2138,7 @@
                 return {
                     seq: idx + 1,
                     stopId: `LRT-${lrt.route}-${dir}-${idx + 1}`,
+                    lrtStationId: lrtStationIdForStop(stName),
                     name: stName,
                     lat: coord.lat,
                     lng: coord.lng
@@ -2395,7 +2455,7 @@
                 return;
             }
 
-            const BATCH_SIZE = 10;
+            const BATCH_SIZE = r.type === 'lrt' ? 5 : 10;
             for (let i = 0; i < allStops.length; i += BATCH_SIZE) {
                 if (token !== STATE.detailFetchToken) return;
                 const batch = allStops.slice(i, i + BATCH_SIZE);
@@ -2546,6 +2606,16 @@
                             return { mins, time: tStr };
                         });
                     }
+                } catch (e) {}
+            }
+
+            if (r.type === 'lrt' && stopObj.lrtStationId) {
+                try {
+                    const res = await fetchLrtStationSchedule(stopObj.lrtStationId);
+                    const downstream = STATE.activeStops
+                        .filter(st => st.seq > stopObj.seq)
+                        .map(st => String(st.name).replace(/\(\d{3}\)\s*$/, '').trim());
+                    etas = extractLrtEtas(res, r.route, r.dest, downstream);
                 } catch (e) {}
             }
 
