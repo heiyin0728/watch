@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-transit-watch v2026-12-20-0300 -->
+<!-- hk-transit-watch v2026-12-20-0902 -->
 <html lang="zh-Hant-HK" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -140,6 +140,19 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0.75rem;
         }
+        /* 搜尋鍵盤開啟：搜尋欄+鍵盤掣固定喺頂，再按鍵盤掣先取消固定 */
+        #appShell.keypad-open .search-pin {
+            position: sticky;
+            top: 0;
+            z-index: 35;
+            background: #000000;
+            padding: 6px 0;
+        }
+        /* 手錶最近站高亮加強 */
+        .layout-watch #nearestStopCard { outline: 3px solid #34d399; outline-offset: -3px; }
+        /* 長按站點焦點畫面：連上面路線簡介一齊隱藏，只剩焦點內容 */
+        .stop-focus { min-height: 70dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; cursor: pointer; }
+        #appShell.stop-focus-open #fixedRouteHeader { display: none !important; }
         @media (min-width: 1120px) {
             .layout-desktop .desktop-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -186,6 +199,8 @@
         <!-- 主動態內容獨立滾動區 -->
         <main id="mainContent" class="p-2.5 space-y-2.5 pb-28"></main>
 
+        <div id="versionTag" class="pointer-events-none fixed bottom-1 right-2 z-40 text-[10px] font-black text-zinc-600">v0902</div>
+
         <!-- 非侵入式 Toast 通知 -->
         <div id="toastBox" class="pointer-events-none opacity-0 transition-opacity duration-200 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 border-2 border-amber-400 text-white px-4 py-2 rounded-2xl text-base font-black shadow-2xl whitespace-nowrap">
             提示訊息
@@ -227,6 +242,9 @@
             isLoadingAllEtas: false,
             shouldScrollToNearest: false,
             userScrolledDetail: false,
+            userInteractedDetail: false,
+            focusStopSeq: null,
+            focusReturnScrollTop: null,
             stopsLoadFailed: false,
             detailFetchToken: 0,
 
@@ -623,8 +641,16 @@
             const shell = document.getElementById('appShell');
             const w = window.innerWidth;
             let effective = 'mobile';
-            // Apple Watch 44mm 瀏覽器視窗約 184-220px 闊；手機最少約 320px，300 為分界
-            if (w <= 300) effective = 'watch';
+            // Apple Watch Safari 報嘅版面闊度同電話差唔多（約390px）再縮放顯示，
+            // 只靠 innerWidth<=300 永遠觸發唔到手錶版面（最近站高亮/置中/大鍵盤都無）。
+            // 改用螢幕實際尺寸偵測：手錶兩邊都細（44mm 約368x448），iPhone 高>=667 唔會誤判。
+            const sw = (window.screen && window.screen.width) || 0;
+            const sh = (window.screen && window.screen.height) || 0;
+            const sMax = Math.max(sw, sh), sMin = Math.min(sw, sh);
+            const isWatchScreen = (sMax > 0 && sMax <= 520 && sMin <= 460)
+                || (sMax > 0 && sMax <= 560 && sMin / sMax >= 0.7 && sMin / sMax <= 0.92
+                    && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+            if (w <= 300 || isWatchScreen) effective = 'watch';
             else if (w <= 900) effective = 'mobile';
             else effective = 'desktop';
 
@@ -1917,6 +1943,8 @@
             STATE.selectedOriginStopSeq = null;
             STATE.shouldScrollToNearest = true;
             STATE.userScrolledDetail = false;
+            STATE.userInteractedDetail = false;
+            STATE.focusStopSeq = null;
             const token = ++STATE.detailFetchToken;
 
             const upperRoute = routeCode.toUpperCase();
@@ -1983,6 +2011,8 @@
             STATE.isLoadingAllEtas = true;
             STATE.shouldScrollToNearest = true;
             STATE.userScrolledDetail = false;
+            STATE.userInteractedDetail = false;
+            STATE.focusStopSeq = null;
             STATE.stopsLoadFailed = false;
             const token = ++STATE.detailFetchToken;
 
@@ -2030,6 +2060,8 @@
             STATE.isLoadingAllEtas = true;
             STATE.shouldScrollToNearest = true;
             STATE.userScrolledDetail = false;
+            STATE.userInteractedDetail = false;
+            STATE.focusStopSeq = null;
             STATE.stopsLoadFailed = false;
             const token = ++STATE.detailFetchToken;
 
@@ -2078,6 +2110,8 @@
             STATE.isLoadingAllEtas = true;
             STATE.shouldScrollToNearest = true;
             STATE.userScrolledDetail = false;
+            STATE.userInteractedDetail = false;
+            STATE.focusStopSeq = null;
             STATE.stopsLoadFailed = false;
             const token = ++STATE.detailFetchToken;
 
@@ -2215,8 +2249,8 @@
             const cacheKey = `${region}-${upperRt}-${otherDir}`;
             const cached = readGmbDetailCache(cacheKey);
             if (cached && Array.isArray(cached.stops) && cached.stops.length > 0
-                && (Date.now() - (cached.savedAt || 0)) < 7 * 24 * 3600 * 1000) return;
-            (async () => {
+                && (Date.now() - (cached.savedAt || 0)) < 7 * 24 * 3600 * 1000) return Promise.resolve();
+            return (async () => {
                 try {
                     const rRes = await fetchGmbJson(`https://data.etagmb.gov.hk/route/${region}/${upperRt}`);
                     const variants = (rRes && Array.isArray(rRes.data)) ? rRes.data : [];
@@ -2556,10 +2590,16 @@
         // ==================== 固定在交通按鈕下的路線簡介卡片（支援巴士、港鐵、輕鐵、小巴點擊轉換方向） ====================
         function renderFixedRouteHeader() {
             const fixedBox = document.getElementById('fixedRouteHeader');
-            if (STATE.view !== 'detail' || !STATE.activeRoute) {
+            // 長按站點焦點時連路線簡介（標題/方向/頭尾班/收藏/轉方向）一齊隱藏，
+            // 畫面只剩焦點內容；點按返回站點表後 renderApp 會重新顯示
+            const focusActive = STATE.view === 'detail' && STATE.focusStopSeq !== null
+                && STATE.activeStops.some(st => st.seq === STATE.focusStopSeq);
+            if (STATE.view !== 'detail' || !STATE.activeRoute || focusActive) {
                 fixedBox.innerHTML = '';
+                fixedBox.style.display = focusActive ? 'none' : '';
                 return;
             }
+            fixedBox.style.display = '';
 
             const r = STATE.activeRoute;
             const routeFavId = routeFavIdFor(r.type, r.op || r.region || '', r.route || r.code);
@@ -2606,10 +2646,18 @@
                 // 點按路線入詳情、或開啟搜尋鍵盤時，隱藏上方交通工具按鈕；
                 // 滑動返回列表 / 再按鍵盤掣關閉鍵盤後自動重新顯示
                 shell.classList.toggle('tabs-hidden', STATE.view === 'detail' || !!STATE.keypadOpen);
+                shell.classList.toggle('stop-focus-open', STATE.view === 'detail' && STATE.focusStopSeq !== null
+                    && STATE.activeStops.some(st => st.seq === STATE.focusStopSeq));
             }
 
             if (STATE.view === 'detail' && STATE.activeRoute) {
                 container.innerHTML = renderRouteDetailStopsView();
+                if (STATE.focusStopSeq !== null) { container.scrollTop = 0; return; }
+                if (STATE.focusReturnScrollTop !== null) {
+                    container.scrollTop = STATE.focusReturnScrollTop;
+                    STATE.focusReturnScrollTop = null;
+                    return;
+                }
                 if (STATE.shouldScrollToNearest && !STATE.isLoadingStops && STATE.activeStops.length > 0 && !STATE.userScrolledDetail) {
                     // 最近站置於螢幕正中央：站點一出即捲，ETA 載入令卡片變高後再校正，
                     // 直到 ETA 完成先解除；用戶自己捲過就唔再拉返去
@@ -2617,9 +2665,9 @@
                         STATE.shouldScrollToNearest = false;
                     }
                     requestAnimationFrame(() => scrollToNearestStopCard(true));
-                    setTimeout(() => {
+                    [400, 900, 1600].forEach(ms => setTimeout(() => {
                         if (STATE.shouldScrollToNearest && !STATE.userScrolledDetail) scrollToNearestStopCard(true);
-                    }, 400);
+                    }, ms));
                 } else {
                     // ETA/GPS 更新重繪時保留捲動位置，唔好彈返頂部
                     container.scrollTop = prevScrollTop;
@@ -2649,8 +2697,10 @@
                 const elRect = nearestEl.getBoundingClientRect();
                 const offsetInsideContainer = (elRect.top - containerRect.top) + container.scrollTop;
                 // 以成個螢幕高度計正中央（扣返頂部固定路線卡佔嘅位置）
+                const vv = window.visualViewport;
+                const centreY2 = vv ? (vv.offsetTop + vv.height / 2) * 2 : (window.innerHeight || container.clientHeight);
                 const targetScrollTop = centreScrollTop(offsetInsideContainer, nearestEl.offsetHeight,
-                    containerRect.top, window.innerHeight || container.clientHeight);
+                    containerRect.top, centreY2);
                 container.scrollTo({
                     top: targetScrollTop,
                     behavior: 'auto'
@@ -2801,7 +2851,7 @@
 
             return `
                 <div class="space-y-2.5">
-                    <div class="flex items-center gap-1.5">
+                    <div class="search-pin flex items-center gap-1.5">
                         <input id="mainSearchInput" data-action="search-input" type="text" value="${escapeHTML(STATE.searchQuery)}"
                                placeholder="搜尋巴士路線..."
                                class="flex-1 min-w-0 bg-zinc-900 text-white placeholder-zinc-500 border-2 border-zinc-700 focus:border-amber-400 rounded-2xl px-3 py-2 text-lg font-black outline-none">
@@ -2841,25 +2891,21 @@
                 'Y', 'Z'
             ];
 
-            // Apple Watch：鍵盤分數字/字母兩頁，大按鈕一版睇晒，唔使捲動
+            // Apple Watch：數字鍵盤喺上、字母鍵盤喺下，分開兩區加大按鈕
             if (STATE.layout === 'watch') {
-                if (STATE.keypadPage === 'abc') {
-                    return `
-                        <div class="watch-keypad p-1.5 rounded-2xl bg-zinc-950 border-2 border-zinc-800">
-                            <div class="grid grid-cols-7 gap-1">
-                                ${rightLetters.map(k => `<button data-fastkey="${k}" class="min-h-[40px] rounded-lg bg-zinc-900 border border-zinc-700 text-amber-300 active:bg-amber-400 active:text-black text-lg font-black flex items-center justify-center select-none">${k}</button>`).join('')}
-                                <button data-fastkey="PAGE_NUM" class="col-span-2 min-h-[40px] rounded-lg bg-amber-400 text-black text-base font-black flex items-center justify-center select-none">123</button>
-                                <button data-fastkey="⌫" class="col-span-2 min-h-[40px] rounded-lg bg-rose-800 text-white text-lg font-black flex items-center justify-center select-none">⌫</button>
-                                <button data-fastkey="CLEAR" class="col-span-3 min-h-[40px] rounded-lg bg-zinc-700 text-amber-300 text-base font-black flex items-center justify-center select-none">清除</button>
+                return `
+                    <div class="watch-keypad p-1.5 rounded-2xl bg-zinc-950 border-2 border-zinc-800 space-y-2">
+                        <div>
+                            <div class="text-xs font-black text-zinc-500 px-1 pb-1">數字</div>
+                            <div class="grid grid-cols-4 gap-1.5">
+                                ${leftNums.map(k => `<button data-fastkey="${k.val}" class="min-h-[52px] rounded-xl ${k.style} text-2xl font-black flex items-center justify-center select-none">${k.label}</button>`).join('')}
                             </div>
                         </div>
-                    `;
-                }
-                return `
-                    <div class="watch-keypad p-1.5 rounded-2xl bg-zinc-950 border-2 border-zinc-800">
-                        <div class="grid grid-cols-4 gap-1.5">
-                            ${leftNums.map(k => `<button data-fastkey="${k.val}" class="min-h-[50px] rounded-xl ${k.style} text-2xl font-black flex items-center justify-center select-none">${k.label}</button>`).join('')}
-                            <button data-fastkey="PAGE_ABC" class="col-span-4 min-h-[44px] rounded-xl bg-amber-400 text-black text-lg font-black flex items-center justify-center select-none">ABC 字母</button>
+                        <div>
+                            <div class="text-xs font-black text-zinc-500 px-1 pb-1">字母</div>
+                            <div class="grid grid-cols-5 gap-1.5">
+                                ${rightLetters.map(k => `<button data-fastkey="${k}" class="min-h-[48px] rounded-xl bg-zinc-900 border border-zinc-700 text-amber-300 active:bg-amber-400 active:text-black text-xl font-black flex items-center justify-center select-none">${k}</button>`).join('')}
+                            </div>
                         </div>
                     </div>
                 `;
@@ -3133,7 +3179,7 @@
 
             return `
                 <div class="space-y-2.5">
-                    <div class="flex items-center gap-1.5">
+                    <div class="search-pin flex items-center gap-1.5">
                         <input id="mainSearchInput" data-action="search-input" type="text" value="${escapeHTML(STATE.searchQuery)}"
                                placeholder="搜尋全港小巴 (如 57M, 610S)..."
                                class="flex-1 min-w-0 bg-zinc-900 text-white placeholder-zinc-500 border-2 border-zinc-700 focus:border-amber-400 rounded-2xl px-3 py-2 text-lg font-black outline-none">
@@ -3491,6 +3537,25 @@
         function renderRouteDetailStopsView() {
             const r = STATE.activeRoute;
             const stops = getOrderedStops();
+            if (STATE.focusStopSeq !== null) {
+                const fs = stops.find(st => st.seq === STATE.focusStopSeq);
+                if (fs) {
+                    const fEtas = STATE.activeEtas[fs.stopId] || [];
+                    const next = fEtas[0] || null;
+                    const distLabel = formatDistance(fs.distance);
+                    return `
+                        <div data-action="exit-stop-focus" class="stop-focus p-4 rounded-2xl bg-zinc-900 border-2 border-emerald-400">
+                            <div class="mega-route-code text-white">${escapeHTML(r.route || r.name || '')} <span class="mega-sub text-amber-300">往 ${escapeHTML(r.dest || '')}</span></div>
+                            <div class="mega-stop-name text-white">#${fs.seq} ${escapeHTML(fs.name)}${distLabel ? ` <span class="text-emerald-400">📍${distLabel}</span>` : ''}</div>
+                            ${next
+                                ? `<div class="text-4xl font-black text-sky-300">🕒 ${next.time}</div>
+                                   <div class="text-2xl font-black text-amber-400">${next.mins === 0 ? '即將到站' : `仲有 ${next.mins} 分鐘`}</div>`
+                                : `<div class="text-2xl font-black text-zinc-400">${noEtaLabel()}</div>`}
+                            <div class="text-sm font-black text-zinc-500">點按返回站點表</div>
+                        </div>
+                    `;
+                }
+            }
             const nearestSeq = getNearestStopSeq();
             const selectedOriginStop = STATE.selectedOriginStopSeq !== null
                 ? stops.find(st => st.seq === STATE.selectedOriginStopSeq)
@@ -3589,8 +3654,23 @@
             return minD === Infinity ? null : minD;
         }
 
+        function pickDirectionByNearest(dO, dI) {
+            if (dO === null && dI === null) return null;
+            if (dI !== null && (dO === null || dI < dO)) return 'I';
+            return 'O';
+        }
+
         async function chooseBusDirection(op, routeCode) {
             const upperRoute = String(routeCode).toUpperCase();
+            // 先用兩方向快取站點比較最近站（開過一次之後即時準確）
+            const effOp0 = op || 'KMB';
+            const cacheO = readBusDetailCache(`${effOp0}-${upperRoute}-O`) || readBusDetailCache(`JOINT-${upperRoute}-O`);
+            const cacheI = readBusDetailCache(`${effOp0}-${upperRoute}-I`) || readBusDetailCache(`JOINT-${upperRoute}-I`);
+            if (cacheO && cacheI) {
+                const picked = pickDirectionByNearest(
+                    nearestDistanceOfStops(cacheO.stops), nearestDistanceOfStops(cacheI.stops));
+                if (picked) return picked;
+            }
             const fb = BUS_FALLBACK_ROUTES.find(r => r.route.toUpperCase() === upperRoute);
             const fbUsable = fb && fb.stopsO && fb.stopsI && fb.stopsI.length >= Math.max(3, fb.stopsO.length / 2);
             if (fbUsable) {
@@ -3613,6 +3693,20 @@
                         const [dO, dI] = await Promise.all([fetchDir('outbound'), fetchDir('inbound')]);
                         if (dO !== null && dI !== null) return dI < dO ? 'I' : 'O';
                     }
+                } catch (e) {}
+            }
+            if (op === 'CTB' || op === 'NLB') {
+                try {
+                    const catalogObj = STATE.allBusCatalog.find(r => r.route === upperRoute && r.op === op);
+                    const [resO, resI] = await Promise.all([
+                        fetchBusStopsForDirection(op, upperRoute, 'O', catalogObj, fb),
+                        fetchBusStopsForDirection(op, upperRoute, 'I', catalogObj, fb)
+                    ]);
+                    if (resO.stops.length && !resO.isFallback) saveBusDetailCache(`${op}-${upperRoute}-O`, resO);
+                    if (resI.stops.length && !resI.isFallback) saveBusDetailCache(`${op}-${upperRoute}-I`, resI);
+                    const picked = pickDirectionByNearest(
+                        nearestDistanceOfStops(resO.stops), nearestDistanceOfStops(resI.stops));
+                    if (picked) return picked;
                 } catch (e) {}
             }
             if (fb && fb.stopsO && fb.stopsO.length > 0) {
@@ -3648,10 +3742,95 @@
             renderApp();
         }
 
+        // 點按路線（搜尋/列表/收藏）：比較來回兩方向最近站，開最接近嗰邊並置中高亮。
+        // 有快取即時揀啱；未有就先開去程，背景比較完發現回程近啲（例如佐敦廟街71m
+        // 近過吳松街87m）而用戶未捲動/未操作，就自動轉去回程。
+        function openBusNearestDirection(op, routeCode) {
+            const upperRoute = String(routeCode).toUpperCase();
+            if (!STATE.hasRealGps) { openBusRouteDetail(op, routeCode, 'O'); return; }
+            const effOp = op || 'KMB';
+            const cacheO = readBusDetailCache(`${effOp}-${upperRoute}-O`) || readBusDetailCache(`JOINT-${upperRoute}-O`);
+            const cacheI = readBusDetailCache(`${effOp}-${upperRoute}-I`) || readBusDetailCache(`JOINT-${upperRoute}-I`);
+            if (cacheO && cacheI) {
+                const dir = pickDirectionByNearest(
+                    nearestDistanceOfStops(cacheO.stops), nearestDistanceOfStops(cacheI.stops)) || 'O';
+                openBusRouteDetail(op, routeCode, dir);
+                return;
+            }
+            openBusRouteDetail(op, routeCode, 'O');
+            const token = STATE.detailFetchToken;
+            chooseBusDirection(op, routeCode).then(dir => {
+                if (dir !== 'I') return;
+                if (token !== STATE.detailFetchToken || STATE.view !== 'detail') return;
+                if (STATE.userScrolledDetail || STATE.userInteractedDetail || STATE.selectedOriginStopSeq !== null) return;
+                if (!STATE.activeRoute || STATE.activeRoute.route !== upperRoute || STATE.activeDir !== 'O') return;
+                openBusRouteDetail(op, routeCode, 'I');
+            }).catch(() => {});
+        }
+
+        async function enrichCoordsForStops(stops) {
+            const todo = (stops || []).filter(st => (!st.lat || !st.lng) && /^\d+$/.test(String(st.stopId)));
+            for (let i = 0; i < todo.length; i += 10) {
+                await Promise.all(todo.slice(i, i + 10).map(async (st) => {
+                    try {
+                        const res = await fetchJsonTimeout(`https://data.etagmb.gov.hk/stop/${st.stopId}`, 4500);
+                        const d = (res && res.data) ? res.data : {};
+                        const lat = parseFloat(d.lat ?? d.latitude ?? (d.coordinates && d.coordinates.lat));
+                        const lng = parseFloat(d.long ?? d.lng ?? d.longitude ?? (d.coordinates && (d.coordinates.long ?? d.coordinates.lng)));
+                        if (!isNaN(lat) && !isNaN(lng)) { st.lat = lat; st.lng = lng; }
+                    } catch (e) {}
+                }));
+            }
+        }
+
+        function openGmbNearestDirection(region, routeCode) {
+            const upperRt = String(routeCode).toUpperCase();
+            const fb = GMB_FALLBACK_ROUTES.find(g => g.route.toUpperCase() === upperRt && (!region || g.region === region));
+            const effRegion = region || (fb ? fb.region : 'NT');
+            const cacheO = readGmbDetailCache(`${effRegion}-${upperRt}-O`);
+            const cacheI = readGmbDetailCache(`${effRegion}-${upperRt}-I`);
+            const hasCoords = c => c && c.stops && c.stops.some(st => st.lat && st.lng);
+            if (STATE.hasRealGps && hasCoords(cacheO) && hasCoords(cacheI)) {
+                const dir = pickDirectionByNearest(
+                    nearestDistanceOfStops(cacheO.stops), nearestDistanceOfStops(cacheI.stops)) || 'O';
+                openGmbRouteDetail(effRegion, routeCode, dir).then(() => enrichGmbStopCoords());
+                return;
+            }
+            let dir = 'O';
+            if (fb && fb.stops && fb.stops.length > 0) {
+                const first = fb.stops[0];
+                const last = fb.stops[fb.stops.length - 1];
+                const dFirst = calcDistanceMeters(STATE.userLat, STATE.userLng, first.lat, first.lng);
+                const dLast = calcDistanceMeters(STATE.userLat, STATE.userLng, last.lat, last.lng);
+                if (dFirst !== null && dLast !== null && dLast < dFirst) dir = 'I';
+            }
+            const openedDir = dir;
+            openGmbRouteDetail(effRegion, routeCode, dir).then(async () => {
+                enrichGmbStopCoords();
+                if (!STATE.hasRealGps) return;
+                const token = STATE.detailFetchToken;
+                const otherDir = openedDir === 'O' ? 'I' : 'O';
+                const term = (GMB_TERMINI[effRegion] || {})[upperRt];
+                const baseOrig = term ? term[0] : (fb ? fb.orig : '');
+                const baseDest = term ? term[1] : (fb ? fb.dest : '');
+                await prefetchOtherGmbDirection(effRegion, upperRt, openedDir, baseOrig, baseDest);
+                const other = readGmbDetailCache(`${effRegion}-${upperRt}-${otherDir}`);
+                if (!other || !other.stops || other.stops.length === 0) return;
+                await enrichCoordsForStops(other.stops);
+                saveGmbDetailCache(`${effRegion}-${upperRt}-${otherDir}`, other);
+                if (token !== STATE.detailFetchToken || STATE.view !== 'detail') return;
+                if (STATE.userScrolledDetail || STATE.userInteractedDetail || STATE.selectedOriginStopSeq !== null) return;
+                const dCur = nearestDistanceOfStops(STATE.activeStops);
+                const dOther = nearestDistanceOfStops(other.stops);
+                if (dOther !== null && (dCur === null || dOther < dCur)) {
+                    openGmbRouteDetail(effRegion, routeCode, otherDir).then(() => enrichGmbStopCoords());
+                }
+            });
+        }
+
         async function openFavouriteRoute(ftype, op, code) {
             if (ftype === 'bus') {
-                const dir = await chooseBusDirection(op, code);
-                openBusRouteDetail(op, code, dir);
+                openBusNearestDirection(op, code);
             } else if (ftype === 'mtr') {
                 const line = MTR_LINES.find(l => l.code === code);
                 let dir = 'O';
@@ -3680,23 +3859,13 @@
                 }
                 openLrtRouteDetail(code, dir);
             } else if (ftype === 'gmb') {
-                const fb = GMB_FALLBACK_ROUTES.find(g => g.route.toUpperCase() === String(code).toUpperCase() && (!op || g.region === op));
-                let dir = 'O';
-                if (fb && fb.stops && fb.stops.length > 0) {
-                    const first = fb.stops[0];
-                    const last = fb.stops[fb.stops.length - 1];
-                    const dFirst = calcDistanceMeters(STATE.userLat, STATE.userLng, first.lat, first.lng);
-                    const dLast = calcDistanceMeters(STATE.userLat, STATE.userLng, last.lat, last.lng);
-                    if (dFirst !== null && dLast !== null && dLast < dFirst) dir = 'I';
-                }
-                await openGmbRouteDetail(op, code, dir);
-                enrichGmbStopCoords();
+                openGmbNearestDirection(op, code);
             }
         }
 
         // 用戶自己捲動過詳情頁後，唔好再自動拉返去最近站置中
         document.addEventListener('touchmove', () => {
-            if (STATE.view === 'detail') STATE.userScrolledDetail = true;
+            if (STATE.view === 'detail') { STATE.userScrolledDetail = true; cancelLongPress(); }
         }, { passive: true });
         document.addEventListener('wheel', () => {
             if (STATE.view === 'detail') STATE.userScrolledDetail = true;
@@ -3718,6 +3887,11 @@
             const dx = e.changedTouches[0].clientX - touchStartX;
             const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
             if (dx > 70 && dy < 60) {
+                if (STATE.focusStopSeq !== null) {
+                    STATE.focusStopSeq = null;
+                    renderApp();
+                    return;
+                }
                 STATE.detailFetchToken++;
                 STATE.view = 'list';
                 STATE.selectedOriginStopSeq = null;
@@ -3730,9 +3904,30 @@
         let pointerStartInfo = null;
         let suppressClickUntil = 0;
         let favDragState = null;
+        let longPressTimer = null;
+        function cancelLongPress() {
+            if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+        }
 
         document.body.addEventListener('pointerdown', (e) => {
             pointerStartInfo = { x: e.clientX, y: e.clientY, time: Date.now() };
+            cancelLongPress();
+            if (STATE.view === 'detail' && STATE.focusStopSeq === null
+                && e.target.closest && !e.target.closest('button')) {
+                const card = e.target.closest('[data-action="select-origin-stop"]');
+                if (card) {
+                    const seq = Number(card.dataset.seq);
+                    longPressTimer = setTimeout(() => {
+                        longPressTimer = null;
+                        if (STATE.view !== 'detail' || STATE.focusStopSeq !== null) return;
+                        STATE.focusReturnScrollTop = document.getElementById('mainContent').scrollTop;
+                        STATE.focusStopSeq = seq;
+                        STATE.userInteractedDetail = true;
+                        suppressClickUntil = Date.now() + 600;
+                        renderApp();
+                    }, 550);
+                }
+            }
             const handle = e.target.closest('[data-fav-drag]');
             if (handle) {
                 const card = handle.closest('[data-fav-card]');
@@ -3754,6 +3949,7 @@
             if (pointerStartInfo) {
                 const dx = e.clientX - pointerStartInfo.x;
                 const dy = e.clientY - pointerStartInfo.y;
+                if (Math.hypot(dx, dy) > 10) cancelLongPress();
                 if (Math.hypot(dx, dy) > 10) {
                     // 郁動超過 10px 視為捲動/拖曳，之後嘅 click 一律唔觸發按鈕
                     suppressClickUntil = Date.now() + 450;
@@ -3785,6 +3981,7 @@
         }, { passive: false });
 
         function finishPointer(e) {
+            cancelLongPress();
             const start = pointerStartInfo;
             pointerStartInfo = null;
             if (favDragState) {
@@ -3826,9 +4023,20 @@
         document.body.addEventListener('pointerup', finishPointer);
         document.body.addEventListener('pointercancel', finishPointer);
 
+        document.body.addEventListener('contextmenu', (e) => {
+            if (e.target.closest && e.target.closest('[data-action="select-origin-stop"]')) e.preventDefault();
+        });
+
         // ==================== 全局點擊事件委派 ====================
         document.body.addEventListener('click', (e) => {
+            // 長按觸發後放手嗰下 click 要抑制，唔可以即刻退出焦點畫面
             if (Date.now() < suppressClickUntil) return;
+            if (STATE.focusStopSeq !== null) {
+                STATE.focusStopSeq = null;
+                suppressClickUntil = 0;
+                renderApp();
+                return;
+            }
             if (e.target.closest('[data-fav-drag]')) return;
             const target = e.target.closest('[data-action]');
             if (!target) return;
@@ -3861,6 +4069,7 @@
                 showToast('↻ 正在更新全線班次');
                 fetchAllRouteStopETAs(STATE.detailFetchToken).then(() => renderApp());
             } else if (action === 'select-origin-stop') {
+                STATE.userInteractedDetail = true;
                 const seq = Number(target.dataset.seq);
                 if (STATE.selectedOriginStopSeq === seq) {
                     STATE.selectedOriginStopSeq = null;
@@ -3893,17 +4102,13 @@
                 STATE.searchQuery = '';
                 renderApp();
             } else if (action === 'open-bus') {
-                if (target.dataset.favOpen) openFavouriteRoute('bus', target.dataset.op, target.dataset.route);
-                else openBusRouteDetail(target.dataset.op, target.dataset.route, 'O');
+                openBusNearestDirection(target.dataset.op, target.dataset.route);
             } else if (action === 'open-mtr') {
-                if (target.dataset.favOpen) openFavouriteRoute('mtr', '', target.dataset.code);
-                else openMtrLineDetail(target.dataset.code, 'O');
+                openFavouriteRoute('mtr', '', target.dataset.code);
             } else if (action === 'open-lrt') {
-                if (target.dataset.favOpen) openFavouriteRoute('lrt', '', target.dataset.route);
-                else openLrtRouteDetail(target.dataset.route, 'O');
+                openFavouriteRoute('lrt', '', target.dataset.route);
             } else if (action === 'open-gmb') {
-                if (target.dataset.favOpen) openFavouriteRoute('gmb', target.dataset.region, target.dataset.route);
-                else openGmbRouteDetail(target.dataset.region, target.dataset.route, 'O');
+                openGmbNearestDirection(target.dataset.region, target.dataset.route);
             } else if (action === 'ferry-flip') {
                 const flipKey = target.dataset.flipkey;
                 const route = FERRY_ROUTES.find(x => x.id === target.dataset.routeid);
@@ -3925,18 +4130,23 @@
                 renderApp();
             } else if (action === 'flip-dir') {
                 if (!STATE.activeRoute) return;
+                STATE.userInteractedDetail = true;
                 const nextDir = STATE.activeDir === 'O' ? 'I' : 'O';
                 if (STATE.activeRoute.type === 'bus') {
                     openBusRouteDetail(STATE.activeRoute.op, STATE.activeRoute.route, nextDir);
+                    STATE.userInteractedDetail = true;
                     showToast('⇄ 已切換往返方向');
                 } else if (STATE.activeRoute.type === 'mtr') {
                     openMtrLineDetail(STATE.activeRoute.code, nextDir);
+                    STATE.userInteractedDetail = true;
                     showToast('⇄ 已切換往返方向');
                 } else if (STATE.activeRoute.type === 'lrt') {
                     openLrtRouteDetail(STATE.activeRoute.route, nextDir);
+                    STATE.userInteractedDetail = true;
                     if (!STATE.activeRoute.circular) showToast('⇄ 已切換往返方向');
                 } else if (STATE.activeRoute.type === 'gmb') {
                     openGmbRouteDetail(STATE.activeRoute.region, STATE.activeRoute.route, nextDir);
+                    STATE.userInteractedDetail = true;
                     showToast('⇄ 已切換往返方向');
                 }
             }
