@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-watch-news v2026-12-20-0009 -->
+<!-- hk-watch-news v2026-12-20-0927 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
@@ -61,6 +61,9 @@ body.reading .topbar,body.reading #cats,body.reading #toast{display:none!importa
 #rBody{font-size:18px;line-height:1.75;color:#f4f4f5}
 #rBody .para{margin:0 0 14px}
 #rLink{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#0284c7;color:#fff;text-decoration:none;font-weight:900;font-size:17px;margin-top:18px}
+#ver{position:fixed;right:6px;bottom:4px;font-size:10px;color:#52525b;z-index:5;pointer-events:none}
+body.reading #ver{display:none}
+#rLoading{color:#a1a1aa;margin:0 0 14px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#27272a;color:#fff;border:1px solid #52525b;border-radius:999px;padding:10px 16px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;white-space:nowrap}
 @media (max-width:300px){
   .topbar{padding:6px 8px}.logo{font-size:18px}#clock{font-size:15px}
@@ -138,17 +141,18 @@ html.watch #toast{font-size:1rem}
     <button id="backBtn" type="button">‹ 返回列表</button>
     <button id="fontBtn" type="button">字體：標準</button>
   </div>
-  <div id="swipeHint">向右滑動返回列表 →</div>
+  <div id="swipeHint">左右滑動返回列表</div>
   <div class="meta"><span id="rBadge" class="badge"></span><span id="rTime" class="time"></span></div>
   <div id="rTitle"></div>
   <div id="rBody"></div>
   <a id="rLink" href="#" target="_blank" rel="noopener">開啟原文 ↗</a>
 </div>
+<div id="ver">v0927</div>
 <div id="toast"></div>
 <script>
 'use strict';
 var SOURCE_TABS=[{id:'all',label:'全部'},{id:'HK01',label:'HK01'},{id:'Now新聞',label:'Now'},{id:'有線新聞',label:'有線'},{id:'星島日報',label:'星島'},{id:'東方日報',label:'東方'},{id:'RTHK',label:'港台'},{id:'明報',label:'明報'},{id:'Yahoo',label:'Yahoo'},{id:'政府新聞處',label:'政府'},{id:'天文台',label:'天文台'},{id:'運輸署',label:'運輸署'}];
-function isReturnSwipe(dx,dy){return dx>50&&Math.abs(dy)<dx*0.6;}
+function isReturnSwipe(dx,dy){return Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5;}
 function isWatchLayout(sw,sh,iw,touch){
   var ratio=sw&&sh?Math.min(sw,sh)/Math.max(sw,sh):1;
   return (iw>0&&iw<=340)||(Math.max(sw,sh)>0&&Math.max(sw,sh)<=520&&Math.min(sw,sh)<=460)||(!!touch&&Math.max(sw,sh)<=560&&ratio>0.7&&ratio<0.92);
@@ -298,20 +302,23 @@ function parseRssXml(xml,feed){
   var nodes=doc.querySelectorAll('item');var out=[];
   nodes.forEach(function(n){
     function txt(tag){var e=n.getElementsByTagName(tag)[0];return e?e.textContent.trim():'';}
-    var title=txt('title'),link=txt('link'),desc=txt('description')||txt('content:encoded');
+    var title=txt('title'),link=txt('link'),desc=txt('description'),encoded=txt('content:encoded');
     var cats=[];var cn=n.getElementsByTagName('category');
     for(var i=0;i<cn.length;i++)cats.push(cn[i].textContent.trim());
     var ts=parseDate(txt('pubDate')||txt('dc:date'),'hkt');
-    if(title)out.push(mkItem(feed,title,link,desc,isNaN(ts)?Date.now():ts,cats));
+    if(title)out.push(mkItem(feed,title,link,desc||encoded,isNaN(ts)?Date.now():ts,cats,encoded));
   });
   return out;
 }
-function mkItem(feed,title,link,desc,ts,cats){
+function mkItem(feed,title,link,desc,ts,cats,body){
   title=String(title||'').trim();
   if(feed.strip)title=title.replace(feed.strip,'').trim();
   if(ts>Date.now()+5*60000)ts=Date.now(); // 未來時間夾到現在，避免置頂假新鮮
+  var bodyText=stripHtml(body||'').slice(0,30000);
+  var descText=stripHtml(desc||'');
+  if(bodyText.length<=250&&descText.length>400)bodyText=descText.slice(0,30000); // RSS 描述本身已是全文（如政府公報）
   return {source:feed.source,cat:classify(feed.cat,title,cats,link),title:title,link:link||'',
-    desc:stripHtml(desc||'').slice(0,1200),ts:ts,excluded:isExcluded(title,cats,link)};
+    desc:stripHtml(desc||'').slice(0,1200),body:bodyText.length>150?bodyText:'',ts:ts,excluded:isExcluded(title,cats,link)};
 }
 function fresh(items){var cut=Date.now()-72*3600*1000;return items.filter(function(i){return i.ts>=cut&&!i.excluded;});}
 function fetchRss(feed){
@@ -323,7 +330,7 @@ function fetchRss(feed){
       if(!d||d.status!=='ok'||!d.items)throw new Error('rss2json empty');
       return d.items.map(function(it){
         var ts=parseDate(it.pubDate,'utc'); // rss2json pubDate 為 UTC 無時區字串
-        return mkItem(feed,stripHtml(it.title),it.link,it.description||it.content,isNaN(ts)?Date.now():ts,it.categories||[]);
+        return mkItem(feed,stripHtml(it.title),it.link,it.description||it.content,isNaN(ts)?Date.now():ts,it.categories||[],it.content);
       });
     }
     return parseRssXml(text,feed);
@@ -340,13 +347,27 @@ function parseHk01(text,feed){
     return mkItem({source:feed.source,cat:cat},a.title,a.canonicalUrl||a.publishUrl,a.description,isNaN(ts)?Date.now():ts,[zone,a.mainCategory||'']);
   });
 }
+function nowBody(content){
+  var c=String(content||'').trim();
+  if(c.charAt(0)==='['){
+    try{
+      var arr=JSON.parse(c);
+      var parts=arr.filter(function(x){return x&&x.newsType==='text'&&x.value;})
+        .map(function(x){return stripHtml(x.value);})
+        .filter(function(t){return t&&!/^#/.test(t);});
+      if(parts.length)return parts.join('\n\n');
+    }catch(e){}
+  }
+  return stripHtml(c);
+}
 function parseNow(text,feed){
   var d=JSON.parse(text);
   if(!Array.isArray(d))throw new Error('now empty');
   return d.map(function(x){
     var ts=parseDate(x.publishDate);
+    var body=nowBody(x.newsContent);
     return mkItem(feed,x.title,x.webUrl||('https://news.now.com/home/local/player?newsId='+x.newsId),
-      x.newsContent||'',isNaN(ts)?Date.now():ts,[x.categoryName||'']);
+      body.split('\n')[0]||'',isNaN(ts)?Date.now():ts,[x.categoryName||''],body);
   });
 }
 function parseOncc(text,feed){
@@ -370,7 +391,7 @@ function parseTd(text,feed){
     var title=head+(loc?'：'+loc:'')+(dir?'（往'+dir+'）':'')+(detail&&detail!==head?' '+detail:'');
     var ts=parseDate(txt('ANNOUNCEMENT_DATE'),'hkt'); // 無時區香港時間
     out.push({source:feed.source,cat:'traffic',title:title,link:'https://www.td.gov.hk/tc/special_news/index.html',
-      desc:txt('CONTENT_CN'),ts:isNaN(ts)?Date.now():ts,excluded:false});
+      desc:txt('CONTENT_CN'),body:txt('CONTENT_CN').length>400?txt('CONTENT_CN'):'',ts:isNaN(ts)?Date.now():ts,excluded:false});
   });
   if(!out.length)throw new Error('td empty');
   return out;
@@ -380,8 +401,148 @@ function fetchFeed(feed){
   var parse=feed.type==='hk01'?parseHk01:(feed.type==='now'?parseNow:(feed.type==='oncc'?parseOncc:parseTd));
   return raceRoutes(proxyRoutes(feed.url),function(text){return parse(text,feed);},feed);
 }
+
+// ===== 原文抓取 =====
+var BOILER_RE=/^(廣告|相關新聞|相關報道|熱門新聞|編輯推介|分享|Share|Copyright|版權所有|訂閱|登入|註冊|下一頁|上一頁|返回|更多新聞|延伸閱讀|熱門話題|即時新聞|©)/i;
+function cleanParas(list){
+  var seen={},out=[];
+  (list||[]).forEach(function(t){
+    t=String(t||'').replace(/\s+/g,' ').trim();
+    if(t.length<15||seen[t]||BOILER_RE.test(t))return;
+    seen[t]=1;out.push(t);
+  });
+  return out;
+}
+function parasFromText(text){
+  return cleanParas(String(text||'').split(/\n{1,}/));
+}
+function findArticleBody(obj,depth){
+  if(!obj||depth>8)return '';
+  if(Array.isArray(obj)){
+    for(var i=0;i<obj.length;i++){var r=findArticleBody(obj[i],depth+1);if(r)return r;}
+    return '';
+  }
+  if(typeof obj==='object'){
+    if(typeof obj.articleBody==='string'&&obj.articleBody.length>200)return obj.articleBody;
+    for(var k in obj){var v=findArticleBody(obj[k],depth+1);if(v)return v;}
+  }
+  return '';
+}
+function extractArticleText(html){
+  if(!html||typeof DOMParser==='undefined')return null;
+  var doc;
+  try{doc=new DOMParser().parseFromString(html,'text/html');}catch(e){return null;}
+  // 1) JSON-LD articleBody
+  var scripts=doc.querySelectorAll('script[type="application/ld+json"]');
+  for(var i=0;i<scripts.length;i++){
+    try{
+      var body=findArticleBody(JSON.parse(scripts[i].textContent),0);
+      if(body){var ps=parasFromText(stripHtml(body));if(ps.join('').length>=200)return {text:ps.join('\n\n'),full:true,via:'jsonld'};}
+    }catch(e){}
+  }
+  // 2) __NEXT_DATA__ / embedded JSON with content paragraphs
+  var nd=doc.getElementById('__NEXT_DATA__');
+  if(nd){
+    try{
+      var data=JSON.parse(nd.textContent),chunks=[];
+      (function walk(o,d){
+        if(!o||d>10||chunks.join('').length>30000)return;
+        if(Array.isArray(o)){o.forEach(function(x){walk(x,d+1);});return;}
+        if(typeof o==='object'){
+          ['content','text','paragraph','body'].forEach(function(k){
+            if(typeof o[k]==='string'&&o[k].length>=40&&/[\u4e00-\u9fff]/.test(o[k]))chunks.push(stripHtml(o[k]));
+          });
+          for(var k2 in o)walk(o[k2],d+1);
+        }
+      })(data,0);
+      var cps=cleanParas(chunks);
+      if(cps.join('').length>=300)return {text:cps.join('\n\n'),full:true,via:'nextdata'};
+    }catch(e){}
+  }
+  // 3) DOM selectors + generic paragraph extraction
+  ['script','style','nav','header','footer','aside','form','noscript','iframe','button'].forEach(function(tag){
+    Array.prototype.forEach.call(doc.querySelectorAll(tag),function(el){el.remove();});
+  });
+  var sels=['[itemprop="articleBody"]','.itemBody','.itemFullText','.article-body','.article-content','.article_content','.news-content','.news_content','.content-body','.story-body','.entry-content','#article-content','#news-content','.text-body','article','main'];
+  var best=[];
+  for(var s2=0;s2<sels.length;s2++){
+    var els=doc.querySelectorAll(sels[s2]);
+    for(var j=0;j<els.length;j++){
+      var ps2=cleanParas(Array.prototype.map.call(els[j].querySelectorAll('p'),function(p){return p.textContent;}));
+      if(ps2.join('').length<200){
+        var lines=cleanParas(stripHtml(els[j].innerHTML.replace(/<br[^>]*>/gi,'\n').replace(/<\/(p|div|li)>/gi,'\n')).split('\n'));
+        if(lines.join('').length>ps2.join('').length)ps2=lines;
+      }
+      if(ps2.join('').length>best.join('').length)best=ps2;
+    }
+    if(best.join('').length>=400)break;
+  }
+  if(best.join('').length<400){
+    var all=cleanParas(Array.prototype.map.call(doc.querySelectorAll('p'),function(p){return p.textContent;}));
+    if(all.join('').length>best.join('').length)best=all;
+  }
+  if(best.join('').length>=200)return {text:best.join('\n\n'),full:true,via:'dom'};
+  // 4) og:description fallback (summary only, honest)
+  var og=doc.querySelector('meta[property="og:description"]');
+  if(og&&og.getAttribute('content')&&og.getAttribute('content').trim().length>=40)
+    return {text:og.getAttribute('content').trim(),full:false,via:'og'};
+  return null;
+}
+function raceText(routeUrls,parse){
+  return new Promise(function(resolve,reject){
+    var ctrls=[],best=null,pending=routeUrls.length,done=false;
+    var deadline=setTimeout(finish,10000);
+    function finish(){
+      if(done)return;done=true;clearTimeout(deadline);
+      ctrls.forEach(function(c){try{c.abort();}catch(e){}});
+      if(best)resolve(best);else reject(new Error('article fetch failed'));
+    }
+    routeUrls.forEach(function(url){
+      var ctrl=(typeof AbortController!=='undefined')?new AbortController():{signal:undefined,abort:function(){}};
+      ctrls.push(ctrl);
+      fetchRoute(url,10000,ctrl).then(function(r){return r.text();}).then(function(text){
+        var res=null;try{res=parse(text);}catch(e){}
+        if(res&&res.full){best=res;finish();return;}
+        if(res&&!best)best=res;
+        if(--pending<=0)finish();
+      }).catch(function(){if(--pending<=0)finish();});
+    });
+    if(!routeUrls.length)finish();
+  });
+}
+function fetchArticleText(it){
+  if(!it||!it.link||!/^https?:\/\//.test(it.link))return Promise.reject(new Error('no link'));
+  if(/news\.google\.com/.test(it.link))return Promise.reject(new Error('google news redirect'));
+  function parse(html){
+    var res=extractArticleText(html);
+    if(res&&!res.full&&it.title){ // og 摘要要同標題有關，避開網站通用描述
+      var t=String(it.title).replace(/[^\u4e00-\u9fffA-Za-z0-9]/g,'');
+      var hit=false;
+      for(var i=0;i+4<=t.length;i+=4){if(res.text.indexOf(t.slice(i,i+4))>=0){hit=true;break;}}
+      if(!hit)return null;
+    }
+    return res;
+  }
+  var m=it.link.match(/i-cable\.com\/[^?#]*\/(\d{5,})(?:\/|$)/);
+  if(m){
+    var wp='https://www.i-cable.com/wp-json/wp/v2/posts/'+m[1];
+    return raceText(proxyRoutes(wp),function(text){
+      try{
+        var d=JSON.parse(text);
+        var rendered=d&&d.content&&d.content.rendered;
+        if(rendered){
+          var ps=cleanParas(stripHtml(rendered.replace(/<\/p>/gi,'\n')).split('\n'));
+          if(ps.join('').length>=150)return {text:ps.join('\n\n'),full:true,via:'wp-json'};
+        }
+      }catch(e){}
+      return parse(text);
+    }).catch(function(){return raceText(proxyRoutes(it.link),parse);});
+  }
+  return raceText(proxyRoutes(it.link),parse);
+}
+
 if(typeof module!=='undefined'&&module.exports){
-  module.exports={SOURCE_TABS:SOURCE_TABS,isWatchLayout:isWatchLayout,watchScale:watchScale,CATEGORIES:CATEGORIES,FEEDS:FEEDS,classify:classify,dedupeSort:dedupeSort,relTime:relTime,clockTime:clockTime,parseDate:parseDate,parseBknDate:parseBknDate,isExcluded:isExcluded,fetchFeed:fetchFeed,isReturnSwipe:isReturnSwipe};
+  module.exports={SOURCE_TABS:SOURCE_TABS,isWatchLayout:isWatchLayout,watchScale:watchScale,CATEGORIES:CATEGORIES,FEEDS:FEEDS,classify:classify,dedupeSort:dedupeSort,relTime:relTime,clockTime:clockTime,parseDate:parseDate,parseBknDate:parseBknDate,isExcluded:isExcluded,fetchFeed:fetchFeed,isReturnSwipe:isReturnSwipe,extractArticleText:extractArticleText,fetchArticleText:fetchArticleText,cleanParas:cleanParas};
 }
 if(typeof document!=='undefined'){
 var store={
@@ -447,7 +608,12 @@ var navMoved=false,navSx=0,navSy=0;
  nav.addEventListener('touchmove',function(e){if(Math.abs(e.touches[0].clientX-navSx)>10||Math.abs(e.touches[0].clientY-navSy)>10)navMoved=true;},{passive:true});
  nav.addEventListener('touchend',function(){setTimeout(function(){navMoved=false;},50);},{passive:true});
 })();
-var listScrollY=0;
+var listScrollY=0,readerSeq=0;
+function renderReaderBody(text,note){
+  var paras=String(text||'').split(/\n+/).filter(Boolean);
+  $('rBody').innerHTML=(note?'<div id="rLoading">'+esc(note)+'</div>':'')+
+    paras.map(function(p){return '<div class="para">'+esc(p)+'</div>';}).join('');
+}
 function openReader(it){
   if(!it)return;
   listScrollY=window.scrollY||window.pageYOffset||0;
@@ -456,22 +622,37 @@ function openReader(it){
   $('rBadge').textContent=s.label;$('rBadge').style.background=s.color;
   $('rTime').textContent=relTime(it.ts)+' · '+clockTime(it.ts);
   $('rTitle').textContent=it.title;
-  var paras=(it.desc||'（呢則新聞無提供摘要，請開啟原文閱讀。）').split(/\n+/).filter(Boolean);
-  $('rBody').innerHTML=paras.map(function(p){return '<div class="para">'+esc(p)+'</div>';}).join('');
+  var seq=++readerSeq;
+  if(it.fullText){renderReaderBody(it.fullText,'');}
+  else if(it.body){it.fullText=it.body;renderReaderBody(it.body,'');}
+  else{
+    renderReaderBody(it.desc||'','載入原文中…');
+    fetchArticleText(it).then(function(res){
+      if(seq!==readerSeq)return;
+      if(res&&res.full&&res.text.length>(it.desc||'').length){it.fullText=res.text;renderReaderBody(res.text,'');}
+      else if(res&&res.text&&res.text.length>(it.desc||'').length+40){renderReaderBody(res.text,'（未能載入完整原文，以下為較詳細摘要）');}
+      else renderReaderBody(it.desc||'（呢則新聞無提供摘要，請開啟原文閱讀。）','（未能載入原文，以下為摘要）');
+    }).catch(function(){
+      if(seq!==readerSeq)return;
+      renderReaderBody(it.desc||'（呢則新聞無提供摘要，請開啟原文閱讀。）','（未能載入原文，以下為摘要）');
+    });
+  }
   var link=$('rLink');link.href=it.link||'#';link.style.display=it.link?'flex':'none';
   $('listWrap').style.display='none';document.body.classList.add('reading');$('pane').classList.add('open');applyFont();window.scrollTo(0,0);
 }
 function closeReader(){
+  readerSeq++;
   if(!$('pane').classList.contains('open'))return;
   $('pane').classList.remove('open');document.body.classList.remove('reading');$('listWrap').style.display='';
   window.scrollTo(0,listScrollY);
 }
 var swipeSuppressClick=false;
 function bindReaderSwipe(){
-  var el=$('pane'),sx=0,sy=0,tracking=false;
-  function start(x,y){sx=x;sy=y;tracking=true;}
+  var el=document,sx=0,sy=0,tracking=false;
+  function start(x,y){if(!document.body.classList.contains('reading'))return;sx=x;sy=y;tracking=true;}
   function end(x,y){
     if(!tracking)return;tracking=false;
+    if(!document.body.classList.contains('reading'))return;
     if(isReturnSwipe(x-sx,y-sy)){
       swipeSuppressClick=true;
       setTimeout(function(){swipeSuppressClick=false;},350);
