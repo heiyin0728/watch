@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-transit-watch v2026-12-20-0913 -->
+<!-- hk-transit-watch v2026-12-21-1902 -->
 <html lang="zh-Hant-HK" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -113,7 +113,20 @@
 
         /* ===== Apple Watch 44mm（窄畫面）專用：放大文字/按鈕、簡化內容 ===== */
         .layout-watch header { padding: 4px; }
-        .layout-watch header nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+        /* 交通工具列：原有字型大細，一次顯示三個掣，左右滑動睇埋其餘三個 */
+        .mode-nav {
+            display: flex; gap: 4px;
+            overflow-x: auto; overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            touch-action: pan-x pan-y;
+        }
+        .mode-nav::-webkit-scrollbar { display: none; }
+        .mode-nav .mode-tab {
+            flex: 0 0 calc((100% - 8px) / 3);
+            scroll-snap-align: start;
+        }
         .layout-watch .mode-tab { min-height: 52px; border-radius: 14px; }
         .layout-watch .mode-tab span:first-child { font-size: 1.35rem; }
         .layout-watch .mode-tab span:last-child { font-size: 1rem; margin-top: 2px; }
@@ -165,7 +178,7 @@
     <div id="appShell" class="layout-mobile flex flex-col">
         <!-- 頂部絕對固定導覽列 -->
         <header class="shrink-0 z-40 bg-black border-b-2 border-zinc-800 px-1.5 py-1.5">
-            <nav class="grid grid-cols-6 gap-1" aria-label="六大交通工具">
+            <nav class="mode-nav no-scrollbar" aria-label="六大交通工具">
                 <button data-action="switch-mode" data-mode="bus" id="tab-bus" class="mode-tab min-h-[58px] sm:min-h-[68px] rounded-2xl bg-red-600 text-white flex flex-col items-center justify-center py-1 font-black shadow-lg active:scale-95 transition-transform">
                     <span class="text-xl sm:text-3xl leading-none">🚌</span>
                     <span class="text-xs sm:text-base mt-1 font-black tracking-tight">巴士</span>
@@ -199,7 +212,7 @@
         <!-- 主動態內容獨立滾動區 -->
         <main id="mainContent" class="p-2.5 space-y-2.5 pb-28"></main>
 
-        <div id="versionTag" class="pointer-events-none fixed bottom-1 right-2 z-40 text-[10px] font-black text-zinc-600">v0913</div>
+        <div id="versionTag" class="pointer-events-none fixed bottom-1 right-2 z-40 text-[10px] font-black text-zinc-600">v1902</div>
 
         <!-- 非侵入式 Toast 通知 -->
         <div id="toastBox" class="pointer-events-none opacity-0 transition-opacity duration-200 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 border-2 border-amber-400 text-white px-4 py-2 rounded-2xl text-base font-black shadow-2xl whitespace-nowrap">
@@ -3941,21 +3954,61 @@
             if (STATE.view === 'detail') STATE.userScrolledDetail = true;
         }, { passive: true });
 
+        // 交通工具列：切換後將啟用中嘅掣自動捲入可視範圍（只喺切換/開版時，唔好打擾用戶自己滑動條列）
+        function scrollActiveModeTabIntoView() {
+            const nav = document.querySelector('.mode-nav');
+            const tab = document.getElementById('tab-' + STATE.mode);
+            if (!nav || !tab) return;
+            const navRect = nav.getBoundingClientRect();
+            const tabRect = tab.getBoundingClientRect();
+            if (tabRect.left < navRect.left || tabRect.right > navRect.right) {
+                nav.scrollTo({ left: tab.offsetLeft - 4, behavior: 'smooth' });
+            }
+        }
+
         // ==================== 手勢滑動返回監聽 ====================
         let touchStartX = 0;
         let touchStartY = 0;
+        let touchStartTime = 0;
+        let touchStartInModeNav = false;
+        let touchStartListAtBottom = false;
+
+        const BUS_SWIPE_UP_URL = 'https://bus-pi-ten.vercel.app/watch.html';
+        const BUS_SWIPE_RIGHT_URL = 'https://heiyin0728.github.io/watch/index.html';
 
         document.addEventListener('touchstart', (e) => {
             if (e.touches && e.touches.length === 1) {
                 touchStartX = e.touches[0].clientX;
                 touchStartY = e.touches[0].clientY;
+                touchStartTime = Date.now();
+                touchStartInModeNav = !!(e.target.closest && e.target.closest('.mode-nav'));
+                const mc = document.getElementById('mainContent');
+                touchStartListAtBottom = !!mc && (mc.scrollTop + mc.clientHeight >= mc.scrollHeight - 4);
             }
         }, { passive: true });
 
         document.addEventListener('touchend', (e) => {
-            if (STATE.view !== 'detail' || !e.changedTouches || e.changedTouches.length === 0) return;
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+            if (!e.changedTouches || e.changedTouches.length === 0) return;
+            const rawDx = e.changedTouches[0].clientX - touchStartX;
+            const rawDy = e.changedTouches[0].clientY - touchStartY;
+            // 巴士主畫面（列表、鍵盤未開、唔係喺交通工具列起手）：
+            // 向上快掃去 bus-pi，向右滑返 watch 主頁
+            if (STATE.mode === 'bus' && STATE.view === 'list' && !STATE.keypadOpen && !touchStartInModeNav) {
+                const dt = Math.max(1, Date.now() - touchStartTime);
+                if (rawDx > 70 && Math.abs(rawDy) < 60) {
+                    window.location.href = BUS_SWIPE_RIGHT_URL;
+                    return;
+                }
+                const startedBottomHalf = touchStartY > window.innerHeight / 2;
+                if (rawDy <= -90 && Math.abs(rawDx) < 60 && dt <= 450
+                    && (startedBottomHalf || touchStartListAtBottom)) {
+                    window.location.href = BUS_SWIPE_UP_URL;
+                    return;
+                }
+            }
+            if (STATE.view !== 'detail') return;
+            const dx = rawDx;
+            const dy = Math.abs(rawDy);
             if (dx > 70 && dy < 60) {
                 if (STATE.focusStopSeq !== null) {
                     STATE.focusStopSeq = null;
@@ -4165,6 +4218,7 @@
                     }
                 });
                 renderApp();
+                scrollActiveModeTabIntoView();
             } else if (action === 'toggle-keypad') {
                 STATE.keypadOpen = !STATE.keypadOpen;
                 renderApp();
@@ -4257,6 +4311,7 @@
             }, 20000);
             startRealtimeGeolocation();
             renderApp();
+            scrollActiveModeTabIntoView();
         };
     </script>
 </body>
