@@ -1,17 +1,37 @@
 {
-  "updatedAt": "2026-12-21T17:18:51.469Z",
+  "updatedAt": "2026-12-21T23:41:32.878Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
-    "headline": 0,
-    "stheadline": 20,
     "am730": 0,
+    "stheadline": 20,
+    "headline": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882403-20261222.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "今早新界氣溫普遍降至12度以下 天文台料明日及平安夜天氣和暖",
+      "summary": "寒冷天氣警告繼續生效。 今早新界氣溫普遍下降至12度以下。天文台預測今日日間短暫時間有陽光，最高氣溫約19度。 明日及平安夜天氣和暖，部分時間有陽光。聖誕節北風增強，氣溫逐漸下降，週末期間早晚寒冷，最低氣溫在11度左右。 編輯：羅宇光",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882403-20261222.htm",
+      "pubDate": 1797893742000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882400-20261222.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "友邦嘉年華下午正式向公眾開放 正進行最後階段測試",
+      "summary": "友邦嘉年華主辦單位方面公布，今日下午5時正式向公眾開放，目前正進行最後階段測試，會在開幕前公布可投入服務的機動遊戲設施。 主辦方說安全一直、並將繼續是首要考慮，所有機動遊戲設施均須完成所需的安全檢查及取得許可證後，才會開放予公眾使用。 主辦",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882400-20261222.htm",
+      "pubDate": 1797891621000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882381-20261221.htm",
       "sourceId": "rthk",
@@ -191,26 +211,6 @@
       "summary": "證監會發出3份通函，為業界提供清晰、務實的監管指引，加強網絡安全管控、提升應對事故的能力，保障客戶資產及資料安全。通函主要因應近期經紀行及持牌機構涉及虛擬資產相關業務的網絡安全事故增加，包括未經授權證券交易、虛擬資產提取，以及交易系統和客戶",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882350-20261221.htm",
       "pubDate": 1797850773000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882351-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "消委會建議推動院舍適時提供更全面資訊 訂立院舍服務約章",
-      "summary": "消委會發表研究報告，指出不少長者入住院舍時情況迫切，但私營安老院舍收費安排可能欠清晰、入住協議條款不夠全面。 消委會建議，要推動院舍適時提供更全面資訊，訂立院舍服務約章等。 編輯：譚佩貞",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882351-20261221.htm",
-      "pubDate": 1797849963000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882347-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】李家超向國家領導人述職",
-      "summary": "",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882347-20261221.htm",
-      "pubDate": 1797848708000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
