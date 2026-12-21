@@ -1,17 +1,57 @@
 {
-  "updatedAt": "2026-12-20T22:24:50.197Z",
+  "updatedAt": "2026-12-21T01:29:59.380Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
-    "headline": 0,
     "stheadline": 20,
     "am730": 0,
+    "headline": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882275-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "霜凍警告取消",
+      "summary": "霜凍警告在上午7時45分取消。 編輯︰張萬燕",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882275-20261221.htm",
+      "pubDate": 1797810719000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882273-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "中原及美聯10大屋苑周末成交均增至5宗",
+      "summary": "剛過去周末，中原及美聯10大屋苑均錄得5宗成交，按星期各增加2宗。 美聯15大指標屋苑亦錄得5宗成交，同樣按星期增加2宗。 美聯表示，年底是樓市傳統淡季，不少市民外遊或提早做節，影響周末二手睇樓活動及成交表現。市場預料聯儲局明年仍有進一步收",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882273-20261221.htm",
+      "pubDate": 1797810619000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882267-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "強烈季候風信號取消",
+      "summary": "強烈季候風信號在早上7時05分取消。 編輯：許敬軒",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882267-20261221.htm",
+      "pubDate": 1797808831000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882266-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "寒冷天氣警告生效 天文台錄得最低氣溫9.5度是入冬以來最低",
+      "summary": "寒冷天氣警告生效。 截至早上6時半，天文台錄得最低氣溫9.5度，是入冬以來的最低紀錄。由於天朗氣清，新界部分地區輻射冷卻較為明顯，氣溫降至7度或以下。 天文台預測早上寒冷，新界嚴寒，高地氣溫顯著較低，並可能結冰。展望冬至早上仍然相當清涼，星",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882266-20261221.htm",
+      "pubDate": 1797808690000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882259-20261221.htm",
       "sourceId": "rthk",
@@ -171,46 +211,6 @@
       "summary": "律政司司長林定國表示，羅馬、馬德里和維也納的歐洲三站外訪行程順利完成，未來會繼續主動走出去，積極與各界交朋友，讓香港「看得見、聽得到」，並全力配合國家的對外工作，說好中國故事、香港故事。 林定國在社交專頁表示，在今次行程中，先後拜會中國駐意",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882227-20261220.htm",
       "pubDate": 1797761325000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882224-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "民政署開放18間臨時避寒中心",
-      "summary": "民政事務總署已在各區開放共18間臨時避寒中心予有需要的市民避寒。 臨時避寒中心會於寒冷天氣警告持續生效期間繼續開放。各中心在開放期間會免費提供潔淨的墊褥和毛氈、棉被、熱食和熱水。 編輯：陳曉慶",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882224-20261220.htm",
-      "pubDate": 1797759581000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882223-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "今晚及明早寒冷市區最低約9度 內陸或高地有機會結霜",
-      "summary": "天文台說，受強烈冬季季候風影響，今晚及明早天氣寒冷，市區最低氣溫在9度左右，新界部分地區及高地嚴寒。由於天朗氣清，晚間輻射冷卻頗為顯著，新界內陸地區及高地有機會出現結霜現象。 天文台呼籲市民注意保暖，並多關顧長者及慢性病患者，而進行戶外活動",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882223-20261220.htm",
-      "pubDate": 1797755753000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882222-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "長沙灣致命工業意外 許澤森稱黏貼化學物有毒損害人體",
-      "summary": "長沙灣早前發生致命工業意外，一名工人在深約5米的深坑內鋪設物料時懷疑暈倒，最終不治。勞工處處長許澤森表示，初步調查發現，工人事發時進行黏貼工序，採用的化學物二氯甲烷有毒，揮發後對人體有害，當時工人沒有做足保護措施。他呼籲承建商檢查清楚工人使",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882222-20261220.htm",
-      "pubDate": 1797755598000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882220-20261220.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "梁榮武說風寒效應吹大風 加速人體熱力散發份外覺凍",
-      "summary": "寒冷天氣警告生效。天文台總部錄得最低氣溫10.3度，創入冬以來最低紀錄，預計今明兩日市區最低氣溫會降至9度左右。香港氣象學會發言人梁榮武表示，今次的寒潮來自內地北部，內陸冷空氣吹至本港，在風寒效應下，吹起大風，加速人體熱力散發，疊加低溫天氣",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882220-20261220.htm",
-      "pubDate": 1797751903000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
