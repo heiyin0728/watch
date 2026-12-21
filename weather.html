@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-weather-almanac v2026-12-21-1318 -->
+<!-- hk-weather-almanac v2026-12-21-1344 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
@@ -11,16 +11,16 @@ if(w<=340||(long<=520&&short<=460)||(('ontouchstart'in window)&&long<=560&&short
 </script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{margin:0;background:#000;color:#fff;font-family:-apple-system,"Noto Sans TC",sans-serif;overflow:hidden}
-.wrap{max-width:1100px;margin:0 auto;padding:0 10px;height:100dvh;display:flex;flex-direction:column}
-.headwrap{overflow:hidden;flex:0 0 auto;will-change:height}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#000;padding:5px 0;will-change:transform}
+html,body{height:100%;overflow-x:hidden;overscroll-behavior:none;max-width:100%}
+body{margin:0;background:#000;color:#fff;font-family:-apple-system,"Noto Sans TC",sans-serif;overflow:hidden;position:relative}
+.wrap{max-width:1100px;width:100%;margin:0 auto;padding:0 10px;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.headwrap{overflow:hidden;flex:0 0 auto;will-change:height}.tabs{will-change:transform}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#000;padding:5px 0}
 .tabs button{min-height:38px;border:0;border-radius:12px;background:#1c1c1f;color:#a1a1aa;font-size:16px;font-weight:800;cursor:pointer;padding:4px 0}
-.pager{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
-.ptrack{display:flex;height:100%;will-change:transform}
-.page{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:14px}
-.page-inner{min-height:100%}
+.pager{flex:1 1 auto;min-height:0;width:100%;overflow:hidden;position:relative;overscroll-behavior:none;touch-action:pan-y;clip-path:inset(0);isolation:isolate;background:#000}
+.ptrack{display:flex;width:400%;height:100%;transform:translate3d(0,0,0)}
+.page{flex:0 0 25%;width:25%;max-width:25%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;touch-action:pan-y;padding-bottom:14px;background:#000;box-sizing:border-box}
+.page-inner{min-height:100%;max-width:100%;overflow-x:hidden}
 .taf-head{white-space:nowrap;font-weight:900;font-size:min(17px,4.3vw);line-height:1.4}
 .taf-head .muted{font-weight:700}
 .tabs button.on{background:#0284c7;color:#fff}
@@ -128,7 +128,7 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 </div></section>
 </div></div>
 </div>
-<div class="ver">v1318</div>
+<div class="ver">v1344</div>
 
 <script>
 "use strict";
@@ -140,69 +140,85 @@ const compass=d=>COMPASS[Math.round(((d%360)+360)%360/45)%8];
 const TABS=['current','forecast','airport','almanac'];
 let curTab='current';
 const track=$('track'),headwrap=$('headwrap'),tabsEl=$('tabs');
-let headH=0;
-function measureHead(){headwrap.style.height='';tabsEl.style.transform='';
- headH=headwrap.offsetHeight;applyHead();}
-function applyHead(){const pg=$('tab-'+curTab);
- const off=Math.max(0,Math.min(pg?pg.scrollTop:0,headH));
+let headH=0;const lastScroll={};
+/* 頁頂跟隨頁面滑動（似新聞網頁來源列）：按鈕列喺捲動流入面，捲幾多走幾多，
+   translateY=-scrollTop（封頂頁頂高度），容器高度同步縮，內容自然補上，無跳動、無即時開關 */
+function applyHead(){const pg=$('tab-'+curTab);if(!pg||!headH)return;
+ const off=Math.max(0,Math.min(headH,pg.scrollTop||0));
  headwrap.style.height=(headH-off)+'px';
  tabsEl.style.transform='translateY('+(-off)+'px)';}
-TABS.forEach(x=>{$('tab-'+x).addEventListener('scroll',()=>{if(x===curTab)applyHead();},{passive:true});});
+function measureHead(){headwrap.style.height='auto';tabsEl.style.transform='none';
+ headH=headwrap.offsetHeight;applyHead();}
+TABS.forEach(x=>{const pg=$('tab-'+x);lastScroll[x]=0;
+ pg.addEventListener('scroll',()=>{lastScroll[x]=pg.scrollTop;
+  if(x===curTab)applyHead();},{passive:true});});
 addEventListener('resize',()=>{measureHead();setTrack(0,false);});
+function pageW(){return ($('pager')&&$('pager').clientWidth)||innerWidth||360;}
 function setTrack(dx,animate){
+ /* px 計：軌道闊 400%，每頁 = pager 闊；transform 只用 px，唔用 %，避免同軌道闊度混淆 */
  track.style.transition=animate?'transform .3s cubic-bezier(.25,.8,.3,1)':'none';
- track.style.transform='translateX(calc('+(-TABS.indexOf(curTab)*100)+'% '+(dx<0?'- '+(-dx):'+ '+dx)+'px))';}
-function switchTab(t){curTab=t;
+ track.style.transform='translate3d('+(-TABS.indexOf(curTab)*pageW()+dx)+'px,0,0)';}
+function switchTab(t,fromSwipe){curTab=t;
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
- setTrack(0,true);applyHead();
+ setTrack(0,true);
+ applyHead(); /* 頁頂狀態跟新頁自己嘅 scrollTop：新頁喺頂就全顯示，捲過就按嗰頁位置收起 */
  if(t==='airport')loadTAF(false);}
 /* 左右滑動切換分頁：四頁並排軌道跟手拖動，放手吸附；快 flick、慢拖、極慢長拖都切到；頁頂唔跟住郁，唔會重影 */
-(function(){let sx=0,sy=0,dx=0,dy=0,skip=false,lock=null,active=false,swipedAt=0,pts=[];
+(function(){let sx=0,sy=0,dx=0,dy=0,skip=false,lock=null,active=false,swipedAt=0,pts=[],pid=null;
 function velX(){ /* 最近 120ms 嘅水平速度 px/ms */
  if(pts.length<2)return 0;
  const last=pts[pts.length-1];let first=pts[0];
  for(let i=pts.length-1;i>=0;i--){if(last.t-pts[i].t<=120)first=pts[i];else break;}
  const dt=last.t-first.t;return dt>0?Math.abs(last.x-first.x)/dt:0;}
-function gStart(x,y,target){
+function gStart(x,y,target,id){
+ if(active)return; /* 第二隻手指唔好重置手勢，免軌道跳位卡住 */
+ pid=(id===undefined?null:id);
  sx=x;sy=y;dx=0;dy=0;lock=null;active=true;pts=[{x:x,t:Date.now()}];
  skip=!!(target&&target.closest&&target.closest('.tabs'));}
-function gMove(x,y,ev){
+function gMove(x,y,ev,id){
  if(!active||skip)return;
+ if(pid!==null&&id!==undefined&&id!==pid)return;
  dx=x-sx;dy=y-sy;pts.push({x:x,t:Date.now()});
  if(pts.length>40)pts.shift();
+ if(lock==='v')return;                      /* 已鎖垂直：成個手勢唔再郁軌道，零左右飄 */
  if(!lock){
   const adx=Math.abs(dx),ady=Math.abs(dy);
-  if(Math.hypot(dx,dy)<8)return;
-  if(adx>ady)lock='h';                       /* 斜少少嘅快 flick 都唔拒絕 */
-  else if(ady>=adx*1.4){lock='v';return;}    /* 明顯垂直先放棄，交返原生捲動 */
-  else if(Math.hypot(dx,dy)>24)lock=adx>=ady?'h':'v';
+  /* 明確水平先鎖：dx>18 且 dx>dy*1.6；快 flick（速度高、dx>24 且 dx>dy）亦鎖，保住快掃切頁。
+     鎖定之前軌道零移動；垂直主導即鎖 v 交返原生捲動 */
+  if(adx>18&&adx>ady*1.6)lock='h';
+  else if(adx>24&&adx>ady&&velX()>=0.5)lock='h';
+  else if(ady>10&&ady>=adx){lock='v';return;}
+  else if(Math.hypot(dx,dy)>36){lock=adx>ady*1.6?'h':'v';if(lock==='v')return;}
   else return;
-  if(lock!=='h')return;
  }
  if(ev&&ev.preventDefault)ev.preventDefault();
  const i=TABS.indexOf(curTab);
- let tx=dx;
+ let tx=dx-Math.sign(dx)*18;                 /* 扣返鎖定門檻，軌道由零開始跟手，唔跳 */
+ if(Math.sign(tx)!==Math.sign(dx))tx=0;
  if((i===0&&dx>0)||(i===TABS.length-1&&dx<0))tx=dx*0.35;
  setTrack(tx,false);
 }
-function gEnd(x,y){
- if(!active)return;active=false;
+function gEnd(x,y,id){
+ if(!active)return;
+ if(pid!==null&&id!==undefined&&id!==pid)return;
+ active=false;pid=null;
  if(typeof x==='number'){dx=x-sx;dy=y-sy;pts.push({x:x,t:Date.now()});}
- if(skip||lock!=='h')return;
+ if(skip||lock!=='h')return; /* 未鎖水平軌道從未郁過，唔使重置 */
  if(Math.abs(dx)>16)swipedAt=Date.now();
  const i=TABS.indexOf(curTab),n=dx<0?i+1:i-1;
- const w=(track.parentElement&&track.parentElement.clientWidth)||innerWidth||360;
+ const w=pageW();
  const slowNeed=Math.min(70,w*0.22);         /* 慢拖：22% 頁寬或 70px，邊個細用邊個 */
  const flick=Math.abs(dx)>=24&&velX()>=0.35; /* 快 flick：細距離都切 */
  const commit=n>=0&&n<TABS.length&&Math.abs(dx)>Math.abs(dy)&&(flick||Math.abs(dx)>=slowNeed);
- if(commit)switchTab(TABS[n]);else setTrack(0,true);
+ if(commit)switchTab(TABS[n],true);
+ else setTrack(0,true); /* 唔夠距離乾淨吸附彈回原頁，頁頂唔郁 */
 }
 if(window.PointerEvent){
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;
-  gStart(e.clientX,e.clientY,e.target);},{passive:true});
- document.addEventListener('pointermove',e=>gMove(e.clientX,e.clientY,e),{passive:false});
- document.addEventListener('pointerup',e=>gEnd(e.clientX,e.clientY),{passive:true});
- document.addEventListener('pointercancel',e=>gEnd(e.clientX,e.clientY),{passive:true}); /* cancel 當放手，用最後速度判定 */
+  gStart(e.clientX,e.clientY,e.target,e.pointerId);},{passive:true});
+ document.addEventListener('pointermove',e=>gMove(e.clientX,e.clientY,e,e.pointerId),{passive:false});
+ document.addEventListener('pointerup',e=>gEnd(e.clientX,e.clientY,e.pointerId),{passive:true});
+ document.addEventListener('pointercancel',e=>gEnd(e.clientX,e.clientY,e.pointerId),{passive:true}); /* cancel 當放手，用最後速度判定 */
 }else{ /* 無 Pointer Events 嘅舊瀏覽器：touch 後備 */
  document.addEventListener('touchstart',e=>{const t=e.touches[0];if(t)gStart(t.clientX,t.clientY,e.target);},{passive:true});
  document.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)gMove(t.clientX,t.clientY,e);},{passive:false});
@@ -215,7 +231,7 @@ measureHead();setTrack(0,false);
 /* 點按天氣卡即時更新 */
 (function(){let sx=0,sy=0;const c=$('wx-card');
 c.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
-c.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)<10)refreshWeather();});})();
+c.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)<10)refreshWeather(true);});})();
 
 /* 香港十八區（區中心座標，以最近區中心判定） */
 const DISTRICTS=[
@@ -272,24 +288,101 @@ function moonPhase(date){
  return{age:age,name:names[i],icon:icons[i]};
 }
 
-let refreshing=false,warnNames=[];
-async function refreshWeather(){
- if(refreshing)return;refreshing=true;$('wx-upd').textContent='更新中…';
+let warnNames=[];
+/* ===== 定位：低精度優先＋watchPosition 持續＋自動重試；失敗顯示上次位置（清楚標示時間） =====
+   舊版問題：只試一次、enableHighAccuracy+15秒逾時（手錶 Safari 好易逾時/失敗）、
+   失敗即停無重試，而且天氣抓取失敗都當「未能定位」。 */
+const LOC_KEY='hkwa-last-loc-v1';
+const locStore={
+ get(){try{return JSON.parse(localStorage.getItem(LOC_KEY));}catch(e){return null;}},
+ set(v){try{localStorage.setItem(LOC_KEY,JSON.stringify(v));}catch(e){}}};
+let locCoords=null,locAt=0,locPlace=null,locStale=false,locRendered=false;
+let locWatchId=null,locRetryTimer=null,locAttempt=0,locDenied=false,locStarted=false;
+let wxSeq=0,wxRetryTimer=null,lastWxAt=0;
+const LOC_BACKOFF=[5,10,20,30,60]; /* 秒，封頂 60 秒一路重試 */
+function fmtLocTime(ts){const d=new Date(ts),n=new Date();
+ const hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ return (d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate())
+  ?hm:(d.getMonth()+1)+'/'+d.getDate()+' '+hm;}
+function locStatusText(){
+ return locDenied?'定位權限被拒，請喺 iPhone「設定 → 私隱 → 定位服務 → Safari」允許定位'
+  :'定位重試中…（第 '+locAttempt+' 次）';}
+function showLocError(){
+ if(locRendered){ /* 有上次位置天氣顯示緊：只更新標示，唔好成版清空 */
+  $('wx-upd').textContent='上次位置 '+fmtLocTime(locAt)+' · '+locStatusText();return;}
+ $('loc-name').textContent='未能定位';$('wx-temp').innerHTML='';$('wx-side').innerHTML='';
+ $('wx-upd').textContent='';
+ $('wx-body').innerHTML='<p>'+locStatusText()+'<br>會自動一直重試，定位成功即顯示天氣。</p>'+
+  '<button class="retry" onclick="refreshWeather(true)">立即再試</button>';
+}
+async function showWeatherFor(lat,lon,opts){
+ opts=opts||{};const seq=++wxSeq;
  try{
-  const pos=await new Promise((res,rej)=>{
-   if(!navigator.geolocation)rej(new Error('裝置不支援定位'));
-   else navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:15000,maximumAge:30000});});
-  const lat=pos.coords.latitude,lon=pos.coords.longitude;
   const district=locationOf(lat,lon);
   const [place,wx]=await Promise.all([
    district?Promise.resolve(district):reverseGeocode(lat,lon),
    fetchWeather(lat,lon),loadWarnings()]);
-  renderWeather(place,wx);
- }catch(e){
-  $('loc-name').textContent='未能定位';$('wx-temp').innerHTML='';$('wx-side').innerHTML='';
-  $('wx-body').innerHTML='<p>未能取得實時定位，無法顯示你所在位置天氣。請允許定位後再試。</p><button class="retry" onclick="refreshWeather()">重新定位</button>';
-  $('wx-upd').textContent='';
- }finally{refreshing=false;}
+  if(seq!==wxSeq)return;
+  locPlace=place;locRendered=true;lastWxAt=Date.now();
+  renderWeather(place,wx,opts);
+  if(!opts.staleAt)locStore.set({lat:lat,lon:lon,at:locAt||Date.now(),place:place});
+ }catch(e){ /* 天氣抓取失敗唔等於定位失敗：保留定位，自動重試天氣 */
+  if(seq!==wxSeq)return;
+  if(!locRendered){
+   $('loc-name').textContent='📍 '+(locationOf(lat,lon)||'已定位');
+   $('wx-body').innerHTML='<p>天氣資料載入失敗，重試中…</p>';
+  }else $('wx-upd').textContent='天氣更新失敗，重試中…';
+  clearTimeout(wxRetryTimer);
+  wxRetryTimer=setTimeout(()=>{if(locCoords)showWeatherFor(locCoords.lat,locCoords.lon,locStale?{staleAt:locAt}:{});},10000);
+ }
+}
+function onLocSuccess(pos){
+ clearTimeout(locRetryTimer);locAttempt=0;locDenied=false;
+ const lat=pos.coords.latitude,lon=pos.coords.longitude;
+ const moved=!locCoords||Math.hypot((lat-locCoords.lat)*111000,(lon-locCoords.lon)*102600)>300;
+ const wasStale=locStale;
+ locCoords={lat:lat,lon:lon};locAt=pos.timestamp||Date.now();locStale=false;
+ locStore.set({lat:lat,lon:lon,at:locAt,place:locPlace});
+ if(moved||wasStale||!locRendered||Date.now()-lastWxAt>600000)showWeatherFor(lat,lon,{});
+}
+function onLocError(err){
+ if(err&&err.code===1)locDenied=true;
+ locAttempt++;
+ showLocError();
+ clearTimeout(locRetryTimer);
+ const wait=LOC_BACKOFF[Math.min(locAttempt-1,LOC_BACKOFF.length-1)];
+ locRetryTimer=setTimeout(attemptLocate,wait*1000); /* 一直重試直至成功 */
+}
+function attemptLocate(){
+ if(!navigator.geolocation){locDenied=true;locAttempt++;showLocError();return;}
+ /* 低精度優先（手錶快好多、少逾時），隔輪試高精度；maximumAge 10 分鐘用快取位置即刻有結果 */
+ const high=(locAttempt%2===1);
+ navigator.geolocation.getCurrentPosition(onLocSuccess,onLocError,
+  {enableHighAccuracy:high,timeout:20000,maximumAge:600000});
+ if(locWatchId===null&&navigator.geolocation.watchPosition){
+  locWatchId=navigator.geolocation.watchPosition(onLocSuccess,function(){},
+   {enableHighAccuracy:false,timeout:20000,maximumAge:600000});}
+}
+function refreshWeather(force){
+ if(!locStarted){
+  locStarted=true;
+  const cache=locStore.get();
+  if(cache&&typeof cache.lat==='number'){ /* 先顯示上次位置天氣（標明時間），同時背景定位 */
+   locCoords={lat:cache.lat,lon:cache.lon};locAt=cache.at||0;locPlace=cache.place||null;locStale=true;
+   showWeatherFor(cache.lat,cache.lon,{staleAt:locAt});
+  }
+  try{ /* Permissions API：權限一開即刻再試 */
+   if(navigator.permissions&&navigator.permissions.query)
+    navigator.permissions.query({name:'geolocation'}).then(function(st){
+     if(st.state==='denied'){locDenied=true;showLocError();}
+     st.onchange=function(){if(st.state==='granted'){locDenied=false;attemptLocate();}
+      else if(st.state==='denied'){locDenied=true;showLocError();}};
+    }).catch(function(){});
+  }catch(e){}
+ }
+ if(force){clearTimeout(locRetryTimer);locAttempt=0;
+  if(locCoords&&!locStale)showWeatherFor(locCoords.lat,locCoords.lon,{});}
+ attemptLocate();
 }
 async function reverseGeocode(lat,lon){
  try{const r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=zh');
@@ -302,10 +395,13 @@ async function fetchWeather(lat,lon){
  '&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FHong_Kong&forecast_days=8';
  const r=await fetch(u);if(!r.ok)throw new Error('weather');return r.json();
 }
-function renderWeather(place,wx){
+function renderWeather(place,wx,opts){
  const c=wx.current,d=wx.daily,info=wmo(c.weather_code),moon=moonPhase(new Date());
  $('loc-name').textContent='📍 '+place;
- const now=new Date();$('wx-upd').textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+' 更新';
+ const now=new Date();
+ $('wx-upd').textContent=(opts&&opts.staleAt)
+  ?'上次位置 '+fmtLocTime(opts.staleAt)+' · '+(locAttempt?locStatusText():'定位中…')
+  :String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+' 更新';
  $('wx-temp').innerHTML='<span class="hero-wrap"><span class="hero">'+Math.round(c.temperature_2m)+'°</span><small class="feels">'+Math.round(c.apparent_temperature)+'°</small></span>';
  $('wx-side').innerHTML='<div class="hero-icons"><span class="wx-icon">'+info[1]+'</span><span class="moon-icon" title="'+moon.name+'">'+moon.icon+'</span></div>'+
  '<div class="cond">'+info[0]+'</div>'+
