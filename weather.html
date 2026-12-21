@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-weather-almanac v2026-12-21-1804 -->
+<!-- hk-weather-almanac v2026-12-21-1842 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
@@ -127,7 +127,7 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 </div></section>
 </div></div>
 </div>
-<div class="ver">v1804</div>
+<div class="ver">v1842</div>
 
 <script>
 "use strict";
@@ -196,6 +196,9 @@ function gEnd(x,y,id){
  const slowNeed=Math.min(70,w*0.22);         /* 慢拖：22% 頁寬或 70px，邊個細用邊個 */
  const flick=Math.abs(dx)>=24&&velX()>=0.35; /* 快 flick：細距離都切 */
  const commit=n>=0&&n<TABS.length&&Math.abs(dx)>Math.abs(dy)&&(flick||Math.abs(dx)>=slowNeed);
+ /* 即時頁（第一頁）向右滑：用同一 flick/慢拖門檻，拖動有阻力，放手過門檻返回手錶主頁 */
+ if(i===0&&dx>0&&Math.abs(dx)>Math.abs(dy)&&(flick||Math.abs(dx)>=slowNeed)){
+  location.href='https://heiyin0728.github.io/watch/index.html';return;}
  if(commit)switchTab(TABS[n],true);
  else setTrack(0,true); /* 唔夠距離乾淨吸附彈回原頁，頁頂唔郁 */
 }
@@ -280,30 +283,25 @@ function moonPhase(date){
 }
 
 let warnNames=[];
-/* ===== 定位：低精度優先＋watchPosition 持續＋自動重試；失敗顯示上次位置（清楚標示時間） =====
-   舊版問題：只試一次、enableHighAccuracy+15秒逾時（手錶 Safari 好易逾時/失敗）、
-   失敗即停無重試，而且天氣抓取失敗都當「未能定位」。 */
+/* ===== 定位：低精度優先＋watchPosition；失敗唔自動重試，點按手動再定位，顯示香港天氣後備 ===== */
 const LOC_KEY='hkwa-last-loc-v1';
 const locStore={
  get(){try{return JSON.parse(localStorage.getItem(LOC_KEY));}catch(e){return null;}},
  set(v){try{localStorage.setItem(LOC_KEY,JSON.stringify(v));}catch(e){}}};
 let locCoords=null,locAt=0,locPlace=null,locStale=false,locRendered=false;
-let locWatchId=null,locRetryTimer=null,locAttempt=0,locDenied=false,locStarted=false;
+let locWatchId=null,locAttempt=0,locDenied=false,locStarted=false;
 let locSource=null,locManual=false; /* gps|manual|cache|hk */
 let gpsPending=false,fallbackMode=false; /* 只用 GPS 定位；失敗顯示香港天氣後備 */
 let wxSeq=0,wxRetryTimer=null,lastWxAt=0;
-const LOC_BACKOFF=[5,10,20,30,60]; /* 秒，封頂 60 秒一路重試 */
 function fmtLocTime(ts){const d=new Date(ts),n=new Date();
  const hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
  return (d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate())
   ?hm:(d.getMonth()+1)+'/'+d.getDate()+' '+hm;}
 function locStatusText(){
- return gpsPending?'定位中…'
-  :locDenied?'未能取得 GPS 定位'
-  :'定位重試中…（第 '+locAttempt+' 次）';}
+ return gpsPending?'定位中…':'未能定位 · 點按重新定位';}
 function showGpsPending(){
  if(locManual)return; /* 手動定位優先，唔俾定位中狀態遮住 */
- if(locRendered){$('wx-upd').textContent=(locAt?'上次位置 '+fmtLocTime(locAt)+' · ':'')+'定位中…';}
+ if(locRendered){$('wx-upd').textContent=fallbackMode?'定位中…':(locAt?'上次位置 '+fmtLocTime(locAt)+' · ':'')+'定位中…';}
  else{$('loc-name').textContent='定位中…';$('wx-upd').textContent='';}
 }
 function showLocError(){
@@ -340,7 +338,7 @@ async function showWeatherFor(lat,lon,opts){
 function onLocSuccess(pos){
  if(locManual){gpsPending=false;return;} /* 手動揀選優先，唔俾 GPS 覆蓋 */
  gpsPending=false;
- clearTimeout(locRetryTimer);locAttempt=0;locDenied=false;locSource='gps';fallbackMode=false;hideDistrictCards();
+ locAttempt=0;locDenied=false;locSource='gps';fallbackMode=false;hideDistrictCards();
  const lat=pos.coords.latitude,lon=pos.coords.longitude;
  const moved=!locCoords||Math.hypot((lat-locCoords.lat)*111000,(lon-locCoords.lon)*102600)>300;
  const wasStale=locStale;
@@ -349,16 +347,17 @@ function onLocSuccess(pos){
  if(moved||wasStale||!locRendered||Date.now()-lastWxAt>600000)showWeatherFor(lat,lon,{source:'gps'});
 }
 function onLocError(err){
- /* 只用 GPS：失敗即顯示香港天氣＋三區卡，背景繼續重試 GPS，成功即覆蓋 */
- gpsPending=false;
+ /* 只用 GPS：失敗即顯示香港天氣＋三區選擇，唔自動重試；點按天氣卡手動再定位一次 */
  if(locManual)return;
+ if(locSource==='gps'&&!locStale&&locRendered){gpsPending=false;return;} /* GPS 已成功，唔好俾遲到嘅錯誤打回後備 */
+ gpsPending=false;
  if(err&&err.code===1)locDenied=true;
  locAttempt++;
+ if(locWatchId!==null&&navigator.geolocation&&navigator.geolocation.clearWatch){
+  navigator.geolocation.clearWatch(locWatchId);locWatchId=null;} /* 停 watchPosition，唔喺背景不斷嘗試 */
  showFallbackHK();
  showLocError();
- clearTimeout(locRetryTimer);
- const wait=LOC_BACKOFF[Math.min(locAttempt-1,LOC_BACKOFF.length-1)];
- locRetryTimer=setTimeout(attemptLocate,wait*1000);
+ if(fallbackMode)$('wx-upd').textContent='未能定位 · 點按重新定位';
 }
 function attemptLocate(){
  if(locManual)return; /* 手動揀選優先 */
@@ -366,11 +365,11 @@ function attemptLocate(){
  gpsPending=true;showGpsPending(); /* 只試裝置網頁 GPS，期間顯示定位中… */
  /* 低精度優先（手錶快好多、少逾時），隔輪試高精度；maximumAge 10 分鐘用快取位置即刻有結果 */
  const high=(locAttempt%2===1);
- navigator.geolocation.getCurrentPosition(onLocSuccess,onLocError,
-  {enableHighAccuracy:high,timeout:20000,maximumAge:600000});
  if(locWatchId===null&&navigator.geolocation.watchPosition){
   locWatchId=navigator.geolocation.watchPosition(onLocSuccess,function(){},
    {enableHighAccuracy:false,timeout:20000,maximumAge:600000});}
+ navigator.geolocation.getCurrentPosition(onLocSuccess,onLocError,
+  {enableHighAccuracy:high,timeout:20000,maximumAge:600000});
 }
 function refreshWeather(force){
  if(!locStarted){
@@ -385,29 +384,28 @@ function refreshWeather(force){
    if(navigator.permissions&&navigator.permissions.query)
     navigator.permissions.query({name:'geolocation'}).then(function(st){
      if(st.state==='denied'){locDenied=true;} /* 照先試 GPS，失敗由 onLocError 顯示香港天氣 */
-     st.onchange=function(){if(st.state==='granted'){locDenied=false;attemptLocate();}
-      else if(st.state==='denied'){locDenied=true;attemptLocate();}};
+     st.onchange=function(){locDenied=(st.state==='denied');}; /* 權限變化唔自動重試，等用戶點按手動再定位 */
     }).catch(function(){});
   }catch(e){}
  }
- if(force){clearTimeout(locRetryTimer);locAttempt=0;
+ if(force){locAttempt=0;
   if(locManual){if(locCoords)showWeatherFor(locCoords.lat,locCoords.lon,{source:locSource});return;} /* 手動位置：只更新天氣 */
   if(locCoords&&!locStale&&locSource==='gps')showWeatherFor(locCoords.lat,locCoords.lon,{source:locSource});
  } /* 之後 attemptLocate 只試 GPS，失敗顯示香港天氣 */
  attemptLocate();
 }
 
-/* ===== 定位失敗後備：香港天氣＋天水圍/佐敦/沙田分區（點按切換，唔同時顯示三區；項目同主要數據一樣） ===== */
+/* ===== 定位失敗後備：香港天氣＋天水圍/佐敦/沙田分區（點按展開/收起，預設收起；項目同主要數據一樣） ===== */
 const HK_FALLBACK={name:'香港',lat:22.302,lon:114.174};
 const DISTRICT_CARDS=[['天水圍',22.460,114.002],['佐敦',22.305,114.170],['沙田',22.382,114.188]];
-let districtSel=0;                 /* 預設天水圍 */
+let districtSel=-1;                /* 預設全部收起，點按分區掣展開，再點收起 */
 let districtData=[null,null,null]; /* 三區預先抓齊，點按即時切換 */
 let districtFailed=[false,false,false];
-function hideDistrictCards(){const b=$('district-cards');if(b){b.hidden=true;b.innerHTML='';}}
+function hideDistrictCards(){districtSel=-1;const b=$('district-cards');if(b){b.hidden=true;b.innerHTML='';}}
 function showFallbackHK(){
  if(locManual||fallbackMode)return;
  if(locSource==='gps'&&!locStale&&locRendered)return;
- fallbackMode=true;locSource='hk';locStale=true;
+ fallbackMode=true;locSource='hk';locStale=true;districtSel=-1; /* 入後備預設三區收起 */
  locCoords={lat:HK_FALLBACK.lat,lon:HK_FALLBACK.lon};
  showWeatherFor(HK_FALLBACK.lat,HK_FALLBACK.lon,{source:'hk',place:'香港',noStore:true});
  renderDistrictCards();
@@ -430,12 +428,13 @@ function renderDistrictSel(){
  const box=$('district-cards');if(!box||!fallbackMode)return;
  box.hidden=false;
  box.innerHTML='<div class="district-tabs">'+DISTRICT_CARDS.map((d,i)=>
-  '<button class="'+(i===districtSel?'on':'')+'" onclick="chooseDistrict('+i+')">'+d[0]+'</button>').join('')+
-  '</div>'+districtCardHTML(districtSel);
+  '<button class="'+(i===districtSel?'on':'')+'" onclick="chooseDistrict('+i+')">'+d[0]+(i===districtSel?' ▴':' ▾')+'</button>').join('')+
+  '</div>'+(districtSel>=0?districtCardHTML(districtSel):''); /* 收起時唔顯示任何分區卡 */
 }
 function chooseDistrict(i){
- /* 點按切換單一分區卡；左右滑動由全頁手勢處理，滑動後 click 已被抑制，唔會誤切 */
- districtSel=i;
+ /* 點按展開該分區卡，再點同一掣收起，點另一區展開佢並收起之前嗰張；
+    左右滑動由全頁手勢處理，滑動後 click 已被抑制，唔會誤切 */
+ districtSel=(districtSel===i?-1:i);
  if(!districtData[i]&&districtFailed[i]){districtFailed[i]=false;fetchDistrict(i);}
  renderDistrictSel();
 }
@@ -447,7 +446,7 @@ async function fetchDistrict(i){
 }
 function renderDistrictCards(){
  if(!$('district-cards'))return;
- renderDistrictSel(); /* 先出選擇掣＋預設天水圍卡（載入中或已有數據） */
+ renderDistrictSel(); /* 先出三個選擇掣，預設全部收起 */
  DISTRICT_CARDS.forEach((d,i)=>{if(!districtData[i])fetchDistrict(i);}); /* 三區預先抓齊 */
 }
 /* ===== 手動揀地區：點按位置名開清單，選擇會記住 ===== */
@@ -490,7 +489,7 @@ function renderWeather(place,wx,opts){
  const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  $('wx-upd').textContent=(opts&&opts.staleAt)
   ?'上次位置 '+fmtLocTime(opts.staleAt)+' · '+(locAttempt?locStatusText():'定位中…')
-  :(src==='hk'?'未能定位 · ':src==='manual'?'手動揀選 · ':'')+hm+' 更新';
+  :(src==='hk'?'未能定位 · 點按重新定位 · '+hm+' 更新':(src==='manual'?'手動揀選 · ':'')+hm+' 更新');
  $('wx-temp').innerHTML='<span class="hero-wrap"><span class="hero">'+Math.round(c.temperature_2m)+'°</span><small class="feels">'+Math.round(c.apparent_temperature)+'°</small></span>';
  $('wx-side').innerHTML='<div class="hero-icons"><span class="wx-icon">'+info[1]+'</span><span class="moon-icon" title="'+moon.name+'">'+moon.icon+'</span></div>'+
  '<div class="cond">'+info[0]+'</div>'+
