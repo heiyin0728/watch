@@ -1,216 +1,216 @@
 {
-  "updatedAt": "2026-12-21T07:48:51.342Z",
+  "updatedAt": "2026-12-21T17:18:51.469Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
     "headline": 0,
-    "am730": 0,
     "stheadline": 20,
+    "am730": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882327-20261221.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882381-20261221.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "證監會：涉環球戰略集團未經授權交易 共出售約3582萬元股份",
+      "title": "葵涌醫院男病房再多兩名病人感染水痘 正隔離治療情況穩定",
+      "summary": "葵涌醫院一個男病房，早前發現一名病人出現皮疹，經檢測後確診感染水痘。院方展開追蹤調查，再多兩名分別20歲及24歲病人，分別於本月14日及15日出現病徵，及後確診感染水痘。首名病人接受隔離治療後，已經康復，另外兩人仍然留醫，接受隔離治療，情況",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882381-20261221.htm",
+      "pubDate": 1797867856000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882379-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "36歲男子涉於旺角的商場叫囂及擲物件 被警方拘捕",
+      "summary": "警方晚上拘捕一名36歲男子，涉嫌「在公眾地方作出擾亂秩序的行為」，正被扣查。 警方下午4時許，接獲旺角一個商場的途人及保安報案，指一名男子在上址遊蕩及叫囂，並從高空拋擲店鋪展示用具。涉案男子其後往砵蘭街方向離去。事件中無人受傷。 警方晚上拘",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882379-20261221.htm",
+      "pubDate": 1797867685000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882376-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "陳國基：統籌好各項慶祝活動 陳茂波：全力落實五年規劃",
+      "summary": "國家主席習近平會見上京述職的行政長官李家超。政務司司長陳國基表示，明年是香港回歸祖國30周年，會按行政長官指示，統籌好各項慶祝活動，與社會各界共同展示「一國兩制」的成功實踐，凝聚愛國愛港力量，增強市民對國家的認同感、自豪感，營造共興回歸、共",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882376-20261221.htm",
+      "pubDate": 1797864106000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882374-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "強積金「全自由行」首階段今日開始實施",
+      "summary": "強積金「全自由行」首階段今日開始實施。 強積金「全自由行」是讓僱員可以把現職僱主所作的強制性供款所產生的強積金累算權益，轉移至他們自選的強積金計劃。 首階段涵蓋約100萬名於去年5月1日或之後，加入職場或曾轉職的僱員；而次階段就涵蓋2025",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882374-20261221.htm",
+      "pubDate": 1797863483000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882373-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "港大稱經國際考試渠道申請入讀內地生遠超學額 故增網上評估",
+      "summary": "港大要求部分經國際考試渠道申請入學的內地生，參與網上學術評估，考核英文口試、數學等。港大回覆查詢時表示，本輪經國際考試渠道申請入讀港大的內地學生人數，遠超相關課程可提供的學額，由於眾多申請人的學業成績相近，所以大學在首輪申請截止後決定增設網",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882373-20261221.htm",
+      "pubDate": 1797863077000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882371-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "李家超稱將有過千項慶祝回歸30周年活動涵蓋文化藝術體育盛事等",
+      "summary": "國家主席習近平下午會見上京述職的行政長官李家超。李家超晚上會見傳媒時表示，會利用明年香港回歸祖國30周年的機會，辦好慶祝活動，說好「一國兩制」成功實踐的故事。 李家超表示，各政策局及部門已經籌劃過千項多元化的慶祝活動，數目史無前例，涵蓋文化",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882371-20261221.htm",
+      "pubDate": 1797860516000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882368-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "李家超稱向習近平匯報包括宏福苑善後工作 會繼續支援災民需要",
+      "summary": "國家主席習近平會見上京述職的行政長官李家超。李家超晚上會見傳媒，表示向習近平匯報政府重點工作，包括宏福苑大火後的善後工作，指政府會繼續支援災民的經濟及生活需要，並推出長遠住宿安排，亦成立獨立委員會審視成因並提出改革，及認真追究責任，全面檢視",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882368-20261221.htm",
+      "pubDate": 1797858426000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882366-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "啟德體育園稱工人進行拆卸工程期間受傷 即時要求承辦商暫停工程",
+      "summary": "啟德體育園一個電視屏幕在約2米高墮下，擊中一名20多歲男員工，清醒送院治理，案件列作工業意外有人受傷。 啟德體育園回覆查詢時表示，一名由活動主辦方聘用的承辦商工作人員，下午約1時半在主場館進行拆卸工程期間受傷，經初步了解，受傷工人當時有佩戴",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882366-20261221.htm",
+      "pubDate": 1797858045000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882365-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "東華三院黃大仙醫院再多兩名女病人感染甲型流感 正隔離治療",
+      "summary": "東華三院黃大仙醫院早前公布一個甲型流感病毒個案組群，經接觸追蹤調查，在同一療養病房再發現多兩名分別48歲及76歲女病人，出現發燒或呼吸道感染徵狀，兩人均對甲型流感病毒呈陽性反應，現正接受隔離治療，其中一人因自身疾病情況嚴重，另一名病人情況穩",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882365-20261221.htm",
+      "pubDate": 1797856638000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882348-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月21日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882348-20261221.htm",
+      "pubDate": 1797854282000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882361-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台最低氣溫9.5度 大帽山一度跌破零度",
+      "summary": "天文台清晨錄得最低氣溫9.5度，再創入冬以來最低紀錄，新界及高地普遍嚴寒，氣溫降至7度或以下。大帽山氣溫曾一度跌至零下0.6度，是2024年1月以來再次跌破零度。 天文台預料未來數天氣溫稍為回升，周末會再轉冷，最低氣溫在11度左右。 編輯：",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882361-20261221.htm",
+      "pubDate": 1797854051000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882360-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "楊何蓓茵：政府對擅離職守人員「零容忍」",
+      "summary": "立法會公務員及資助機構員工事務委員會討論優化公務員紀律機制措施的實施情況。 公務員事務局局長楊何蓓茵表示，政府對擅離職守的公務員是「零容忍」，又說，如果公務員持續提交「輕工紙」，部門需要考慮有關人員在一段合理時間內，是否能夠繼續擔任原有崗位",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882360-20261221.htm",
+      "pubDate": 1797854048000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882358-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "立法會秘書處發布《專題快訊》政府全面優化3套資產管理優惠税制",
+      "summary": "立法會秘書處發布最新一期《專題快訊》，提到《香港第一個五年規劃》提出推進「金融+」戰略，鞏固香港在全球領先跨境財富管理中心的地位，致力強化香港聯通內外金融市場的「超級聯繫人」和「超級增值人」功能。 《專題快訊》提到，政府全面優化近年推出的3",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882358-20261221.htm",
+      "pubDate": 1797852498000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882357-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "教育局滙流升級計劃 資助小學可與另一資助或直資小學合併",
+      "summary": "教育局公布滙流升級計劃詳情，資助小學可申請與其他資助或直資小學合併，而官立小學只可與官立小學合併，合併後需營辦3班小一或以上，但不多於7班小一。每宗合併可獲200萬元一筆過額外津貼，及上限為300萬元的配對基金。 教育局表示， 若學校能證明",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882357-20261221.htm",
+      "pubDate": 1797852335000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882356-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "啟德體育園有電視屏幕疑從約2米高墜下 一名員工被擊中受傷",
+      "summary": "啟德體育園一個電視屏幕在約2米高墜下，擊中一名男員工，送院治理。 警方下午2時許接報，男員工其後被送往伊利沙伯醫院，送院時清醒，案件列作工業意外有人受傷。 編輯：任順熙",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882356-20261221.htm",
+      "pubDate": 1797851833000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882355-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "劉兆佳：習近平對李家超及特區政府過去幾年工作總體評價相當不錯",
+      "summary": "國家主席習近平對上京述職的行政長官李家超表示，中央對他及特區政府工作充分肯定。全國港澳研究會顧問劉兆佳認為，習近平對李家超及特區政府過去數年的工作，總體評價相當不錯，是對各方面成績的一種肯定。 今次是李家超本屆任期最後一次述職，劉兆佳表示，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882355-20261221.htm",
+      "pubDate": 1797851671000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882353-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "習近平聽取李家超述職 稱特區政府要更好統籌發展和安全",
+      "summary": "國家主席習近平下午在中南海瀛台會見到北京述職的香港特區行政長官李家超，聽取他對香港當前形勢和特區政府工作情況的滙報，兩人先握手。 新華社報道，習近平指出，一年以來，李家超帶領特區政府全面準確貫徹「一國兩制」方針，堅定維護國家主權、安全、發展",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882353-20261221.htm",
+      "pubDate": 1797850940000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882350-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "證監會發出全面指引 提升業界應對網絡安全事故能力",
+      "summary": "證監會發出3份通函，為業界提供清晰、務實的監管指引，加強網絡安全管控、提升應對事故的能力，保障客戶資產及資料安全。通函主要因應近期經紀行及持牌機構涉及虛擬資產相關業務的網絡安全事故增加，包括未經授權證券交易、虛擬資產提取，以及交易系統和客戶",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882350-20261221.htm",
+      "pubDate": 1797850773000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882351-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "消委會建議推動院舍適時提供更全面資訊 訂立院舍服務約章",
+      "summary": "消委會發表研究報告，指出不少長者入住院舍時情況迫切，但私營安老院舍收費安排可能欠清晰、入住協議條款不夠全面。 消委會建議，要推動院舍適時提供更全面資訊，訂立院舍服務約章等。 編輯：譚佩貞",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882351-20261221.htm",
+      "pubDate": 1797849963000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882347-20261221.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】李家超向國家領導人述職",
       "summary": "",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882327-20261221.htm",
-      "pubDate": 1797838454000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882323-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "深水埗有珠寶店懷疑被人持刀行劫 疑犯被制服",
-      "summary": "深水埗有珠寶店懷疑被人持刀行劫，疑犯被制服。 警方下午2時許接報，指有人懷疑持刀闖入大埔道一間珠寶店，並搶去金鏈，之後被制服。有職員手腳受傷。 編輯：任順熙",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882323-20261221.htm",
-      "pubDate": 1797837296000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882321-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "強積金首階段全自由行實施 分析指資產配置要考慮風險承受能力",
-      "summary": "強積金全自由行首階段正式實施，約100萬名在去年5月1日或之後入職的「打工仔女」，可以將僱主的累積強制性供款，全數轉至僱員自選的強積金計劃個人帳戶，每個公曆年，即是1月初至12月底，可以透過「積金易」平台轉移一次，毋須經過僱主批核。 「全自",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882321-20261221.htm",
-      "pubDate": 1797836937000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882315-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "金管局成立量子金融專家小組 提升香港金融業量子準備度",
-      "summary": "金管局宣布成立量子金融專家小組，將共同制訂措施，應對量子技術帶來的風險，並發掘量子運算在金融業的實際應用場景，提升香港金融業量子準備度。 專家小組初期工作涵蓋3個範疇，包括就後量子密碼學（PQC）制訂及試行過渡方案，協助金融機構在各項系統及",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882315-20261221.htm",
-      "pubDate": 1797835121000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882308-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "鴻昇證券：網絡安全事故涉及未經授權交易 正更換伺服器清除病毒",
-      "summary": "港交所表示，知悉有一家聯交所參與者的系統，出現懷疑網絡安全事故及懷疑未授權交易，參與者其後已自願暫停交易。港交所發言人指，得悉有個別交易所參與者同樣報告出現網絡安全問題，正繼續保持溝通，敦促業界做好網絡安全的準備。 證監會表示，就鴻昇證券近",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882308-20261221.htm",
-      "pubDate": 1797830866000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882311-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "楊何蓓茵：如公務員持續交「輕工紙」部門會考慮是否需轉職或退休",
-      "summary": "食環署13名小販管理隊人員早前被揭發擅離職守事件，根據新修訂的《公務人員管理命令》及《公務人員紀律規例》，他們被停職和扣起一半薪酬，下令對其中11名人員開展紀律處分程序，餘下2人的個案正在跟進。 公務員事務局局長楊何蓓茵出席立法會公務員及資",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882311-20261221.htm",
-      "pubDate": 1797830504000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882306-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "甯漢豪：渠務署全數接納審計署建議 致力提升排水設施能力",
-      "summary": "發展局局長甯漢豪出席立法會政府帳目委員會公開聆訊渠務署活化和改善河道及明渠的工作，表示審計署長報告書提出各項建議，渠務署全數接納。 甯漢豪表示，近年渠務署致力提升排水設施防洪能力，啟德河的排洪能力已由大約兩年一遇，大幅提升至現時200年一遇",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882306-20261221.htm",
-      "pubDate": 1797827855000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882302-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港交所：有交易所參與者系統出現懷疑未授權交易 已自願暫停交易",
-      "summary": "港交所發言人表示，知悉有一家聯交所參與者的系統，出現懷疑網絡安全事故及懷疑未授權交易，該參與者其後已自願暫停交易。 港交所發言人說，致力確保市場韌性及持續穩健運作，並正密切留意事態發展。交易所亦得悉有個別交易所參與者同樣報告出現網絡安全問題",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882302-20261221.htm",
-      "pubDate": 1797825870000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882297-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "鴻昇證券系統曾被入侵 證監會：要求相關券商審查及舉報可疑交易",
-      "summary": "證監會發言人表示，就鴻昇證券近日發生網絡安全事故，證監會迅速聯繫相關券商，要求審查及舉報可疑交易，並按照相關法律及監管規定，採取適當措施保障有關款項。 證監會將繼續密切監察事態發展，並在有需要時迅速採取行動。 鴻昇證券上星期四表示，交易系統",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882297-20261221.htm",
-      "pubDate": 1797822965000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882296-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "林永和稱氣溫急降增加健康風險 獨居長者或需留意及協助",
-      "summary": "在寒冷天氣下，長者安居協會表示，昨日收到92宗緊急求助個案，較過去一個月每日平均86.3宗，增加6.6%。 家庭醫生林永和在本台節目《千禧年代》表示，氣溫急降增加健康風險，尤其有心血管疾病、糖尿病、腎功能、氣管或關節有問題的人士。近日因為天",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882296-20261221.htm",
-      "pubDate": 1797821846000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882293-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "大帽山道來回方向近荃錦公路已解封",
-      "summary": "運輸署表示，較早前因寒冷天氣封閉的大帽山道來回方向近荃錦公路，已於早上約8時半全線解封。 編輯：譚佩貞",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882293-20261221.htm",
-      "pubDate": 1797821140000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882290-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "消委會2019年至上月收86宗涉私營安老院投訴 涉款近59萬",
-      "summary": "消委會發表有關私營安老院的研究，截至今年4月，在全港822間安老院當中，私營安老院佔整體的75%，提供近52000個宿位。消委會2019至今年11月，接獲86宗私營安老院相關投訴，涉款近59萬元，當中61宗投訴涉及價格或收費爭議。 消委會去",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882290-20261221.htm",
-      "pubDate": 1797820215000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882284-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月21日《社評摘要》",
-      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882284-20261221.htm",
-      "pubDate": 1797816657000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882282-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月21日《報章摘要》",
-      "summary": "每日搜羅本港主要報章要聞，緊貼社會動態。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882282-20261221.htm",
-      "pubDate": 1797816636000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882275-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "霜凍警告取消",
-      "summary": "霜凍警告在上午7時45分取消。 編輯︰張萬燕",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882275-20261221.htm",
-      "pubDate": 1797810719000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882273-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "中原及美聯10大屋苑周末成交均增至5宗",
-      "summary": "剛過去周末，中原及美聯10大屋苑均錄得5宗成交，按星期各增加2宗。 美聯15大指標屋苑亦錄得5宗成交，同樣按星期增加2宗。 美聯表示，年底是樓市傳統淡季，不少市民外遊或提早做節，影響周末二手睇樓活動及成交表現。市場預料聯儲局明年仍有進一步收",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882273-20261221.htm",
-      "pubDate": 1797810619000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882267-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "強烈季候風信號取消",
-      "summary": "強烈季候風信號在早上7時05分取消。 編輯：許敬軒",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882267-20261221.htm",
-      "pubDate": 1797808831000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882266-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "寒冷天氣警告生效 天文台錄得最低氣溫9.5度是入冬以來最低",
-      "summary": "寒冷天氣警告生效。 截至早上6時半，天文台錄得最低氣溫9.5度，是入冬以來的最低紀錄。由於天朗氣清，新界部分地區輻射冷卻較為明顯，氣溫降至7度或以下。 天文台預測早上寒冷，新界嚴寒，高地氣溫顯著較低，並可能結冰。展望冬至早上仍然相當清涼，星",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882266-20261221.htm",
-      "pubDate": 1797808690000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882259-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "截至清晨5時半 天文台錄得最低氣溫9.5度是入冬以來最低紀錄",
-      "summary": "寒冷天氣警告、強烈季候風信號和霜凍警告生效。 截至清晨5時半，天文台錄得最低氣溫9.5度，是入冬以來的最低紀錄。由於天朗氣清，新界部分地區的輻射冷卻較為明顯，氣溫降至7度或以下。 天文台在特別天氣提示中表示，受強烈冬季季候風影響，本港今早天",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882259-20261221.htm",
-      "pubDate": 1797803559000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882249-20261221.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台料今早市區最低約8度 高地氣溫顯著較低並可能結冰",
-      "summary": "寒冷天氣警告、強烈季候風信號和霜凍警告生效。 天文台表示，受強烈冬季季候風影響，本港今早天氣寒冷，市區最低氣溫8度左右，新界嚴寒，高地氣溫顯著較低，並可能結冰。由於天朗氣清，晚間輻射冷卻頗為顯著，新界內陸地區有機會出現結霜現象，提醒市民注意",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882249-20261221.htm",
-      "pubDate": 1797783214000
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882347-20261221.htm",
+      "pubDate": 1797848708000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
