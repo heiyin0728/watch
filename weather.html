@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-weather-almanac v2026-12-21-1344 -->
+<!-- hk-weather-almanac v2026-12-21-1436 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
@@ -14,8 +14,8 @@ if(w<=340||(long<=520&&short<=460)||(('ontouchstart'in window)&&long<=560&&short
 html,body{height:100%;overflow-x:hidden;overscroll-behavior:none;max-width:100%}
 body{margin:0;background:#000;color:#fff;font-family:-apple-system,"Noto Sans TC",sans-serif;overflow:hidden;position:relative}
 .wrap{max-width:1100px;width:100%;margin:0 auto;padding:0 10px;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.headwrap{overflow:hidden;flex:0 0 auto;will-change:height}.tabs{will-change:transform}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#000;padding:5px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#000;padding:5px 0;margin:0}
+.loc{cursor:pointer}.loc-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.loc-picker button{border:1px solid #3f3f46;background:#1c1c1f;color:#fff;border-radius:999px;padding:8px 14px;font-size:16px;font-weight:800;cursor:pointer}.loc-picker button.on{background:#0284c7;border-color:#0284c7}
 .tabs button{min-height:38px;border:0;border-radius:12px;background:#1c1c1f;color:#a1a1aa;font-size:16px;font-weight:800;cursor:pointer;padding:4px 0}
 .pager{flex:1 1 auto;min-height:0;width:100%;overflow:hidden;position:relative;overscroll-behavior:none;touch-action:pan-y;clip-path:inset(0);isolation:isolate;background:#000}
 .ptrack{display:flex;width:400%;height:100%;transform:translate3d(0,0,0)}
@@ -88,24 +88,18 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 </head>
 <body>
 <div class="wrap">
-<div class="headwrap" id="headwrap"><nav class="tabs" id="tabs">
-<button data-tab="current" class="on" onclick="switchTab('current')">即時</button>
-<button data-tab="forecast" onclick="switchTab('forecast')">七日</button>
-<button data-tab="airport" onclick="switchTab('airport')">機場</button>
-<button data-tab="almanac" onclick="switchTab('almanac')">通勝</button>
-</nav></div>
 <div class="pager" id="pager"><div class="ptrack" id="track">
-<section class="page" id="tab-current"><div class="page-inner">
+<section class="page" id="tab-current"><div class="page-inner"><nav class="tabs"><button data-tab="current" class="on" onclick="switchTab('current')">即時</button><button data-tab="forecast" onclick="switchTab('forecast')">七日</button><button data-tab="airport" onclick="switchTab('airport')">機場</button><button data-tab="almanac" onclick="switchTab('almanac')">通勝</button></nav>
 <div class="card" id="wx-card">
 <div class="wx-top"><div class="wx-top-left"><div><span class="loc" id="loc-name">定位中…</span><span class="upd" id="wx-upd"></span></div><div id="wx-temp"></div></div><div class="wx-top-right" id="wx-side"></div></div>
-<div id="wx-body"><p class="muted">正在取得實時定位同天氣…</p></div>
+<div class="loc-picker" id="loc-picker" hidden></div><div id="wx-body"><p class="muted">正在取得實時定位同天氣…</p></div>
 </div>
 <div class="card"><div class="big">未來 24 小時</div><div class="hourly" id="hourly"></div></div>
 </div></section>
 
-<section class="page" id="tab-forecast"><div class="page-inner"><div class="big" style="margin:8px 2px">七日預報</div><div id="days"></div></div></section>
+<section class="page" id="tab-forecast"><div class="page-inner"><nav class="tabs"><button data-tab="current" class="on" onclick="switchTab('current')">即時</button><button data-tab="forecast" onclick="switchTab('forecast')">七日</button><button data-tab="airport" onclick="switchTab('airport')">機場</button><button data-tab="almanac" onclick="switchTab('almanac')">通勝</button></nav><div class="big" style="margin:8px 2px">七日預報</div><div id="days"></div></div></section>
 
-<section class="page" id="tab-airport"><div class="page-inner">
+<section class="page" id="tab-airport"><div class="page-inner"><nav class="tabs"><button data-tab="current" class="on" onclick="switchTab('current')">即時</button><button data-tab="forecast" onclick="switchTab('forecast')">七日</button><button data-tab="airport" onclick="switchTab('airport')">機場</button><button data-tab="almanac" onclick="switchTab('almanac')">通勝</button></nav>
 <div class="card">
 <div class="taf-head">赤鱲角機場 TAF <span class="muted" id="taf-meta">載入中…</span></div>
 <div class="mono" id="taf-raw" style="margin-top:8px"></div>
@@ -114,7 +108,7 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 <button class="retry" onclick="loadTAF(true)">重新載入 TAF</button>
 </div></section>
 
-<section class="page" id="tab-almanac"><div class="page-inner">
+<section class="page" id="tab-almanac"><div class="page-inner"><nav class="tabs"><button data-tab="current" class="on" onclick="switchTab('current')">即時</button><button data-tab="forecast" onclick="switchTab('forecast')">七日</button><button data-tab="airport" onclick="switchTab('airport')">機場</button><button data-tab="almanac" onclick="switchTab('almanac')">通勝</button></nav>
 <div class="card alm-hero">
 <div class="alm-top"><span class="gold" id="alm-date" style="font-weight:900"></span><span class="zbadge" id="alm-zodiac"></span></div>
 <div class="alm-lunar" id="alm-lunar"></div>
@@ -128,7 +122,7 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 </div></section>
 </div></div>
 </div>
-<div class="ver">v1344</div>
+<div class="ver">v1436</div>
 
 <script>
 "use strict";
@@ -139,20 +133,8 @@ const COMPASS=['北','東北','東','東南','南','西南','西','西北'];
 const compass=d=>COMPASS[Math.round(((d%360)+360)%360/45)%8];
 const TABS=['current','forecast','airport','almanac'];
 let curTab='current';
-const track=$('track'),headwrap=$('headwrap'),tabsEl=$('tabs');
-let headH=0;const lastScroll={};
-/* 頁頂跟隨頁面滑動（似新聞網頁來源列）：按鈕列喺捲動流入面，捲幾多走幾多，
-   translateY=-scrollTop（封頂頁頂高度），容器高度同步縮，內容自然補上，無跳動、無即時開關 */
-function applyHead(){const pg=$('tab-'+curTab);if(!pg||!headH)return;
- const off=Math.max(0,Math.min(headH,pg.scrollTop||0));
- headwrap.style.height=(headH-off)+'px';
- tabsEl.style.transform='translateY('+(-off)+'px)';}
-function measureHead(){headwrap.style.height='auto';tabsEl.style.transform='none';
- headH=headwrap.offsetHeight;applyHead();}
-TABS.forEach(x=>{const pg=$('tab-'+x);lastScroll[x]=0;
- pg.addEventListener('scroll',()=>{lastScroll[x]=pg.scrollTop;
-  if(x===curTab)applyHead();},{passive:true});});
-addEventListener('resize',()=>{measureHead();setTrack(0,false);});
+const track=$('track');
+addEventListener('resize',()=>setTrack(0,false));
 function pageW(){return ($('pager')&&$('pager').clientWidth)||innerWidth||360;}
 function setTrack(dx,animate){
  /* px 計：軌道闊 400%，每頁 = pager 闊；transform 只用 px，唔用 %，避免同軌道闊度混淆 */
@@ -161,7 +143,6 @@ function setTrack(dx,animate){
 function switchTab(t,fromSwipe){curTab=t;
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  setTrack(0,true);
- applyHead(); /* 頁頂狀態跟新頁自己嘅 scrollTop：新頁喺頂就全顯示，捲過就按嗰頁位置收起 */
  if(t==='airport')loadTAF(false);}
 /* 左右滑動切換分頁：四頁並排軌道跟手拖動，放手吸附；快 flick、慢拖、極慢長拖都切到；頁頂唔跟住郁，唔會重影 */
 (function(){let sx=0,sy=0,dx=0,dy=0,skip=false,lock=null,active=false,swipedAt=0,pts=[],pid=null;
@@ -227,11 +208,15 @@ if(window.PointerEvent){
 }
 document.addEventListener('click',e=>{if(Date.now()-swipedAt<350){e.preventDefault();e.stopPropagation();}},true);
 })();
-measureHead();setTrack(0,false);
+setTrack(0,false);
 /* 點按天氣卡即時更新 */
 (function(){let sx=0,sy=0;const c=$('wx-card');
 c.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
-c.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)<10)refreshWeather(true);});})();
+c.addEventListener('pointerup',e=>{if(e.target.closest&&e.target.closest('.loc-picker'))return;if(Math.hypot(e.clientX-sx,e.clientY-sy)<10)refreshWeather(true);});
+const ln=$('loc-name');
+ln.addEventListener('pointerdown',e=>e.stopPropagation());
+ln.addEventListener('pointerup',e=>{e.stopPropagation();toggleLocPicker();});
+ln.addEventListener('click',e=>e.stopPropagation());})();
 
 /* 香港十八區（區中心座標，以最近區中心判定） */
 const DISTRICTS=[
@@ -298,6 +283,7 @@ const locStore={
  set(v){try{localStorage.setItem(LOC_KEY,JSON.stringify(v));}catch(e){}}};
 let locCoords=null,locAt=0,locPlace=null,locStale=false,locRendered=false;
 let locWatchId=null,locRetryTimer=null,locAttempt=0,locDenied=false,locStarted=false;
+let locSource=null,locManual=false,ipLoading=false,ipRetryTimer=null; /* gps|ip|manual|cache */
 let wxSeq=0,wxRetryTimer=null,lastWxAt=0;
 const LOC_BACKOFF=[5,10,20,30,60]; /* 秒，封頂 60 秒一路重試 */
 function fmtLocTime(ts){const d=new Date(ts),n=new Date();
@@ -305,14 +291,15 @@ function fmtLocTime(ts){const d=new Date(ts),n=new Date();
  return (d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate())
   ?hm:(d.getMonth()+1)+'/'+d.getDate()+' '+hm;}
 function locStatusText(){
- return locDenied?'定位權限被拒，請喺 iPhone「設定 → 私隱 → 定位服務 → Safari」允許定位'
+ return locDenied?'手錶未能取得 GPS，改用網絡定位中…'
   :'定位重試中…（第 '+locAttempt+' 次）';}
 function showLocError(){
+ if(locRendered&&(locSource==='ip'||locSource==='manual'))return; /* 網絡/手動位置顯示緊，唔好俾 GPS 失敗覆蓋 */
  if(locRendered){ /* 有上次位置天氣顯示緊：只更新標示，唔好成版清空 */
   $('wx-upd').textContent='上次位置 '+fmtLocTime(locAt)+' · '+locStatusText();return;}
  $('loc-name').textContent='未能定位';$('wx-temp').innerHTML='';$('wx-side').innerHTML='';
  $('wx-upd').textContent='';
- $('wx-body').innerHTML='<p>'+locStatusText()+'<br>會自動一直重試，定位成功即顯示天氣。</p>'+
+ $('wx-body').innerHTML='<p>'+locStatusText()+'<br>網絡定位係大約位置；亦可點按上方位置名手動揀地區。</p>'+
   '<button class="retry" onclick="refreshWeather(true)">立即再試</button>';
 }
 async function showWeatherFor(lat,lon,opts){
@@ -325,7 +312,7 @@ async function showWeatherFor(lat,lon,opts){
   if(seq!==wxSeq)return;
   locPlace=place;locRendered=true;lastWxAt=Date.now();
   renderWeather(place,wx,opts);
-  if(!opts.staleAt)locStore.set({lat:lat,lon:lon,at:locAt||Date.now(),place:place});
+  if(!opts.staleAt)locStore.set({lat:lat,lon:lon,at:locAt||Date.now(),place:place,source:opts.source||locSource||'gps'});
  }catch(e){ /* 天氣抓取失敗唔等於定位失敗：保留定位，自動重試天氣 */
   if(seq!==wxSeq)return;
   if(!locRendered){
@@ -333,28 +320,31 @@ async function showWeatherFor(lat,lon,opts){
    $('wx-body').innerHTML='<p>天氣資料載入失敗，重試中…</p>';
   }else $('wx-upd').textContent='天氣更新失敗，重試中…';
   clearTimeout(wxRetryTimer);
-  wxRetryTimer=setTimeout(()=>{if(locCoords)showWeatherFor(locCoords.lat,locCoords.lon,locStale?{staleAt:locAt}:{});},10000);
+  wxRetryTimer=setTimeout(()=>{if(locCoords)showWeatherFor(locCoords.lat,locCoords.lon,locStale?{staleAt:locAt,source:locSource}:{source:locSource});},10000);
  }
 }
 function onLocSuccess(pos){
- clearTimeout(locRetryTimer);locAttempt=0;locDenied=false;
+ if(locManual)return; /* 手動揀選優先，唔俾 GPS 覆蓋 */
+ clearTimeout(locRetryTimer);clearTimeout(ipRetryTimer);locAttempt=0;locDenied=false;locSource='gps';
  const lat=pos.coords.latitude,lon=pos.coords.longitude;
  const moved=!locCoords||Math.hypot((lat-locCoords.lat)*111000,(lon-locCoords.lon)*102600)>300;
  const wasStale=locStale;
  locCoords={lat:lat,lon:lon};locAt=pos.timestamp||Date.now();locStale=false;
- locStore.set({lat:lat,lon:lon,at:locAt,place:locPlace});
- if(moved||wasStale||!locRendered||Date.now()-lastWxAt>600000)showWeatherFor(lat,lon,{});
+ locStore.set({lat:lat,lon:lon,at:locAt,place:locPlace,source:'gps'});
+ if(moved||wasStale||!locRendered||Date.now()-lastWxAt>600000)showWeatherFor(lat,lon,{source:'gps'});
 }
 function onLocError(err){
- if(err&&err.code===1)locDenied=true;
+ /* watchOS Safari 即使 iPhone 已允許定位都可能回 PERMISSION_DENIED（無法彈授權窗）：
+    唔再叫用戶改設定，改用網絡定位，GPS 只係背景偶爾再試，成功即升級 */
+ if(err&&err.code===1){locDenied=true;startIpLocation();}
  locAttempt++;
  showLocError();
  clearTimeout(locRetryTimer);
- const wait=LOC_BACKOFF[Math.min(locAttempt-1,LOC_BACKOFF.length-1)];
- locRetryTimer=setTimeout(attemptLocate,wait*1000); /* 一直重試直至成功 */
+ const wait=locDenied?300:LOC_BACKOFF[Math.min(locAttempt-1,LOC_BACKOFF.length-1)];
+ locRetryTimer=setTimeout(attemptLocate,wait*1000);
 }
 function attemptLocate(){
- if(!navigator.geolocation){locDenied=true;locAttempt++;showLocError();return;}
+ if(!navigator.geolocation){locDenied=true;locAttempt++;startIpLocation();showLocError();return;}
  /* 低精度優先（手錶快好多、少逾時），隔輪試高精度；maximumAge 10 分鐘用快取位置即刻有結果 */
  const high=(locAttempt%2===1);
  navigator.geolocation.getCurrentPosition(onLocSuccess,onLocError,
@@ -367,22 +357,81 @@ function refreshWeather(force){
  if(!locStarted){
   locStarted=true;
   const cache=locStore.get();
-  if(cache&&typeof cache.lat==='number'){ /* 先顯示上次位置天氣（標明時間），同時背景定位 */
-   locCoords={lat:cache.lat,lon:cache.lon};locAt=cache.at||0;locPlace=cache.place||null;locStale=true;
-   showWeatherFor(cache.lat,cache.lon,{staleAt:locAt});
+  if(cache&&typeof cache.lat==='number'){ /* 先顯示上次/手動/網絡位置（標明來源），同時背景定位 */
+   locCoords={lat:cache.lat,lon:cache.lon};locAt=cache.at||0;locPlace=cache.place||null;
+   locSource=cache.source||'cache';locManual=(locSource==='manual');locStale=!locManual;
+   showWeatherFor(cache.lat,cache.lon,locManual?{source:'manual'}:{staleAt:locAt,source:locSource});
   }
   try{ /* Permissions API：權限一開即刻再試 */
    if(navigator.permissions&&navigator.permissions.query)
     navigator.permissions.query({name:'geolocation'}).then(function(st){
-     if(st.state==='denied'){locDenied=true;showLocError();}
+     if(st.state==='denied'){locDenied=true;startIpLocation();showLocError();}
      st.onchange=function(){if(st.state==='granted'){locDenied=false;attemptLocate();}
-      else if(st.state==='denied'){locDenied=true;showLocError();}};
+      else if(st.state==='denied'){locDenied=true;startIpLocation();showLocError();}};
     }).catch(function(){});
   }catch(e){}
  }
  if(force){clearTimeout(locRetryTimer);locAttempt=0;
-  if(locCoords&&!locStale)showWeatherFor(locCoords.lat,locCoords.lon,{});}
+  if(locCoords&&!locStale)showWeatherFor(locCoords.lat,locCoords.lon,{source:locSource});
+  if(locManual)return; /* 手動位置：只更新天氣 */
+  if(locDenied)startIpLocation();}
  attemptLocate();
+}
+
+/* ===== 網絡定位後備（watchOS Safari 攞唔到 GPS 時）：IP 大約位置，誠實標示 ===== */
+function ipFetch(url,parse){
+ return new Promise(function(resolve,reject){
+  const ctl=('AbortController'in window)?new AbortController():null;
+  const to=setTimeout(function(){if(ctl)ctl.abort();reject(new Error('timeout'));},8000);
+  fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw new Error('http');return r.json();})
+   .then(function(j){clearTimeout(to);const c=parse(j);
+    if(c&&isFinite(c.lat)&&isFinite(c.lon)&&Math.abs(c.lat)<=90&&Math.abs(c.lon)<=180)resolve(c);
+    else reject(new Error('bad'));})
+   .catch(function(e){clearTimeout(to);reject(e);});
+ });
+}
+function startIpLocation(){
+ if(ipLoading||locManual)return;
+ if(locSource==='gps'&&!locStale&&locRendered)return; /* 已有真 GPS */
+ ipLoading=true;
+ const jobs=[
+  ipFetch('https://get.geojs.io/v1/ip/geo.json',j=>({lat:parseFloat(j.latitude),lon:parseFloat(j.longitude)})),
+  ipFetch('https://ipwho.is/',j=>j&&j.success!==false?{lat:j.latitude,lon:j.longitude}:null),
+  ipFetch('https://ipapi.co/json/',j=>j&&!j.error?{lat:j.latitude,lon:j.longitude}:null)];
+ let done=false,fails=0;
+ jobs.forEach(function(job){job.then(function(c){
+   if(done)return;done=true;ipLoading=false;
+   if(locManual||(locSource==='gps'&&!locStale))return;
+   locCoords={lat:c.lat,lon:c.lon};locAt=Date.now();locStale=false;locSource='ip';
+   showWeatherFor(c.lat,c.lon,{source:'ip'});
+  }).catch(function(){fails++;
+   if(fails===jobs.length&&!done){ipLoading=false;
+    if(!locRendered)showLocError();
+    clearTimeout(ipRetryTimer);
+    ipRetryTimer=setTimeout(startIpLocation,30000); /* 網絡定位都一直重試 */
+   }});});
+}
+/* ===== 手動揀地區：點按位置名開清單，選擇會記住 ===== */
+const MANUAL_PLACES=['天水圍','元朗','屯門','荃灣','葵涌','沙田','馬鞍山','大埔','上水','粉嶺','西貢','將軍澳','觀塘','黃大仙','九龍城','旺角','油麻地','尖沙咀','深水埗','銅鑼灣','灣仔','中環','北角','柴灣','香港仔','東涌'];
+function buildLocPicker(){
+ const box=$('loc-picker');if(!box)return;
+ box.innerHTML='<button onclick="chooseAuto()">自動定位</button>'+
+  MANUAL_PLACES.map(n=>'<button class="'+(locManual&&locPlace===n?'on':'')+'" onclick="chooseLocality(\''+n+'\')">'+n+'</button>').join('');
+}
+function toggleLocPicker(){const box=$('loc-picker');if(!box)return;
+ if(box.hidden){buildLocPicker();box.hidden=false;}else box.hidden=true;}
+function chooseLocality(name){
+ const L=LOCALITIES.find(x=>x[0]===name);if(!L)return;
+ locManual=true;locSource='manual';locStale=false;locPlace=name;
+ locCoords={lat:L[2],lon:L[3]};locAt=Date.now();
+ locStore.set({lat:L[2],lon:L[3],at:locAt,place:name,source:'manual'});
+ const box=$('loc-picker');if(box)box.hidden=true;
+ showWeatherFor(L[2],L[3],{source:'manual'});
+}
+function chooseAuto(){
+ locManual=false;locSource=null;locStale=true;
+ const box=$('loc-picker');if(box)box.hidden=true;
+ attemptLocate();startIpLocation(); /* GPS 優先，網絡定位做後備，GPS 成功即升級 */
 }
 async function reverseGeocode(lat,lon){
  try{const r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=zh');
@@ -397,11 +446,12 @@ async function fetchWeather(lat,lon){
 }
 function renderWeather(place,wx,opts){
  const c=wx.current,d=wx.daily,info=wmo(c.weather_code),moon=moonPhase(new Date());
- $('loc-name').textContent='📍 '+place;
- const now=new Date();
+ const src=(opts&&opts.source)||locSource;
+ $('loc-name').textContent='📍 '+(src==='ip'?'網絡定位約 · ':'')+place;
+ const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  $('wx-upd').textContent=(opts&&opts.staleAt)
   ?'上次位置 '+fmtLocTime(opts.staleAt)+' · '+(locAttempt?locStatusText():'定位中…')
-  :String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+' 更新';
+  :(src==='manual'?'手動揀選 · ':src==='ip'?'大約位置 · ':'')+hm+' 更新';
  $('wx-temp').innerHTML='<span class="hero-wrap"><span class="hero">'+Math.round(c.temperature_2m)+'°</span><small class="feels">'+Math.round(c.apparent_temperature)+'°</small></span>';
  $('wx-side').innerHTML='<div class="hero-icons"><span class="wx-icon">'+info[1]+'</span><span class="moon-icon" title="'+moon.name+'">'+moon.icon+'</span></div>'+
  '<div class="cond">'+info[0]+'</div>'+
