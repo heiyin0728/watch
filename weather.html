@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-weather-almanac v2026-12-21-1436 -->
+<!-- hk-weather-almanac v2026-12-21-1514 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
@@ -15,13 +15,13 @@ html,body{height:100%;overflow-x:hidden;overscroll-behavior:none;max-width:100%}
 body{margin:0;background:#000;color:#fff;font-family:-apple-system,"Noto Sans TC",sans-serif;overflow:hidden;position:relative}
 .wrap{max-width:1100px;width:100%;margin:0 auto;padding:0 10px;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#000;padding:5px 0;margin:0}
-.loc{cursor:pointer}.loc-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.loc-picker button{border:1px solid #3f3f46;background:#1c1c1f;color:#fff;border-radius:999px;padding:8px 14px;font-size:16px;font-weight:800;cursor:pointer}.loc-picker button.on{background:#0284c7;border-color:#0284c7}
+.loc{cursor:pointer}.loc-share{border:1px solid #3f3f46;background:#1c1c1f;color:#fff;border-radius:999px;padding:2px 8px;font-size:14px;cursor:pointer;vertical-align:middle;margin-left:6px}.loc-note{flex:1 1 100%;color:#a1a1aa;font-size:14px;line-height:1.5}.loc-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.loc-picker button{border:1px solid #3f3f46;background:#1c1c1f;color:#fff;border-radius:999px;padding:8px 14px;font-size:16px;font-weight:800;cursor:pointer}.loc-picker button.on{background:#0284c7;border-color:#0284c7}
 .tabs button{min-height:38px;border:0;border-radius:12px;background:#1c1c1f;color:#a1a1aa;font-size:16px;font-weight:800;cursor:pointer;padding:4px 0}
 .pager{flex:1 1 auto;min-height:0;width:100%;overflow:hidden;position:relative;overscroll-behavior:none;touch-action:pan-y;clip-path:inset(0);isolation:isolate;background:#000}
 .ptrack{display:flex;width:400%;height:100%;transform:translate3d(0,0,0)}
 .page{flex:0 0 25%;width:25%;max-width:25%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;touch-action:pan-y;padding-bottom:14px;background:#000;box-sizing:border-box}
 .page-inner{min-height:100%;max-width:100%;overflow-x:hidden}
-.taf-head{white-space:nowrap;font-weight:900;font-size:min(17px,4.3vw);line-height:1.4}
+.taf-head{white-space:nowrap;font-weight:900;font-size:min(17px,4.3vw);line-height:1.4;width:100%;overflow:hidden}
 .taf-head .muted{font-weight:700}
 .tabs button.on{background:#0284c7;color:#fff}
 .card{background:#141416;border:1px solid #27272a;border-radius:20px;padding:14px;margin:10px 0}
@@ -38,12 +38,12 @@ body{margin:0;background:#000;color:#fff;font-family:-apple-system,"Noto Sans TC
 .warn-in{font-size:17px;font-weight:800;color:#fde68a;margin-top:2px;line-height:1.4;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 .cell{background:#000;border-radius:14px;padding:10px 4px;text-align:center;font-size:21px;font-weight:900}
-.hourly{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
-.hour{background:#000;border-radius:14px;text-align:center;padding:8px 1px;font-size:14px;line-height:1.35;min-width:0}
-.hour-icon{font-size:22px;line-height:1.2}
-.hour-rain{color:#38bdf8;font-size:13px}
+.hourly{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.hour{background:#000;border-radius:14px;text-align:center;padding:10px 1px;font-size:16px;line-height:1.4;min-width:0}
+.hour-icon{font-size:26px;line-height:1.2}
+.hour-rain{color:#38bdf8;font-size:15px}
 .day{display:flex;justify-content:space-between;align-items:center;background:#141416;border:1px solid #27272a;border-radius:16px;padding:12px;margin:6px 0;font-size:18px;cursor:pointer}
-.detail{color:#d4d4d8;font-size:16px;padding:0 12px 10px}
+.detail{color:#d4d4d8;font-size:18px;font-weight:700;padding:2px 12px 12px;line-height:1.5}
 .mono{font-family:ui-monospace,Menlo,monospace;word-break:break-word;line-height:1.55;font-size:17px}
 .decode div{padding:8px 0;border-bottom:1px solid #27272a;font-size:18px;line-height:1.45}
 .decode b{color:#7dd3fc}
@@ -76,14 +76,14 @@ button.retry{min-height:48px;width:100%;border:0;border-radius:14px;background:#
 html.watch .wrap{padding:0 6px}html.watch .tabs{gap:.25rem;padding:.25rem 0}html.watch .tabs button{min-height:1.85rem;font-size:.88rem;border-radius:.6rem;padding:.1rem 0}html.watch .taf-head{font-size:.7rem}
 html.watch .hero{font-size:3rem}html.watch .feels{font-size:2.05rem}html.watch .hero-wrap{padding-right:3.3rem}
 html.watch .wx-icon{font-size:1.5rem}html.watch .moon-icon{font-size:1.2rem}html.watch .hero-icons{min-height:1.6rem;gap:.2rem}
-html.watch .loc{font-size:.85rem}html.watch .upd{font-size:.65rem;margin-left:.25rem}html.watch .hour{font-size:.55rem;padding:.3rem 0;border-radius:.5rem}html.watch .hour-icon{font-size:.85rem}html.watch .hour-rain{font-size:.5rem}html.watch .hourly{gap:.25rem}
+html.watch .loc{font-size:.85rem}html.watch .upd{font-size:.65rem;margin-left:.25rem}html.watch .hour{font-size:.78rem;padding:.4rem 0;border-radius:.5rem}html.watch .hour-icon{font-size:1.15rem}html.watch .hour-rain{font-size:.72rem}html.watch .hourly{gap:.25rem}
 html.watch .cond{font-size:.8rem;white-space:normal;max-width:7rem;margin-left:auto}html.watch .warn-in{font-size:.75rem;white-space:normal;max-width:7rem;margin-left:auto}html.watch .upd{display:block;margin-left:0}
 html.watch .cell{font-size:1rem;padding:.45rem .1rem}
 html.watch .card{padding:.6rem;border-radius:.9rem}
-html.watch .day{font-size:.95rem}html.watch .mono{font-size:.85rem}html.watch .decode div{font-size:.95rem}
+html.watch .day{font-size:.95rem}html.watch .detail{font-size:.95rem}html.watch .mono{font-size:.85rem}html.watch .decode div{font-size:.95rem}
 html.watch .big{font-size:1.15rem}html.watch .pillar .gz{font-size:1.5rem}
 html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-next{font-size:1.05rem}
-@media(min-width:768px){.bazi{grid-template-columns:repeat(4,1fr)}.hero{font-size:88px}.feels{font-size:58px}.hero-wrap{padding-right:96px}.hourly{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:768px){.bazi{grid-template-columns:repeat(4,1fr)}.hero{font-size:88px}.feels{font-size:58px}.hero-wrap{padding-right:96px}.hourly{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -91,7 +91,7 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 <div class="pager" id="pager"><div class="ptrack" id="track">
 <section class="page" id="tab-current"><div class="page-inner"><nav class="tabs"><button data-tab="current" class="on" onclick="switchTab('current')">即時</button><button data-tab="forecast" onclick="switchTab('forecast')">七日</button><button data-tab="airport" onclick="switchTab('airport')">機場</button><button data-tab="almanac" onclick="switchTab('almanac')">通勝</button></nav>
 <div class="card" id="wx-card">
-<div class="wx-top"><div class="wx-top-left"><div><span class="loc" id="loc-name">定位中…</span><span class="upd" id="wx-upd"></span></div><div id="wx-temp"></div></div><div class="wx-top-right" id="wx-side"></div></div>
+<div class="wx-top"><div class="wx-top-left"><div><span class="loc" id="loc-name">定位中…</span><button class="loc-share" id="loc-share" hidden title="複製電話定位連結俾手錶開" onclick="sharePhoneLoc(event)">🔗</button><span class="upd" id="wx-upd"></span></div><div id="wx-temp"></div></div><div class="wx-top-right" id="wx-side"></div></div>
 <div class="loc-picker" id="loc-picker" hidden></div><div id="wx-body"><p class="muted">正在取得實時定位同天氣…</p></div>
 </div>
 <div class="card"><div class="big">未來 24 小時</div><div class="hourly" id="hourly"></div></div>
@@ -122,7 +122,7 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 </div></section>
 </div></div>
 </div>
-<div class="ver">v1436</div>
+<div class="ver">v1529</div>
 
 <script>
 "use strict";
@@ -155,7 +155,7 @@ function gStart(x,y,target,id){
  if(active)return; /* 第二隻手指唔好重置手勢，免軌道跳位卡住 */
  pid=(id===undefined?null:id);
  sx=x;sy=y;dx=0;dy=0;lock=null;active=true;pts=[{x:x,t:Date.now()}];
- skip=!!(target&&target.closest&&target.closest('.tabs'));}
+ skip=!!(target&&target.closest&&target.closest('.loc-picker')); /* 全頁任何位置可滑（包括分頁掣列/卡片/格仔/空白），只排除地區選擇清單 */}
 function gMove(x,y,ev,id){
  if(!active||skip)return;
  if(pid!==null&&id!==undefined&&id!==pid)return;
@@ -212,10 +212,11 @@ setTrack(0,false);
 /* 點按天氣卡即時更新 */
 (function(){let sx=0,sy=0;const c=$('wx-card');
 c.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
-c.addEventListener('pointerup',e=>{if(e.target.closest&&e.target.closest('.loc-picker'))return;if(Math.hypot(e.clientX-sx,e.clientY-sy)<10)refreshWeather(true);});
+c.addEventListener('pointerup',e=>{if(e.target.closest&&(e.target.closest('.loc-picker')||e.target.closest('.loc-share')))return;if(Math.hypot(e.clientX-sx,e.clientY-sy)<10)refreshWeather(true);});
 const ln=$('loc-name');
-ln.addEventListener('pointerdown',e=>e.stopPropagation());
-ln.addEventListener('pointerup',e=>{e.stopPropagation();toggleLocPicker();});
+let lnx=0,lny=0;
+ln.addEventListener('pointerdown',e=>{lnx=e.clientX;lny=e.clientY;});
+ln.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-lnx,e.clientY-lny)<10){e.stopPropagation();toggleLocPicker();}});
 ln.addEventListener('click',e=>e.stopPropagation());})();
 
 /* 香港十八區（區中心座標，以最近區中心判定） */
@@ -284,6 +285,7 @@ const locStore={
 let locCoords=null,locAt=0,locPlace=null,locStale=false,locRendered=false;
 let locWatchId=null,locRetryTimer=null,locAttempt=0,locDenied=false,locStarted=false;
 let locSource=null,locManual=false,ipLoading=false,ipRetryTimer=null; /* gps|ip|manual|cache */
+let gpsPending=false,pendingIpCoords=null; /* GPS 嘗試進行中：IP 結果唔准搶先，等 GPS 失敗先用 */
 let wxSeq=0,wxRetryTimer=null,lastWxAt=0;
 const LOC_BACKOFF=[5,10,20,30,60]; /* 秒，封頂 60 秒一路重試 */
 function fmtLocTime(ts){const d=new Date(ts),n=new Date();
@@ -291,10 +293,16 @@ function fmtLocTime(ts){const d=new Date(ts),n=new Date();
  return (d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate())
   ?hm:(d.getMonth()+1)+'/'+d.getDate()+' '+hm;}
 function locStatusText(){
- return locDenied?'手錶未能取得 GPS，改用網絡定位中…'
+ return gpsPending?'定位中…'
+  :locDenied?'手錶未能取得 GPS，改用網絡定位中…'
   :'定位重試中…（第 '+locAttempt+' 次）';}
+function showGpsPending(){
+ if(locManual||locSource==='phone')return; /* 手動/電話定位優先，唔俾定位中狀態遮住 */
+ if(locRendered){$('wx-upd').textContent=(locAt?'上次位置 '+fmtLocTime(locAt)+' · ':'')+'定位中…';}
+ else{$('loc-name').textContent='定位中…';$('wx-upd').textContent='';}
+}
 function showLocError(){
- if(locRendered&&(locSource==='ip'||locSource==='manual'))return; /* 網絡/手動位置顯示緊，唔好俾 GPS 失敗覆蓋 */
+ if(locRendered&&(locSource==='ip'||locSource==='manual'||locSource==='phone'))return; /* 網絡/手動位置顯示緊，唔好俾 GPS 失敗覆蓋 */
  if(locRendered){ /* 有上次位置天氣顯示緊：只更新標示，唔好成版清空 */
   $('wx-upd').textContent='上次位置 '+fmtLocTime(locAt)+' · '+locStatusText();return;}
  $('loc-name').textContent='未能定位';$('wx-temp').innerHTML='';$('wx-side').innerHTML='';
@@ -324,27 +332,37 @@ async function showWeatherFor(lat,lon,opts){
  }
 }
 function onLocSuccess(pos){
- if(locManual)return; /* 手動揀選優先，唔俾 GPS 覆蓋 */
+ if(locManual){gpsPending=false;pendingIpCoords=null;return;} /* 手動揀選優先，唔俾 GPS 覆蓋 */
+ gpsPending=false;pendingIpCoords=null;
  clearTimeout(locRetryTimer);clearTimeout(ipRetryTimer);locAttempt=0;locDenied=false;locSource='gps';
  const lat=pos.coords.latitude,lon=pos.coords.longitude;
  const moved=!locCoords||Math.hypot((lat-locCoords.lat)*111000,(lon-locCoords.lon)*102600)>300;
  const wasStale=locStale;
  locCoords={lat:lat,lon:lon};locAt=pos.timestamp||Date.now();locStale=false;
+ const shb=$('loc-share');if(shb)shb.hidden=false;
  locStore.set({lat:lat,lon:lon,at:locAt,place:locPlace,source:'gps'});
  if(moved||wasStale||!locRendered||Date.now()-lastWxAt>600000)showWeatherFor(lat,lon,{source:'gps'});
 }
 function onLocError(err){
  /* watchOS Safari 即使 iPhone 已允許定位都可能回 PERMISSION_DENIED（無法彈授權窗）：
     唔再叫用戶改設定，改用網絡定位，GPS 只係背景偶爾再試，成功即升級 */
- if(err&&err.code===1){locDenied=true;startIpLocation();}
+ gpsPending=false;
+ if(err&&err.code===1)locDenied=true;
  locAttempt++;
+ if(pendingIpCoords&&!locManual&&locSource!=='phone'){ /* GPS 已失敗，先用早前擱置嘅網絡定位結果 */
+  const c=pendingIpCoords;pendingIpCoords=null;
+  locCoords={lat:c.lat,lon:c.lon};locAt=Date.now();locStale=false;locSource='ip';
+  showWeatherFor(c.lat,c.lon,{source:'ip'});
+ }else startIpLocation(); /* GPS 失敗/逾時之後先用網絡定位 */
  showLocError();
  clearTimeout(locRetryTimer);
  const wait=locDenied?300:LOC_BACKOFF[Math.min(locAttempt-1,LOC_BACKOFF.length-1)];
  locRetryTimer=setTimeout(attemptLocate,wait*1000);
 }
 function attemptLocate(){
- if(!navigator.geolocation){locDenied=true;locAttempt++;startIpLocation();showLocError();return;}
+ if(locManual)return; /* 手動揀選優先 */
+ if(!navigator.geolocation){gpsPending=false;locDenied=true;locAttempt++;startIpLocation();showLocError();return;}
+ gpsPending=true;showGpsPending(); /* 先試裝置網頁 GPS，期間顯示定位中…，IP 唔准搶先 */
  /* 低精度優先（手錶快好多、少逾時），隔輪試高精度；maximumAge 10 分鐘用快取位置即刻有結果 */
  const high=(locAttempt%2===1);
  navigator.geolocation.getCurrentPosition(onLocSuccess,onLocError,
@@ -353,28 +371,48 @@ function attemptLocate(){
   locWatchId=navigator.geolocation.watchPosition(onLocSuccess,function(){},
    {enableHighAccuracy:false,timeout:20000,maximumAge:600000});}
 }
+/* ===== 跟隨電話定位（無後台）：電話 GPS 成功後 🔗 複製 ?loc= 連結，手錶開一次即存 ===== */
+function parsePhoneLocParam(){
+ try{const q=new URLSearchParams(location.search),v=q.get('loc');if(!v)return null;
+  const a=v.split(',').map(Number);if(a.length!==2||!isFinite(a[0])||!isFinite(a[1])||Math.abs(a[0])>90||Math.abs(a[1])>180)return null;
+  let t=parseInt(q.get('t'),10);if(!isFinite(t)||t<=0||t>Date.now()+600000)t=Date.now();
+  return{lat:a[0],lon:a[1],at:t};}catch(e){return null;}}
+async function sharePhoneLoc(e){
+ if(e){e.stopPropagation();e.preventDefault();}
+ if(!locCoords)return;
+ const url=location.origin+location.pathname+'?v=1529&loc='+locCoords.lat.toFixed(5)+','+locCoords.lon.toFixed(5)+'&t='+(locAt||Date.now());
+ const btn=$('loc-share');
+ try{if(navigator.share){await navigator.share({title:'電話定位',url:url});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);if(btn){btn.textContent='✓已複製';setTimeout(()=>btn.textContent='🔗',2500);}}
+  else prompt('複製呢條連結，傳俾手錶開：',url);
+ }catch(err){try{await navigator.clipboard.writeText(url);if(btn){btn.textContent='✓已複製';setTimeout(()=>btn.textContent='🔗',2500);}}catch(e2){prompt('複製呢條連結，傳俾手錶開：',url);}}
+}
 function refreshWeather(force){
  if(!locStarted){
   locStarted=true;
-  const cache=locStore.get();
+  const phoneLoc=parsePhoneLocParam();
+  if(phoneLoc){locCoords={lat:phoneLoc.lat,lon:phoneLoc.lon};locAt=phoneLoc.at;locSource='phone';locManual=false;locStale=false;
+   locStore.set({lat:phoneLoc.lat,lon:phoneLoc.lon,at:phoneLoc.at,place:null,source:'phone'});
+   showWeatherFor(phoneLoc.lat,phoneLoc.lon,{source:'phone'});}
+  const cache=phoneLoc?null:locStore.get();
   if(cache&&typeof cache.lat==='number'){ /* 先顯示上次/手動/網絡位置（標明來源），同時背景定位 */
    locCoords={lat:cache.lat,lon:cache.lon};locAt=cache.at||0;locPlace=cache.place||null;
-   locSource=cache.source||'cache';locManual=(locSource==='manual');locStale=!locManual;
-   showWeatherFor(cache.lat,cache.lon,locManual?{source:'manual'}:{staleAt:locAt,source:locSource});
+   locSource=cache.source||'cache';locManual=(locSource==='manual');locStale=!locManual&&locSource!=='phone';
+   showWeatherFor(cache.lat,cache.lon,(locManual||locSource==='phone')?{source:locSource}:{staleAt:locAt,source:locSource});
   }
   try{ /* Permissions API：權限一開即刻再試 */
    if(navigator.permissions&&navigator.permissions.query)
     navigator.permissions.query({name:'geolocation'}).then(function(st){
-     if(st.state==='denied'){locDenied=true;startIpLocation();showLocError();}
+     if(st.state==='denied'){locDenied=true;} /* 唔好搶先用 IP：照先試 GPS，失敗先由 onLocError 轉網絡定位 */
      st.onchange=function(){if(st.state==='granted'){locDenied=false;attemptLocate();}
-      else if(st.state==='denied'){locDenied=true;startIpLocation();showLocError();}};
+      else if(st.state==='denied'){locDenied=true;attemptLocate();}};
     }).catch(function(){});
   }catch(e){}
  }
  if(force){clearTimeout(locRetryTimer);locAttempt=0;
-  if(locCoords&&!locStale)showWeatherFor(locCoords.lat,locCoords.lon,{source:locSource});
-  if(locManual)return; /* 手動位置：只更新天氣 */
-  if(locDenied)startIpLocation();}
+  if(locManual||locSource==='phone'){if(locCoords)showWeatherFor(locCoords.lat,locCoords.lon,{source:locSource});return;} /* 手動/電話位置：只更新天氣 */
+  if(locCoords&&!locStale&&locSource==='gps')showWeatherFor(locCoords.lat,locCoords.lon,{source:locSource});
+ } /* 之後 attemptLocate 先試 GPS，失敗先轉網絡定位 */
  attemptLocate();
 }
 
@@ -391,7 +429,8 @@ function ipFetch(url,parse){
  });
 }
 function startIpLocation(){
- if(ipLoading||locManual)return;
+ if(gpsPending)return; /* GPS 嘗試未完，網絡定位唔准搶先；GPS 失敗時 onLocError 會再叫 */
+ if(ipLoading||locManual||locSource==='phone')return;
  if(locSource==='gps'&&!locStale&&locRendered)return; /* 已有真 GPS */
  ipLoading=true;
  const jobs=[
@@ -401,7 +440,8 @@ function startIpLocation(){
  let done=false,fails=0;
  jobs.forEach(function(job){job.then(function(c){
    if(done)return;done=true;ipLoading=false;
-   if(locManual||(locSource==='gps'&&!locStale))return;
+   if(locManual||locSource==='phone'||(locSource==='gps'&&!locStale))return;
+   if(gpsPending){pendingIpCoords=c;return;} /* 擱置，等 GPS 失敗先用，成功就掉棄 */
    locCoords={lat:c.lat,lon:c.lon};locAt=Date.now();locStale=false;locSource='ip';
    showWeatherFor(c.lat,c.lon,{source:'ip'});
   }).catch(function(){fails++;
@@ -415,14 +455,14 @@ function startIpLocation(){
 const MANUAL_PLACES=['天水圍','元朗','屯門','荃灣','葵涌','沙田','馬鞍山','大埔','上水','粉嶺','西貢','將軍澳','觀塘','黃大仙','九龍城','旺角','油麻地','尖沙咀','深水埗','銅鑼灣','灣仔','中環','北角','柴灣','香港仔','東涌'];
 function buildLocPicker(){
  const box=$('loc-picker');if(!box)return;
- box.innerHTML='<button onclick="chooseAuto()">自動定位</button>'+
+ box.innerHTML='<div class="loc-note">跟隨電話定位：電話開即時頁，撳位置旁 🔗 複製連結，傳俾手錶開一次，手錶就會用電話定位（標明時間）。無後台，唔會自動同步，位置舊咗要再傳一次。</div><button onclick="chooseAuto()">自動定位</button>'+
   MANUAL_PLACES.map(n=>'<button class="'+(locManual&&locPlace===n?'on':'')+'" onclick="chooseLocality(\''+n+'\')">'+n+'</button>').join('');
 }
 function toggleLocPicker(){const box=$('loc-picker');if(!box)return;
  if(box.hidden){buildLocPicker();box.hidden=false;}else box.hidden=true;}
 function chooseLocality(name){
  const L=LOCALITIES.find(x=>x[0]===name);if(!L)return;
- locManual=true;locSource='manual';locStale=false;locPlace=name;
+ locManual=true;locSource='manual';locStale=false;locPlace=name;gpsPending=false;pendingIpCoords=null;
  locCoords={lat:L[2],lon:L[3]};locAt=Date.now();
  locStore.set({lat:L[2],lon:L[3],at:locAt,place:name,source:'manual'});
  const box=$('loc-picker');if(box)box.hidden=true;
@@ -431,7 +471,7 @@ function chooseLocality(name){
 function chooseAuto(){
  locManual=false;locSource=null;locStale=true;
  const box=$('loc-picker');if(box)box.hidden=true;
- attemptLocate();startIpLocation(); /* GPS 優先，網絡定位做後備，GPS 成功即升級 */
+ attemptLocate(); /* 先試 GPS，失敗/逾時先由 onLocError 轉網絡定位 */
 }
 async function reverseGeocode(lat,lon){
  try{const r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=zh');
@@ -447,11 +487,12 @@ async function fetchWeather(lat,lon){
 function renderWeather(place,wx,opts){
  const c=wx.current,d=wx.daily,info=wmo(c.weather_code),moon=moonPhase(new Date());
  const src=(opts&&opts.source)||locSource;
- $('loc-name').textContent='📍 '+(src==='ip'?'網絡定位約 · ':'')+place;
+ $('loc-name').textContent='📍 '+(src==='ip'?'網絡定位約 · ':src==='phone'?'電話定位 · ':'')+place;
+ const sh=$('loc-share');if(sh)sh.hidden=!(src==='gps'&&locCoords);
  const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  $('wx-upd').textContent=(opts&&opts.staleAt)
   ?'上次位置 '+fmtLocTime(opts.staleAt)+' · '+(locAttempt?locStatusText():'定位中…')
-  :(src==='manual'?'手動揀選 · ':src==='ip'?'大約位置 · ':'')+hm+' 更新';
+  :src==='phone'?('電話定位 '+fmtLocTime(locAt)+(Date.now()-locAt>7200000?'（已舊，請電話再傳連結）':'')+' · '+hm+' 更新'):(src==='manual'?'手動揀選 · ':src==='ip'?'大約位置 · ':'')+hm+' 更新';
  $('wx-temp').innerHTML='<span class="hero-wrap"><span class="hero">'+Math.round(c.temperature_2m)+'°</span><small class="feels">'+Math.round(c.apparent_temperature)+'°</small></span>';
  $('wx-side').innerHTML='<div class="hero-icons"><span class="wx-icon">'+info[1]+'</span><span class="moon-icon" title="'+moon.name+'">'+moon.icon+'</span></div>'+
  '<div class="cond">'+info[0]+'</div>'+
@@ -585,12 +626,16 @@ function tafDate(ddhhmm,ref){
 }
 const fmtHKT=d=>new Intl.DateTimeFormat('zh-HK',{timeZone:'Asia/Hong_Kong',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
 const fmtHKTTime=d=>new Intl.DateTimeFormat('zh-HK',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+function fitTafHead(){const el=document.querySelector('.taf-head');if(!el||!el.clientWidth)return;
+ el.style.fontSize='';let px=parseFloat(getComputedStyle(el).fontSize)||17;
+ while(el.scrollWidth>el.clientWidth&&px>9){px-=0.5;el.style.fontSize=px+'px';}}
+addEventListener('resize',fitTafHead);
 function renderTAF(cache,stale,changed){
  const raw=cache.raw,h=parseTAFHead(raw);
  const issueD=tafDate(h.issue),next=new Date(issueD.getTime()+3*3600e3);
  const srcShort=(cache.src||'').includes('NOAA')?'NOAA':(cache.src||'');
  $('taf-meta').textContent=fmtHKTTime(issueD)+' 發出 · 約'+fmtHKTTime(next)+' 更新'+(srcShort?' · '+srcShort:'')+(stale?' · ⚠️ 上次電碼':'');
- $('taf-raw').textContent=raw;
+ $('taf-raw').textContent=raw;requestAnimationFrame(fitTafHead);setTimeout(fitTafHead,50);
  $('taf-decode').innerHTML=decodeTAF(raw).map(x=>'<div><b>'+x[0]+'</b> '+x[1]+'</div>').join('');
 }
 const WXCODE={RA:'雨',DZ:'毛毛雨',SN:'雪',TS:'雷暴',SH:'驟雨',FZ:'凍',BR:'薄霧',FG:'霧',HZ:'煙霞',FU:'煙',DU:'塵',SA:'沙',SQ:'颮',FC:'漏斗雲',GR:'冰雹',GS:'小冰雹',PL:'冰粒',IC:'冰晶',UP:'不明降水',VA:'火山灰',PO:'塵旋風',SS:'沙暴',DS:'塵暴',MI:'淺',BC:'碎片',PR:'部分',DR:'低吹',BL:'高吹',VC:'附近'};
