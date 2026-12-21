@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-weather-almanac v2026-12-21-1842 -->
+<!-- hk-weather-almanac v2026-12-21-2023 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
@@ -14,28 +14,27 @@ if(w<=340||(long<=520&&short<=460)||(('ontouchstart'in window)&&long<=560&&short
 html,body{height:100%;overflow-x:hidden;overscroll-behavior:none;max-width:100%}
 body{margin:0;background:#000;color:#fff;font-family:-apple-system,"Noto Sans TC",sans-serif;overflow:hidden;position:relative}
 .wrap{max-width:1100px;width:100%;margin:0 auto;padding:0 10px;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#000;padding:5px 0;margin:0}
 .loc{cursor:pointer}.loc-note{flex:1 1 100%;color:#a1a1aa;font-size:14px;line-height:1.5}.loc-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.loc-picker button{border:1px solid #3f3f46;background:#1c1c1f;color:#fff;border-radius:999px;padding:8px 14px;font-size:16px;font-weight:800;cursor:pointer}.loc-picker button.on{background:#0284c7;border-color:#0284c7}
-.tabs button{min-height:38px;border:0;border-radius:12px;background:#1c1c1f;color:#a1a1aa;font-size:16px;font-weight:800;cursor:pointer;padding:4px 0}
 .pager{flex:1 1 auto;min-height:0;width:100%;overflow:hidden;position:relative;overscroll-behavior:none;touch-action:pan-y;clip-path:inset(0);isolation:isolate;background:#000}
 .ptrack{display:flex;width:400%;height:100%;transform:translate3d(0,0,0)}
 .page{flex:0 0 25%;width:25%;max-width:25%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;touch-action:pan-y;padding-bottom:14px;background:#000;box-sizing:border-box}
 .page-inner{min-height:100%;max-width:100%;overflow-x:hidden}
 .taf-head{white-space:nowrap;font-weight:900;font-size:min(17px,4.3vw);line-height:1.4;width:100%;overflow:hidden}
 .taf-head .muted{font-weight:700}
-.tabs button.on{background:#0284c7;color:#fff}
-.district-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 0}
-.district-tabs button{min-height:42px;border:0;border-radius:12px;background:#1c1c1f;color:#a1a1aa;font-size:18px;font-weight:800;cursor:pointer;padding:4px 0}
+.district-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:10px 0 0;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.district-tabs button{flex:0 0 auto;min-height:42px;border:0;border-radius:12px;background:#1c1c1f;color:#a1a1aa;font-size:18px;font-weight:800;cursor:pointer;padding:4px 14px;white-space:nowrap;touch-action:pan-x;user-select:none;-webkit-user-select:none}
+.district-tabs::-webkit-scrollbar{display:none}
+.district-tabs button.dragging{background:#0369a1;color:#fff;opacity:.85;position:relative;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .district-tabs button.on{background:#0284c7;color:#fff}
-html.watch .district-tabs{gap:.25rem}html.watch .district-tabs button{min-height:1.95rem;font-size:.92rem;border-radius:.6rem}
+html.watch .district-tabs{gap:.25rem}html.watch .district-tabs button{min-height:1.95rem;font-size:.92rem;border-radius:.6rem;padding:.1rem .6rem}
 .card{background:#141416;border:1px solid #27272a;border-radius:20px;padding:14px;margin:10px 0}
 .loc{font-size:20px;font-weight:800}.upd{color:#a1a1aa;font-size:15px;margin-left:8px}
 .wx-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .wx-top-left{flex:1 1 auto;min-width:0}
 .wx-top-right{flex:0 0 auto;text-align:right}
-.hero-wrap{position:relative;display:inline-block;padding-right:76px}
-.hero{font-size:68px;font-weight:900;line-height:1.05}
-.feels{position:absolute;top:4px;right:0;font-size:46px;font-weight:900;color:#fbbf24;line-height:1}
+.hero-wrap{position:relative;display:inline-block;padding-right:60px}
+.hero{font-size:52px;font-weight:900;line-height:1.05}
+.feels{position:absolute;top:4px;right:0;font-size:36px;font-weight:900;color:#fbbf24;line-height:1}
 .hero-icons{display:flex;justify-content:flex-end;align-items:center;gap:6px;line-height:1;min-height:44px}
 .wx-icon{font-size:42px}.moon-icon{font-size:34px}
 .cond{font-size:20px;color:#38bdf8;font-weight:800;margin-top:2px;line-height:1.35;white-space:nowrap}
@@ -54,6 +53,10 @@ html.watch .district-tabs{gap:.25rem}html.watch .district-tabs button{min-height
 .big{font-size:24px;font-weight:900}.muted{color:#a1a1aa}.gold{color:#fbbf24}
 button.retry{min-height:48px;width:100%;border:0;border-radius:14px;background:#0284c7;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 .ver{position:fixed;right:6px;bottom:4px;color:#52525b;font-size:11px;z-index:9}
+.dots{position:fixed;left:50%;transform:translateX(-50%);bottom:6px;display:flex;gap:6px;z-index:9;pointer-events:none}
+.dots .dot{width:7px;height:7px;border-radius:50%;background:#3f3f46}
+.dots .dot.on{background:#38bdf8}
+html.watch .dots{bottom:4px;gap:5px}html.watch .dots .dot{width:6px;height:6px}
 /* 通勝多色彩 */
 .alm-hero{background:linear-gradient(135deg,#4c0519,#141416 55%,#451a03);border:1px solid #b45309}
 .alm-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
@@ -77,8 +80,8 @@ button.retry{min-height:48px;width:100%;border:0;border-radius:14px;background:#
 .elbar{display:flex;align-items:center;gap:8px;margin:4px 0;font-weight:900}
 .elbar .track{flex:1;height:14px;background:#27272a;border-radius:7px;overflow:hidden}
 .elbar .fill{height:100%;border-radius:7px}
-html.watch .wrap{padding:0 6px}html.watch .tabs{gap:.25rem;padding:.25rem 0}html.watch .tabs button{min-height:1.85rem;font-size:.88rem;border-radius:.6rem;padding:.1rem 0}html.watch .taf-head{font-size:.7rem}
-html.watch .hero{font-size:3rem}html.watch .feels{font-size:2.05rem}html.watch .hero-wrap{padding-right:3.3rem}
+html.watch .wrap{padding:0 6px}html.watch .taf-head{font-size:.7rem}
+html.watch .hero{font-size:2.3rem}html.watch .feels{font-size:1.6rem}html.watch .hero-wrap{padding-right:2.6rem}
 html.watch .wx-icon{font-size:1.5rem}html.watch .moon-icon{font-size:1.2rem}html.watch .hero-icons{min-height:1.6rem;gap:.2rem}
 html.watch .loc{font-size:.85rem}html.watch .upd{font-size:.65rem;margin-left:.25rem}html.watch .hour{font-size:.78rem;padding:.4rem 0;border-radius:.5rem}html.watch .hour-icon{font-size:1.15rem}html.watch .hour-rain{font-size:.72rem}html.watch .hourly{gap:.25rem}
 html.watch .cond{font-size:.8rem;white-space:normal;max-width:7rem;margin-left:auto}html.watch .warn-in{font-size:.75rem;white-space:normal;max-width:7rem;margin-left:auto}html.watch .upd{display:block;margin-left:0}
@@ -87,14 +90,13 @@ html.watch .card{padding:.6rem;border-radius:.9rem}
 html.watch .day{font-size:.95rem}html.watch .detail{font-size:.95rem}html.watch .mono{font-size:.85rem}html.watch .decode div{font-size:.95rem}
 html.watch .big{font-size:1.15rem}html.watch .pillar .gz{font-size:1.5rem}
 html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-next{font-size:1.05rem}
-@media(min-width:768px){.bazi{grid-template-columns:repeat(4,1fr)}.hero{font-size:88px}.feels{font-size:58px}.hero-wrap{padding-right:96px}.hourly{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:768px){.bazi{grid-template-columns:repeat(4,1fr)}.hero{font-size:68px}.feels{font-size:46px}.hero-wrap{padding-right:76px}.hourly{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="pager" id="pager"><div class="ptrack" id="track">
-<section class="page" id="tab-current"><div class="page-inner"><nav class="tabs"><button data-tab="current" class="on" onclick="switchTab('current')">即時</button><button data-tab="forecast" onclick="switchTab('forecast')">14日</button><button data-tab="airport" onclick="switchTab('airport')">機場</button><button data-tab="almanac" onclick="switchTab('almanac')">通勝</button></nav>
-<div class="card" id="wx-card">
+<section class="page" id="tab-current"><div class="page-inner"><div class="card" id="wx-card">
 <div class="wx-top"><div class="wx-top-left"><div><span class="loc" id="loc-name">定位中…</span><span class="upd" id="wx-upd"></span></div><div id="wx-temp"></div></div><div class="wx-top-right" id="wx-side"></div></div>
 <div class="loc-picker" id="loc-picker" hidden></div><div id="wx-body"><p class="muted">正在取得實時定位同天氣…</p></div>
 </div>
@@ -102,10 +104,9 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 <div class="card"><div class="big">未來 24 小時</div><div class="hourly" id="hourly"></div></div>
 </div></section>
 
-<section class="page" id="tab-forecast"><div class="page-inner"><nav class="tabs"><button data-tab="current" class="on" onclick="switchTab('current')">即時</button><button data-tab="forecast" onclick="switchTab('forecast')">14日</button><button data-tab="airport" onclick="switchTab('airport')">機場</button><button data-tab="almanac" onclick="switchTab('almanac')">通勝</button></nav><div class="big" style="margin:8px 2px">14日預報</div><div id="days"></div></div></section>
+<section class="page" id="tab-forecast"><div class="page-inner"><div class="big" style="margin:8px 2px">14日預報</div><div id="days"></div></div></section>
 
-<section class="page" id="tab-airport"><div class="page-inner"><nav class="tabs"><button data-tab="current" class="on" onclick="switchTab('current')">即時</button><button data-tab="forecast" onclick="switchTab('forecast')">14日</button><button data-tab="airport" onclick="switchTab('airport')">機場</button><button data-tab="almanac" onclick="switchTab('almanac')">通勝</button></nav>
-<div class="card">
+<section class="page" id="tab-airport"><div class="page-inner"><div class="card">
 <div class="taf-head">赤鱲角機場 TAF <span class="muted" id="taf-meta">載入中…</span></div>
 <div class="mono" id="taf-raw" style="margin-top:8px"></div>
 </div>
@@ -113,8 +114,7 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 <button class="retry" onclick="loadTAF(true)">重新載入 TAF</button>
 </div></section>
 
-<section class="page" id="tab-almanac"><div class="page-inner"><nav class="tabs"><button data-tab="current" class="on" onclick="switchTab('current')">即時</button><button data-tab="forecast" onclick="switchTab('forecast')">14日</button><button data-tab="airport" onclick="switchTab('airport')">機場</button><button data-tab="almanac" onclick="switchTab('almanac')">通勝</button></nav>
-<div class="card alm-hero">
+<section class="page" id="tab-almanac"><div class="page-inner"><div class="card alm-hero">
 <div class="alm-top"><span class="gold" id="alm-date" style="font-weight:900"></span><span class="zbadge" id="alm-zodiac"></span></div>
 <div class="alm-lunar" id="alm-lunar"></div>
 <div class="alm-row"><span id="alm-nayin" style="color:#fde68a"></span><span id="alm-clash" style="color:#fda4af"></span></div>
@@ -127,7 +127,8 @@ html.watch .alm-lunar{font-size:1.45rem}html.watch .term-cur,html.watch .term-ne
 </div></section>
 </div></div>
 </div>
-<div class="ver">v1842</div>
+<div class="dots" id="page-dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<div class="ver">v2023</div>
 
 <script>
 "use strict";
@@ -146,7 +147,7 @@ function setTrack(dx,animate){
  track.style.transition=animate?'transform .3s cubic-bezier(.25,.8,.3,1)':'none';
  track.style.transform='translate3d('+(-TABS.indexOf(curTab)*pageW()+dx)+'px,0,0)';}
 function switchTab(t,fromSwipe){curTab=t;
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ document.querySelectorAll('#page-dots .dot').forEach((d,i)=>d.classList.toggle('on',TABS[i]===t));
  setTrack(0,true);
  if(t==='airport')loadTAF(false);}
 /* 左右滑動切換分頁：四頁並排軌道跟手拖動，放手吸附；快 flick、慢拖、極慢長拖都切到；頁頂唔跟住郁，唔會重影 */
@@ -160,7 +161,7 @@ function gStart(x,y,target,id){
  if(active)return; /* 第二隻手指唔好重置手勢，免軌道跳位卡住 */
  pid=(id===undefined?null:id);
  sx=x;sy=y;dx=0;dy=0;lock=null;active=true;pts=[{x:x,t:Date.now()}];
- skip=!!(target&&target.closest&&target.closest('.loc-picker')); /* 全頁任何位置可滑（包括分頁掣列/卡片/格仔/空白），只排除地區選擇清單 */}
+ skip=!!(target&&target.closest&&(target.closest('.loc-picker')||target.closest('.district-tabs'))); /* 全頁任何位置可滑（包括卡片/格仔/空白），只排除地區選擇清單同可橫捲嘅分區掣列 */}
 function gMove(x,y,ev,id){
  if(!active||skip)return;
  if(pid!==null&&id!==undefined&&id!==pid)return;
@@ -298,7 +299,7 @@ function fmtLocTime(ts){const d=new Date(ts),n=new Date();
  return (d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate())
   ?hm:(d.getMonth()+1)+'/'+d.getDate()+' '+hm;}
 function locStatusText(){
- return gpsPending?'定位中…':'未能定位 · 點按重新定位';}
+ return gpsPending?'定位中…':'';}
 function showGpsPending(){
  if(locManual)return; /* 手動定位優先，唔俾定位中狀態遮住 */
  if(locRendered){$('wx-upd').textContent=fallbackMode?'定位中…':(locAt?'上次位置 '+fmtLocTime(locAt)+' · ':'')+'定位中…';}
@@ -308,10 +309,10 @@ function showLocError(){
  if(fallbackMode)return; /* 香港後備天氣顯示緊，唔好俾定位失敗覆蓋 */
  if(locRendered&&locSource==='manual')return; /* 手動位置顯示緊，唔好俾 GPS 失敗覆蓋 */
  if(locRendered){ /* 有上次位置天氣顯示緊：只更新標示，唔好成版清空 */
-  $('wx-upd').textContent='上次位置 '+fmtLocTime(locAt)+' · '+locStatusText();return;}
- $('loc-name').textContent='未能定位';$('wx-temp').innerHTML='';$('wx-side').innerHTML='';
+  $('wx-upd').textContent='上次位置 '+fmtLocTime(locAt)+(locStatusText()?' · '+locStatusText():'');return;}
+ $('loc-name').textContent='📍 香港';$('wx-temp').innerHTML='';$('wx-side').innerHTML='';
  $('wx-upd').textContent='';
- $('wx-body').innerHTML='<p>'+locStatusText()+'<br>可點按上方位置名手動揀地區。</p>'+
+ $('wx-body').innerHTML='<p>可點按上方位置名手動揀地區。</p>'+
   '<button class="retry" onclick="refreshWeather(true)">立即再試</button>';
 }
 async function showWeatherFor(lat,lon,opts){
@@ -357,7 +358,6 @@ function onLocError(err){
   navigator.geolocation.clearWatch(locWatchId);locWatchId=null;} /* 停 watchPosition，唔喺背景不斷嘗試 */
  showFallbackHK();
  showLocError();
- if(fallbackMode)$('wx-upd').textContent='未能定位 · 點按重新定位';
 }
 function attemptLocate(){
  if(locManual)return; /* 手動揀選優先 */
@@ -395,12 +395,44 @@ function refreshWeather(force){
  attemptLocate();
 }
 
-/* ===== 定位失敗後備：香港天氣＋天水圍/佐敦/沙田分區（點按展開/收起，預設收起；項目同主要數據一樣） ===== */
+/* ===== 定位失敗後備：香港天氣＋分區天氣（天水圍/佐敦/沙田之後加其他地區；點按展開/收起預設收起；長按拖曳改排序並記住；項目同主要數據一樣） ===== */
 const HK_FALLBACK={name:'香港',lat:22.302,lon:114.174};
-const DISTRICT_CARDS=[['天水圍',22.460,114.002],['佐敦',22.305,114.170],['沙田',22.382,114.188]];
+const DISTRICT_ORDER_KEY='hkwa-district-order-v1';
+/* 分區清單：天水圍/佐敦/沙田打頭，之後係手動揀地區清單其餘地區（座標取自 LOCALITIES） */
+let DISTRICT_CARDS=(function(){
+ const base=[['天水圍',22.460,114.002],['佐敦',22.305,114.170],['沙田',22.382,114.188]];
+ const names=base.map(d=>d[0]);
+ const rest=['元朗','屯門','荃灣','葵涌','馬鞍山','大埔','上水','粉嶺','西貢','將軍澳','觀塘','黃大仙','九龍城','旺角','油麻地','尖沙咀','深水埗','銅鑼灣','灣仔','中環','北角','柴灣','香港仔','東涌']
+  .filter(n=>names.indexOf(n)<0)
+  .map(n=>{const L=LOCALITIES.find(x=>x[0]===n);return L?[n,L[2],L[3]]:null;}).filter(Boolean);
+ let all=base.concat(rest);
+ try{const saved=JSON.parse(localStorage.getItem(DISTRICT_ORDER_KEY));
+  if(Array.isArray(saved)&&saved.length){
+   const byName={};all.forEach(d=>byName[d[0]]=d);
+   const ordered=saved.map(n=>byName[n]).filter(Boolean);
+   all=ordered.concat(all.filter(d=>saved.indexOf(d[0])<0)); /* 已儲存次序優先，新地區補喺後面 */
+  }}catch(e){}
+ return all;
+})();
 let districtSel=-1;                /* 預設全部收起，點按分區掣展開，再點收起 */
-let districtData=[null,null,null]; /* 三區預先抓齊，點按即時切換 */
-let districtFailed=[false,false,false];
+let districtData=DISTRICT_CARDS.map(()=>null);
+let districtFailed=DISTRICT_CARDS.map(()=>false);
+function saveDistrictOrder(){
+ try{localStorage.setItem(DISTRICT_ORDER_KEY,JSON.stringify(DISTRICT_CARDS.map(d=>d[0])));}catch(e){}}
+/* DISTRICT-REORDER-START */
+function moveDistrict(from,to){
+ if(from===to||from<0||to<0||from>=DISTRICT_CARDS.length||to>=DISTRICT_CARDS.length)return false;
+ const card=DISTRICT_CARDS.splice(from,1)[0];
+ const data=districtData.splice(from,1)[0];
+ const failed=districtFailed.splice(from,1)[0];
+ DISTRICT_CARDS.splice(to,0,card);districtData.splice(to,0,data);districtFailed.splice(to,0,failed);
+ if(districtSel===from)districtSel=to;
+ else if(from<districtSel&&to>=districtSel)districtSel--;
+ else if(from>districtSel&&to<=districtSel)districtSel++;
+ saveDistrictOrder();
+ return true;
+}
+/* DISTRICT-REORDER-END */
 function hideDistrictCards(){districtSel=-1;const b=$('district-cards');if(b){b.hidden=true;b.innerHTML='';}}
 function showFallbackHK(){
  if(locManual||fallbackMode)return;
@@ -428,15 +460,52 @@ function renderDistrictSel(){
  const box=$('district-cards');if(!box||!fallbackMode)return;
  box.hidden=false;
  box.innerHTML='<div class="district-tabs">'+DISTRICT_CARDS.map((d,i)=>
-  '<button class="'+(i===districtSel?'on':'')+'" onclick="chooseDistrict('+i+')">'+d[0]+(i===districtSel?' ▴':' ▾')+'</button>').join('')+
+  '<button class="'+(i===districtSel?'on':'')+'" data-district="'+i+'" onclick="chooseDistrict('+i+')" '+
+  'onpointerdown="districtPressStart(event,'+i+')" onpointermove="districtPressMove(event)" '+
+  'onpointerup="districtPressEnd(event)" onpointercancel="districtPressEnd(event)">'+d[0]+(i===districtSel?' ▴':' ▾')+'</button>').join('')+
   '</div>'+(districtSel>=0?districtCardHTML(districtSel):''); /* 收起時唔顯示任何分區卡 */
 }
+let districtDraggedAt=0;
 function chooseDistrict(i){
  /* 點按展開該分區卡，再點同一掣收起，點另一區展開佢並收起之前嗰張；
-    左右滑動由全頁手勢處理，滑動後 click 已被抑制，唔會誤切 */
+    長按拖曳排序後嘅 click 會被抑制，唔會誤展開/收起 */
+ if(Date.now()-districtDraggedAt<400)return;
  districtSel=(districtSel===i?-1:i);
- if(!districtData[i]&&districtFailed[i]){districtFailed[i]=false;fetchDistrict(i);}
+ if(districtSel>=0&&!districtData[i]){districtFailed[i]=false;fetchDistrict(i);}
  renderDistrictSel();
+}
+/* 長按分區掣拖曳改排序：撳住 450ms 唔郁進入拖曳，左右拖放手按格數移位並儲存；
+   短按係點按展開/收起；撳住即郁係橫捲分區列，唔會誤入拖曳 */
+let dPress=null;
+function districtPressStart(ev,i){
+ if(ev.pointerType==='mouse'&&ev.button!==0)return;
+ const btn=ev.currentTarget;
+ dPress={i:i,x0:ev.clientX,y0:ev.clientY,dx:0,dragging:false,btn:btn,
+  timer:setTimeout(()=>{if(dPress&&dPress.i===i){dPress.dragging=true;btn.classList.add('dragging');
+   if(navigator.vibrate)try{navigator.vibrate(15);}catch(e){}}},450)};
+}
+function districtPressMove(ev){
+ if(!dPress)return;
+ const dx=ev.clientX-dPress.x0,dy=ev.clientY-dPress.y0;
+ if(!dPress.dragging){
+  if(Math.hypot(dx,dy)>10){clearTimeout(dPress.timer);dPress=null;} /* 郁咗：當橫捲/滑動，取消長按 */
+  return;
+ }
+ dPress.dx=dx;
+ if(ev.preventDefault)ev.preventDefault();
+ dPress.btn.style.transform='translateX('+dx+'px)';
+}
+function districtPressEnd(ev){
+ if(!dPress)return;
+ clearTimeout(dPress.timer);
+ const press=dPress;dPress=null;
+ if(!press.dragging)return; /* 短按：交返 click 處理展開/收起 */
+ districtDraggedAt=Date.now();
+ press.btn.classList.remove('dragging');press.btn.style.transform='';
+ const w=(press.btn.offsetWidth||72)+6; /* 掣闊＋gap */
+ const steps=Math.round(press.dx/w);
+ const to=Math.max(0,Math.min(DISTRICT_CARDS.length-1,press.i+steps));
+ if(moveDistrict(press.i,to))renderDistrictSel();else renderDistrictSel();
 }
 async function fetchDistrict(i){
  const d=DISTRICT_CARDS[i];
@@ -446,8 +515,8 @@ async function fetchDistrict(i){
 }
 function renderDistrictCards(){
  if(!$('district-cards'))return;
- renderDistrictSel(); /* 先出三個選擇掣，預設全部收起 */
- DISTRICT_CARDS.forEach((d,i)=>{if(!districtData[i])fetchDistrict(i);}); /* 三區預先抓齊 */
+ renderDistrictSel(); /* 先出分區選擇掣列（可橫捲），預設全部收起 */
+ DISTRICT_CARDS.slice(0,3).forEach((d,i)=>{if(!districtData[i])fetchDistrict(i);}); /* 頭三區預先抓齊，其餘點按展開先抓 */
 }
 /* ===== 手動揀地區：點按位置名開清單，選擇會記住 ===== */
 const MANUAL_PLACES=['天水圍','元朗','屯門','荃灣','葵涌','沙田','馬鞍山','大埔','上水','粉嶺','西貢','將軍澳','觀塘','黃大仙','九龍城','旺角','油麻地','尖沙咀','深水埗','銅鑼灣','灣仔','中環','北角','柴灣','香港仔','東涌'];
@@ -488,8 +557,8 @@ function renderWeather(place,wx,opts){
  $('loc-name').textContent='📍 '+place;
  const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  $('wx-upd').textContent=(opts&&opts.staleAt)
-  ?'上次位置 '+fmtLocTime(opts.staleAt)+' · '+(locAttempt?locStatusText():'定位中…')
-  :(src==='hk'?'未能定位 · 點按重新定位 · '+hm+' 更新':(src==='manual'?'手動揀選 · ':'')+hm+' 更新');
+  ?'上次位置 '+fmtLocTime(opts.staleAt)+(locAttempt?'':' · 定位中…')
+  :(src==='manual'?'手動揀選 · ':'')+hm+' 更新';
  $('wx-temp').innerHTML='<span class="hero-wrap"><span class="hero">'+Math.round(c.temperature_2m)+'°</span><small class="feels">'+Math.round(c.apparent_temperature)+'°</small></span>';
  $('wx-side').innerHTML='<div class="hero-icons"><span class="wx-icon">'+info[1]+'</span><span class="moon-icon" title="'+moon.name+'">'+moon.icon+'</span></div>'+
  '<div class="cond">'+info[0]+'</div>'+
