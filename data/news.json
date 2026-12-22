@@ -1,17 +1,57 @@
 {
-  "updatedAt": "2026-12-22T11:58:30.020Z",
+  "updatedAt": "2026-12-22T19:09:31.018Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "oncc": 0,
-    "headline": 0,
     "stheadline": 20,
-    "am730": 0,
+    "headline": 0,
     "mingpao": 0,
+    "oncc": 0,
+    "am730": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882505-20261222.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "民政總署所發電郵不當顯示其他收件人電郵地址 就事件由衷致歉",
+      "summary": "正招聘非公務員合約制行政助理的民政事務總署，協助招聘工作的人員今日上午向申請者發出申請書覆函時，發出予部分申請人的電郵，不當地顯示其他收件人的電郵地址，有關電郵並無包含相關申請人的任何其他資料。 民政總署已即日知會涉及的收件人，並為事件由衷",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882505-20261222.htm",
+      "pubDate": 1797954016000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882503-20261222.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "美亞保險：早前資訊安全事件影響部分客戶資料 正通知受影響客戶",
+      "summary": "美亞保險表示，早前發現一宗資訊安全事件，影響部分客戶資料，正積極通知受影響客戶。公司對事件為客戶及業務合作夥伴帶來憂慮及不便致歉。 公司表示，早前基於預防措施一度暫停平台運作，事件現已受到控制並完成修復，保單購買服務及網上服務平台現已恢復運",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882503-20261222.htm",
+      "pubDate": 1797951198000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882496-20261222.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "東涌道一死五傷車禍 輕型貨車司機涉危駕引致他人死亡被捕",
+      "summary": "大嶼山東涌道早上發生致命車禍，一死5傷，傷者包括一名6歲男童。涉事的輕型貨車司機涉嫌危險駕駛引致他人死亡被捕，正被扣查。 早上約8時，一輛輕型貨車沿東涌道往梅窩方向行駛，當駛至南大嶼郊野公園對開時，懷疑失控與一輛沿東涌道往東涌方向行駛的私家",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882496-20261222.htm",
+      "pubDate": 1797943200000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882492-20261222.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "食環署在南山邨一間新鮮糧食店搜獲19隻過夜活家禽 持牌人被捕",
+      "summary": "食環署於石硤尾南山邨南山商場進行突擊行動，在一間持牌新鮮糧食店內共搜獲19隻活雞。 67歲持牌人涉嫌違反《食物業規例》中「不得有活家禽在零售處所過夜」規定被拘捕，明年1月6日在西九龍裁判法院審理。 食環署表示，根據有關規定，所有售賣活家禽的",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882492-20261222.htm",
+      "pubDate": 1797941118000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882489-20261222.htm",
       "sourceId": "rthk",
@@ -171,46 +211,6 @@
       "summary": "十四屆全國人大常委會第二十六次會議將於本月28日至31日在北京舉行。 會議將審議第十五屆全國人大代表名額和選舉問題的決定草案、香港特區和澳門特區選舉第十五屆全國人大代表的辦法草案，以及召開第十四屆全國人民代表大會第五次會議的決定草案、人工智",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882462-20261222.htm",
       "pubDate": 1797922632000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882459-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "本港都市固體廢物處置量連續四年下跌 人均處置量按年跌1.4%",
-      "summary": "香港都市固體廢物處置量，連續4年下跌。 環保署公布，2025年本港都市固體廢物總量為377萬公噸，平均每日10326公噸，較2024年減少1.8%。其中，廢紙減少7.2%，廚餘減少5.1%，廢塑膠則下跌3.1%。人均處置量方面，去年為每日1",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882459-20261222.htm",
-      "pubDate": 1797922008000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882453-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "兩人承認串謀詐騙消防處批准註冊消防裝置承辦商申請 下月判刑",
-      "summary": "廉署早前起訴一間工程公司東主及其「合資格人士」串謀詐騙消防處，以批准該公司申請成為註冊消防裝置承辦商。兩名被告今日在區域法院承認控罪。暫委法官陳淑文押後至明年1月6日判刑，以索取兩人的社會服務令報告，期間兩人獲准保釋。 兩名被告分別為46歲",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882453-20261222.htm",
-      "pubDate": 1797918385000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882447-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "政府：基建債資金已全數分配或預留 涵蓋20個北都項目",
-      "summary": "政府發布《基礎建設債券報告2026》和《綠色債券報告2026》。 政府指出，截至今年3月，已發行約2293億港元等值的基建債，資金已全數分配或預留予基建項目，涵蓋20項位於北部都會區的重要發展項目，包括河套區在內的新田科技城、古洞北／粉嶺北",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882447-20261222.htm",
-      "pubDate": 1797917488000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882451-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "本港賣地收入創4年新高 分析料加息陰霾不利明年地價表現",
-      "summary": "連同長實日前以逾32億元投得的沙田石門住宅地，政府2026年賣地收入逾156億元，按年升8成，創4年新高。當中包括洪水橋片區項目，以及另外6幅住宅用地。今年地價最高是10月初由嘉里投得的何文田佛光街地皮，作價逾43億元。 據本地報章統計，連",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882451-20261222.htm",
-      "pubDate": 1797916414000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
