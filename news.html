@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- hk-watch-news v2026-12-22-1247 -->
+<!-- hk-watch-news v2026-12-23-1518 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
@@ -47,7 +47,6 @@ a{color:#38bdf8}
 .badge{font-size:12px;font-weight:900;border-radius:8px;padding:3px 8px;color:#fff}
 .time{font-size:13px;color:#a1a1aa;font-weight:700}
 .card .ttl{display:block;margin:0;overflow-wrap:anywhere;word-break:break-word;font-size:19px;line-height:1.35;font-weight:800}
-.card .sum{overflow-wrap:anywhere;word-break:break-word;margin:8px 0 0;color:#d4d4d8;font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .empty{padding:36px 16px;text-align:center;color:#a1a1aa;font-size:17px;line-height:1.6}
 body.reading .topbar,body.reading #cats,body.reading #toast{display:none!important}
 .pane-bar,#swipeHint{display:none!important}
@@ -72,7 +71,6 @@ body.reading #ver{display:none}
   #listWrap{padding:8px}
   .card{padding:13px;border-radius:16px}
   .card .ttl{font-size:18px}
-  .card .sum{font-size:16px}
   .badge{font-size:12px}.time{font-size:13px}
   #pane{padding:10px}#rTitle{font-size:22px}#rBody{font-size:17px}
   .pane-bar button{min-height:42px;font-size:15px}
@@ -89,12 +87,12 @@ html.watch .cat .count{display:none}
 html.watch #listWrap{padding:.45rem .4rem}
 html.watch #list{grid-template-columns:1fr;gap:.6rem}
 html.watch .card{padding:.55rem;border-radius:.8rem;width:100%}
-html.watch .card .ttl{font-size:1.28rem;line-height:1.32}
-html.watch .card .sum{font-size:1.15rem;line-height:1.4;-webkit-line-clamp:2}
+html.watch .card .ttl{font-size:calc((100vw - 1.9rem)/10);line-height:1.32}
 html.watch .badge{font-size:.82rem;padding:.18rem .5rem}
 html.watch .time{font-size:.88rem}
 html.watch .empty{font-size:1.05rem}
 html.watch #pane{padding:.5rem .45rem}
+html.watch #rTitle,html.watch #rBody{font-size:calc((100vw - .9rem)/10)}
 html.watch .pane-bar button{min-height:2.6rem;font-size:.98rem;border-radius:.8rem}
 html.watch #swipeHint{display:block;font-size:.82rem;margin-bottom:.45rem}
 html.watch #rLink{min-height:3.4rem;font-size:1.1rem}
@@ -147,7 +145,7 @@ html.watch #toast{font-size:1rem}
   <div id="rBody"></div>
   <a id="rLink" href="#" target="_blank" rel="noopener">開啟原文 ↗</a>
 </div>
-<div id="ver">v1247</div>
+<div id="ver">v1518</div>
 <div id="toast"></div>
 <script>
 'use strict';
@@ -679,7 +677,7 @@ function renderList(){
     return '<button type="button" class="card" data-idx="'+state.items.indexOf(it)+'">'+
       '<span class="meta"><span class="badge" style="background:'+s.color+'">'+esc(s.label)+'</span>'+
       '<span class="time">'+esc(relTime(it.ts))+' · '+esc(clockTime(it.ts))+'</span></span>'+
-      '<span class="ttl">'+esc(it.title)+'</span>'+(it.desc?'<span class="sum">'+esc(it.desc)+'</span>':'')+'</button>';
+      '<span class="ttl">'+esc(it.title)+'</span></button>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.card'),function(card){
     var sx=0,sy=0,moved=false;
@@ -693,7 +691,8 @@ function renderList(){
 function applyFont(){
   var f=FONT[state.font%3];
   $('fontBtn').textContent='字體：'+f.n;
-  var sc=isWatch()?(window.__watchScale||1):1;$('rTitle').style.fontSize=(f.t*sc)+'px';$('rBody').style.fontSize=((isWatch()?f.t*0.95:f.b)*sc)+'px'; // 手錶內文約10字/行
+  if(isWatch()){var fs=((window.innerWidth||320)-0.9*16*(window.__watchScale||1))/10;$('rTitle').style.fontSize=fs+'px';$('rBody').style.fontSize=fs+'px';} // 手錶標題同內文一行10個字
+  else{$('rTitle').style.fontSize=f.t+'px';$('rBody').style.fontSize=f.b+'px';}
   store.set('hknews-font',String(state.font%3));
 }
 var navMoved=false,navSx=0,navSy=0;
