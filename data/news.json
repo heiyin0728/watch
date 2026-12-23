@@ -1,17 +1,137 @@
 {
-  "updatedAt": "2026-12-22T23:51:12.543Z",
+  "updatedAt": "2026-12-23T05:25:33.742Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
     "am730": 0,
-    "stheadline": 20,
     "headline": 0,
+    "stheadline": 20,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882575-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "工權會建議政府立法 就工程或維修的事前規劃做好設計安全",
+      "summary": "工業傷亡權益會統計今年共有100人因工死亡，其中54宗為猝死個案，46宗屬其他類型意外。當中建造業的致命個案最多，佔超過四成。 工權會建議政府立法，就工程或維修的事前規劃做好設計安全，從源頭預防事故，又認為現時熱疾病相關的猝死要被定為工傷極",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882575-20261223.htm",
+      "pubDate": 1798002011000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882573-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "孔令成續任香港故宮文化博物館董事局主席 彭耀佳為新委任成員",
+      "summary": "西九文化區管理局宣布孔令成續任香港故宮文化博物館董事局主席，彭耀佳為新委任成員。 兩人任期同樣至2028年10月22日，直至不再擔任西九文化區管理局董事局成員為止。 編輯：譚佩貞",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882573-20261223.htm",
+      "pubDate": 1798001787000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882570-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "衞生署搜屯門藥房發現多種疑未註冊藥劑製品包括抗肥胖症針劑",
+      "summary": "衞生署根據情報，昨日突擊調查屯門的藥房，搜查一間藥房後發現多種懷疑未經註冊藥劑製品，包括在存放中藥材的雪櫃內混夾的28支含有「替爾泊肽」的抗肥胖症針劑、20盒含有「異維A酸」的口服藥物及88盒含有「酮洛芬」或「水楊酸甲酯」的外用藥。有關產品",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882570-20261223.htm",
+      "pubDate": 1797999701000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882569-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "入境處料聖誕節及元旦假期共1038萬人次進出香港",
+      "summary": "入境處預計，聖誕節及元旦假期期間、即明日至本月27日及本月31日至下月3日，預計約有1038萬人次包括本港居民及訪客經各海、陸、空管制站進出香港。 經入境處與深圳出入境邊防檢查總站等內地部門協商後，預計約有883萬人次經各陸路邊境管制站進出",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882569-20261223.htm",
+      "pubDate": 1797999412000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882568-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "醫管局18間家庭醫學診所12月25日至27日提供服務",
+      "summary": "醫管局公布，聖誕節假期，即本月25日至27日將有18間家庭醫學診所提供服務，求診人士可透過電話預約系統、醫健通流動應用程式或「HA Go」流動應用程式內「預約家庭醫學診所」功能，預約診症時間。 發言人提醒，近期天氣反覆，市民若出現呼吸道感染",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882568-20261223.htm",
+      "pubDate": 1797999227000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882561-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "轉數快接入銀聯二維碼支付首星期在16個市場錄得交易",
+      "summary": "銀聯國際表示，「轉數快 x 銀聯二維碼支付」服務推出首個星期在16個市場錄得交易，其中大部分在內地，其次是港澳，至於日韓、東南亞、尼泊爾、斯里蘭卡、澳洲和阿根廷等地亦錄得交易。 公司表示，下一步將持續有序擴大香港參與機構範圍，穩步拓展覆蓋國",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882561-20261223.htm",
+      "pubDate": 1797998974000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882560-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "工業傷亡權益會：今年共100人因工死亡其中54宗為猝死",
+      "summary": "根據工業傷亡權益會統計，今年共有100人，包括自僱及受僱的人士因工死亡，其中54宗為猝死個案，46宗屬其他類型意外，當中建造業佔最多，佔超過四成。死亡個案總數較去年統計的125人少，但仍屬於偏高水平。 工權會根據傳媒報道及個案轉介等方法自行",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882560-20261223.htm",
+      "pubDate": 1797994986000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882558-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "徐樂堅料今年流感季節較長 籲家長盡快帶子女接種疫苗",
+      "summary": "衞生防護中心總監徐樂堅表示，本港已進入冬季流感季節，最新臨時數據顯示，流感活躍度逐步攀升，預料今年流感季節會較長，當聖誕及農曆新年假期後並復課時，流感傳播或更厲害。 徐樂堅在本台節目《千禧年代》表示，2024年本港曾經歷七個月的流感季節，今",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882558-20261223.htm",
+      "pubDate": 1797993113000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882546-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "證監會：年內有56宗網絡安全事故報告 與業界研究免費「體檢」",
+      "summary": "證監會表示，截至本周一，年內接獲涉及持牌機構的網絡安全事故報告共56宗，較去年的12宗明顯增加，預料造成客戶或券商資產損失約1億元；事故報告涵蓋帳戶接管、勒索軟件、資訊外洩等。 證監會中介機構部執行董事葉志衡接受多份報章訪問時表示，當局會繼",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882546-20261223.htm",
+      "pubDate": 1797992699000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882543-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月23日《社評摘要》",
+      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882543-20261223.htm",
+      "pubDate": 1797989430000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882542-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月23日《報章摘要》",
+      "summary": "每日搜羅本港主要報章要聞，緊貼社會動態。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882542-20261223.htm",
+      "pubDate": 1797989419000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882537-20261223.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "規管「夾公仔機」等有獎遊戲修例下月交立法會首讀 將設適應期",
+      "summary": "政府提出修例，將「夾公仔機」、「彈珠機」等涉及博彩元素的有獎遊戲納入牌照規管，條例草案下月6日提交立法會首讀。修例通過後，經營「夾公仔機」店舖需要申請「公眾娛樂場所牌照」及「有獎娛樂遊戲牌照」，當局會簡化牌照申請程序，並由生效日後設立18個",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882537-20261223.htm",
+      "pubDate": 1797984568000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882505-20261222.htm",
       "sourceId": "rthk",
@@ -91,126 +211,6 @@
       "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882479-20261222.htm",
       "pubDate": 1797939079000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882486-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "多名局長稱積極落實香港首個五年規劃 主動對接國家十五五規劃",
-      "summary": "國家主席習近平在行政長官李家超述職時，充份肯定他和特區政府的工作，多名政策局局長表示感到鼓舞。 發展局局長甯漢豪表示，國家「十五五」規劃綱要明確支持加快香港北部都會區建設，香港定必抓緊機遇主動對接國家戰略要求，把中央支持轉化為推動香港高質量",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882486-20261222.htm",
-      "pubDate": 1797937218000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882485-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "有人力資源顧問機構料明年平均加薪幅度2.3%",
-      "summary": "有人力資源顧問機構表示，本港僱主對未來3個月的招聘意向維持正面，但部分行業招聘信心按季有所回落。 機構又預期，明年本港僱員平均加薪幅度為2.6%，與今年相若。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882485-20261222.htm",
-      "pubDate": 1797936287000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882483-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "有旅客對中環友邦嘉年華開放少量機動遊戲感失望",
-      "summary": "位於中環海濱的友邦嘉年華，機電工程署表示，已向4部機動遊戲機發出使用及操作許可證，主辦單位表示，其餘機動遊戲正進行測試，待準備就緒，會盡快公布最新消息。 嘉年華下午5時向公眾開放。有購票入場的澳門旅客認為，開放使用的機動遊戲數量少，感到失望",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882483-20261222.htm",
-      "pubDate": 1797933926000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882482-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "私家車舊山頂道停車場失控撞圍牆墮下至羅便臣道 警方籲提供資料",
-      "summary": "半山發生致命交通意外，一名62歲外籍男子死亡。 警方表示，早上7時許，這名外籍男子於舊山頂道5號一個停車場駕駛私家車時，據報失控撞向圍牆，其後墮下羅便臣道地面，並與一輛沿羅便臣道西行的小巴相撞。 私家車其後起火，消防員到場將火撲熄，男子其後",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882482-20261222.htm",
-      "pubDate": 1797933303000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882478-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "東涌道致命車禍一死五傷 傷者包括6歲男童",
-      "summary": "大嶼山東涌道早上發生致命車禍，一死五傷，傷者包括一名6歲男童。 事發在今早約8時，現場是東涌道近伯公拗，一輛私家車正上山、往東涌方向行駛，另一輛正下山、往梅窩方向的輕型貨車突然失控，與私家車迎頭相撞。現場所見，私家車車頭撞向山邊；輕型貨車翻",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882478-20261222.htm",
-      "pubDate": 1797931724000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882475-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "民間反詐騙大聯盟將助資料外洩苦主尋求私隱公署法律協助",
-      "summary": "本港近期接連發生不少機構被黑客非法存取個人資料並外洩事件，立法會議員吳傑莊表示，他與團隊深人研究法例，希望為公眾探尋一條可索償的途徑，認為循《私隱條例》第66B 條是可行方向。 吳傑莊聯同民間反詐騙大聯盟舉行記者會，有苦主講述受騙經歷，早前",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882475-20261222.htm",
-      "pubDate": 1797929854000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882473-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "3歲女童染甲型流感併發急性壞死性腦病變 情況危殆",
-      "summary": "一名帶有自身疾病的3歲女童，感染甲型流感併發急性壞死性腦病變，目前情況危殆。 衞生防護中心表示，女童上星期六出現發燒，翌日家人為她進行快速抗原檢測，發現女童對甲型流感病毒呈陽性反應，向私家醫生求醫，女童同日因出現癲癇，被送到威爾斯親王醫院急",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882473-20261222.htm",
-      "pubDate": 1797929340000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882470-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港股高收15點 公用股造好 晶片及AI相關股份大跌",
-      "summary": "港股全日窄幅波動，恒生指數高低點數波幅不足190點，收市報22230點，升15點。主板成交額近1699億元。 科技指數急挫近3%，收報3545點。ATMXJ跌近1%至逾3%，阿里巴巴表現較差。中芯及華虹跌近7%至逾8%，是表現最差兩隻藍籌股",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882470-20261222.htm",
-      "pubDate": 1797928837000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882471-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "機電署向友邦嘉年華4部機動遊戲機發出許可證 會不定時突擊巡查",
-      "summary": "位於中環海濱的友邦嘉年華，5時向公眾開放。主辦單位表示，今日開放4部機動遊戲。 機電工程署表示，已向4部機動遊戲機發出使用及操作許可證，會繼續和主辦單位保持聯繫，並按照法例規定，在確保公眾安全的前提下，檢查相關機動遊戲機，及審批使用及操作許",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882471-20261222.htm",
-      "pubDate": 1797928541000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882469-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "國家安全展覽廳擴建 下周一起暫停開放至明年第二季重新啓用",
-      "summary": "國家安全展覽廳將於下星期一起暫停開放，以進行擴建工程，計劃於明年第二季重新啓用。 展覽廳將重新布置，因應國家和香港的最新發展呈現更豐富的內容，包括展出更多具標誌性的展品，以互動方式讓各年齡層參觀者更全面認識國家安全及其重要性。 政府表示，展",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882469-20261222.htm",
-      "pubDate": 1797927207000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882468-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "中環友邦嘉年華下午先開放予部分團體 至少十部機動遊戲暫未開放",
-      "summary": "位於中環海濱的友邦嘉年華下午率先開放予部分團體入場，並將在下午5時向公眾開放。現場觀察，至少10部機動遊戲暫未開放使用，相關機動遊戲張貼「正作最後準備及檢查」的告示，另有數部機動遊戲投入服務，多人輪候遊玩。 主辦單位較早前在社交專頁表示，部",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882468-20261222.htm",
-      "pubDate": 1797926653000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882462-20261222.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "人大常委會本月底開會 審議包括十五屆港澳區人大代表辦法草案",
-      "summary": "十四屆全國人大常委會第二十六次會議將於本月28日至31日在北京舉行。 會議將審議第十五屆全國人大代表名額和選舉問題的決定草案、香港特區和澳門特區選舉第十五屆全國人大代表的辦法草案，以及召開第十四屆全國人民代表大會第五次會議的決定草案、人工智",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882462-20261222.htm",
-      "pubDate": 1797922632000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
