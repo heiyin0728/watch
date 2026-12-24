@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:46:33.615Z",
+  "updatedAt": "2026-12-24T03:44:47.675Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
@@ -7,18 +7,88 @@
     "oncc": 0,
     "am730": 0,
     "headline": 0,
-    "stheadline": 20,
     "hk01": 0,
+    "stheadline": 20,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882696-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台料聖誕節稍後氣溫顯著下降 周日市區最低氣溫9度",
+      "summary": "天文台預測，一道冷鋒會在明日初時橫過華南沿岸，聖誕節北風增強，稍後氣溫顯著下降，周末期間風勢頗大，早晚寒冷，內陸地區嚴寒。 根據天文台九天天氣預報，預測星期六市區最低氣溫12度，星期日更會低見9度，星期一早上仍然寒冷，隨著季候風緩和，下周中",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882696-20261224.htm",
+      "pubDate": 1798083423000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882692-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "終院就47人案4項法律議題批出上訴許可申請 明年4月聆訊",
+      "summary": "47人顛覆國家政權案中的11名被告，申請終極上訴許可。終審法院頒布決定，在5個法律議題中，批出其中4項上訴許可，並排期於明年4月7日進行聆訊。 11名被告分別為楊雪盈、黃碧雲、鄒家成、余慧明、何桂藍、林卓廷、吳政亨、鄭達鴻、何啟明、陳志全、",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882692-20261224.htm",
+      "pubDate": 1798082482000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882690-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "大批市民坐高鐵赴內地度假 內地旅客AI編行程體驗香港聖誕",
+      "summary": "今日是平安夜，早上9時，高鐵西九龍站的自助通道已大排長龍，大批市民手持行李箱，排隊等候離港。亦有市民表示，提早出發以避開人潮。 有市民表示，會與家人到中山旅行四日，會花費約2000元至3000元，主要行商場、飲食等。亦有市民帶同小朋友回鄉探",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882690-20261224.htm",
+      "pubDate": 1798081857000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882685-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "專家憂聖誕新年期間網購增加騙徒趁機行騙 籲市民勿誤信",
+      "summary": "私隱專員公署過去近兩個月接獲173宗「精準詐騙」個案的投訴，涉及金錢損失由約2000元至超過150萬元。網絡安全事故協調中心主管李子圖在本台節目《千禧年代》表示，資料外洩與精準詐騙有一定關係，當機構出現資料外洩後，市民的身份證號碼及訂單資料",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882685-20261224.htm",
+      "pubDate": 1798077848000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882672-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月24日《社評摘要》",
+      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882672-20261224.htm",
+      "pubDate": 1798076748000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882671-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月24日《報章摘要》",
+      "summary": "每日搜羅本港主要報章要聞，緊貼社會動態。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882671-20261224.htm",
+      "pubDate": 1798076744000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882681-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "海關破獲五宗進口及網上非法銷售受管制減肥針劑拘捕7人",
+      "summary": "海關本月起展開特別執法行動，針對打擊進口及網上非法銷售受管制減肥針劑，並破獲五宗案件。行動中，共拘捕七人，檢獲約1000支減肥針劑，市值約231萬元。 海關稍後舉行記者會交代案情。 編輯：譚佩貞",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882681-20261224.htm",
+      "pubDate": 1798076581000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882639-20261224.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
       "title": "運輸署稱有恆常向各的士營辦商發通知提醒司機駕駛安全事宜",
-      "summary": "運輸署表示，一向會恆常向各的士營辦商，包括車隊發出通知，有關提示旨在提醒司機駕駛安全事宜。 署方強調重視道路及車輛安全，所有車輛必須通過嚴格的登記前檢驗，以確保車輛設計、構造及安全設備，符合《道路交通條例》及其附屬法例的要求，方可在道路上行",
+      "summary": "港島半山日前發生電動車飛墮的致命意外，涉事的是MIFA 7型號電動七人車。運輸署表示，有關事件仍有調查中，署方會密切留意警方的調查結果及成因 運輸署表示，一向會恆常向各的士營辦商，包括車隊發出通知，有關提示旨在提醒司機駕駛安全事宜。署方強調",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882639-20261224.htm",
       "pubDate": 1798042594000
     },
@@ -141,76 +211,6 @@
       "summary": "一名三歲女童感染甲型流感併發急性壞死性腦病變，目前情況危殆，是今年第32宗兒童感染流感嚴重個案。衞生防護中心總監徐樂堅表示，兒童感染流感嚴重個案，除了與自身疾病或沒接種疫苗等風險因素相關外，流感季節延長亦是原因之一。 徐樂堅接受本台節目訪問",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882613-20261223.htm",
       "pubDate": 1798019406000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882607-20261223.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "市建局：未來一年工作重點希望加快市區更新步伐",
-      "summary": "市建局行政總監蔡宏興表示，未來一年工作重點希望加快市區更新步伐。他提到，發展局局長甯漢豪多次提及要檢討收購補償政策，這亦是市建局明年主要工作。至於由市建局與香港平民屋宇公司合作發展的石硤尾大坑西新邨重建項目，亦會按照計劃推進。 市建局「港人",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882607-20261223.htm",
-      "pubDate": 1798018239000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882614-20261223.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "海關檢查美國進口包裹發現6隻懷疑瀕危活龜",
-      "summary": "海關在機場檢獲6隻懷疑受管制屬瀕危物種的活龜，估計市值共約17000元。 透過風險評估，海關檢查一件由美國進口至香港，報稱載有男裝長褲的包裹。經檢查後，於紙箱中發現懷疑受管制屬瀕危物種的活龜。 案件已轉交漁護署跟進。 編輯：譚佩貞",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882614-20261223.htm",
-      "pubDate": 1798018104000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882612-20261223.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "啟德郵輪碼頭明起一連四日人寵聖誕嘉年華 明晚無人機匯演",
-      "summary": "啟德郵輪碼頭明天起一連四日舉行人寵聖誕嘉年華，開放地下行李大堂 A及碼頭前沿禁區進行，現場設有50個攤位，售賣美食、素食、寵物用品及生活手作精品等，並設有親子攤位遊戲。戶外海濱區近設有8米高的「彩虹聖誕許願樹」及古董邊車等打卡裝置。 主辦方",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882612-20261223.htm",
-      "pubDate": 1798017953000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882609-20261223.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "周守仁樞機聖誕文告：教育須保存人的特質 絕不能讓人工智能掌管",
-      "summary": "天主教香港教區主教周守仁樞機發表聖誕文告，表示全球局勢當今變幻不定，亦充滿張力，未來難以預測，面對沉重生活壓力，許多人感到困擾和焦慮。他提到，某些國家及地區的青少年犯罪率及自殺率均上升，相信抑鬱和無助屬其中成因。 周守仁提到年輕人，指「脆弱",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882609-20261223.htm",
-      "pubDate": 1798016628000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882608-20261223.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "私隱公署：民政事務總署覆函不當顯示電郵地址或涉1800人",
-      "summary": "民政事務總署正招聘非公務員合約制行政助理，昨日有人員向申請者發出申請書覆函時，向部分申請人發的電郵不當地顯示其他收件人電郵地址。民政總署即日知會涉及的收件人，並由衷致歉。私隱專員公署表示接獲相關通報，公署初步資料顯示，有關事故可能影響約18",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882608-20261223.htm",
-      "pubDate": 1798016611000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882604-20261223.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "黎家盈從天宮空間站帶回太空菜園麥穗 為香港繁榮和平安加油",
-      "summary": "神舟二十三號飛行任務乘組航天員黎家盈表示，從天宮空間站帶回來的禮物是太空菜園的麥穗，自己想起了小時候學的一句古詩「誰知盤中飧，粒粒皆辛苦」，因為在空間站參與種小麥整個過程，包含她和隊友的辛勤與汗水。 黎家盈在國新辦出席記者交流會時表示，看著",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882604-20261223.htm",
-      "pubDate": 1798015955000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882603-20261223.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港股高收362點 科技及金融股支持大市",
-      "summary": "港股連升4日，恒生指數一度升逾600點，高見22858點。收市報22593點，高收362點，升幅1.63%。 大市成交額近1826億元。 科技指數收報3592點，升1.32%。ATMXJ升近1%至近5%，騰訊升幅最顯著。網易升逾5%，是表現",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882603-20261223.htm",
-      "pubDate": 1798015585000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
