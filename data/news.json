@@ -1,17 +1,137 @@
 {
-  "updatedAt": "2026-12-24T10:58:42.684Z",
+  "updatedAt": "2026-12-24T17:38:50.256Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
-    "headline": 0,
     "am730": 0,
     "stheadline": 20,
     "hk01": 0,
+    "headline": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882767-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "教育局稱密切留意城大專業進修學院停收新生情況確保符合條例要求",
+      "summary": "教育局表示，香港城市大學專業進修學院由2024/25學年起已停止招收新生。根據學院向教育局非本地課程註冊處的最新報告，學院現時有17個非本地課程根據相關條例獲豁免註冊，其中10個課程會在2027年1月1日隨著學院停止運作而停辦，另外7個課程",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882767-20261225.htm",
+      "pubDate": 1798129995000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882766-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "較早前暫時關閉的港鐵車站出入口重新開放",
+      "summary": "港鐵表示，較早前暫時關閉的車站出入口，已經重新開放。 編輯：羅宇光",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882766-20261225.htm",
+      "pubDate": 1798128993000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882764-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "截至晚上9時逾百萬人次出入境 出境及入境逾68萬及38萬人次",
+      "summary": "平安夜，截至晚上9時，本港出入境人次超過107萬，出境佔68萬7000多人次，入境有38萬8000多人次。 最多人經羅湖管制站出入境，有超過19萬人次，其次為落馬洲支線管制站，有超過15萬人次。 編輯：任順熙",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882764-20261224.htm",
+      "pubDate": 1798124787000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882761-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "粉嶺有私家車冒煙起火無人受傷 初步相信涉及電池過熱",
+      "summary": "粉嶺安居街一幢工業大廈下午近3時，有私家車冒煙起火，消防到場將火救熄，初步相信涉及電池過熱，無人受傷。 編輯：任順熙",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882761-20261224.htm",
+      "pubDate": 1798120979000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882757-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "解放軍駐港部隊展覽中心明年1月1日開放接待個人預約",
+      "summary": "解放軍駐香港部隊公布，為熱烈慶祝香港回歸祖國暨解放軍駐港30周年，進一步增進與香港社會各界的溝通交流，駐港部隊展覽中心將於明年1月1日起開放接待個人預約。 開放時間為周六、周日及香港法定節日上午9時至下午5時，上午8時50分開始入館、下午4",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882757-20261224.htm",
+      "pubDate": 1798118533000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882755-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "香港航空往札幌航班現液壓系統警示 起飛後折返檢查",
+      "summary": "香港航空一班由香港飛往日本札幌的航班，起飛後折返香港機場。香港航空回覆查詢時確認，該航班為HX690，由香港飛往北海道札幌，起飛後接獲液壓系統警示，為審慎起見並確保安全飛行，機組按既定指引決定折返機場檢查，事件中無人受傷。 港航表示，由於札",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882755-20261224.htm",
+      "pubDate": 1798116702000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882752-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "尖沙咀人頭湧湧旅客稱聖誕氣氛濃厚 有市民稱留港消費刺激經濟",
+      "summary": "不少市民旅客趁平安夜外出歡度聖誕。在尖沙咀一帶人頭湧湧，有長者讚揚有酒店外牆的燈飾，拍了不少照片，同時向親友送上聖誕祝福。有來自廣西旅客在頭上掛上鹿角頭飾，形容香港聖誕氣氛濃厚。有意大利旅客首次來港過聖誕，說以往與家人過節，體驗與家鄉過節大",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882752-20261224.htm",
+      "pubDate": 1798115202000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882751-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "西九文化區實施單向人流管制 可循九龍站E4出口經博物館道進入",
+      "summary": "西九文化區正實施單向人流管制，市民如要前往西九文化區，應循九龍站E4出口，經博物館道進入。往來中環及西九的西九渡輪服務維持正常。 公眾離開西九文化區時，可沿藝術廣場天橋或博物館道前往港鐵九龍站或柯士甸站，或乘坐西九渡輪前往港島。 編輯：任順",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882751-20261224.htm",
+      "pubDate": 1798113383000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882727-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月24日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882727-20261224.htm",
+      "pubDate": 1798112228000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882750-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "金管局就節日推出新一輪防騙宣傳 提醒市民慎防「精準詐騙」",
+      "summary": "金管局宣布，就節日推出新一輪防騙宣傳措施，包括在多個社交平台發放防騙資訊，提醒市民慎防「精準詐騙」。 金管局表示，會透過即時通訊軟件節日貼圖等，提醒市民歡度佳節時須保持警覺，慎防騙徒利用外洩的個人資料行騙。 金管局再次提醒市民，即使來電者能",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882750-20261224.htm",
+      "pubDate": 1798112032000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882747-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "騙徒以外洩資料度身訂造詐騙劇本 專家籲提高警覺",
+      "summary": "本港近期接連有機構或企業資料外洩，香港網絡安全事故協調中心主管李子圖表示，當市民的身份證號碼及訂單資料等流出，騙徒就會度身訂造「詐騙劇本」。 李子圖又表示，聖誕新年期間網購增加，真假訊息混雜下，市民一時「手快」，就很容易「中招」，呼籲市民提",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882747-20261224.htm",
+      "pubDate": 1798109562000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882748-20261224.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "港鐵配合人流管制措施 尖東站部分出入口暫時關閉",
+      "summary": "港鐵表示，為配合警方人潮管制措施，尖東站部分出入口暫時關閉，包括J、L1、L3、L4、L5、L6，呼籲乘客使用其他出入口。 港鐵指出，車站出入口安排會不時變動，以配合現場情況及最新人流管理安排。 編輯：任順熙",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882748-20261224.htm",
+      "pubDate": 1798109270000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882746-20261224.htm",
       "sourceId": "rthk",
@@ -91,126 +211,6 @@
       "summary": "天文台發出特別天氣提示，預料一道冷鋒會在明早橫過廣東沿岸，受隨後的強烈冬季季候風影響，本港北風增強，天氣轉冷，星期日市區最低氣溫在9度左右，新界及高地嚴寒。星期一早上輻射冷卻較明顯，天氣仍然寒冷。市民應注意保暖，並關顧長者及慢性病患者。 天",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882729-20261224.htm",
       "pubDate": 1798101150000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882728-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "信和集團預計旗下商場聖誕人流及營業額分別增約15%及10%",
-      "summary": "信和集團表示，預計旗下商場在聖誕檔期，人流及營業額分別按年增長約15%及10%。 集團首席商務總裁蔡碧林表示，今年聖誕氣氛熾熱，集團在旗下商場合共投放2300萬元，透過不同節慶佈置、聖誕燈飾、特色市集及多元化活動，吸引本地市民及旅客消費，當",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882728-20261224.htm",
-      "pubDate": 1798100935000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882725-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "警破逾百宗騙案涉款1.2億 有騙徒出售仿真度高假演唱會門票",
-      "summary": "警方上周一至昨日在全港各區拘捕119人，偵破117宗詐騙案，涉款共1億2千萬元。被捕人士分別涉及電話低息貸款騙案、假冒客服騙案，以及網上社交媒體和通訊軟件衍生的投資騙案及購物騙案等，警方行動中亦成功打擊一個以彷真度極高偽造演唱會門票欺騙款項",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882725-20261224.htm",
-      "pubDate": 1798098891000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882722-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "海洋公園：摩天塔上月暫停運作不涉機件故障或操作問題 今日重開",
-      "summary": "海洋公園摩天塔上月因強風觸發自動安全防護系統，令摩天塔暫停運作，一度令41名乘客被困。海洋公園已完成相關技術調查，並向當局提交報告。調查確定事件不涉及機件故障或操作問題。設施經全面檢查及重複測試後，確認符合所有安全要求，今日重新開放。 調查",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882722-20261224.htm",
-      "pubDate": 1798097417000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882720-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "IKEA：送貨及車隊管理系統遭未經授權存取或涉1.6萬名顧客",
-      "summary": "香港宜家家居的第三方物流服務供應商系統曾遭未經授權存取，可能涉及的資料包括顧客姓名、電話號碼、送貨地址、訂單編號及所購買的產品資料。根據公司目前調查結果，事件並不涉及銀行帳戶或信用卡資料。 公司說，事件可能影響約16328名上月30日至本月",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882720-20261224.htm",
-      "pubDate": 1798097111000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882719-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "漁護署：於高風險地點已捕捉45隻無人看管狗隻 全部扣留觀察",
-      "summary": "漁護署表示，自今年10月8日展開為期4個月的特別行動，在各高風險地點，持續加強捕捉無人看管狗隻。截至昨日，在元朗、北區、大嶼山、觀塘、大埔及長洲的高風險地點進行共42次捕捉行動，捕捉45隻無人看管狗隻，當中6隻植有晶片。所有捕捉的狗隻已送往",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882719-20261224.htm",
-      "pubDate": 1798096658000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882718-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "有飲食業界料聖誕除夕檔期餐飲市道較去年增長約一成",
-      "summary": "香港餐飲聯業協會會長黃家和表示，今年聖誕節及除夕檔期，整體餐飲市道較去年增長約一成，對此感到滿意。 黃家和說，近日聖誕氣氛比較濃厚，很多餐廳及酒店的訂座率相當高，不少內地及海外旅客來港，加上本港舉辦不同活動，都能吸引及帶動消費。 他表示，雖",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882718-20261224.htm",
-      "pubDate": 1798095887000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882716-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "海關在葵涌及天水圍物流倉檢1500萬支私煙 市值6750萬元",
-      "summary": "海關於本月18日在葵涌及天水圍兩個物流倉庫檢獲共約1500萬支懷疑私煙，估計市值共約6750萬元，應課稅值約5000萬元。 海關人員當日下午突擊搜查物流倉庫並檢獲懷疑私煙。海關相信不法分子利用物流倉庫作為臨時儲存點，並用正當貨物紙箱收藏懷疑",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882716-20261224.htm",
-      "pubDate": 1798095850000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882715-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "消防巡查火警風險較高商廈 提10宗檢控及發14張通知書",
-      "summary": "消防處在聖誕假期前，再進行特別執法行動，針對火警風險較高商業大廈。過去兩日派員到8幢商業大廈巡查及執法，發現41項火警危險違規事項，就涉及阻塞逃生途徑及防煙門被楔開的個案，提出10宗檢控，並發出14張消除火警危險通知書，期間動員80名消防人",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882715-20261224.htm",
-      "pubDate": 1798095680000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882711-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "地政總署向棕地作業經營者招標出租三幅新界土地",
-      "summary": "地政總署公布，以短期租約方式招標出租三幅位於北區、元朗和屯門的政府土地，受相關政府發展項目於2029年第四季或之前收地及清拆行動影響的合資格棕地作業經營者均可承租。 如經營者於相關政府發展項目清拆行動完結後，已兩次或以上獲邀參與以往相關短期",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882711-20261224.htm",
-      "pubDate": 1798093413000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882710-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "旅議會：約1900個出境團本月20至29日出發 短線較多",
-      "summary": "不少巿民趁聖誕及新年假期外出旅遊，旅遊業議會總幹事楊淑芬表示，以本月20至29號為出發日子計算，今年大約有1900個旅行團出發，數字與去年相若，目的地以短線的高鐵團居多。 楊淑芬表示，由於今年聖誕假期連周末僅三日假，以短線團較多，目的地主要",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882710-20261224.htm",
-      "pubDate": 1798090416000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882708-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "城大專業進修學院明年1月起停止運作 課程轉由城大轄下學術單位",
-      "summary": "香港城市大學專業進修學院公布，將於2027年1月1日正式停止運作。校方表示，相關課程已轉由城大轄下學術單位統籌，所有在讀學生可繼續學業直至完成課程。 校方表示，早前已制定相關過渡安排，確保學生、合作夥伴及畢業生等不同持份者的需要得到妥善處理",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882708-20261224.htm",
-      "pubDate": 1798088836000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882699-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "孫德基再獲委任為會財局主席 任期兩年",
-      "summary": "政府公布，行政長官再度委任孫德基為會計及財務匯報局主席，任期兩年，由明年1月初至2028年12月底。 財經事務及庫務局局長許正宇表示，會財局的工作在維護會計專業操守與規管金融市場方面擔當關鍵作用，有信心會財局在孫德基的領導下，會繼續恰當地行",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882699-20261224.htm",
-      "pubDate": 1798086338000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
