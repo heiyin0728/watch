@@ -1,17 +1,107 @@
 {
-  "updatedAt": "2026-12-24T22:12:35.352Z",
+  "updatedAt": "2026-12-25T02:39:58.637Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
+    "mingpao": 0,
     "oncc": 0,
+    "am730": 0,
     "stheadline": 20,
     "headline": 0,
-    "am730": 0,
-    "mingpao": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882809-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "強烈季候風信號生效",
+      "summary": "天文台在早上10時，發出強烈季候風信號，預料本港吹偏北強風，平均風速每小時超過40公里，陣風間中達烈風程度。 編輯：許敬軒",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882809-20261225.htm",
+      "pubDate": 1798164196000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882808-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "本港今早各區氣溫普遍較昨日低四至五度 料周日市區最低約9度",
+      "summary": "天文台表示，與冷鋒相關的強烈冬季季候風正影響廣東沿岸，本港今早各區氣溫普遍較昨日低四至五度。 受到冷鋒相關的強烈冬季季候風影響，本港北風增強，天氣轉冷，星期日市區最低氣溫在9度左右，新界及高地嚴寒。星期一早上輻射冷卻較明顯，天氣仍然寒冷。天",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882808-20261225.htm",
+      "pubDate": 1798163468000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882807-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "大批市民乘高鐵往內地旅遊 業界稱短線團較受歡迎",
+      "summary": "聖誕假期開始，入境處預計今日是陸路出境高峰期。早上有大批市民到西九站乘坐高鐵往內地旅遊。 香港外遊旅遊商協會主席陳志華表示，今個假期約有2000個旅行團出發，較去年下跌三成，主要受假期日數少或經濟因素等影響，市民多選擇自由行。 他又說，高鐵",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882807-20261225.htm",
+      "pubDate": 1798163334000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882803-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "李家超與家長及幼兒慶祝聖誕 稱構建更完善育兒和青少年支援網絡",
+      "summary": "行政長官李家超表示，特區政府會繼續與社會各界同心攜手，構建更完善的育兒和青少年支援網絡。 李家超在社交網頁表示，早前邀請一間幼兒中心的受惠家庭和共創明「Teen」校友會成員到禮賓府，參加聖誕派對。 製作聖誕飾物期間，李家超與多位家長交談，了",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882803-20261225.htm",
+      "pubDate": 1798162671000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882798-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月25日《社評摘要》",
+      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882798-20261225.htm",
+      "pubDate": 1798162511000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882797-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月25日《報章摘要》",
+      "summary": "每日搜羅本港主要報章要聞，緊貼社會動態。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882797-20261225.htm",
+      "pubDate": 1798162501000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882799-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "金澤培：北環綫每個站點都是北都重要位置 配合規劃發展",
+      "summary": "港鐵公司主席金澤培表示，北環綫基本上每個站點的位置都是北都發展區內的重要位置，希望令新田科技城、新田大學城或宿舍等站點的設計都配合當區的規劃發展。 金澤培接受本台電視節目《廣播道會客室》訪問時表示，當港鐵規劃一個新站時，除考慮客流及社區發展",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882799-20261225.htm",
+      "pubDate": 1798162161000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882791-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台：冷鋒已橫過廣東沿岸 本港北風增強天氣轉冷",
+      "summary": "天文台表示，一道冷鋒已經橫過廣東沿岸，受到隨後的強烈冬季季候風影響，本港北風增強，天氣轉冷，星期日市區最低氣溫在9度左右，新界及高地嚴寒。星期一早上輻射冷卻較明顯，天氣仍然寒冷。天文台提醒市民注意保暖，並關顧長者及慢性病患者。 天文台又說，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882791-20261225.htm",
+      "pubDate": 1798157597000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882785-20261225.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台料氣溫將降至晚上市區最低約14度 新界部分地區寒冷",
+      "summary": "天文台表示，一道冷鋒正橫過廣東沿岸，受隨後的強烈冬季季候風影響，本港北風增強，今日氣溫由初時的大約20度，逐步下降至晚上市區最低約14度，新界部分地區寒冷。 天文台預測，周末天氣轉冷，星期日市區最低氣溫9度左右，新界及高地嚴寒。星期一早上輻",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882785-20261225.htm",
+      "pubDate": 1798150602000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882767-20261225.htm",
       "sourceId": "rthk",
@@ -121,96 +211,6 @@
       "summary": "本港近期接連有機構或企業資料外洩，香港網絡安全事故協調中心主管李子圖表示，當市民的身份證號碼及訂單資料等流出，騙徒就會度身訂造「詐騙劇本」。 李子圖又表示，聖誕新年期間網購增加，真假訊息混雜下，市民一時「手快」，就很容易「中招」，呼籲市民提",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882747-20261224.htm",
       "pubDate": 1798109562000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882748-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港鐵配合人流管制措施 尖東站部分出入口暫時關閉",
-      "summary": "港鐵表示，為配合警方人潮管制措施，尖東站部分出入口暫時關閉，包括J、L1、L3、L4、L5、L6，呼籲乘客使用其他出入口。 港鐵指出，車站出入口安排會不時變動，以配合現場情況及最新人流管理安排。 編輯：任順熙",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882748-20261224.htm",
-      "pubDate": 1798109270000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882746-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "李家超祝願市民與親友共度溫馨平安夜 迎接充滿喜悅聖誕佳節",
-      "summary": "行政長官李家超在社交平台祝願市民與親友共度溫馨平安夜，迎接充滿喜悅聖誕佳節。 片段可見禮賓府的外貌，另外展示大型聖誕樹、雪人公仔及聖誕咭等。李家超說，祝願市民平安健康、幸福美滿。 編輯：任順熙",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882746-20261224.htm",
-      "pubDate": 1798108757000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882745-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "東華三院黃大仙醫院多一名病人感染甲型流感 正隔離治療情況穩定",
-      "summary": "東華三院黃大仙醫院早前公布一個甲型流感病毒個案組群，院方經接觸追蹤調查，在同一療養病房發現多一名54歲女病人出現呼吸道感染徵狀，經病毒測試後，對甲型流感病毒呈陽性反應。病人正接受隔離治療，情況穩定。 院方已按既定指引加強執行各項感染控制措施",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882745-20261224.htm",
-      "pubDate": 1798108053000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882738-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "平安夜不少市民外出感受節日氣氛 有家長與子女吃自助晚餐看燈飾",
-      "summary": "今晚是平安夜，不少市民外出，感受節日氣氛。 在尖沙咀海傍一帶，有商場的聖誕裝置吸引大批人拍照留念。 有家長為年幼子女佩戴鹿角頭飾，又安排自助晚餐、觀看燈飾及上山頂等行程，讓小朋友體驗佳節氣氛，形容子女開心，大人也開心。 有家長就打扮成聖誕老",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882738-20261224.htm",
-      "pubDate": 1798106302000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882737-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "入境處與旅監局聯合行動打擊非法勞工 拘捕一名女子",
-      "summary": "入境處聯同旅遊業監管局昨日展開反非法勞工行動，拘捕一名懷疑從事非法工作的內地旅客。 因應有懷疑非法勞工利用社交媒體宣傳，聲稱可來港提供導遊服務，入境處聯同旅監局展開行動，以「放蛇」方式喬裝顧客，透過社交平台向目標人物查詢及預訂服務。其後當目",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882737-20261224.htm",
-      "pubDate": 1798104188000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882735-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "馬會下周一凌晨5時半至早上7時半系統提升 多項服務暫停",
-      "summary": "香港賽馬會表示，將於12月28日星期一凌晨5時30分至上午7時30分，進行系統提升，期間多項服務暫停。 當中投注、賠率及資訊更新、轉賬、投注戶口管理、網上開戶服務、HKJC TV應用程式、HKJC網上客戶中心、馬場公眾設施及投注站訂座、電話",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882735-20261224.htm",
-      "pubDate": 1798103514000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882734-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "34歲男子感染猴痘 情況穩定",
-      "summary": "一名男子感染猴痘，目前情況穩定，正接受隔離治療。 衞生防護中心表示，這名34歲獨居男子，本月16日起發燒及出現皮疹。他之後到瑪嘉烈醫院急症室求診，獲安排留院接受治療。臨床樣本經中心公共衞生化驗服務處化驗後，證實對猴痘病毒呈陽性反應。 中心說",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882734-20261224.htm",
-      "pubDate": 1798103374000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882732-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "規管夾公仔機等條例草案刊憲 將在生效日起設18個月適應期",
-      "summary": "《2026年賭博及公眾娛樂場所法例（雜項修訂）條例草案》刊憲。 《條例草案》旨在修訂相關法例，理順有獎娛樂遊戲牌照規管制度，使有博彩元素及成癮風險的有獎娛樂博彩遊戲，包括市面現時經營的夾公仔機，受到適當規管，同時保障公眾安全。 民政及青年事",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882732-20261224.htm",
-      "pubDate": 1798101874000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882729-20261224.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台料星期日市區最低氣溫約9度 新界及高地嚴寒",
-      "summary": "天文台發出特別天氣提示，預料一道冷鋒會在明早橫過廣東沿岸，受隨後的強烈冬季季候風影響，本港北風增強，天氣轉冷，星期日市區最低氣溫在9度左右，新界及高地嚴寒。星期一早上輻射冷卻較明顯，天氣仍然寒冷。市民應注意保暖，並關顧長者及慢性病患者。 天",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882729-20261224.htm",
-      "pubDate": 1798101150000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
