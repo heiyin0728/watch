@@ -1,17 +1,67 @@
 {
-  "updatedAt": "2026-12-25T21:52:24.797Z",
+  "updatedAt": "2026-12-26T02:06:37.883Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "stheadline": 20,
-    "oncc": 0,
-    "headline": 0,
     "mingpao": 0,
+    "oncc": 0,
+    "stheadline": 20,
     "am730": 0,
+    "headline": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882889-20261226.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "議員倡絡安全修例罰則須具強度並設酌情機制",
+      "summary": "政府提出修訂《私隱條例》加強網絡安全規管，違反強制通報機制的機構最高可罰款800萬元或本地全年營業額的一成。 科技創新界立法會議員邱達根在本台節目《星期六問責》表示，歐洲相關罰款是企業全球營業額的4%，內地亦有網約車公司曾經被罰款數十億元人",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882889-20261226.htm",
+      "pubDate": 1798249888000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882887-20261226.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台︰本港早上氣溫降至12度或以下 大帽山一度跌至1.1度",
+      "summary": "寒冷天氣警告及強烈季候風信號生效。本港今早各區氣溫普遍下降至12度或以下，而高地氣溫顯著較低。 根據天文台網頁資料，大帽山早上8時許跌至1.1度；其餘部分地區在10度左右，昂坪曾跌至5.4度，大老山5.6度。 天文台預測，早晚寒冷，高地有可",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882887-20261226.htm",
+      "pubDate": 1798249251000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882886-20261226.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "政府修例加強網絡安全規管 議員稱48小時內通報屬「中間落墨」",
+      "summary": "政府提出修訂《私隱條例》加強網絡安全規管，建議機構在發生個人資料外洩事故後48小時內必須通報並通知受影響市民。 科技創新界立法會議員邱達根在本台節目《星期六問責》說，如果要做好防騙工作，一旦發現事故便盡力通報，警惕其他人是最好的做法，但明白",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882886-20261226.htm",
+      "pubDate": 1798249032000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882885-20261226.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "青朗公路私家車疑失控撞壆 52歲司機送院不治",
+      "summary": "荃灣昨晚發生致命交通意外，意外中一名男子死亡。 昨晚約8時半，一名男子駕駛一輛私家車沿青朗公路往元朗方向行駛，期間懷疑失控撞壆。 52歲男司機沒有表面傷痕，昏迷被送往仁濟醫院治理，於晚上9時33分被證實死亡。 新界南總區交通部特別調查隊正跟",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882885-20261226.htm",
+      "pubDate": 1798248789000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882878-20261226.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "本港今早各區氣溫普遍下降至12度或以下",
+      "summary": "寒冷天氣警告及強烈季候風信號現正生效。 天文台表示，本港今早各區氣溫，普遍下降至12度或以下；預測今日早晚寒冷，新界部分地區嚴寒，高地有可能結冰。日間漸轉天晴乾燥，最高氣溫約14度；展望明日早上，市區最低氣溫在9度左右。 編輯：羅宇光",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882878-20261226.htm",
+      "pubDate": 1798239476000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882864-20261225.htm",
       "sourceId": "rthk",
@@ -161,56 +211,6 @@
       "summary": "聖誕節不少市民外遊，入境處預計今日是陸路出境高峰期，出境人次約76萬9千。在皇崗口岸，出境人流不絕，有人盛裝打扮，有人帶聖誕帽，亦有人身穿印有聖誕老人及聖誕鹿的套裝出遊。 市民何小姐說，今年聖誕只有3日假期，約了朋友一行9人到深圳遊玩，打算",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882839-20261225.htm",
       "pubDate": 1798187460000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882837-20261225.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台下午4時20分發出寒冷天氣警告",
-      "summary": "天文台在下午4時20分發出寒冷天氣警告。 天文台表示，強烈冬季季候風正影響廣東沿岸。本港下午氣溫顯著下降，大部分地區氣溫較昨日低8至10度。 天文台預測，天氣轉冷，明日早晚市區最低氣溫約11度，新界部分地區及高地嚴寒。初時大致多雲，日間漸轉",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882837-20261225.htm",
-      "pubDate": 1798187096000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882832-20261225.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "11歲男童染甲型流感併發腦病變 留醫兒童深切治療部情況嚴重",
-      "summary": "一名已接種本年度流感疫苗的11歲男童，被診斷為甲型流感併發腦病變，目前情況嚴重。 男童以往健康良好，本月13日發燒及咳嗽帶痰，同日及本月15日兩度到私家診所求診。他於12月20日因出現疲倦及反應遲緩，被帶到私家醫院求診，同日獲轉介到瑪嘉烈醫",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882832-20261225.htm",
-      "pubDate": 1798184160000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882830-20261225.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "機場南停機坪交通意外 載維修工小巴疑與拖頭相撞致9人傷",
-      "summary": "機場禁區內發生交通意外，9人受傷。 事發在下午1時許，一輛載有維修工人的小巴在機場南停機坪位置，懷疑撞到拖頭，車上1男8女受傷，送往北大嶼山醫院治理。 編輯：任順熙",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882830-20261225.htm",
-      "pubDate": 1798182729000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882825-20261225.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "發展局與建造業議會於九龍灣設「聖誕精靈村」供市民打卡",
-      "summary": "今日是聖誕節，發展局在社交網頁表示，局方與建造業議會在九龍灣的建造業零碳天地合辦「聖誕精靈村」，即日起至下月3日，市民可到場「打卡」，了解建造業工藝與創新科技。 發展局常任秘書長劉俊傑日前聯同建造業議會主席何安誠，以及過百名業界代表及市民參",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882825-20261225.htm",
-      "pubDate": 1798176817000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882824-20261225.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "黃偉綸探訪啟德簡約公屋居民 有住戶分享女兒有更多空間學習",
-      "summary": "財政司副司長兼署理房屋局局長黃偉綸日前探訪啟德世運道簡約公屋的居民，送上聖誕節日祝福。 房局屋在社交網頁表示，黃偉綸先探訪一個三口之家，住戶分享說，以往住劏房只有約100呎，租金4000多元，天花不斷「甩灰」，吃飯被「加料」，下雨還會滲水，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882824-20261225.htm",
-      "pubDate": 1798176674000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
