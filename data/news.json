@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T19:30:01.905Z",
+  "updatedAt": "2026-12-26T22:59:13.696Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
@@ -12,6 +12,46 @@
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882958-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "截至上午5時30分天文台錄得最低9.4度 入冬以來最低紀錄",
+      "summary": "天文台表示，截至上午5時30分，錄得最低氣溫9.4度，是入冬以來的最低紀錄。 天文台說，強烈冬季季候風正影響廣東沿岸，本港今早天氣寒冷，大部分地區氣溫下降至9度左右，而高地氣溫顯著較低。而在特別天氣提示中，天文台指今早新界嚴寒，高地氣溫接近",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882958-20261227.htm",
+      "pubDate": 1798323601000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882957-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台料今早市區最低氣溫於9度左右 高地氣溫接近冰點",
+      "summary": "天文台在凌晨3時50分發出的特別天氣提示中指出，本港天氣寒冷，今早市區最低氣溫在9度左右，新界嚴寒，高地氣溫接近冰點。 天文台提醒市民注意保暖，關顧長者及慢性病患者。 編輯：羅宇光",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882957-20261227.htm",
+      "pubDate": 1798319404000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882953-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "強烈季候風信號取消",
+      "summary": "天文台在凌晨3時45分，取消強烈季候風信號。 編輯：羅宇光",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882953-20261227.htm",
+      "pubDate": 1798315050000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882948-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台料今早市區最低氣溫在9度左右 高地氣溫近冰點",
+      "summary": "天文台在發出特別天氣提示，指出受強烈冬季季候風影響，本港天氣寒冷，今早市區最低氣溫在9度左右，新界嚴寒，高地氣溫接近冰點。 天文台提醒市民注意保暖，關顧長者及慢性病患者。由於初時風勢頗大，空曠地方，特別是高地的風寒效應明顯，應留意天氣變化，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882948-20261227.htm",
+      "pubDate": 1798302310000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882945-20261226.htm",
       "sourceId": "rthk",
@@ -171,46 +211,6 @@
       "summary": "廠商會會長盧金榮表示，最近市況轉趨熱鬧，街上人流增加，人民幣匯率上升亦令港人北上消費的意欲減低，但市民消費時仍然較為審慎，人均消費較以往減少，商戶需要保持創新或改變營運模式，提高產品和服務質素，加強市民的消費體驗。 政府正就新一份財政預算案",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882910-20261226.htm",
       "pubDate": 1798272169000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882902-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "冬日美食節即買即食攤檔人流較多 有商戶料營業額現增長",
-      "summary": "冬日美食節第三日在會展舉行，上午有不少市民入場，可以即買即食的熟食攤檔人流最多。 還有大約一個月是農曆新年，不少市民趁美食節購買海味等賀年食品準備過年，預計花費一、兩千元。 有售賣魚餅、魚麵等冷凍食品的商戶表示，這兩日天氣轉冷，感覺市民購物",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882902-20261226.htm",
-      "pubDate": 1798263066000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882901-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "海關檢獲四隻疑受管制瀕危物種活龜",
-      "summary": "海關在羅湖管制站檢獲4隻懷疑受管制屬瀕危物種的活龜，估計市值約1萬2千元。 海關人員昨日在羅湖管制站出境大堂，截查一名32歲本地男旅客，經檢查後在他身上檢獲4隻活龜。漁護署人員查驗後，懷疑該批活龜屬瀕危物種，案件已轉交漁護署跟進調查。 編輯",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882901-20261226.htm",
-      "pubDate": 1798262492000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882899-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "冬日美食節舉行 不少市民到場 有人買海味留待農曆新年做節",
-      "summary": "香港冬日美食節在會展舉行，不少市民趁聖誕假期到場選購，有人說預算消費1000元以內，包括購買海味留待農曆新年做節。 有商戶表示，天氣轉冷吸引市民留在室內消費，預期今日的人流會增加。 編輯：汪溟曦",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882899-20261226.htm",
-      "pubDate": 1798261139000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882898-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台︰早上各區降至10至12度 料下周二起氣溫回升",
-      "summary": "受強烈冬季季候風影響，本港天氣寒冷，今早各區氣溫普遍下降至10至12度，高地氣溫顯著較低，大帽山最低曾降至1.1度。 天文台預測，今日天氣寒冷及乾燥，下午大致多雲，晚上漸轉天晴，新界部分地區嚴寒。隨著季候風緩和，預料下周二起氣溫回升，預測星",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882898-20261226.htm",
-      "pubDate": 1798259258000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
