@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-26T15:16:29.157Z",
-  "total": 60,
+  "updatedAt": "2026-12-26T19:30:01.905Z",
+  "total": 40,
   "sourceCounts": {
     "hket": 0,
+    "mingpao": 0,
     "oncc": 0,
+    "headline": 0,
     "am730": 0,
     "stheadline": 20,
-    "mingpao": 20,
     "hk01": 0,
-    "headline": 0,
     "rthk": 20
   },
   "items": [
@@ -53,36 +53,6 @@
       "pubDate": 1798291118000
     },
     {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798290619313/%e8%97%8d%e7%94%b0%e5%be%b7%e7%94%b0%e9%82%a8%e6%87%b7%e7%96%91%e5%9e%83%e5%9c%be%e8%b5%b7%e7%81%ab-%e7%84%a1%e4%ba%ba%e5%8f%97%e5%82%b7",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "藍田德田邨懷疑垃圾起火 無人受傷",
-      "summary": "今日（26日）晚上6時許，警方接獲多宗報案，指藍田德田邨停車場對開空地起火，懷疑涉及燒垃圾。消防到場將火救熄，事件中無人受傷。網上影片及相片見到，火勢十分猛烈，火舌幾乎有一層樓高。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798290619313/%e8%97%8d%e7%94%b0%e5%be%b7%e7%94%b0%e9%82%a8%e6%87%b7%e7%96%91%e5%9e%83%e5%9c%be%e8%b5%b7%e7%81%ab-%e7%84%a1%e4%ba%ba%e5%8f%97%e5%82%b7",
-      "pubDate": 1798290548000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798290283283/%e5%9f%8e%e5%b7%b465%e8%99%9f%e8%bb%8a%e5%bb%82%e7%96%91%e8%a2%ab%e6%94%be%e5%a4%a7%e9%a0%ad%e9%87%9d-%e7%94%b7%e4%b9%98%e5%ae%a2%e8%87%80%e9%83%a8%e5%8f%97%e5%82%b7%e9%80%81%e9%99%a2",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "城巴65號車廂疑被放大頭針 男乘客臀部受傷送院",
-      "summary": "【22：23更新】今日（26日）晚上7時許，警方接獲一名巴士司機報案，指車上一名男乘客臀部被座位上的針刺傷。警方及救援人員到深水灣黃竹坑道188號、鄉村俱樂部巴士站跟進事件，57歲男事主清醒由救護車送往律敦治醫院治理。警方於車廂檢獲一根長約",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798290283283/%e5%9f%8e%e5%b7%b465%e8%99%9f%e8%bb%8a%e5%bb%82%e7%96%91%e8%a2%ab%e6%94%be%e5%a4%a7%e9%a0%ad%e9%87%9d-%e7%94%b7%e4%b9%98%e5%ae%a2%e8%87%80%e9%83%a8%e5%8f%97%e5%82%b7%e9%80%81%e9%99%a2",
-      "pubDate": 1798289969000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798285831227/%e7%a0%b4%e9%82%8a%e6%b4%b2%e7%bd%b0%e3%80%8c%e7%88%bd%e7%b4%84%e3%80%8d%e6%ac%a1%e6%97%a5-740%e4%ba%ba%e3%80%8c%e7%94%a9%e5%ba%95%e3%80%8d-%e6%bc%81%e8%ad%b7%e7%bd%b2-%e5%9b%a0%e5%a4%a9%e6%b0%a3%e7%8b%80%e5%86%b5%e6%88%96%e5%90%88%e7%90%86%e5%8e%9f%e5%9b%a0%e7%94%a9%e5%ba%95%e5%8f%af%e9%85%8c%e6%83%85%e8%99%95%e7%90%86",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "破邊洲罰「爽約」次日 740人「甩底」 漁護署：因天氣狀况或合理原因甩底可酌情處理",
-      "summary": "西貢萬宜地質步道「破邊洲段」第二階段預約制今日（26日）第二日實施，爽約者禁預約半年。漁護署昨公布，今日約2,150人預約到訪，約740人爽約，爽約率34.4%，較昨日31.6%略高。漁護署表示，由於天氣狀况或其他合理原因而未能如期到訪的已",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798285831227/%e7%a0%b4%e9%82%8a%e6%b4%b2%e7%bd%b0%e3%80%8c%e7%88%bd%e7%b4%84%e3%80%8d%e6%ac%a1%e6%97%a5-740%e4%ba%ba%e3%80%8c%e7%94%a9%e5%ba%95%e3%80%8d-%e6%bc%81%e8%ad%b7%e7%bd%b2-%e5%9b%a0%e5%a4%a9%e6%b0%a3%e7%8b%80%e5%86%b5%e6%88%96%e5%90%88%e7%90%86%e5%8e%9f%e5%9b%a0%e7%94%a9%e5%ba%95%e5%8f%af%e9%85%8c%e6%83%85%e8%99%95%e7%90%86",
-      "pubDate": 1798285483000
-    },
-    {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882933-20261226.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
@@ -111,16 +81,6 @@
       "summary": "政府建議修訂《個人資料（私隱）條例》，加強規管網絡安全。立法會議員邱達根在本台節目表示，如果罰則不夠強，部分企業可能心存僥倖，但認為可視乎個案情況，不應對所有發生資料外洩的機構，以劃一方式處理。 另一位立法會議員邵家輝認為，商戶要在網絡安全",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882917-20261226.htm",
       "pubDate": 1798283640000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798282754609/%e5%9c%9f%e7%93%9c%e7%81%a3%e9%81%93%e5%a4%a7%e5%bb%88%e8%b5%b7%e7%81%ab%e5%86%92%e9%bb%91%e7%85%99-%e7%84%a1%e4%ba%ba%e5%8f%97%e5%82%b7",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "土瓜灣道大廈起火冒黑煙 無人受傷",
-      "summary": "今日（26日）傍晚近6時，警方及消防接報土瓜灣道60至64號唯一大廈頂樓一個單位起火。消防員到場後，出動一條喉及一隊煙帽隊，約半小時將火救熄。事件中無人受傷，消防正調查起火原因。網上影片及相片見到，火勢一度十分猛烈，冒出大量黑煙。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798282754609/%e5%9c%9f%e7%93%9c%e7%81%a3%e9%81%93%e5%a4%a7%e5%bb%88%e8%b5%b7%e7%81%ab%e5%86%92%e9%bb%91%e7%85%99-%e7%84%a1%e4%ba%ba%e5%8f%97%e5%82%b7",
-      "pubDate": 1798282654000
     },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882929-20261226.htm",
@@ -173,16 +133,6 @@
       "pubDate": 1798278303000
     },
     {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798278232229/%e8%81%96%e8%aa%95%e5%b8%b6%e5%8b%95%e5%86%ac%e6%97%a5%e7%be%8e%e9%a3%9f%e7%af%80%e4%ba%ba%e6%bd%ae%e7%8f%be-%e6%83%9f%e5%8f%83%e5%b1%95%e5%95%86%e5%98%86%e3%80%8c%e6%97%ba%e4%b8%81%e4%b8%8d%e6%97%ba%e8%b2%a1%e3%80%8d-%e6%9c%89%e6%8c%87%e7%94%9f%e6%84%8f%e8%bc%83%e5%be%80%e5%b9%b4%e8%b7%8c%e8%bf%914%e6%88%90",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "聖誕帶動冬日美食節人潮現 惟參展商嘆「旺丁不旺財」 有指生意較往年跌近4成",
-      "summary": "「香港冬日美食節」一連五日於會展舉行，今（26日）踏入展期第三天，會場內人頭湧湧，氣氛熱鬧。惟多名參展商坦言「旺丁不旺財」，生意不似預期，有十年參展的商戶指生意較往年下降3至4成；亦有入場市民受優惠吸引「鬆手」掃貨。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798278232229/%e8%81%96%e8%aa%95%e5%b8%b6%e5%8b%95%e5%86%ac%e6%97%a5%e7%be%8e%e9%a3%9f%e7%af%80%e4%ba%ba%e6%bd%ae%e7%8f%be-%e6%83%9f%e5%8f%83%e5%b1%95%e5%95%86%e5%98%86%e3%80%8c%e6%97%ba%e4%b8%81%e4%b8%8d%e6%97%ba%e8%b2%a1%e3%80%8d-%e6%9c%89%e6%8c%87%e7%94%9f%e6%84%8f%e8%bc%83%e5%be%80%e5%b9%b4%e8%b7%8c%e8%bf%914%e6%88%90",
-      "pubDate": 1798277711000
-    },
-    {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882918-20261226.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
@@ -191,16 +141,6 @@
       "summary": "泰國總理阿努廷據報近日來港，並到訪沙田車公廟。 泰國傳媒報道，阿努廷昨日下午在社交平台上載照片，顯示一塊來自車公廟的木雕祈福牌。木牌左上角刻有數字「0032」，與阿努廷在泰國歷任總理排第32位的順序對應。牌上以中文寫上「泰國總理陳錫堯先生」",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882918-20261226.htm",
       "pubDate": 1798274951000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798274707891/%e5%b0%96%e6%b2%99%e5%98%b4%e5%8b%9e%e6%96%af%e8%90%8a%e6%96%aftesla%e7%9b%b8%e6%92%9e-tesla%e4%b8%80%e5%ae%b6%e5%9b%9b%e5%8f%a3%e5%8f%97%e5%82%b7%e6%b8%85%e9%86%92%e9%80%81%e9%99%a2",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "尖沙嘴勞斯萊斯Tesla相撞 Tesla一家四口受傷清醒送院",
-      "summary": "【17：50更新】尖沙嘴梳士巴利道18號對開發生交通意外4人受傷。今午（26日）2時許，一輛由64歲吳姓男司機駕駛的勞斯萊斯，沿梳士巴利道向太空館方向行駛，當駛至上址燈位時，疑收制不及，撞向前面的Tesla私家車。Tesla 65歲鍾姓男司",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798274707891/%e5%b0%96%e6%b2%99%e5%98%b4%e5%8b%9e%e6%96%af%e8%90%8a%e6%96%aftesla%e7%9b%b8%e6%92%9e-tesla%e4%b8%80%e5%ae%b6%e5%9b%9b%e5%8f%a3%e5%8f%97%e5%82%b7%e6%b8%85%e9%86%92%e9%80%81%e9%99%a2",
-      "pubDate": 1798274421000
     },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882913-20261226.htm",
@@ -233,16 +173,6 @@
       "pubDate": 1798272169000
     },
     {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798272664240/%e5%85%83%e6%9c%97%e5%b1%8b%e8%8b%91%e5%96%ae%e4%bd%8d%e9%81%ad%e7%88%86%e7%ab%8a-%e5%a4%be%e8%90%ac%e8%a2%ab%e6%92%ac%e6%90%8d%e5%a4%b1%e9%80%be%e7%99%be%e8%90%ac",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "元朗屋苑單位遭爆竊 夾萬被撬損失逾百萬",
-      "summary": "元朗錦田錦河路29號一屋苑單位發生爆竊案。今午（26日）近2時，警方接獲上址一名女子報案，指其胞弟寓所門鎖及房間內夾萬被撬毀，懷疑遭爆竊。警員到場調查，經初步點算，被撬夾萬內有一個約2萬元的手袋、約5萬元外幣、50萬元現金、一隻名錶及一條頸",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798272664240/%e5%85%83%e6%9c%97%e5%b1%8b%e8%8b%91%e5%96%ae%e4%bd%8d%e9%81%ad%e7%88%86%e7%ab%8a-%e5%a4%be%e8%90%ac%e8%a2%ab%e6%92%ac%e6%90%8d%e5%a4%b1%e9%80%be%e7%99%be%e8%90%ac",
-      "pubDate": 1798269504000
-    },
-    {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882902-20261226.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
@@ -273,16 +203,6 @@
       "pubDate": 1798261139000
     },
     {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798260662906/%e7%9b%a7%e9%87%91%e6%a6%ae%e5%86%80%e6%94%bf%e5%ba%9c%e5%a2%9ebud%e5%b0%88%e9%a0%85%e5%9f%ba%e9%87%91%e8%b3%87%e5%8a%a9%e9%a1%8d-%e5%8a%a9%e4%b8%ad%e5%b0%8f%e4%bc%81%e5%8d%87%e7%b4%9a%e8%bd%89%e5%9e%8b",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "盧金榮冀政府增BUD專項基金資助額 助中小企升級轉型",
-      "summary": "由廠商會主辦的工展會日前在維園開鑼，廠商會會長盧金榮在有線電視節目《有理有得傾》表示，近日天氣轉涼有助增加人流，帶動不少商家的營業額，但現時市民消費仍然審慎，適逢年尾旺季，有助刺激市民消費意欲；亦期望政府在財政回穩下，檢視BUD專項基金的資",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798260662906/%e7%9b%a7%e9%87%91%e6%a6%ae%e5%86%80%e6%94%bf%e5%ba%9c%e5%a2%9ebud%e5%b0%88%e9%a0%85%e5%9f%ba%e9%87%91%e8%b3%87%e5%8a%a9%e9%a1%8d-%e5%8a%a9%e4%b8%ad%e5%b0%8f%e4%bc%81%e5%8d%87%e7%b4%9a%e8%bd%89%e5%9e%8b",
-      "pubDate": 1798260158000
-    },
-    {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882898-20261226.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
@@ -291,126 +211,6 @@
       "summary": "受強烈冬季季候風影響，本港天氣寒冷，今早各區氣溫普遍下降至10至12度，高地氣溫顯著較低，大帽山最低曾降至1.1度。 天文台預測，今日天氣寒冷及乾燥，下午大致多雲，晚上漸轉天晴，新界部分地區嚴寒。隨著季候風緩和，預料下周二起氣溫回升，預測星",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882898-20261226.htm",
       "pubDate": 1798259258000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798261959662/%e5%b9%b3%e5%ae%89%e5%a4%9c%e5%85%a9%e5%85%a7%e5%9c%b0%e5%b0%91%e5%a5%b3%e5%a4%b1%e8%b2%a1%e7%89%a9-%e8%ad%a6%e7%bd%b2%e5%85%a7%e9%81%8e%e8%81%96%e8%aa%95",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "平安夜兩內地少女失財物 警署內過聖誕",
-      "summary": "【21：43更新】兩名內地少女遊客於平安夜（24日）到港一日遊，據悉，兩人當日下午於尖沙嘴重慶大廈對開截下的士，並將一個大背包行李放進的士車尾箱後登車。登車後疑司機嫌目的地同為尖沙嘴區車程太短而拒載，兩少女被趕下車，惟行李仍在車尾箱，的士郤",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798261959662/%e5%b9%b3%e5%ae%89%e5%a4%9c%e5%85%a9%e5%85%a7%e5%9c%b0%e5%b0%91%e5%a5%b3%e5%a4%b1%e8%b2%a1%e7%89%a9-%e8%ad%a6%e7%bd%b2%e5%85%a7%e9%81%8e%e8%81%96%e8%aa%95",
-      "pubDate": 1798258822000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798258507725/%e6%97%ba%e8%a7%92%e5%92%96%e5%95%a1%e5%ba%97%e8%97%8d%e7%99%bd%e8%a8%ad%e8%a8%88%e5%b8%b6%e6%ae%af%e5%84%80%e6%84%9f-%e5%87%8c%e6%99%a8%e4%bb%a5%e7%b4%85%e5%b8%83%e6%80%a5%e9%81%ae%e8%93%8b%e9%81%ad%e7%86%b1%e8%ad%b0%e6%8b%9b%e7%89%8c",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "旺角咖啡店藍白設計帶殯儀感 凌晨以紅布急遮蓋遭熱議招牌",
-      "summary": "內地連鎖咖啡品牌瑞幸咖啡位於旺角上海街近山東街的新分店，其外牆裝修與招牌以藍底白字設計，惹起網民在社交媒體熱議，指內地不明本港風俗，形容其風格予人殯儀及靈堂感覺。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798258507725/%e6%97%ba%e8%a7%92%e5%92%96%e5%95%a1%e5%ba%97%e8%97%8d%e7%99%bd%e8%a8%ad%e8%a8%88%e5%b8%b6%e6%ae%af%e5%84%80%e6%84%9f-%e5%87%8c%e6%99%a8%e4%bb%a5%e7%b4%85%e5%b8%83%e6%80%a5%e9%81%ae%e8%93%8b%e9%81%ad%e7%86%b1%e8%ad%b0%e6%8b%9b%e7%89%8c",
-      "pubDate": 1798258289000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798255145217/%e6%94%bf%e5%ba%9c%e6%93%ac%e4%bf%ae%e4%be%8b%e5%bc%b7%e5%88%b6%e9%80%9a%e5%a0%b1%e8%b3%87%e6%96%99%e5%a4%96%e6%b3%84-%e8%ad%b0%e5%93%a1%e9%97%9c%e6%b3%a8%e7%bd%b0%e5%89%87%e6%af%94%e4%be%8b%e5%8f%8a%e4%b8%ad%e5%b0%8f%e4%bc%81%e9%9b%a3%e6%87%89%e4%bb%98",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "政府擬修例強制通報資料外泄 議員關注罰則比例及中小企難應付",
-      "summary": "因應本港近日接連發生資料外泄事故，政府擬修訂《個人資料（私隱）條例》，設立強制申報機制，並加入罰則，違例者最高罰款800萬元，或每年本地營業額的一成。批發及零售界立法會議員邵家輝今（26日）出席港台節目《星期六問責》時表示，對修例表示支持，",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798255145217/%e6%94%bf%e5%ba%9c%e6%93%ac%e4%bf%ae%e4%be%8b%e5%bc%b7%e5%88%b6%e9%80%9a%e5%a0%b1%e8%b3%87%e6%96%99%e5%a4%96%e6%b3%84-%e8%ad%b0%e5%93%a1%e9%97%9c%e6%b3%a8%e7%bd%b0%e5%89%87%e6%af%94%e4%be%8b%e5%8f%8a%e4%b8%ad%e5%b0%8f%e4%bc%81%e9%9b%a3%e6%87%89%e4%bb%98",
-      "pubDate": 1798254528000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798257112185/%e6%b2%b9%e9%ba%bb%e5%9c%b0%e6%9e%9c%e6%ac%84%e5%a4%96%e9%b9%b9%e6%b0%b4%e7%ae%a1%e7%88%86%e8%a3%82-%e6%b0%b4%e6%b5%b8%e7%94%9f%e6%9e%9c%e6%aa%94%e4%b8%bb%e6%90%8d%e5%a4%b1%e6%95%b8%e8%90%ac%e5%85%83",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "油麻地果欄外鹹水管爆裂 水浸生果檔主損失數萬元",
-      "summary": "油麻地果欄聖誕夜發生爆水管事故。昨（25日）晚上7時許，窩打老道匯入麗翔道近果欄對開有地下水管懷疑爆裂，大量黃泥水湧出淹浸多條行車線，途經車輛需涉水而行。水務處派員到場緊急修理；由於馬路爆裂遺厚泥碎石，水務署亦急調挖泥機清理。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798257112185/%e6%b2%b9%e9%ba%bb%e5%9c%b0%e6%9e%9c%e6%ac%84%e5%a4%96%e9%b9%b9%e6%b0%b4%e7%ae%a1%e7%88%86%e8%a3%82-%e6%b0%b4%e6%b5%b8%e7%94%9f%e6%9e%9c%e6%aa%94%e4%b8%bb%e6%90%8d%e5%a4%b1%e6%95%b8%e8%90%ac%e5%85%83",
-      "pubDate": 1798254184000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798254176434/%e7%a7%80%e8%8c%82%e5%9d%aa%e7%9a%84%e5%a3%ab%e8%90%bd%e6%96%9c%e6%92%9e%e7%94%b7%e9%80%94%e4%ba%ba-%e4%b8%83%e6%97%ac%e7%bf%81%e5%bd%88%e9%a3%9b%e6%95%b8%e7%b1%b3%e6%98%8f%e8%bf%b7%e5%80%92%e5%9c%b0-%e5%85%ad%e6%97%ac%e7%94%b7%e5%8f%b8%e6%a9%9f%e6%b6%89%e5%8d%b1%e9%a7%95%e8%a2%ab%e6%8d%95",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "秀茂坪的士落斜撞男途人 七旬翁彈飛數米昏迷倒地 六旬男司機涉危駕被捕",
-      "summary": "秀茂坪秀茂坪道秀近曉光街發生交通意外。今早（26日）6時許，一輛由62歲曾姓男司機駕駛的士沿秀茂坪道南行，當駛至寶達邨對開時一名老翁突然由右至左橫過馬路，曾收掣不及左車頭將其撞及、老翁被撞至彈飛數米受傷倒地。警員接報到場，發現72歲譚姓老翁",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798254176434/%e7%a7%80%e8%8c%82%e5%9d%aa%e7%9a%84%e5%a3%ab%e8%90%bd%e6%96%9c%e6%92%9e%e7%94%b7%e9%80%94%e4%ba%ba-%e4%b8%83%e6%97%ac%e7%bf%81%e5%bd%88%e9%a3%9b%e6%95%b8%e7%b1%b3%e6%98%8f%e8%bf%b7%e5%80%92%e5%9c%b0-%e5%85%ad%e6%97%ac%e7%94%b7%e5%8f%b8%e6%a9%9f%e6%b6%89%e5%8d%b1%e9%a7%95%e8%a2%ab%e6%8d%95",
-      "pubDate": 1798251529000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798251297541/%e5%85%83%e6%9c%97%e5%a4%a7%e6%a8%b9%e4%b8%8b%e6%9d%91%e5%b1%8b%e9%81%ad%e7%88%86%e7%ab%8a-%e5%a4%b1%e7%8f%be%e9%87%91%e5%a4%96%e5%b9%a3%e7%8f%a0%e5%af%b6%e7%b4%8413%e8%90%ac",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "元朗大樹下村屋遭爆竊 失現金外幣珠寶約13萬",
-      "summary": "元朗大樹下東路一村屋發生爆竊案。昨晚（25日）10時許，警方接獲20歲張姓女住戶報案，指上址大門被撬開及有搜掠痕迹，懷疑遭爆竊。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798251297541/%e5%85%83%e6%9c%97%e5%a4%a7%e6%a8%b9%e4%b8%8b%e6%9d%91%e5%b1%8b%e9%81%ad%e7%88%86%e7%ab%8a-%e5%a4%b1%e7%8f%be%e9%87%91%e5%a4%96%e5%b9%a3%e7%8f%a0%e5%af%b6%e7%b4%8413%e8%90%ac",
-      "pubDate": 1798251147000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798251139805/%e9%9d%92%e6%9c%97%e5%85%ac%e8%b7%af%e7%a7%81%e5%ae%b6%e8%bb%8a%e5%a4%b1%e6%8e%a7%e6%92%9e%e7%9f%b3%e5%a3%86-%e4%ba%94%e6%97%ac%e7%94%b7%e5%8f%b8%e6%a9%9f%e9%99%b7%e6%98%8f%e8%bf%b7%e9%80%81%e9%99%a2%e4%b8%8d%e6%b2%bb",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "青朗公路私家車失控撞石壆 五旬男司機陷昏迷送院不治",
-      "summary": "荃灣青朗公路發生致命交通意外。昨晚（25日）8時許，警方接報上址發生交通意外。警員到場初步調查，相信肇事私家車當時正往屯門方向行駛，期間懷疑失控撞壆。52歲梁姓司機陷入昏迷，他沒有表面傷，由救護車送往仁濟醫院搶救，同日晚上9時許證實不治。 ",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261226/s00001/1798251139805/%e9%9d%92%e6%9c%97%e5%85%ac%e8%b7%af%e7%a7%81%e5%ae%b6%e8%bb%8a%e5%a4%b1%e6%8e%a7%e6%92%9e%e7%9f%b3%e5%a3%86-%e4%ba%94%e6%97%ac%e7%94%b7%e5%8f%b8%e6%a9%9f%e9%99%b7%e6%98%8f%e8%bf%b7%e9%80%81%e9%99%a2%e4%b8%8d%e6%b2%bb",
-      "pubDate": 1798245051000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798200710657/%e7%a0%b4%e9%82%8a%e6%b4%b2%e6%ae%b5%e9%a6%96%e6%97%a5%e5%bc%95%e5%85%a5%e3%80%8c%e7%88%bd%e7%b4%84%e3%80%8d%e6%87%b2%e7%bd%b0%e6%a9%9f%e5%88%b6-%e5%85%b1550%e4%ba%ba%e3%80%8c%e7%94%a9%e5%ba%95%e3%80%8d-%e6%bc%81%e8%ad%b7%e7%bd%b2-%e8%bc%83%e6%8e%a8%e5%87%ba%e5%89%8d%e7%88%bd%e7%b4%84%e4%ba%ba%e6%95%b8%e6%b8%9b%e5%b0%91",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "破邊洲段首日引入「爽約」懲罰機制 共550人「甩底」 漁護署：較推出前爽約人數減少",
-      "summary": "今日（25日）是聖誕節，破邊洲開始實施第二階段預約制，預約但未有到場者會被禁止預約6個月。漁護署晚上公布，今日約1,740人預約到訪破邊洲段，有約550人爽約。漁護署表示與早前未設懲罰機制試行期相比，爽約人數有所減少。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798200710657/%e7%a0%b4%e9%82%8a%e6%b4%b2%e6%ae%b5%e9%a6%96%e6%97%a5%e5%bc%95%e5%85%a5%e3%80%8c%e7%88%bd%e7%b4%84%e3%80%8d%e6%87%b2%e7%bd%b0%e6%a9%9f%e5%88%b6-%e5%85%b1550%e4%ba%ba%e3%80%8c%e7%94%a9%e5%ba%95%e3%80%8d-%e6%bc%81%e8%ad%b7%e7%bd%b2-%e8%bc%83%e6%8e%a8%e5%87%ba%e5%89%8d%e7%88%bd%e7%b4%84%e4%ba%ba%e6%95%b8%e6%b8%9b%e5%b0%91",
-      "pubDate": 1798200161000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798193236957/%e9%9d%92%e8%a1%a3%e6%b7%b7%e8%83%bd%e7%a7%81%e5%ae%b6%e8%bb%8a%e5%86%92%e7%85%99-%e7%84%a1%e4%ba%ba%e5%8f%97%e5%82%b7",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "青衣混能私家車冒煙 無人受傷",
-      "summary": "今日（25日）下午5時許，警方接獲一名車主報案，指其混能私家車在青衣市政大廈對開冒煙。消防人員到場，出動一條喉及一隊煙帽隊，25分鐘內處理完畢，事件中無人受傷。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798193236957/%e9%9d%92%e8%a1%a3%e6%b7%b7%e8%83%bd%e7%a7%81%e5%ae%b6%e8%bb%8a%e5%86%92%e7%85%99-%e7%84%a1%e4%ba%ba%e5%8f%97%e5%82%b7",
-      "pubDate": 1798194193000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798192991725/%e5%85%a5%e5%a2%83%e8%99%95-%e6%88%aa%e8%87%b3%e4%bb%8a%e5%8d%884%e6%99%82%e7%b4%af%e8%a8%8881-9%e8%90%ac%e4%ba%ba%e6%ac%a1%e5%87%ba%e5%85%a5%e5%a2%83-%e5%87%ba%e5%a2%83%e9%a6%99%e6%b8%af%e5%b1%85%e6%b0%91%e7%b4%8454%e8%90%ac%e4%ba%ba%e6%ac%a1",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "入境處：截至今午4時累計81.9萬人次出入境 出境香港居民約54萬人次",
-      "summary": "入境處數字顯示，截至今午（25日）4時，各口岸累計有約81.9萬出入境人次，其中出境人次錄得約60.2萬，約54萬人次、即約90%為香港居民；入境人次則錄得21.7萬，當中10.2萬入境人次為香港居民，約11.5萬人次為內地及其他旅客。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798192991725/%e5%85%a5%e5%a2%83%e8%99%95-%e6%88%aa%e8%87%b3%e4%bb%8a%e5%8d%884%e6%99%82%e7%b4%af%e8%a8%8881-9%e8%90%ac%e4%ba%ba%e6%ac%a1%e5%87%ba%e5%85%a5%e5%a2%83-%e5%87%ba%e5%a2%83%e9%a6%99%e6%b8%af%e5%b1%85%e6%b0%91%e7%b4%8454%e8%90%ac%e4%ba%ba%e6%ac%a1",
-      "pubDate": 1798192991000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798191962466/%e6%b5%b7%e9%97%9c%e6%8b%983%e5%90%8d%e6%9b%bc%e8%b0%b7%e6%8a%b5%e6%b8%af%e5%85%a7%e5%9c%b0%e6%97%85%e5%ae%a2%e6%b6%89%e8%b2%a9%e6%af%92-%e6%aa%a2%e9%80%be18%e5%85%ac%e6%96%a4%e5%a4%a7%e9%ba%bb%e8%8a%b1",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "海關拘3名曼谷抵港內地旅客涉販毒 檢逾18公斤大麻花",
-      "summary": "海關昨（24日）起一連兩日在香港國際機場偵破3宗涉及航空入境旅客的販毒案件，檢獲約18.4公斤懷疑大麻花，估計市值共約390萬元，並拘捕兩男一女。",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798191962466/%e6%b5%b7%e9%97%9c%e6%8b%983%e5%90%8d%e6%9b%bc%e8%b0%b7%e6%8a%b5%e6%b8%af%e5%85%a7%e5%9c%b0%e6%97%85%e5%ae%a2%e6%b6%89%e8%b2%a9%e6%af%92-%e6%aa%a2%e9%80%be18%e5%85%ac%e6%96%a4%e5%a4%a7%e9%ba%bb%e8%8a%b1",
-      "pubDate": 1798192555000
-    },
-    {
-      "id": "mingpao::https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798189374019/%e5%a4%a7%e5%8f%a3%e7%92%b0%e9%86%ab%e9%99%a2%e8%be%a6%e8%81%96%e8%aa%95%e5%b7%a1%e9%81%8a-%e5%85%92%e7%ab%a5%e9%86%ab%e9%99%a2%e6%89%93%e9%80%a0%e8%81%96%e8%aa%95%e6%9d%91%e8%8e%8a%e7%9b%bc%e9%bc%93%e5%8b%b5%e7%97%85%e7%ab%a5",
-      "sourceId": "mingpao",
-      "sourceName": "明報",
-      "sourceColor": "#BF5AF2",
-      "title": "大口環醫院辦聖誕巡遊 兒童醫院打造聖誕村莊盼鼓勵病童",
-      "summary": "醫管局轄下的兩間醫院於今日（25日）為病童籌備聖誕慶祝活動，其中大口環根德公爵夫人兒童醫院的醫護人員化身聖誕老人，乘坐特色車輛舉辦巡遊，並在聖誕小狗的陪同下探望留院病童；香港兒童醫院則將病人資源中心打造成「聖誕村莊」，讓約300名參加活動的",
-      "link": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261225/s00001/1798189374019/%e5%a4%a7%e5%8f%a3%e7%92%b0%e9%86%ab%e9%99%a2%e8%be%a6%e8%81%96%e8%aa%95%e5%b7%a1%e9%81%8a-%e5%85%92%e7%ab%a5%e9%86%ab%e9%99%a2%e6%89%93%e9%80%a0%e8%81%96%e8%aa%95%e6%9d%91%e8%8e%8a%e7%9b%bc%e9%bc%93%e5%8b%b5%e7%97%85%e7%ab%a5",
-      "pubDate": 1798189449000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
