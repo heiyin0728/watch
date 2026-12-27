@@ -1,17 +1,157 @@
 {
-  "updatedAt": "2026-12-27T02:26:46.716Z",
+  "updatedAt": "2026-12-27T09:19:23.965Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
+    "stheadline": 20,
     "oncc": 0,
     "headline": 0,
-    "stheadline": 20,
     "am730": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882993-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "洪水橋車庫起火消防發現油缸疑屬非法加油站 火警原因待調查",
+      "summary": "洪水橋洪亮路一個車庫早上發生一級火，消防將火救熄後，在車庫內一個貨櫃，發現6個油缸及一批入油工具，懷疑現場是一個非法加油站；至於起火原因仍在調查。 消防處消防隊長徐銘生表示，消防在早上9時22分接報，5分鐘內到達洪亮路的火場，共調派8輛消防",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882993-20261227.htm",
+      "pubDate": 1798362556000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882991-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台發出霜凍警告 明早新界部分內陸地區或出現地面霜",
+      "summary": "天文台發出霜凍警告， 並提醒農友及有關人士，明早在新界部分內陸地區可能出現地面霜。 編輯：李俊傑",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882991-20261227.htm",
+      "pubDate": 1798361090000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882989-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "羅淑佩：各項盛事帶動下 有信心今年全年訪港人次將逾5500萬",
+      "summary": "文化體育及旅遊局局長羅淑佩表示，香港本月盛事一浪接一浪，幾天後的大除夕，本港更有歷來最大規模的跨年煙花音樂匯演，綻放超過5萬枚煙花。在各項盛事帶動下，當局有信心今年全年訪港人次將超過5500萬。 羅淑佩出席一項於啟德體育園舉行的氣球巡遊活動",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882989-20261227.htm",
+      "pubDate": 1798358792000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882988-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "將發布香港新型工業化中長期發展方案 孫東稱展現特區政府決心",
+      "summary": "創新科技及工業局局長孫東表示，即將發布《香港新型工業化中長期發展方案》，以落實《香港第一個五年規劃》目標，對接和服務國家發展戰略，結合香港優勢和與大灣區協同並進，從扶助傳統產業升級轉型、大力發展新興產業，到布局未來產業發展以及強化生產性服務",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882988-20261227.htm",
+      "pubDate": 1798358122000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882987-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "運輸署：港珠澳大橋珠海口岸往香港方向車輛通關廣場非常繁忙",
+      "summary": "運輸署表示，港珠澳大橋珠海口岸往香港方向的車輛通關廣場現時非常繁忙，提醒計劃駕駛私家車經大橋返港的市民妥善規劃行程，預留充裕交通時間，同時在輪候時保持忍讓。根據微信公眾號，出境港澳方向車龍超過500米，候檢時間超過40分鐘。 署方表示，市民",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882987-20261227.htm",
+      "pubDate": 1798357558000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882985-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "北都辦：明年將加快推動土地建設 與各界並肩建設北都",
+      "summary": "北部都會區統籌辦事處表示，2026年是國家「十五五」規劃的開局之年，香港亦公布了首個五年規劃，為北都帶來突破性發展。隨著9個新發展區全面開動，各個項目有序落實，多間企業陸續進駐。展望2027年，北都辦會繼往開來，加快推動土地建設，深化對外聯",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882985-20261227.htm",
+      "pubDate": 1798357335000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882983-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "羅湖懲教所一名還押在囚人士 於公立醫院因病不治",
+      "summary": "羅湖懲教所一名37歲女還押在囚人士，今日在公立醫院因病不治。 這名人士於本月16日因身體不適送往公立醫院治療，她留院期間情況惡化，延至今早九時許證實不治。這名還押在囚者是於今年因販運危險藥物罪而被還押。 懲教署已將事件通知警方，死因裁判法庭",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882983-20261227.htm",
+      "pubDate": 1798353969000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882980-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "聖誕假期長周末最後一日 截至上午10時逾18萬人次出入境",
+      "summary": "聖誕節假期長周末最後一日，截至上午10時，有超過18萬人次出入境。出境方面，有98000多人次，入境則有82000多人次。 入境的香港居民有46000多人次，出境的香港居民有74000多人次。 最多人經機場出入境，有46000多人次。 節慶",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882980-20261227.htm",
+      "pubDate": 1798346333000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882979-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "AI效能提升組成立至今已促成首批涉13部門30個效能提升項目",
+      "summary": "數字政策辦公室表示，由政務司副司長帶領，去年十月成立的AI效能提升組，至今已促成首批涉及13個部門的30個效能提升項目，涵蓋運輸牌照、康體設施、食物業牌照、環境衞生、投訴處理，以及環境保護等範疇，當中接近20個項目已經推出。 今年下半年推出",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882979-20261227.htm",
+      "pubDate": 1798345880000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882978-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "許樹昌：呼吸道樣本陽性比例仍在上升 籲家長帶子女注射流感疫苗",
+      "summary": "中大呼吸系統科講座教授許樹昌表示，流感爆發仍未見頂，可能較以往更長，不排除上升趨勢持續至農曆新年。 許樹昌在一個電視節目表示，本港自6月下旬進入流感季節以來，兒童流感嚴重個案達33宗，較去年的25宗多，數字上升並非因為病毒變種，而是由於流感",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882978-20261227.htm",
+      "pubDate": 1798345836000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882977-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "強烈季候風信號取消",
+      "summary": "強烈季候風信號在上午11時45分取消。 編輯：梁政滔",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882977-20261227.htm",
+      "pubDate": 1798343390000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882973-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "政府社區藥房計劃逾600人完成配對 料明年首季可到場覆配藥物",
+      "summary": "政府積極推行社區藥房計劃，希望讓配藥變得更方便，協助病人做好慢性疾病管理。截至本月中，超過600名病人完成配對社區藥房，預計明年第一季會有第一批病人到社區藥房覆配藥物。 社區藥房首階段以先導形式在東區、油尖旺、沙田和元朗四區，選定共20間社",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882973-20261227.htm",
+      "pubDate": 1798342103000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882971-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "清晨5時大帽山一度錄得負0.8度未見結霜 行山者做好禦寒準備",
+      "summary": "本港今早天氣寒冷，高地氣溫顯著較低，天文台曾錄得最低氣溫8.8度，是入冬以來最低紀錄，寒冷天氣警告持續生效。 清晨近5時，大帽山一度錄得負0.8度低溫，陣陣大風吹到樹木搖擺，但仍有不少人專程上山感受風力及低溫，行山人士都準備羽絨、冷帽、防風",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882971-20261227.htm",
+      "pubDate": 1798339837000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882968-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "陳茂波回顧今年經濟屬中央支持與各界努力成果 明年開啟新篇章",
+      "summary": "財政司司長陳茂波表示，2026年即將過去，即將到來的2027年，是香港回歸祖國三十周年。新的一年，外圍環境仍然充滿變數，當局會以底線思維做好準備，管理好風險，與社會各界攜手努力把握機遇，為企業開拓更大市場，為市民創造更多事業發展空間。在積極",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882968-20261227.htm",
+      "pubDate": 1798338569000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882965-20261227.htm",
       "sourceId": "rthk",
@@ -71,146 +211,6 @@
       "summary": "天文台在凌晨3時50分發出的特別天氣提示中指出，本港天氣寒冷，今早市區最低氣溫在9度左右，新界嚴寒，高地氣溫接近冰點。 天文台提醒市民注意保暖，關顧長者及慢性病患者。 編輯：羅宇光",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882957-20261227.htm",
       "pubDate": 1798319404000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882953-20261227.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "強烈季候風信號取消",
-      "summary": "天文台在凌晨3時45分，取消強烈季候風信號。 編輯：羅宇光",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882953-20261227.htm",
-      "pubDate": 1798315050000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882948-20261227.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台料今早市區最低氣溫在9度左右 高地氣溫近冰點",
-      "summary": "天文台在發出特別天氣提示，指出受強烈冬季季候風影響，本港天氣寒冷，今早市區最低氣溫在9度左右，新界嚴寒，高地氣溫接近冰點。 天文台提醒市民注意保暖，關顧長者及慢性病患者。由於初時風勢頗大，空曠地方，特別是高地的風寒效應明顯，應留意天氣變化，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882948-20261227.htm",
-      "pubDate": 1798302310000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882945-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "截至晚上9時 本港逾110萬人次出入境",
-      "summary": "聖誕節假期長周末第二日，截至晚上9時，本港有超過110萬人次出入境，包括逾54萬人次經各口岸管制站來港；另有大約56萬2千人次離境。 出入境人次中，大約73萬9千多人為本港居民；羅湖口岸最為繁忙，出境和入境的人次最高。 編輯：陳樂謙",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882945-20261226.htm",
-      "pubDate": 1798295674000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882941-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "Livi Bank流動應用程式有異常活動 轉數快功能暫停服務",
-      "summary": "數字銀行Livi Bank表示，昨日發現流動程式出現有限度的異常活動，目前無證據顯示有任何未經授權交易，基於網絡安全考慮，已暫停個人客戶流動程式的轉數快功能，以實施額外保護措施保障客戶利益，其他銀行服務不受影響。 發言人說，客戶如有查詢或需",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882941-20261226.htm",
-      "pubDate": 1798293304000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882940-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "城巴座位疑藏大頭針 男乘客報稱被刺傷臀部送院治理",
-      "summary": "一名57歲男子報稱在巴士座位被大頭針刺傷臀部，送往律敦治醫院治理。 警方晚上7時許接獲一名城巴司機報案，有乘客報稱被刺傷。警員其後到停泊在黃竹坑道188號巴士站的涉事巴士上調查，檢獲一根長約一厘米的大頭針，案件列求警調查，暫時未有人被捕。 ",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882940-20261226.htm",
-      "pubDate": 1798292449000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882938-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "寒冷天氣警告生效 明日市區最低氣溫9度左右",
-      "summary": "寒冷天氣警告、霜凍警告以及強烈季候風信號現正生效。 天文台表示，受強烈冬季季候風影響，本港早晚寒冷，明日市區最低氣溫在9度左右，新界嚴寒，預料星期一早上仍然寒冷，除夕日間溫暖、元旦再度轉涼。 編輯：陳樂謙",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882938-20261226.htm",
-      "pubDate": 1798291118000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882933-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "漁護署：全日約2150人預約到訪破邊洲段 當中約740人爽約",
-      "summary": "漁護署表示，全日約2150人預約到訪萬宜水庫東壩破邊洲段，實際約1420人到訪，約740人爽約；約1470人在預約時段開始前24小時取消預約，與早前未設爽約處理機制期間相比，爽約人數有減少。 署方在社交專頁指，漁護署人員密切監察入場情況，加",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882933-20261226.htm",
-      "pubDate": 1798285268000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882931-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月26日新聞天地",
-      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882931-20261226.htm",
-      "pubDate": 1798284142000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882917-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "立法會議員同意修訂私隱條例方向",
-      "summary": "政府建議修訂《個人資料（私隱）條例》，加強規管網絡安全。立法會議員邱達根在本台節目表示，如果罰則不夠強，部分企業可能心存僥倖，但認為可視乎個案情況，不應對所有發生資料外洩的機構，以劃一方式處理。 另一位立法會議員邵家輝認為，商戶要在網絡安全",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882917-20261226.htm",
-      "pubDate": 1798283640000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882929-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "土瓜灣唯一大廈有單位垃圾桶起火 消防到場將火救熄",
-      "summary": "土瓜灣唯一大廈頂層單位有垃圾桶起火。 警方傍晚約6時接報，消防處出動一條喉及一隊煙帽隊灌救，大約半小時後將火救熄，火警中無人受傷。 網上圖片見到，起火單位一度火光熊熊，並冒出大量濃煙。 編輯：陳樂謙",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882929-20261226.htm",
-      "pubDate": 1798281808000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882927-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "日本北部和西部受寒流影響落暴雪 北海道有港人稱自駕減速仍跣軚",
-      "summary": "日本氣象廳說，今個冬季最強的一波寒流為日本海沿岸的北部及西部地區帶來暴雪。有在北海道小樽旅遊的港人說，一夜積雪幾十厘米，自駕減慢車速但仍「跣軚」剷上積雪。 有在北海道經營旅行社的港人說，有一日團受交通影響，需要更改行程。 有本港旅行社負責人",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882927-20261226.htm",
-      "pubDate": 1798280989000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882926-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "截至下午4時 本港逾70萬人次出入境",
-      "summary": "聖誕節假期長周末第二日，截至下午4時，本港共有逾70萬人次出入境，其中超過45萬6000人為本港居民，羅湖口岸人流最多。 超過30萬人次經各口岸入境本港，西九龍高鐵站最為繁忙，達43500多人次；另外近40萬人次離港，羅湖口岸佔最多，超過6",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882926-20261226.htm",
-      "pubDate": 1798279709000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882925-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台料明日市區最低氣溫約9度 高地氣溫接近冰點",
-      "summary": "寒冷天氣警告、強烈季候風信號、霜凍警告、紅色火災危險警告生效。 天文台表示，受強烈冬季季候風影響，本港早晚寒冷，明日市區最低氣溫在9度左右，新界嚴寒，高地氣溫接近冰點。由於初時風勢頗大，空曠地方，特別是高地風寒效應明顯。而星期一早上輻射冷卻",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882925-20261226.htm",
-      "pubDate": 1798278675000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882923-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "民政事務總署已開放18間臨時避寒中心",
-      "summary": "民政事務總署已在各區開放共18間臨時避寒中心，並於寒冷天氣警告持續生效期間繼續開放。 署方表示，中心開放期間會免費提供潔淨的墊褥、毛氈或棉被、熱食和熱水予入住人士使用。 署方指，為確保入住臨時避寒中心人士可以在寧靜及不受干擾的環境下休息，任",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882923-20261226.htm",
-      "pubDate": 1798278303000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
