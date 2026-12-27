@@ -1,17 +1,57 @@
 {
-  "updatedAt": "2026-12-26T22:59:13.696Z",
+  "updatedAt": "2026-12-27T02:26:46.716Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
     "headline": 0,
-    "am730": 0,
     "stheadline": 20,
+    "am730": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882965-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "截至早上7時半天文台錄得最低8.8度 入冬以來最低紀錄",
+      "summary": "寒冷天氣警告生效。 天文台表示，強烈冬季季候風正影響廣東沿岸，本港今早天氣寒冷，大部分地區氣溫下降至9度左右。截至早上7時半，天文台錄得最低氣溫8.8度，是入冬以來的最低紀錄。 天文台預測早上寒冷，新界嚴寒，高地氣溫顯著較低。明早仍然寒冷，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882965-20261227.htm",
+      "pubDate": 1798331076000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882963-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "霜凍警告取消",
+      "summary": "天文台在上午7時45分，取消霜凍警告特別報告。 編輯：羅宇光",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882963-20261227.htm",
+      "pubDate": 1798329483000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882960-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "強烈季候風信號生效",
+      "summary": "天文台在早上7時15分發出強烈季候風信號，預料本港吹偏北強風，平均風速每小時超過四十公里，陣風間中達烈風程度。 另外，寒冷天氣警告及霜凍警告同時生效。 編輯：梁政滔",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882960-20261227.htm",
+      "pubDate": 1798327365000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882959-20261227.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台截至上午6時30分錄得9度 入冬以來最低紀錄",
+      "summary": "天文台表示，截至上午6時30分，錄得最低氣溫9度，是入冬以來的最低紀錄。 天文台說，強烈冬季季候風正影響廣東沿岸，本港今早天氣寒冷，大部分地區氣溫下降至9度左右，而高地氣溫顯著較低。而在特別天氣提示中，天文台指今早新界嚴寒，高地氣溫接近冰點",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882959-20261227.htm",
+      "pubDate": 1798325718000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882958-20261227.htm",
       "sourceId": "rthk",
@@ -171,46 +211,6 @@
       "summary": "民政事務總署已在各區開放共18間臨時避寒中心，並於寒冷天氣警告持續生效期間繼續開放。 署方表示，中心開放期間會免費提供潔淨的墊褥、毛氈或棉被、熱食和熱水予入住人士使用。 署方指，為確保入住臨時避寒中心人士可以在寧靜及不受干擾的環境下休息，任",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882923-20261226.htm",
       "pubDate": 1798278303000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882918-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "泰國總理阿努廷據報近日訪港並參拜車公廟",
-      "summary": "泰國總理阿努廷據報近日來港，並到訪沙田車公廟。 泰國傳媒報道，阿努廷昨日下午在社交平台上載照片，顯示一塊來自車公廟的木雕祈福牌。木牌左上角刻有數字「0032」，與阿努廷在泰國歷任總理排第32位的順序對應。牌上以中文寫上「泰國總理陳錫堯先生」",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882918-20261226.htm",
-      "pubDate": 1798274951000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882913-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台發出霜凍警告",
-      "summary": "天文台在下午4時半發出霜凍警告，提醒農友及有關人士，明早在高地或新界內陸，可能出現地面霜。 編輯：許敬軒",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882913-20261226.htm",
-      "pubDate": 1798273938000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882911-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "當局預期明日下午至傍晚為回港人流高峰 港鐵等將加強服務",
-      "summary": "明日下午至傍晚預期是回港人流高峰，運輸署表示，已督導公共運輸營辦商加強服務，加快疏導。 港鐵會加強來往金鐘至羅湖／落馬洲站的服務，高鐵會加開短途班次，港珠澳大橋金巴、專營巴士口岸B線及跨境巴士會加密班次，應對乘客需求。 運輸署呼籲市民及早妥",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882911-20261226.htm",
-      "pubDate": 1798272596000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882910-20261226.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "盧金榮︰市況轉趨熱鬧 市民消費仍較審慎",
-      "summary": "廠商會會長盧金榮表示，最近市況轉趨熱鬧，街上人流增加，人民幣匯率上升亦令港人北上消費的意欲減低，但市民消費時仍然較為審慎，人均消費較以往減少，商戶需要保持創新或改變營運模式，提高產品和服務質素，加強市民的消費體驗。 政府正就新一份財政預算案",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882910-20261226.htm",
-      "pubDate": 1798272169000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
