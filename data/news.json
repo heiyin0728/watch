@@ -1,216 +1,216 @@
 {
-  "updatedAt": "2026-12-28T00:46:33.211Z",
+  "updatedAt": "2026-12-28T07:31:14.617Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
+    "mingpao": 0,
+    "am730": 0,
     "oncc": 0,
     "headline": 0,
-    "mingpao": 0,
-    "stheadline": 20,
     "hk01": 0,
-    "am730": 0,
-    "rthk": 20
+    "rthk": 20,
+    "stheadline": 20
   },
   "items": [
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883041-20261228.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883112-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "霜凍警告取消",
-      "summary": "天文台在早上7時45分，取消霜凍警告。 編輯：盧曉珊",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883041-20261228.htm",
-      "pubDate": 1798415532000
+      "title": "入境處「智通行」私家車司機乘客過關毋須下車 港珠澳大橋先推行",
+      "summary": "入境處於港珠澳大橋香港口岸推出「智通行」先導計劃，已登記的跨境私家車明年1月4日起，司機和乘客過關時毋須下車，亦不需出示證件，透過人面識別系統大約20秒就能完成通關手續。 入境處助理處長柯重鈺表示，首階段會在大橋香港口岸的入境私家車查驗通道",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883112-20261228.htm",
+      "pubDate": 1798441559000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883020-20261228.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883111-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "警方灣仔打擊非法兜售演唱會門票 一對男女被票控",
-      "summary": "警方在灣仔採取打擊非法兜售演唱會門票行動，票控一對男女，涉嫌「未經授權而以超過籌辦人等就活動所定的款額售賣入場門票」。 警方表示，昨日在灣仔香港演藝學院一帶採取行動，發現1名32歲男子及1名51歲女子形跡可疑，於是上前截查。調查顯示，兩人涉",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883020-20261228.htm",
-      "pubDate": 1798388114000
+      "title": "屯門有私家車與電單車相撞 電單車司機受傷送院",
+      "summary": "屯門發生交通意外，一輛私家車與一輛電單車相撞，電單車司機受傷，送院治理。 事發在早上6時許，68歲男子駕駛私家車沿屯門青山公路藍地段往元朗方向行駛，當駛至近順風圍時，懷疑與相反方向行駛的電單車相撞，30歲電單車司機頭及手受傷，送往屯門醫院治",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883111-20261228.htm",
+      "pubDate": 1798441307000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883019-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883110-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "截至晚上9時 本港逾109萬人次出入境",
-      "summary": "聖誕節假期長周末最後一日，截至晚上9時，有超過109萬人次出入境。入境方面，有66萬4千多人次，其中港人佔51萬2千多人次，而出境有42萬9千多人次。 在入境方面，最多港人經羅湖口岸入境，有約8萬8千多人次，其次是深圳灣口岸，有約8萬6千多",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883019-20261227.htm",
-      "pubDate": 1798382181000
+      "title": "龍蟠街水管滲漏涉直徑200毫米鹹水管 供應龍蟠苑及商場沖廁水",
+      "summary": "鑽石山龍蟠街今早有水管滲漏。水務署表示，涉事為一條直徑200毫米鹹水管，用作供應沖廁水予龍蟠苑A至F座及商場。署方已即時派員到場，並立即關上水掣，現場已停止湧水。 署方表示，受事故影響，龍蟠街的一段行人路須暫時封閉，以配合緊急維修工程。 署",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883110-20261228.htm",
+      "pubDate": 1798440715000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883018-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883105-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "慈康邨一個單位有電暖水袋疑短路過熱起火 一對夫婦不適送院",
-      "summary": "慈雲山慈康邨一個單位，有電暖水袋充電期間，懷疑短路過熱起火，一對夫婦不適，清醒送院治理。 事發在晚上7時許，康健樓一個單位起火，單位內分別74歲及72歲的夫婦吸入濃煙不適，清醒被送往伊利沙伯醫院治理。初步調查指，無證據顯示案件涉及刑事成分。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883018-20261227.htm",
-      "pubDate": 1798381674000
+      "title": "港燈元旦起平均淨電費每度電176.2仙 3人住戶月減約11元",
+      "summary": "港燈公布2027年供電價目表，1月平均淨電費為每度電176.2 仙，當中基本電費每度電 128.9 仙；燃料調整費每度電 47.3 仙。與本月相比，平均淨電費下調 2.2%。 港燈以一個每月用電量 275 度的3人住宅客戶為例，他們在明年1",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883105-20261228.htm",
+      "pubDate": 1798439507000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883017-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883104-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "洪水橋一名70歲男子被發現倒斃在公園長椅",
-      "summary": "洪水橋一名70歲男子被發現倒斃在公園長椅。 警方下午4時許接報，有途人發現一名男子倒臥在丹桂村路花園的長椅，救護員到場證實男子不治，初步調查死因無可疑。 編輯：陳曉慶",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883017-20261227.htm",
-      "pubDate": 1798379836000
+      "title": "運輸署一站式協調辦公室審批短期租約停車場申請應用自動泊車系統",
+      "summary": "運輸署成立一站式協調辦公室，以協調跨部門加快審批營辦商在短期租約停車場申請應用自動泊車系統，藉科技善用空間，落實《施政報告》及《運輸策略藍圖》推進應用自動泊車系統以持續增加泊車位供應的目標。 署長謝詠誼說，協調辦公室會與相關部門研究在確保安",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883104-20261228.htm",
+      "pubDate": 1798439191000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883015-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883102-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "國泰航班赴倫敦希斯路途中因技術問題轉飛成都 所有人員安全",
-      "summary": "國泰航空一班由香港前往倫敦希斯路機場的CX257航班，飛行途中因技術問題，下午轉飛成都雙流國際機場，所有乘客及機組人員均安全。國泰就事件對受影響乘客造成不便深表歉意。 國泰表示，正協助受影響乘客，並安排替代客機接載乘客返回香港。國泰指，原定",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883015-20261227.htm",
-      "pubDate": 1798378096000
+      "title": "專家籲港人外遊自駕須格外小心 專注路面狀況及保持適當行車距離",
+      "summary": "日本多個地區落大雪。中國香港汽車會永遠榮譽會長李耀培表示，港人在聖誕新年期間到當地自駕遊時，不論有多少年駕駛經驗，都要格外小心。由於落雪時，戶外白茫茫一片，除了要放慢車速、專注路面狀況及保持相當的行車距離外，亦要在車輛裝備方面做好準備，減低",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883102-20261228.htm",
+      "pubDate": 1798438645000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883012-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883098-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "漁護署稱今日有約610人預約到訪破邊洲段後爽約",
-      "summary": "破邊洲段實施第二階段預約制第三日，漁護署表示，今日有約2180人預約到訪，實際到訪人數約1570人，有約610人爽約。署方表示，12月25至27日期間，每日平均有約1400人到訪破邊洲段，最多遊人到訪的日子是12月27日。 署方表示，12月",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883012-20261227.htm",
-      "pubDate": 1798372659000
+      "title": "啟德零售館今年租戶銷售額增長約45% 受惠盛事經濟與社區消費",
+      "summary": "啟德體育園表示，受惠於全年接連舉辦國際級體育賽事、大型演唱會及多元娛樂活動，加上啟德發展區住宅項目陸續入伙，帶動今年啟德零售館租戶的零售銷售額按年增長約45%，包括超市及生活百貨、個人護理及美容用品，以及運動用品等核心零售類別；過去3個月平",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883098-20261228.htm",
+      "pubDate": 1798436151000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883008-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883093-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "陳茂波：明年外圍環境仍充滿變數",
-      "summary": "財政司司長陳茂波說，新的一年是香港回歸祖國三十周年，外圍環境仍然充滿變數，政府會以底線思維做好準備，管理好風險，並與社會各界攜手努力把握機遇，積極融入國家發展大局，為香港發展開啟新篇章。 編輯：詹可揚",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883008-20261227.htm",
-      "pubDate": 1798371484000
+      "title": "恒指下午初段跌1%",
+      "summary": "港股在下午開市初段下跌，恒生指數較早時報22466點，跌230點，跌幅1.02%。 科技指數報3526點，跌95點，跌幅2.64%。 編輯：宋家樑",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883093-20261228.htm",
+      "pubDate": 1798435495000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883009-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883096-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "許樹昌料流感爆發持續至農曆新年假期 籲盡快接種疫苗",
-      "summary": "中大呼吸系統科講座教授許樹昌表示，今季流感爆發期較去年長，因此兒童感染流感的嚴重個案亦較多。他又指流感爆發仍未見頂，甚至會持續至農曆新年假期，呼籲市民盡快接種疫苗。 編輯：詹可揚",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883009-20261227.htm",
-      "pubDate": 1798370914000
+      "title": "許正宇：香港要由國際資金「必經之路」成為「必選之地」",
+      "summary": "財經事務及庫務局局長許正宇表示，明年是讓今年播下的種子扎根成長的一年，黃金中央清算及結算系統將於首季正式啟用，並與即時支付結算系統連接，實現貨銀對付；以人民幣計價、實物交割的黃金期貨計劃下半年推出，香港將不只是黃金的交易點，而是集合清算、倉",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883096-20261228.htm",
+      "pubDate": 1798435318000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883006-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883091-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "今早最低氣溫8.8度 入冬以來最低紀錄",
-      "summary": "寒冷天氣警告生效，天文台早上錄得最低氣溫8.8度，是入冬以來的最低紀錄。 天文台預料，明早天氣仍然寒冷，新界部分內陸地區的氣溫會顯著較低。 編輯：詹可揚",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883006-20261227.htm",
-      "pubDate": 1798370734000
+      "title": "本台發現有內地中介聲稱可付費保證入讀本港大學課程",
+      "summary": "本台發現，有內地中介公司聲稱付費38萬至40萬人民幣，可提供「內推」名額，「保證」入讀本港的大學課程。 本港多間大學表明未授權任何第三方代招生，部分大學更表明，一經發現由中介代辦，申請資格將被取消。 消委會2023年起至上月，共接獲73宗有",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883091-20261228.htm",
+      "pubDate": 1798434217000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883007-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883090-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "8輛私家車及7輛電單車涉嫌違例非法改裝 被警方拖走檢驗",
-      "summary": "警方星期五起一連三日，在多個非法改裝車輛活動黑點，包括荃錦公路及新娘潭路一帶，截查多輛私家車及電單車，發現8輛私家車及7輛電單車懷疑涉及非法改裝，涉嫌違例，所有涉事車輛已被拖往大欖涌車輛檢驗中心作進一步檢驗。 警方表示，亦向另外4輛車輛發出",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883007-20261227.htm",
-      "pubDate": 1798370463000
+      "title": "除夕當日實施海上交通管制 海事處及水警針對救生設備等加強執法",
+      "summary": "因應除夕倒數煙花匯演，海事處表示，當日將實施海上交通管制，包括將於燃放煙花的躉船停泊範圍分兩階段設立禁區，禁止任何船隻進入。處方亦會聯同水警加強執法，重點針對救生設備、超速及超載。 針對除夕海上交通管制安排，處方表示，灣仔會展對開海面的禁區",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883090-20261228.htm",
+      "pubDate": 1798433772000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883005-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883084-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "各口岸下午出現回港人潮 深圳灣口岸往多區直通巴現排隊人龍",
-      "summary": "聖誕節假期長周末最後一日，入境處預計今日是入境高峰期，預料有約74萬4千人次入境。下午起各口岸陸續出現回港人潮，其中在深圳灣口岸，前往多區的直通巴及專營巴士站都出現排隊人龍。 有回港市民表示，聖誕期間與家人到內地遊玩，有人到新會探親，帶回果",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883005-20261227.htm",
-      "pubDate": 1798370280000
+      "title": "房委會「白居二2025」增配額至七千個 其中二千供青年申請者",
+      "summary": "房委會向通過詳細資格審核的「白居二2025」申請者，發出批准信及確認書。 房委會資助房屋小組委員會早前通過由「白居二2025」起，進一步增加1000個配額至到7000個，其中2000個配額會撥予40歲以下選擇參加「青年計劃（白居二）」的申請",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883084-20261228.htm",
+      "pubDate": 1798431957000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883000-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883083-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "高鐵西九龍站下午人潮不絕 有內地旅客來港感受聖誕氣氛",
-      "summary": "聖誕假期尾聲，高鐵西九龍站下午人潮不絕。抵港大堂人山人海，通往九龍站及機場快綫的升降機位置放置鐵馬，亦有工作人員維持秩序，指示乘客排隊等候，的士站大排長龍。 市民蔡小姐與家人去潮州玩三日兩夜，她說當地天氣比預期中寒冷，部分景點因為風太大而關",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883000-20261227.htm",
-      "pubDate": 1798366702000
+      "title": "衞生署就長者牙科外展服務計劃 邀請機構提交計劃書",
+      "summary": "衞生署邀請有興趣參與「長者牙科外展服務計劃」的非政府組織申請者，提交服務計劃書，截止日期為明年1月27日上午9時30分。新服務年期由明年4月1日至2030年3月31日。 計劃是透過非政府組織成立的牙科外展隊，為全港18區居於安老院舍或使用日",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883083-20261228.htm",
+      "pubDate": 1798431875000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882998-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883082-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "政府開放18間臨時避寒中心供有需要市民避寒",
-      "summary": "民政事務總署已在各區開放共18間臨時避寒中心，供有需要的市民避寒。中心會於寒冷天氣警告持續生效期間繼續開放。 各臨時避寒中心在開放期間會免費提供墊褥和毛氈、棉被、熱食和熱水予入住人士使用。 編輯：黃佩珊",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882998-20261227.htm",
-      "pubDate": 1798365456000
+      "title": "海關於羅湖管制站檢80隻非法進口活雀鳥 拘一名男旅客",
+      "summary": "海關在羅湖管制站檢獲80隻懷疑非法進口活雀鳥，估計市值約12000元。 海關人員昨日在管制站入境大堂截查一名31歲抵港內地男旅客，經檢查後，在其個人行李內檢獲該批裝載於鳥籠的懷疑非法進口活雀鳥。他隨即被捕。案件已轉交漁護署跟進。 根據《公眾",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883082-20261228.htm",
+      "pubDate": 1798431826000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882993-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883081-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "洪水橋車庫起火消防發現油缸疑屬非法加油站 火警原因待調查",
-      "summary": "洪水橋洪亮路一個車庫早上發生一級火，消防將火救熄後，在車庫內一個貨櫃，發現6個油缸及一批入油工具，懷疑現場是一個非法加油站；至於起火原因仍在調查。 消防處消防隊長徐銘生表示，消防在早上9時22分接報，5分鐘內到達洪亮路的火場，共調派8輛消防",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882993-20261227.htm",
-      "pubDate": 1798362556000
+      "title": "恒指半日跌235點 科指跌逾2%",
+      "summary": "港股連升5日後回軟，恒生指數一度跌逾260點，低見22435點，中午收市報22462點，跌235點，跌幅1%，半日主板成交額近787億元。 科技指數報3531點，跌約2.5%。小米跌近半成，是跌幅最大的藍籌股。 晶片及人工智能概念股向下，天",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883081-20261228.htm",
+      "pubDate": 1798431564000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882991-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883080-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "天文台發出霜凍警告 明早新界部分內陸地區或出現地面霜",
-      "summary": "天文台發出霜凍警告， 並提醒農友及有關人士，明早在新界部分內陸地區可能出現地面霜。 編輯：李俊傑",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882991-20261227.htm",
-      "pubDate": 1798361090000
+      "title": "緬甸總統敏昂萊明日起訪港兩日",
+      "summary": "緬甸聯邦共和國總統敏昂萊將於明日抵港，進行兩日正式訪問。 行政長官李家超將於星期三在禮賓府與敏昂萊會面。 編輯：譚佩貞",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883080-20261228.htm",
+      "pubDate": 1798430922000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882989-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883079-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "羅淑佩：各項盛事帶動下 有信心今年全年訪港人次將逾5500萬",
-      "summary": "文化體育及旅遊局局長羅淑佩表示，香港本月盛事一浪接一浪，幾天後的大除夕，本港更有歷來最大規模的跨年煙花音樂匯演，綻放超過5萬枚煙花。在各項盛事帶動下，當局有信心今年全年訪港人次將超過5500萬。 羅淑佩出席一項於啟德體育園舉行的氣球巡遊活動",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882989-20261227.htm",
-      "pubDate": 1798358792000
+      "title": "大型體育活動事務委員會向4項活動頒授「M」品牌認可",
+      "summary": "大型體育活動事務委員會向4項活動頒授「M」品牌認可，分別是中銀香港網球公開賽2027、渣打香港馬拉松2027、美國運通香港帆船大獎賽，以及浪琴香港國際馬術盛典2027。 委員會主席吳守基表示，高興向這4項高水平國際體育賽事頒授「M」品牌認可",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883079-20261228.htm",
+      "pubDate": 1798430832000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882988-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883078-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "將發布香港新型工業化中長期發展方案 孫東稱展現特區政府決心",
-      "summary": "創新科技及工業局局長孫東表示，即將發布《香港新型工業化中長期發展方案》，以落實《香港第一個五年規劃》目標，對接和服務國家發展戰略，結合香港優勢和與大灣區協同並進，從扶助傳統產業升級轉型、大力發展新興產業，到布局未來產業發展以及強化生產性服務",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882988-20261227.htm",
-      "pubDate": 1798358122000
+      "title": "保安局籲除夕夜旅客不用急趕尾班車 「口岸通」可查看實時情況",
+      "summary": "保安局在社交平台表示，為配合除夕跨年慶祝活動，羅湖口岸旅客清關服務將延長3小時，至元旦日凌晨3時；深圳灣口岸旅客及客車清關服務將通宵運作，不用急趕尾班車。 當局預計，當晚過關人多車多，提醒出發前到「口岸通」網站查看各口岸實時情況。 編輯：譚",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883078-20261228.htm",
+      "pubDate": 1798430791000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882987-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883076-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "運輸署：港珠澳大橋珠海口岸往香港方向車輛通關廣場非常繁忙",
-      "summary": "運輸署表示，港珠澳大橋珠海口岸往香港方向的車輛通關廣場現時非常繁忙，提醒計劃駕駛私家車經大橋返港的市民妥善規劃行程，預留充裕交通時間，同時在輪候時保持忍讓。根據微信公眾號，出境港澳方向車龍超過500米，候檢時間超過40分鐘。 署方表示，市民",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882987-20261227.htm",
-      "pubDate": 1798357558000
+      "title": "天文台取消寒冷天氣警告",
+      "summary": "天文台在早上11時45分，取消寒冷天氣警告。 編輯：盧曉珊",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883076-20261228.htm",
+      "pubDate": 1798429689000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882985-20261227.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883074-20261228.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "北都辦：明年將加快推動土地建設 與各界並肩建設北都",
-      "summary": "北部都會區統籌辦事處表示，2026年是國家「十五五」規劃的開局之年，香港亦公布了首個五年規劃，為北都帶來突破性發展。隨著9個新發展區全面開動，各個項目有序落實，多間企業陸續進駐。展望2027年，北都辦會繼往開來，加快推動土地建設，深化對外聯",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882985-20261227.htm",
-      "pubDate": 1798357335000
+      "title": "除夕煙花去年逾40萬人次觀賞警料今年相若 籲勿集中皇崗過關",
+      "summary": "除夕夜維港兩岸將有跨年倒數煙花匯演。警方表示，參考去年有逾40萬人次在港九觀賞煙花匯演，相信今年規模相若，或有約數十萬人次。 運輸署特別提醒，除夕夜亦有兩個大型跨年演唱會分別於紅館及啟德體育園舉行，觀眾在演唱會完結後，如須隨即返回內地，可經",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883074-20261228.htm",
+      "pubDate": 1798429337000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
