@@ -1,17 +1,27 @@
 {
-  "updatedAt": "2026-12-27T20:54:39.419Z",
+  "updatedAt": "2026-12-28T00:46:33.211Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "stheadline": 20,
+    "oncc": 0,
     "headline": 0,
     "mingpao": 0,
-    "am730": 0,
-    "oncc": 0,
+    "stheadline": 20,
     "hk01": 0,
+    "am730": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883041-20261228.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "霜凍警告取消",
+      "summary": "天文台在早上7時45分，取消霜凍警告。 編輯：盧曉珊",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883041-20261228.htm",
+      "pubDate": 1798415532000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883020-20261228.htm",
       "sourceId": "rthk",
@@ -201,16 +211,6 @@
       "summary": "北部都會區統籌辦事處表示，2026年是國家「十五五」規劃的開局之年，香港亦公布了首個五年規劃，為北都帶來突破性發展。隨著9個新發展區全面開動，各個項目有序落實，多間企業陸續進駐。展望2027年，北都辦會繼往開來，加快推動土地建設，深化對外聯",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1882985-20261227.htm",
       "pubDate": 1798357335000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1882983-20261227.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "羅湖懲教所一名還押在囚人士 於公立醫院因病不治",
-      "summary": "羅湖懲教所一名37歲女還押在囚人士，今日在公立醫院因病不治。 這名人士於本月16日因身體不適送往公立醫院治療，她留院期間情況惡化，延至今早九時許證實不治。這名還押在囚者是於今年因販運危險藥物罪而被還押。 懲教署已將事件通知警方，死因裁判法庭",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1882983-20261227.htm",
-      "pubDate": 1798353969000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
