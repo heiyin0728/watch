@@ -1,17 +1,157 @@
 {
-  "updatedAt": "2026-12-29T09:24:10.801Z",
+  "updatedAt": "2026-12-29T17:29:07.471Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
     "am730": 0,
-    "headline": 0,
     "stheadline": 20,
+    "headline": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883303-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "紅色火災危險警告已取消",
+      "summary": "天文台晚上表示，今日中午12時發出的紅色火災危險警告已取消。 編輯：鍾慧儀",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883303-20261229.htm",
+      "pubDate": 1798554225000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883302-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "渣打服務受阻致部分同業結算延誤 金管局貼現窗昨投放353億元",
+      "summary": "金管局貼現窗周一向市場投放353億元資金。外電統計，今次貼現窗借出的金額，屬於1998年9月以來最大筆操作。渣打回覆本台查詢時表示，昨日因技術問題，導致部分銀行服務短暫受阻，所有受影響服務已於昨晚全面恢復，事件導致香港部分銀行同業結算及交收",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883302-20261229.htm",
+      "pubDate": 1798554049000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883297-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "高載荷無人機將淤泥運至梅窩污水廠 發展局稱研究在其他離島使用",
+      "summary": "運輸及物流局低空經濟「監管沙盒 X」的兩個項目，在大嶼山梅窩進行示範，是這兩款無人機首次在本港亮相。 其中一個項目是利用高載荷無人機將脫水淤泥，由坪洲吊運至梅窩污水處理廠。發展局首席助理秘書長廖運輝表示，目前正測試吊運30公斤脫水淤泥，期望",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883297-20261229.htm",
+      "pubDate": 1798549415000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883296-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "醫管局稱公營醫療收費改革大致達預期效果 急症室整體使用率稍跌",
+      "summary": "公營醫療收費改革首階段實施即將一年，醫管局聯網服務總監王耀忠形容，大致達到預期效果，其中重要成效為減少浪費。 王耀忠引述數據指出，改革初見成效，急症室整體使用率稍跌，第四及第五類別病人、即次緊急及非緊急個案跌幅較大，達7.1%，相信有關病人",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883296-20261229.htm",
+      "pubDate": 1798549163000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883293-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "何啟明籲工友如發現僱主取得外勞配額後裁減本地工人向勞工處舉報",
+      "summary": "署理勞工及福利局局長何啟明與飲食業職工會聯合會及飲食業職工總會代表會面，了解飲食業從業員的就業情況。 局方在社交專頁引述何啟明說，補充勞工優化計劃的核心原則是本地工人優先就業，勞工處設有全面的機制監察僱主聘用外勞時是否合規。政府不容許僱主以",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883293-20261229.htm",
+      "pubDate": 1798544950000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883286-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月29日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883286-20261229.htm",
+      "pubDate": 1798544908000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883290-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "瑪麗醫院臨床服務下月11日陸續遷入新大樓",
+      "summary": "瑪麗醫院下月11日起分階段將臨床服務遷入新大樓下月20日則會啟用新急症室。 新大樓設有救護車專用車道，天台亦新增直升機停機坪，預計日後離島病人送院可縮短20至30分鐘。 編輯：詹可揚",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883290-20261229.htm",
+      "pubDate": 1798544628000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883289-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "醫管局：優化醫療費用減免涉額外約10億元 增至200萬人受惠",
+      "summary": "公營醫療收費改革首階段實施接近一年。醫管局認為成效顯著，明顯加強對「貧、急、重、危」病人的保障，同時減少浪費濫用。醫療費用減免潛在受惠人數由過往約90萬人大幅增加至約200萬人。今年首11個月，優化醫療費用減免機制所涉額外金額約為10億元。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883289-20261229.htm",
+      "pubDate": 1798543764000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883281-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "屋宇署：芙蓉泌村斜坡屬違例工程 暫認為事故涉人為倒塌",
+      "summary": "飛鵝山芙蓉泌村一幅私人斜坡昨日倒塌，一名50歲懷疑非法勞工死亡。屋宇署助理署長楊綺雯表示，有關工程進行前，並無按《建築物條例》先獲屋宇署批准圖則及同意，屬於違例斜坡工程。署方暫認為事故涉及人為倒塌，會按條例向相關業主採取執法行動，亦會全面調",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883281-20261229.htm",
+      "pubDate": 1798540761000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883277-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "「鄉郊狗隻管理工作小組」首次會議討論鄉郊地區狗隻管理外展工作",
+      "summary": "漁護署與鄉議局成立的「鄉郊狗隻管理工作小組」舉行第一次會議，制定具體協作方向。會上重點討論鄉郊地區的狗隻管理外展工作，以及就識別鄉郊高風險地點交換意見。 漁護署署長黎堅明表示，鄉郊地區，包括棕地作業環境的狗隻管束問題，單靠執法不足夠，更有賴",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883277-20261229.htm",
+      "pubDate": 1798538282000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883275-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "簡化申請營辦低軌衞星牌照審批 政府稱有助培育壯大新興產業",
+      "summary": "政府公布簡化申請營辦低軌衞星牌照審批安排，將發牌模式由「一對牌對一衞星」簡化為「一對牌對一星座」。相關簡化審批流程將於明年初實施，通訊事務管理局辦公室稍後會公布詳情。 政府發言人表示，為落實今年《施政報告》提出的措施以及積極對接國家「十五五",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883275-20261229.htm",
+      "pubDate": 1798537270000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883272-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "飛鵝山斜坡倒塌事故 警方拘17人包括一人涉誤殺另通緝兩人",
+      "summary": "飛鵝山芙蓉泌村一幅私人斜坡昨日倒塌，一名50歲懷疑非法勞工死亡。警方至今拘捕17人，包括一名公司董事涉嫌誤殺等、7名持雙程證內地人及7名外籍家庭傭工涉嫌違反逗留條件。 警方及相關部門仍繼續調查，不排除有更多人被捕。警務處、勞工處、入境處及屋",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883272-20261229.htm",
+      "pubDate": 1798536123000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883271-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "明德醫院網站部分病人個人資料遭未經授權存取包括姓名、身份證等",
+      "summary": "衞生署表示，周一接獲明德醫院通報，指其網站內部分病人個人資料遭未經授權存取。署方高度關注事件，隨即展開調查，已要求院方四星期內提交詳細調查報告。 根據明德醫院提供的資料，經調查發現，該院網站內部分個人資料曾於本月27日遭未經授權存取，相關資",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883271-20261229.htm",
+      "pubDate": 1798535946000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883266-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "數字辦推「智企理」平台 具備企業身分認證和數碼簽署等功能",
+      "summary": "數字政策辦公室宣布，正式推出「智企理」數碼企業身份平台，為本地企業提供安全、可信的數碼企業身分。 作為企業版的「智方便」，「智企理」具備企業身分認證、數碼簽署、預填表格和文件包等主要功能，便利企業使用「智企理」平台上的數字政府及公私營機構服",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883266-20261229.htm",
+      "pubDate": 1798533335000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883265-20261229.htm",
       "sourceId": "rthk",
@@ -71,146 +211,6 @@
       "summary": "政府宣布，健康心靈先導計劃由即日起擴展至共9間地區康健中心，除原有屯門、油尖旺和東區地區康健中心外，新增中西區、深水埗、黃大仙、葵青、荃灣和元朗地區康健中心，讓更多有需要的市民能在社區層面獲得免費的精神健康初步評估。被初步評估為有輕微至中度",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883259-20261229.htm",
       "pubDate": 1798530625000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883258-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "瑪麗醫院新臨床大樓升降機完成執修 分判商技術團隊24小時駐院",
-      "summary": "瑪麗醫院新臨床大樓的升降機早前因工程問題未能運作。香港島醫院聯網總監李德麗表示，所有升降機均完成執修，已在本月初陸續投入服務，運作大致暢順。 聯網代理總行政經理(規劃及發展)陳金海指，升降機分判商會派技術團隊24小時駐院以應對突發情況，若出",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883258-20261229.htm",
-      "pubDate": 1798530569000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883257-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "警方聯同多個部門舉行記者會 交代芙蓉泌村私人斜坡倒塌調查進展",
-      "summary": "飛鵝山芙蓉泌村一幅私人斜坡昨日倒塌，導致一名50歲工人死亡。警方聯同勞工處、入境處及屋宇署下午5時將舉行記者會交代調查進度。 涉事斜坡大約8米高，有關工地今日繼續圍封受調查，土力工程處人員早上到場。屋宇署說，涉事斜坡屬違例斜坡工程，會作調查",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883257-20261229.htm",
-      "pubDate": 1798530467000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883255-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "金管局：渣打短期內再出現多個市場服務受阻 要求徹查事故原因",
-      "summary": "渣打銀行昨日由於技術問題，在個別市場部分網上及手機銀行服務曾短暫受阻。 金管局表示，非常關注事件，指出事故影響廣泛，短期內因集團系統問題再出現多個市場服務受阻。金管局正與銀行密切跟進，要求徹查事故原因，盡快提交報告，並採取有效措施加強系統穩",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883255-20261229.htm",
-      "pubDate": 1798530239000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883251-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "瑪麗醫院臨床服務下月11日起分階段遷入新大樓",
-      "summary": "瑪麗醫院下月11日起分階段將臨床服務遷入新臨床大樓，目標下月20日啟用新急症室。大樓設34層，總樓面面積超過14萬平方米，可容納超過900張病床及26間手術室，心臟及腦神經科各設專屬樓層，提供一站式治療，並增設複合手術室及混合心導管室，促進",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883251-20261229.htm",
-      "pubDate": 1798528546000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883244-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "學者料美國趁國會換屆前打擊古巴 不會短時間擴展至全面軍事行動",
-      "summary": "美國向古巴發動軍事打擊，國際關係學者、智庫百家塔共同創辦人暨政策研究總監陳偉信分析，以現時美國軍力，難以短時間採取大規模地面方式進攻古巴。今次行動是針對潛在無人機攻擊等威脅，有軍事目的，主要針對重要戰略地點或軍事設施進行空中襲擊，相信不會短",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883244-20261229.htm",
-      "pubDate": 1798522096000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883242-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "恒指午市初段升逾200點",
-      "summary": "恒生指數下午初段造好，較早時報22600點，升217點，升幅約1%。 科技指數報3543點，升47點，升幅1.36%。 編輯：宋家樑",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883242-20261229.htm",
-      "pubDate": 1798521319000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883241-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "政府成立大學城建設及發展委員會 標誌北都大學城進入新里程",
-      "summary": "政府宣布成立由政務司司長陳國基擔任主席的「大學城建設及發展委員會」，並於委員會轄下，設立「大學城建設及發展委員會專家小組」，以充分吸納業界及相關範疇專家，就加強北都大學城規劃、建設和發展事宜的意見。委員會將於稍後舉行會議，並繼續向由行政長官",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883241-20261229.htm",
-      "pubDate": 1798521201000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883238-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "高力香港：樓價指數連跌兩月屬高位整固",
-      "summary": "差餉物業估價署私人住宅售價指數連續兩個月下跌，11月指數按月跌近1%，年初至今累計仍升逾5%；租金指數則繼續創新高，年內累計升6.6%。 高力香港研究部高級經理黎彥東指出，本港銀行本月上調最優惠利率0.125厘後，市場觀望情緒上升，他估計第",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883238-20261229.htm",
-      "pubDate": 1798520053000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883234-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "恒指半日升218點",
-      "summary": "港股反彈，恒生指數重上22600點以上，一度升逾260點，中午收市報22602點，升218點，升幅近1%，半日主板成交額逾744億元。 地產、金融、公用事業分類指數都升近1%。科技指數報3550點，升幅近1.6%。ATMXJ個別發展，小米升",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883234-20261229.htm",
-      "pubDate": 1798517824000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883233-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "數碼港招聘博覽下月舉行提供逾三千職位空缺 四分一與AI相關",
-      "summary": "數碼港互動招聘博覽將於下月15至16日舉行，Meta、京東等超過60間企業、公共機構、非政府組織及初創企業，提供逾3000個職位空缺，當中約四分一跟人工智能（AI）相關。 網上招聘平台Jobsdb by seek香港區銷售總監劉振宇表示，市",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883233-20261229.htm",
-      "pubDate": 1798517264000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883232-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "《2024年食物內防腐劑（修訂）規例》過渡期今日結束",
-      "summary": "食安中心表示，《2024年食物內防腐劑（修訂）規例》兩年過渡期今日結束。由明日起，所有食品必須符合經修訂規例所載的更新標準。 《修訂規例》把准許防腐劑或抗氧化劑數目由32種增至58種，而具指明最高准許含量的「添加劑—食物」組合，亦由約900",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883232-20261229.htm",
-      "pubDate": 1798516138000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883231-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "蔡若蓮訪雲南參與教師專業交流活動 並將與當地官員會面",
-      "summary": "教育局局長蔡若蓮今日展開訪問雲南的行程，將聯同約80位香港校長和教師所組成的代表團，在大理市參與由國家教育部主辦的第31屆華夏園丁活動，與海內外數百位華人教育工作者作專業交流。 行程期間，蔡若蓮亦會與當地官員會面，加強香港與雲南的教育交流合",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883231-20261229.htm",
-      "pubDate": 1798515926000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883226-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "美容院聲稱鼻鼾槍療程獲英國教授推薦 教授回覆指失實",
-      "summary": "近年有美容院及日間醫療中心提供激光鼻鼾槍療程，部分聲稱可治療睡眠窒息症。有市民被游說購買數萬元套票，最終成效不彰。 有廣告聲稱，鼻鼾槍療程獲英國德蒙福特大學教授推薦，但該教授回覆本台時直指廣告失實。衞生署審查本台提供的多個廣告後表示，有商戶",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883226-20261229.htm",
-      "pubDate": 1798513638000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883219-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "陳恒鑌冀「智通行」擴展至八座位車輛 李耀培倡設臨時人手查驗",
-      "summary": "入境處推出港珠澳大橋香港口岸「智通行」先導計劃，下月4日起已登記跨境私家車的司機和乘客過關時，毋須下車和出示證件，便可透過人面識別系統核實身份，令通關時間縮短至大約20秒。 立法會交通事務委員會主席陳恒鑌在本台節目《千禧年代》表示，目前經港",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883219-20261229.htm",
-      "pubDate": 1798510901000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
