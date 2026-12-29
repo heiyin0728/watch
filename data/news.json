@@ -1,17 +1,37 @@
 {
-  "updatedAt": "2026-12-28T18:10:48.044Z",
+  "updatedAt": "2026-12-29T01:59:14.289Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
-    "headline": 0,
     "am730": 0,
-    "hk01": 0,
     "stheadline": 20,
+    "headline": 0,
+    "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883211-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "約200個網購包裹阻街地點 食環署元旦日起採取專項執法行動",
+      "summary": "食環署將於明年1月1日起在全港各區正式展開打擊網購包裹阻街的專項執法計劃，包括對發現的違規阻街行為不再另作警告，果斷依法執法。 食環署高級總監鄺德慧在本台節目《千禧年代》表示，針對部分物流營辦商長時間將大量包裹擺放在公眾地方，甚至佔用街道進",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883211-20261229.htm",
+      "pubDate": 1798506936000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883210-20261229.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "多個鼻鼾槍療程廣告疑誇大 衞生署接本台查詢後發12封警告信",
+      "summary": "近年多間美容院及日間醫療中心提供激光鼻鼾槍療程，聲稱可令鼻鼾減弱、甚至斷尾，亦可改善、治療或預防睡眠窒息症。衞生署審查本台提供的多個廣告，指有商戶涉嫌違反不良廣告醫藥條例，已發出12封警告信要求移除。 商戶聲稱短時間解決鼻鼾 游說顧客購大額",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883210-20261229.htm",
+      "pubDate": 1798506555000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883175-20261228.htm",
       "sourceId": "rthk",
@@ -191,26 +211,6 @@
       "summary": "衞生防護中心在上星期錄得5宗社區感染退伍軍人病個案，涉及4男1女，他們介乎54至92歲，全部有長期病患。患者分別居住在葵青、觀塘、深水埗及東區。 中心表示，初步調查顯示相關個案屬散發個案，並無資料顯示與本港早前錄得的其他確診個案有流行病學關",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883139-20261228.htm",
       "pubDate": 1798451354000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883138-20261228.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "消防接21宗困升降機及4宗火警鐘鳴響報告涉葵涌、荃灣、青衣等",
-      "summary": "本港下午發生多宗被困升降機事故。 消防處表示，荃灣、葵涌、青衣及梨木樹一帶發生電壓驟降，共接獲21宗有人被困升降機及4宗火警鐘鳴響報告，救援及跟進行動已全部完成。 編輯：陳樂謙",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883138-20261228.htm",
-      "pubDate": 1798450129000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883134-20261228.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "政府就專利代理服務規管制度展開3個月公眾諮詢",
-      "summary": "政府就專利代理服務規管制度展開為期3個月的公眾諮詢。 商務及經濟發展局發言人表示，政府一直推動為本地專利代理服務引入規管安排的籌備工作，以期提升服務質素及培育可持續的人才庫，有關工作包括成立諮詢小組，就主要規管議題與業界交流，以及進行全行業",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883134-20261228.htm",
-      "pubDate": 1798449674000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
