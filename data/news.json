@@ -1,17 +1,137 @@
 {
-  "updatedAt": "2026-12-30T10:41:15.710Z",
+  "updatedAt": "2026-12-30T18:08:23.023Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "mingpao": 0,
     "oncc": 0,
-    "am730": 0,
-    "stheadline": 20,
+    "mingpao": 0,
     "headline": 0,
+    "stheadline": 20,
     "hk01": 0,
+    "am730": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883443-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "假冒中介訛稱可代辦香港外勞簽證 警方拘四人涉串謀詐騙等",
+      "summary": "警方突擊搜查尖沙咀一間商業大廈內的假冒人力資源中介公司，以「串謀詐騙」及「違反逗留條件」罪共拘捕4人，涉及至少17宗案件，總涉案金額約60萬港元。 警方表示，集團自2月起運作，並於內地社交平台「小紅書」及「抖音」等刊登廣告，訛稱可代辦香港外",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883443-20261230.htm",
+      "pubDate": 1798645777000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883442-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "香港歷來最大型無人機匯演紅磡新海濱上演 元旦日加入煙火元素",
+      "summary": "發展局局長甯漢豪聯同海濱事務委員會一眾成員晚上到訪紅磡新海濱，出席由紫荊雜誌社主辦的「聲耀維港·福啟嘉年」跨界民族音樂暨無人機光影盛會，欣賞多元音樂表演與香港歷來最大型無人機光影匯演。今晚表演動用5000架無人機，為全港首次。元旦日表演更會",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883442-20261230.htm",
+      "pubDate": 1798645268000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883438-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "蔡若蓮感謝國家教育部信任 下屆華夏園丁活動明年香港舉辦",
+      "summary": "教育局局長蔡若蓮與約80位來自香港不同中學、小學、幼稚園及特殊學校的校長和教師組成的代表團，在雲南大理參加國家教育部主辦的第31屆華夏園丁活動，並參與會旗交接儀式，象徵下一屆華夏園丁活動將於2027年由香港舉辦。 蔡若蓮致辭時感謝教育部對香",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883438-20261230.htm",
+      "pubDate": 1798639727000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883437-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "屯門康景花園一個發脹外置充電器短路起火 無人受傷",
+      "summary": "屯門康景花園一個單位有外置充電器短路及起火，無人受傷或疏散。 單位女住客發現一個外置充電器發脹，她之後離開寓所，傍晚近6時返回單位時，發現充電器爆開及著火。消防員到場後，火警已救熄，初步懷疑是外置充電器短路。 消防處早前回覆本台表示，今年首",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883437-20261230.htm",
+      "pubDate": 1798638390000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883436-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "香港國際航空學院擬申請指定培訓計劃 開放課程予非本地學員",
+      "summary": "政府下季起推出「指定培訓計劃」簽證類別，讓非本地人士短暫留港參加全日制培訓課程，以接受特定界別或行業知識或技能培訓。逗留期限一般不超過12個月。 香港國際航空學院回覆本台查詢時表示，打算向運輸及物流局申請，重點推進將現有見習機師及航空工程專",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883436-20261230.htm",
+      "pubDate": 1798638126000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883435-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "政府或勒令涉斜坡倒塌芙蓉泌村業權人中止違例發展 取消寮屋登記",
+      "summary": "飛鵝山芙蓉泌村日前有斜坡倒場，一名懷疑非法勞工死亡。發展局表示，規劃署及地政總署今早到場調查，而城規會至今無收到涉事用地及周邊地區的規劃申請，若確認有違例發展，規劃署會發出法定通知書，勒令業權人中止違例發展。 局方又指，經確認土地上的構築物",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883435-20261230.htm",
+      "pubDate": 1798637675000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883432-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "的士司機疑無禮待客 運輸署表明不可接受責成車隊調查",
+      "summary": "一名的士車隊司機被拍到在香港機場將多件行李拋落地面，懷疑無禮對待乘客。運輸署表示，非常重視的士服務質素，對違法違規的害群之馬零容忍。運輸署已即時責成涉事的士車隊營辦商跟進調查，嚴正表明有關司機行為不可接受。 署方表示，考慮到投訴性質嚴重，車",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883432-20261230.htm",
+      "pubDate": 1798634032000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883431-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "土瓜灣炮仗街火警已救熄 一人不適",
+      "summary": "土瓜灣炮仗街立基大廈一個單位傍晚發生火警，火警在晚上近7時半救熄，一人不適。約20人自行疏散。 消防在傍晚6時41分接報，現場冒出大量濃煙，消防出動一條喉及一隊煙帽隊灌救，架起雲梯向起火樓層射水，現場所見，起火單位冷氣機燒至燻黑，救護車到場",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883431-20261230.htm",
+      "pubDate": 1798633843000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883424-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月30日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883424-20261230.htm",
+      "pubDate": 1798631505000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883423-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "醫管局：瑪麗醫院升降機交付後曾有4宗輕微事故",
+      "summary": "瑪麗醫院下月11日起 分階段，將臨床服務遷入新大樓。醫管局指大樓的升降機 月中交付至今，曾有4宗輕微事故，強調運作大致安全和暢順，沒有影響醫院服務。 編輯：龐倩茹",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883423-20261230.htm",
+      "pubDate": 1798630987000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883429-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "土瓜灣炮仗街有單位起火 消防正灌救 約20人疏散",
+      "summary": "土瓜灣炮仗街立基大廈一個單位傍晚發生火警，消防出動一條喉及一隊煙帽隊灌救，約20人自行疏散。 消防在傍晚6時41分接報，現場冒出大量濃煙，消防員開喉向起火樓層射水，救護車到場戒備。 編輯：鍾慧儀",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883429-20261230.htm",
+      "pubDate": 1798630543000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883425-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "政府周五起調整骨灰龕位配額 四場地每月共增逾1500個龕位",
+      "summary": "食環署宣布，考慮到過往數月市民申請個別骨灰安置所骨灰龕位的需求，以及預期冬季前後需求較大，決定明年一月一日起動態調整個別骨灰安置所每月編配配額，以及為連續三個月申請同一骨灰安置所但未獲成功編配的申請人，增加日後中籤機會，應對未來數月的預期需",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883425-20261230.htm",
+      "pubDate": 1798628437000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883419-20261230.htm",
       "sourceId": "rthk",
@@ -91,126 +211,6 @@
       "summary": "國泰航空表示，今日由香港前往札幌的CX584航班，飛行途中因一名乘客需要緊急醫療協助，轉飛台北桃園國際機場。航機已於當地時間中午約12時半安全降落，該名乘客其後獲送往醫院治理。 發言人指，航班現已從桃園國際機場重新啟程前往札幌，預計當地時間",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883406-20261230.htm",
       "pubDate": 1798620073000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883404-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "政府下季推指定培訓簽證 非本地學員可在港實習但不得受僱",
-      "summary": "施政報告提出，新增「指定培訓計劃」簽證類別，容許非本地人士來港參與政府認可培訓課程，學員可短暫留港參加全日制培訓課程，入境處會因應指定培訓課程在港修業期的實際長短，向非本地學員發出一般不超過12個月逗留期限的簽證。 除了指定培訓課程的實習外",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883404-20261230.htm",
-      "pubDate": 1798619678000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883400-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "廉署起訴幼稚園前校長涉欺詐 疑瞞利益衝突向其表妹公司採購貨品",
-      "summary": "廉政公署落案起訴保良局蔡繼有幼稚園暨幼兒園前校長黃潔儂，她涉嫌訛稱須透過中介網購貨品，並隱瞞利益衝突，詐騙及誘使辦學團體透過她表妹的公司，先後12次進行網購，涉款共約5萬元。被告被控一項欺詐罪名，違反《盜竊罪條例》，獲准保釋，下周一在觀塘裁",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883400-20261230.htm",
-      "pubDate": 1798618784000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883399-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "李家超︰香港與緬甸可加強合作打擊跨境詐騙執法",
-      "summary": "行政長官李家超在禮賓府與緬甸總統敏昂萊會面，就共同關心議題交流意見。 李家超表示，香港和緬甸可加強打擊跨境詐騙的執法合作。 敏昂萊總統率團訪港兩日，並出席商務會議。李家超說，東盟是香港第二大貿易夥伴，香港一直重視與東盟成員國包括緬甸的經貿合",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883399-20261230.htm",
-      "pubDate": 1798618360000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883398-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "有議員稱接獲數十宗發現懷疑「黑工」舉報 主要涉建造業及飲食業",
-      "summary": "飛鵝山芙蓉泌村日前發生致命工業意外，一名非法勞工死亡。勞工界立法會議員林偉江表示，近一年收到數十宗發現懷疑「黑工」的舉報，當中大部分涉及建造業和飲食業，亦有小部分來自運輸業，懷疑有內地人來港駕駛「白牌車」。 林偉江指出，建造業工種基本上需要",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883398-20261230.htm",
-      "pubDate": 1798617917000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883397-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "警拘八人疑涉店舖盜竊 偷取85支貴價酒類飲品",
-      "summary": "警方新界南總區昨日拘捕5男3女，年齡23至65歲，涉及至少9宗分布港九新界的店舖盜竊案件，合共偷取85支、總值4萬元貴價酒類飲品。 新界南總區刑事部高級督察蔡建威說，12月中起發生多宗店舖盜竊案，均涉及貴價酒類飲品，包括紅酒、白酒和香檳，相",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883397-20261230.htm",
-      "pubDate": 1798617692000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883392-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "醫管局十五間家庭醫學門診元旦假期提供服務",
-      "summary": "醫管局公布，元旦假期即本周五，將有15間家庭醫學診所提供公眾假期門診服務，求診人士可透過電話預約系統、醫健通流動應用程式或HA Go流動應用程式內的「預約家庭醫學診所」功能，預約診症時間。 發言人提醒，近期天氣反覆，市民如出現呼吸道感染病徵",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883392-20261230.htm",
-      "pubDate": 1798615274000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883389-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "社區藥物名冊即日起推出 家庭醫生稱可更精準處方藥物",
-      "summary": "社區藥物名冊今日起推出，涵蓋151項藥物，較原有的基本藥物名單多38項，新增包括泌尿科，眼科和皮膚科等疾病藥物。第一層非專利藥物，每項每星期2元；第二層專利藥物收費是每項每星期30元，屬市價約十分一至三分一。 基層醫療共治網絡家庭醫生林永和",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883389-20261230.htm",
-      "pubDate": 1798613443000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883387-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "九龍塘站現可疑物品 據了解爆炸品處理課確認內有兩個外置充電器",
-      "summary": "港鐵九龍塘站早上發現可疑行李，警方爆炸品處理課人員到場調查。據了解，經檢查後確認有關物品沒有可疑，並證實內有兩個外置充電器。 據了解，警方出動拆彈車，以利用當中儀器作檢查，在摧毁分拆的可疑物品後作最後檢查，指並非為引爆爆炸品。 受事件影響，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883387-20261230.htm",
-      "pubDate": 1798609761000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883383-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港鐵︰九龍塘站A1、A2及E出入口已重開",
-      "summary": "港鐵表示，早前關閉的九龍塘站A1、A2及E出入口，現已重新開放，乘客如常乘車。 警方早上約11時35分接報，在九龍塘站大堂發現可疑行李，警方爆炸品處理課人員到場，港鐵為配合警方行動，一度關閉九龍塘站部分出入口。 編輯：黃佩珊",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883383-20261230.htm",
-      "pubDate": 1798608073000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883381-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "恒指下午初段升逾200點",
-      "summary": "港股下午開市初段升逾200點，恒生指數較早時報22730點，升234點，升幅1.04%。 科技指數報3538點，升26點，升幅0.75%。 編輯：宋家樑",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883381-20261230.htm",
-      "pubDate": 1798607741000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883380-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "社區藥物名冊今起推出 有家庭醫生稱能更精準為病人處方治療",
-      "summary": "社區藥物名冊今日起推出，涵蓋151項藥物，較原有的基本藥物名單，新增了包括泌尿科，眼科和皮膚科等疾病用藥，參與基層醫療共治網絡的病人都可以受惠。第一層非專利藥物，每項每星期2元；第二層專利藥物，收費是每項每星期30元。 有家庭醫生表示，社區",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883380-20261230.htm",
-      "pubDate": 1798605418000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883377-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "恒指半日升212點 汽車及電池股向好",
-      "summary": "港股延續上日升勢，恒生指數曾接近22800點關口，升約300點，中午收市報22709點，升212點，升幅近1%，半日主板成交額近905億元。 科技指數變動不大，報3520點。ATMXJ除京東集團跌近1%，其餘升近1%至近2%，以騰訊升幅較大",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883377-20261230.htm",
-      "pubDate": 1798604459000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
