@@ -1,17 +1,127 @@
 {
-  "updatedAt": "2026-12-29T22:49:37.445Z",
+  "updatedAt": "2026-12-30T03:07:19.017Z",
   "total": 40,
   "sourceCounts": {
-    "mingpao": 0,
     "hket": 0,
-    "headline": 0,
+    "mingpao": 0,
     "oncc": 0,
     "am730": 0,
+    "headline": 0,
     "stheadline": 20,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883364-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "公司與芙蓉泌村集團同一地址註冊 吳傑莊稱近年已沒參與營運",
+      "summary": "飛鵝山芙蓉泌村日前發生致命工業意外，一名懷疑非法勞工死亡，持有涉事地段的「芙蓉泌村集團」，與立法會議員吳傑莊出任股東的「高諾國際」為同一註冊地址。吳傑莊表示，「高諾國際」是多年前已成立的一家創投科技孵化公司，營運已久，他近年已沒參與營運，只",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883364-20261230.htm",
+      "pubDate": 1798599299000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883362-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "政府料除夕元旦假期間各口岸人流車流增 1月3日港人回流高峰",
+      "summary": "除夕及元旦假期在即，政府預計，尤其周日、即一月三日下午至傍晚時段將是回港人流高峰，公共運輸服務等候時間會較長，提醒跨境出行人士及早計劃行程，盡量避免繁忙時間出行。 由政務司司長領導的節慶安排跨部門工作小組表示，元旦假期期間，預期各陸路口岸人",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883362-20261230.htm",
+      "pubDate": 1798597948000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883360-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "西班牙網球女將布沙透過優秀人才入境計劃正式成為香港居民",
+      "summary": "入境處公布，西班牙網球女將布沙透過優秀人才入境計劃，正式成為香港居民。 布沙在入境處社交網站短片中表示，愛上了香港這座城市，這裏的人熱情張開雙臂歡迎她，令她感到溫暖及特別，香港有深厚的文化，自己很興奮能成為其中一分子。 布沙在最新女雙世界排",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883360-20261230.htm",
+      "pubDate": 1798597288000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883359-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "瑪麗醫院目標1月20日早上7時半後啟用新急症室",
+      "summary": "瑪麗醫院下月11日起分階段將臨床服務遷入新臨床大樓，目標1月20日啟用新急症室。香港島醫院聯網代理總行政經理陳金海在本台節目《千禧年代》表示，下月20日早上7時半後，新急症室將投入服務，屆時新舊急症室會同時提供服務，直至舊急症室完成處理當前",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883359-20261230.htm",
+      "pubDate": 1798597176000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883358-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月30日《社評摘要》",
+      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883358-20261230.htm",
+      "pubDate": 1798596996000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883357-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月30日《報章摘要》",
+      "summary": "每日搜羅本港主要報章要聞，緊貼社會動態。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883357-20261230.htm",
+      "pubDate": 1798596993000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883355-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "周思傑批評芙蓉泌村業主或僱主聘用「黑工」進行工程",
+      "summary": "飛鵝山芙蓉泌村一幅私人斜坡日前倒塌，一名50歲懷疑非法勞工死亡。香港建造業總工會理事長周思傑表示，工會對事故造成人命傷亡感遺憾及可惜。 周思傑在本台節目《千禧年代》表示，斜坡工程過往較少聽到有「黑工」，他說，從事維修斜坡、護土牆的工人，除了",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883355-20261230.htm",
+      "pubDate": 1798596560000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883353-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "卜國明稱鑿山坡填土工程須聘專業人士評估 芙蓉泌村事件嚴重違規",
+      "summary": "飛鵝山芙蓉泌村一幅私人斜坡前日倒塌，一名50歲懷疑非法勞工死亡。屋宇署表示，有關工程進行前並未按《建築物條例》獲署方批准圖則及同意，屬於違例斜坡工程。工程界立法會議員卜國明表示，涉及開鑿山坡或填土工程，一般須先聘請註冊岩土工程師等專業人士評",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883353-20261230.htm",
+      "pubDate": 1798594820000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883352-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "高諾國際強調不知芙蓉泌村集團與公司用同一註冊地址亦不知其業務",
+      "summary": "飛鵝山芙蓉泌村日前發生致命工業意外，一名懷疑非法勞工死亡，警方以涉嫌誤殺等罪名，拘捕涉案的土地業主「芙蓉泌村集團有限公司」一名董事。有傳媒報道，「芙蓉泌村集團」公司註冊地址與「凱銀證券」及「高諾國際」的上環辦公地址相同。而立法會議員吳傑莊申",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883352-20261230.htm",
+      "pubDate": 1798594539000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883340-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "議員倡設外置充電器認證 政府稱密切留意整體安全風險並適時檢視",
+      "summary": "消委會由2024年至今年11月共接獲16宗有關外置充電器的投訴，涉及產品發脹、充電時產生高溫及充電時突然冒火等。消委會建議消費者光顧信譽良好的商戶及原廠品牌，按說明書使用並保留單據。 在本港，外置充電器受《消費品安全條例》規管，由海關執法。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883340-20261230.htm",
+      "pubDate": 1798589635000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883339-20261230.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "今年截至上月84宗外置充電器火警較去年增42％ 事主猶有餘悸",
+      "summary": "消防處回覆本台，指今年首11個月初步接獲84宗外置充電器起火事故，較去年全年增加42%，與2024年相比更增加1.3倍。處方說，火警事故成因主要因為電池故障，例如短路或者過熱等。 市民Michelle幾個月前外出午膳前，將外置充電器放在辦公",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883339-20261230.htm",
+      "pubDate": 1798589391000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883303-20261229.htm",
       "sourceId": "rthk",
@@ -101,116 +211,6 @@
       "summary": "飛鵝山芙蓉泌村一幅私人斜坡昨日倒塌，一名50歲懷疑非法勞工死亡。屋宇署助理署長楊綺雯表示，有關工程進行前，並無按《建築物條例》先獲屋宇署批准圖則及同意，屬於違例斜坡工程。署方暫認為事故涉及人為倒塌，會按條例向相關業主採取執法行動，亦會全面調",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883281-20261229.htm",
       "pubDate": 1798540761000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883277-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "「鄉郊狗隻管理工作小組」首次會議討論鄉郊地區狗隻管理外展工作",
-      "summary": "漁護署與鄉議局成立的「鄉郊狗隻管理工作小組」舉行第一次會議，制定具體協作方向。會上重點討論鄉郊地區的狗隻管理外展工作，以及就識別鄉郊高風險地點交換意見。 漁護署署長黎堅明表示，鄉郊地區，包括棕地作業環境的狗隻管束問題，單靠執法不足夠，更有賴",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883277-20261229.htm",
-      "pubDate": 1798538282000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883275-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "簡化申請營辦低軌衞星牌照審批 政府稱有助培育壯大新興產業",
-      "summary": "政府公布簡化申請營辦低軌衞星牌照審批安排，將發牌模式由「一對牌對一衞星」簡化為「一對牌對一星座」。相關簡化審批流程將於明年初實施，通訊事務管理局辦公室稍後會公布詳情。 政府發言人表示，為落實今年《施政報告》提出的措施以及積極對接國家「十五五",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883275-20261229.htm",
-      "pubDate": 1798537270000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883272-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "飛鵝山斜坡倒塌事故 警方拘17人包括一人涉誤殺另通緝兩人",
-      "summary": "飛鵝山芙蓉泌村一幅私人斜坡昨日倒塌，一名50歲懷疑非法勞工死亡。警方至今拘捕17人，包括一名公司董事涉嫌誤殺等、7名持雙程證內地人及7名外籍家庭傭工涉嫌違反逗留條件。 警方及相關部門仍繼續調查，不排除有更多人被捕。警務處、勞工處、入境處及屋",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883272-20261229.htm",
-      "pubDate": 1798536123000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883271-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "明德醫院網站部分病人個人資料遭未經授權存取包括姓名、身份證等",
-      "summary": "衞生署表示，周一接獲明德醫院通報，指其網站內部分病人個人資料遭未經授權存取。署方高度關注事件，隨即展開調查，已要求院方四星期內提交詳細調查報告。 根據明德醫院提供的資料，經調查發現，該院網站內部分個人資料曾於本月27日遭未經授權存取，相關資",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883271-20261229.htm",
-      "pubDate": 1798535946000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883266-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "數字辦推「智企理」平台 具備企業身分認證和數碼簽署等功能",
-      "summary": "數字政策辦公室宣布，正式推出「智企理」數碼企業身份平台，為本地企業提供安全、可信的數碼企業身分。 作為企業版的「智方便」，「智企理」具備企業身分認證、數碼簽署、預填表格和文件包等主要功能，便利企業使用「智企理」平台上的數字政府及公私營機構服",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883266-20261229.htm",
-      "pubDate": 1798533335000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883265-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "「監管沙盒X」兩款無人機首亮相 分別適合中長距離及高載荷運輸",
-      "summary": "政府發展低空經濟工作組聯同幾間私營機構，在大嶼山梅窩示範「監管沙盒X」項目下，兩款首次亮相的無人機，包括適合偏遠建築工地等中長距離物資運輸、最高載重量達400公斤的重型垂直起降貨運航空器，以及可將淤泥由坪洲吊運至梅窩污水處理廠、淨載貨重量達",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883265-20261229.htm",
-      "pubDate": 1798533234000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883264-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港股高收112點 重磅金融股造好",
-      "summary": "港股反彈，但尾段升幅收窄。恒生指數一度重上22600點以上，最多升逾260點，收市報22496點，升112點，升幅0.5%，主板成交額近1387億元。 科技指數收報3512點，升幅近0.5%。ATMXJ大多向下，低收約0.4%至逾1%，小米",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883264-20261229.htm",
-      "pubDate": 1798533036000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883263-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "「口岸通」2.0引入實時影像及AI評估 讓旅客掌握過關實況",
-      "summary": "保安局推出一站式過關資訊平台「口岸通」2.0，引入實時影像功能，並利用人工智能AI科技評估陸路管制站的實時過關情況，為旅客提供更智能化和更準確的跨境資訊平台體驗。 局方說，市民和旅客可透過平台瀏覽各陸路管制站通關廣場及候檢區域的實時影像，掌",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883263-20261229.htm",
-      "pubDate": 1798532220000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883261-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "51歲男子離開將軍澳住所後失蹤 警方籲提供消息",
-      "summary": "一名51歲男子在將軍澳失蹤，警方呼籲市民提供消息。 涉事男子黃勛，前日下午離開其位於石角路的住所後失蹤，他家人昨日向警方報案。他身高約1.75米，體重約80公斤，中等身材，圓面型，黃皮膚，禿頭及兩側蓄短黑髮。他最後露面時戴深色方框眼鏡、身穿",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883261-20261229.htm",
-      "pubDate": 1798531457000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883260-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "聖誕期間高鐵乘客量逾50萬人次 較去年增4.5%",
-      "summary": "港鐵表示，在剛過去的聖誕假期，高鐵客流暢旺，平安夜至剛過去的星期日四天期間，累計乘客量超過50萬人次，即平均每日逾12萬人次乘搭高鐵往返兩地，較去年同期增長4.5%。除了深圳及廣州地區外，汕頭站、汕尾站、長沙南站、潮汕站及廈門站成為聖誕假期",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883260-20261229.htm",
-      "pubDate": 1798531344000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883259-20261229.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "健康心靈先導計劃即日起擴展至共9間地區康健中心",
-      "summary": "政府宣布，健康心靈先導計劃由即日起擴展至共9間地區康健中心，除原有屯門、油尖旺和東區地區康健中心外，新增中西區、深水埗、黃大仙、葵青、荃灣和元朗地區康健中心，讓更多有需要的市民能在社區層面獲得免費的精神健康初步評估。被初步評估為有輕微至中度",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883259-20261229.htm",
-      "pubDate": 1798530625000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
