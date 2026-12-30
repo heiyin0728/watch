@@ -1,216 +1,216 @@
 {
-  "updatedAt": "2026-12-30T03:07:19.017Z",
+  "updatedAt": "2026-12-30T10:41:15.710Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
     "am730": 0,
-    "headline": 0,
     "stheadline": 20,
+    "headline": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883364-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883419-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "公司與芙蓉泌村集團同一地址註冊 吳傑莊稱近年已沒參與營運",
-      "summary": "飛鵝山芙蓉泌村日前發生致命工業意外，一名懷疑非法勞工死亡，持有涉事地段的「芙蓉泌村集團」，與立法會議員吳傑莊出任股東的「高諾國際」為同一註冊地址。吳傑莊表示，「高諾國際」是多年前已成立的一家創投科技孵化公司，營運已久，他近年已沒參與營運，只",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883364-20261230.htm",
-      "pubDate": 1798599299000
+      "title": "六歲男童感染甲型流感併發腦病變 情況危殆",
+      "summary": "一名過往健康良好的6歲男童感染甲型流感併發腦病變，現時情況危殆，他未有接種流感疫苗。 患者本月27日出現發燒、肌肉疼痛、疲倦、流鼻水、咳嗽和喉嚨痛，同日被帶到私家診所求醫，翌日因急性聽力受損和暈眩，被帶到伊利沙伯醫院急症室求診，入院後出現步",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883419-20261230.htm",
+      "pubDate": 1798624950000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883362-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883416-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "政府料除夕元旦假期間各口岸人流車流增 1月3日港人回流高峰",
-      "summary": "除夕及元旦假期在即，政府預計，尤其周日、即一月三日下午至傍晚時段將是回港人流高峰，公共運輸服務等候時間會較長，提醒跨境出行人士及早計劃行程，盡量避免繁忙時間出行。 由政務司司長領導的節慶安排跨部門工作小組表示，元旦假期期間，預期各陸路口岸人",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883362-20261230.htm",
-      "pubDate": 1798597948000
+      "title": "的士司機扔乘客行李到馬路 該的士車隊終止與其合作永不錄用",
+      "summary": "有的士司機被拍攝到早前在香港機場落客區，將乘客多件行李逐一拋到馬路地面，該段影片引起關注。 的士車隊「Amigo」聯合創辦人關俊文表示，透過車牌確認涉事的士及司機屬於旗下車隊。他強調車隊對影響乘客安全或明顯服務質素的行為「零容忍」，事後已終",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883416-20261230.htm",
+      "pubDate": 1798622893000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883360-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883411-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "西班牙網球女將布沙透過優秀人才入境計劃正式成為香港居民",
-      "summary": "入境處公布，西班牙網球女將布沙透過優秀人才入境計劃，正式成為香港居民。 布沙在入境處社交網站短片中表示，愛上了香港這座城市，這裏的人熱情張開雙臂歡迎她，令她感到溫暖及特別，香港有深厚的文化，自己很興奮能成為其中一分子。 布沙在最新女雙世界排",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883360-20261230.htm",
-      "pubDate": 1798597288000
+      "title": "金管局：銀行掃描網絡接入端點發現越來越多攻擊嘗試直接入侵系統",
+      "summary": "金管局副總裁阮國恒表示，本月中旬要求所有本地銀行全面掃描可經互聯網接觸的端點（Internet-accessible endpoints），初步發現越來越多攻擊者嘗試直接入侵銀行系統，亦有黑客企圖竊取銀行數據。 阮國恒在《匯思》發文表示，掃",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883411-20261230.htm",
+      "pubDate": 1798622480000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883359-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883412-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "瑪麗醫院目標1月20日早上7時半後啟用新急症室",
-      "summary": "瑪麗醫院下月11日起分階段將臨床服務遷入新臨床大樓，目標1月20日啟用新急症室。香港島醫院聯網代理總行政經理陳金海在本台節目《千禧年代》表示，下月20日早上7時半後，新急症室將投入服務，屆時新舊急症室會同時提供服務，直至舊急症室完成處理當前",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883359-20261230.htm",
-      "pubDate": 1798597176000
+      "title": "港鐵九龍塘站可疑行李藏兩鋰電池 消息指警方拘捕日籍留學生",
+      "summary": "港鐵九龍塘站早上發現可疑行李，據了解，警方拘捕一名28歲日籍在港留學大學生。 消息指，警員早上10時許在九龍塘港鐵站巡邏時，接獲乘客報告其中一個出口近電梯位置有可疑行李，其後傳召爆炸品處理課到場，警方期間封鎖九龍塘站多個出口。行李經檢查後確",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883412-20261230.htm",
+      "pubDate": 1798621803000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883358-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883408-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月30日《社評摘要》",
-      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883358-20261230.htm",
-      "pubDate": 1798596996000
+      "title": "楊淑芬冀啟德郵輪碼頭新營運商能帶來更多業務增長",
+      "summary": "政府批出啟德郵輪碼頭十年營運管理租約，2028年6月起生效。旅遊業議會總幹事楊淑芬歡迎招標結果，認為新營運商兼具本地市場經驗及國際網絡，有助改善碼頭管理；期望能帶來更多實質業務增長，進一步提升香港作為國際郵輪樞紐的競爭力，促進旅遊業長遠發展",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883408-20261230.htm",
+      "pubDate": 1798620633000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883357-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883407-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月30日《報章摘要》",
-      "summary": "每日搜羅本港主要報章要聞，緊貼社會動態。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883357-20261230.htm",
-      "pubDate": 1798596993000
+      "title": "地政總署收回49幅土地地下層建北環綫支綫",
+      "summary": "地政總署根據《鐵路條例》張貼公告，將收回49幅涉及面積約0.8公頃私人土地的地下地層，興建北環綫支綫香港段。 有關公告張貼後三個月，即明年3月31日復歸政府所有。港鐵公司在北環綫支綫的詳細設計階段，已評估擬建鐵路隧道對隧道上及附近建築物的影",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883407-20261230.htm",
+      "pubDate": 1798620339000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883355-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883403-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "周思傑批評芙蓉泌村業主或僱主聘用「黑工」進行工程",
-      "summary": "飛鵝山芙蓉泌村一幅私人斜坡日前倒塌，一名50歲懷疑非法勞工死亡。香港建造業總工會理事長周思傑表示，工會對事故造成人命傷亡感遺憾及可惜。 周思傑在本台節目《千禧年代》表示，斜坡工程過往較少聽到有「黑工」，他說，從事維修斜坡、護土牆的工人，除了",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883355-20261230.htm",
-      "pubDate": 1798596560000
+      "title": "港股於期指結算日高收227點 汽車、消費及中資電訊股造好",
+      "summary": "港股期指結算日低開高走，恒生指數低開70點後，最多升逾300點，收報22723點，升227點，升幅1.01%。主板成交額逾1716億元。 內地繼續支持新能源車以舊換新，汽車股普遍造好，比亞迪升逾6%，是表現最好藍籌股。理想汽車亦升逾4%。 ",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883403-20261230.htm",
+      "pubDate": 1798620302000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883353-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883406-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "卜國明稱鑿山坡填土工程須聘專業人士評估 芙蓉泌村事件嚴重違規",
-      "summary": "飛鵝山芙蓉泌村一幅私人斜坡前日倒塌，一名50歲懷疑非法勞工死亡。屋宇署表示，有關工程進行前並未按《建築物條例》獲署方批准圖則及同意，屬於違例斜坡工程。工程界立法會議員卜國明表示，涉及開鑿山坡或填土工程，一般須先聘請註冊岩土工程師等專業人士評",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883353-20261230.htm",
-      "pubDate": 1798594820000
+      "title": "國泰香港往札幌航班因有乘客需緊急醫療協助降落台北桃園機場",
+      "summary": "國泰航空表示，今日由香港前往札幌的CX584航班，飛行途中因一名乘客需要緊急醫療協助，轉飛台北桃園國際機場。航機已於當地時間中午約12時半安全降落，該名乘客其後獲送往醫院治理。 發言人指，航班現已從桃園國際機場重新啟程前往札幌，預計當地時間",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883406-20261230.htm",
+      "pubDate": 1798620073000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883352-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883404-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "高諾國際強調不知芙蓉泌村集團與公司用同一註冊地址亦不知其業務",
-      "summary": "飛鵝山芙蓉泌村日前發生致命工業意外，一名懷疑非法勞工死亡，警方以涉嫌誤殺等罪名，拘捕涉案的土地業主「芙蓉泌村集團有限公司」一名董事。有傳媒報道，「芙蓉泌村集團」公司註冊地址與「凱銀證券」及「高諾國際」的上環辦公地址相同。而立法會議員吳傑莊申",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883352-20261230.htm",
-      "pubDate": 1798594539000
+      "title": "政府下季推指定培訓簽證 非本地學員可在港實習但不得受僱",
+      "summary": "施政報告提出，新增「指定培訓計劃」簽證類別，容許非本地人士來港參與政府認可培訓課程，學員可短暫留港參加全日制培訓課程，入境處會因應指定培訓課程在港修業期的實際長短，向非本地學員發出一般不超過12個月逗留期限的簽證。 除了指定培訓課程的實習外",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883404-20261230.htm",
+      "pubDate": 1798619678000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883340-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883400-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "議員倡設外置充電器認證 政府稱密切留意整體安全風險並適時檢視",
-      "summary": "消委會由2024年至今年11月共接獲16宗有關外置充電器的投訴，涉及產品發脹、充電時產生高溫及充電時突然冒火等。消委會建議消費者光顧信譽良好的商戶及原廠品牌，按說明書使用並保留單據。 在本港，外置充電器受《消費品安全條例》規管，由海關執法。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883340-20261230.htm",
-      "pubDate": 1798589635000
+      "title": "廉署起訴幼稚園前校長涉欺詐 疑瞞利益衝突向其表妹公司採購貨品",
+      "summary": "廉政公署落案起訴保良局蔡繼有幼稚園暨幼兒園前校長黃潔儂，她涉嫌訛稱須透過中介網購貨品，並隱瞞利益衝突，詐騙及誘使辦學團體透過她表妹的公司，先後12次進行網購，涉款共約5萬元。被告被控一項欺詐罪名，違反《盜竊罪條例》，獲准保釋，下周一在觀塘裁",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883400-20261230.htm",
+      "pubDate": 1798618784000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883339-20261230.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883399-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "今年截至上月84宗外置充電器火警較去年增42％ 事主猶有餘悸",
-      "summary": "消防處回覆本台，指今年首11個月初步接獲84宗外置充電器起火事故，較去年全年增加42%，與2024年相比更增加1.3倍。處方說，火警事故成因主要因為電池故障，例如短路或者過熱等。 市民Michelle幾個月前外出午膳前，將外置充電器放在辦公",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883339-20261230.htm",
-      "pubDate": 1798589391000
+      "title": "李家超︰香港與緬甸可加強合作打擊跨境詐騙執法",
+      "summary": "行政長官李家超在禮賓府與緬甸總統敏昂萊會面，就共同關心議題交流意見。 李家超表示，香港和緬甸可加強打擊跨境詐騙的執法合作。 敏昂萊總統率團訪港兩日，並出席商務會議。李家超說，東盟是香港第二大貿易夥伴，香港一直重視與東盟成員國包括緬甸的經貿合",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883399-20261230.htm",
+      "pubDate": 1798618360000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883303-20261229.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883398-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "紅色火災危險警告已取消",
-      "summary": "天文台晚上表示，今日中午12時發出的紅色火災危險警告已取消。 編輯：鍾慧儀",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883303-20261229.htm",
-      "pubDate": 1798554225000
+      "title": "有議員稱接獲數十宗發現懷疑「黑工」舉報 主要涉建造業及飲食業",
+      "summary": "飛鵝山芙蓉泌村日前發生致命工業意外，一名非法勞工死亡。勞工界立法會議員林偉江表示，近一年收到數十宗發現懷疑「黑工」的舉報，當中大部分涉及建造業和飲食業，亦有小部分來自運輸業，懷疑有內地人來港駕駛「白牌車」。 林偉江指出，建造業工種基本上需要",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883398-20261230.htm",
+      "pubDate": 1798617917000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883302-20261229.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883397-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "渣打服務受阻致部分同業結算延誤 金管局貼現窗昨投放353億元",
-      "summary": "金管局貼現窗周一向市場投放353億元資金。外電統計，今次貼現窗借出的金額，屬於1998年9月以來最大筆操作。渣打回覆本台查詢時表示，昨日因技術問題，導致部分銀行服務短暫受阻，所有受影響服務已於昨晚全面恢復，事件導致香港部分銀行同業結算及交收",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883302-20261229.htm",
-      "pubDate": 1798554049000
+      "title": "警拘八人疑涉店舖盜竊 偷取85支貴價酒類飲品",
+      "summary": "警方新界南總區昨日拘捕5男3女，年齡23至65歲，涉及至少9宗分布港九新界的店舖盜竊案件，合共偷取85支、總值4萬元貴價酒類飲品。 新界南總區刑事部高級督察蔡建威說，12月中起發生多宗店舖盜竊案，均涉及貴價酒類飲品，包括紅酒、白酒和香檳，相",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883397-20261230.htm",
+      "pubDate": 1798617692000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883297-20261229.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883392-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "高載荷無人機將淤泥運至梅窩污水廠 發展局稱研究在其他離島使用",
-      "summary": "運輸及物流局低空經濟「監管沙盒 X」的兩個項目，在大嶼山梅窩進行示範，是這兩款無人機首次在本港亮相。 其中一個項目是利用高載荷無人機將脫水淤泥，由坪洲吊運至梅窩污水處理廠。發展局首席助理秘書長廖運輝表示，目前正測試吊運30公斤脫水淤泥，期望",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883297-20261229.htm",
-      "pubDate": 1798549415000
+      "title": "醫管局十五間家庭醫學門診元旦假期提供服務",
+      "summary": "醫管局公布，元旦假期即本周五，將有15間家庭醫學診所提供公眾假期門診服務，求診人士可透過電話預約系統、醫健通流動應用程式或HA Go流動應用程式內的「預約家庭醫學診所」功能，預約診症時間。 發言人提醒，近期天氣反覆，市民如出現呼吸道感染病徵",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883392-20261230.htm",
+      "pubDate": 1798615274000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883296-20261229.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883389-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "醫管局稱公營醫療收費改革大致達預期效果 急症室整體使用率稍跌",
-      "summary": "公營醫療收費改革首階段實施即將一年，醫管局聯網服務總監王耀忠形容，大致達到預期效果，其中重要成效為減少浪費。 王耀忠引述數據指出，改革初見成效，急症室整體使用率稍跌，第四及第五類別病人、即次緊急及非緊急個案跌幅較大，達7.1%，相信有關病人",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883296-20261229.htm",
-      "pubDate": 1798549163000
+      "title": "社區藥物名冊即日起推出 家庭醫生稱可更精準處方藥物",
+      "summary": "社區藥物名冊今日起推出，涵蓋151項藥物，較原有的基本藥物名單多38項，新增包括泌尿科，眼科和皮膚科等疾病藥物。第一層非專利藥物，每項每星期2元；第二層專利藥物收費是每項每星期30元，屬市價約十分一至三分一。 基層醫療共治網絡家庭醫生林永和",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883389-20261230.htm",
+      "pubDate": 1798613443000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883293-20261229.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883387-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "何啟明籲工友如發現僱主取得外勞配額後裁減本地工人向勞工處舉報",
-      "summary": "署理勞工及福利局局長何啟明與飲食業職工會聯合會及飲食業職工總會代表會面，了解飲食業從業員的就業情況。 局方在社交專頁引述何啟明說，補充勞工優化計劃的核心原則是本地工人優先就業，勞工處設有全面的機制監察僱主聘用外勞時是否合規。政府不容許僱主以",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883293-20261229.htm",
-      "pubDate": 1798544950000
+      "title": "九龍塘站現可疑物品 據了解爆炸品處理課確認內有兩個外置充電器",
+      "summary": "港鐵九龍塘站早上發現可疑行李，警方爆炸品處理課人員到場調查。據了解，經檢查後確認有關物品沒有可疑，並證實內有兩個外置充電器。 據了解，警方出動拆彈車，以利用當中儀器作檢查，在摧毁分拆的可疑物品後作最後檢查，指並非為引爆爆炸品。 受事件影響，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883387-20261230.htm",
+      "pubDate": 1798609761000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883286-20261229.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883383-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "【重溫】2026年12月29日新聞天地",
-      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883286-20261229.htm",
-      "pubDate": 1798544908000
+      "title": "港鐵︰九龍塘站A1、A2及E出入口已重開",
+      "summary": "港鐵表示，早前關閉的九龍塘站A1、A2及E出入口，現已重新開放，乘客如常乘車。 警方早上約11時35分接報，在九龍塘站大堂發現可疑行李，警方爆炸品處理課人員到場，港鐵為配合警方行動，一度關閉九龍塘站部分出入口。 編輯：黃佩珊",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883383-20261230.htm",
+      "pubDate": 1798608073000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883290-20261229.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883381-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "瑪麗醫院臨床服務下月11日陸續遷入新大樓",
-      "summary": "瑪麗醫院下月11日起分階段將臨床服務遷入新大樓下月20日則會啟用新急症室。 新大樓設有救護車專用車道，天台亦新增直升機停機坪，預計日後離島病人送院可縮短20至30分鐘。 編輯：詹可揚",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883290-20261229.htm",
-      "pubDate": 1798544628000
+      "title": "恒指下午初段升逾200點",
+      "summary": "港股下午開市初段升逾200點，恒生指數較早時報22730點，升234點，升幅1.04%。 科技指數報3538點，升26點，升幅0.75%。 編輯：宋家樑",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883381-20261230.htm",
+      "pubDate": 1798607741000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883289-20261229.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883380-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "醫管局：優化醫療費用減免涉額外約10億元 增至200萬人受惠",
-      "summary": "公營醫療收費改革首階段實施接近一年。醫管局認為成效顯著，明顯加強對「貧、急、重、危」病人的保障，同時減少浪費濫用。醫療費用減免潛在受惠人數由過往約90萬人大幅增加至約200萬人。今年首11個月，優化醫療費用減免機制所涉額外金額約為10億元。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883289-20261229.htm",
-      "pubDate": 1798543764000
+      "title": "社區藥物名冊今起推出 有家庭醫生稱能更精準為病人處方治療",
+      "summary": "社區藥物名冊今日起推出，涵蓋151項藥物，較原有的基本藥物名單，新增了包括泌尿科，眼科和皮膚科等疾病用藥，參與基層醫療共治網絡的病人都可以受惠。第一層非專利藥物，每項每星期2元；第二層專利藥物，收費是每項每星期30元。 有家庭醫生表示，社區",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883380-20261230.htm",
+      "pubDate": 1798605418000
     },
     {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883281-20261229.htm",
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883377-20261230.htm",
       "sourceId": "rthk",
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
-      "title": "屋宇署：芙蓉泌村斜坡屬違例工程 暫認為事故涉人為倒塌",
-      "summary": "飛鵝山芙蓉泌村一幅私人斜坡昨日倒塌，一名50歲懷疑非法勞工死亡。屋宇署助理署長楊綺雯表示，有關工程進行前，並無按《建築物條例》先獲屋宇署批准圖則及同意，屬於違例斜坡工程。署方暫認為事故涉及人為倒塌，會按條例向相關業主採取執法行動，亦會全面調",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883281-20261229.htm",
-      "pubDate": 1798540761000
+      "title": "恒指半日升212點 汽車及電池股向好",
+      "summary": "港股延續上日升勢，恒生指數曾接近22800點關口，升約300點，中午收市報22709點，升212點，升幅近1%，半日主板成交額近905億元。 科技指數變動不大，報3520點。ATMXJ除京東集團跌近1%，其餘升近1%至近2%，以騰訊升幅較大",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883377-20261230.htm",
+      "pubDate": 1798604459000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
