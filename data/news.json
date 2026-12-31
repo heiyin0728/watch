@@ -1,17 +1,107 @@
 {
-  "updatedAt": "2026-12-30T23:37:57.870Z",
+  "updatedAt": "2026-12-31T03:53:39.307Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
-    "oncc": 0,
     "mingpao": 0,
     "headline": 0,
     "am730": 0,
     "stheadline": 20,
+    "oncc": 0,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883499-20261231.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "粉嶺軍地北村有倉庫起火 消防到場灌救",
+      "summary": "粉嶺軍地北村發生火警，現時約20人疏散。 事發上午約11時，警方接獲多宗報案。消防表示，現場有一個倉庫起火，火場面積約25米乘25米，正出動一條喉及一隊煙帽隊灌救。 編輯：譚佩貞",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883499-20261231.htm",
+      "pubDate": 1798688222000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883498-20261231.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "芙蓉泌村斜坡倒塌5名被捕非法勞工提堂 案件押後",
+      "summary": "飛鵝山芙蓉泌村一幅私人斜坡周一倒塌，一名懷疑非法勞工死亡。警方暫拘捕17人，其中5名持雙程證男子涉嫌違反逗留條件，案件在觀塘裁判法院提堂。 5名福建籍被告，任職地盤工人，年齡介乎47至56歲，暫時毋須答辯。控方指被告以來港工作為目的而非旅遊",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883498-20261231.htm",
+      "pubDate": 1798688074000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883494-20261231.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "漁護署推出10條特色路線 鼓勵探索漁農業及鄉郊文化",
+      "summary": "漁護署正式推出10條「食・玩・買・學」特色路線，並聯同鄉議局舉辦設計及創作比賽，鼓勵市民及旅客探索本港漁農業、自然生態和鄉郊文化。 10條特色路線分佈於全港不同地區，分為「文化美食」、「自然景致」及「季節專線」3個類別，每條路線都將漁農業活",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883494-20261231.htm",
+      "pubDate": 1798686005000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883492-20261231.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "海事處提醒市民出海觀賞除夕倒數匯演時注意海上安全",
+      "summary": "因應今晚舉行除夕倒數匯演，海事處提醒市民出海觀賞匯演時須注意海上安全。 海事處表示，家長或成年人須照顧同行的兒童，確保他們全程穿着救生衣；船長需備有一份乘客和船員名單，以備不時之需。 啓航前乘客應了解船上緊急逃生出口位置，亦須知道救生衣擺放",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883492-20261231.htm",
+      "pubDate": 1798684546000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883491-20261231.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "政府委任陳祖恒和簡慧敏為監警會副主席",
+      "summary": "政府宣布委任立法會議員陳祖恒和簡慧敏，為獨立監察警方處理投訴委員會副主席。另外，同時委任４名新成員及再度委任６名監警會成員，任命由2027年1月1日開始，為期兩年。 ４名新委任成員為陳豪賢、馮孝忠、樓家強和謝偉鴻。 保安局局長鄧炳強向即將卸",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883491-20261231.htm",
+      "pubDate": 1798684458000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883478-20261231.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月31日《社評摘要》",
+      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883478-20261231.htm",
+      "pubDate": 1798682634000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883477-20261231.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2026年12月31日《報章摘要》",
+      "summary": "每日搜羅本港主要報章要聞，緊貼社會動態。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883477-20261231.htm",
+      "pubDate": 1798682631000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883485-20261231.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "除夕多項跨年活動 港鐵多條路線通宵行駛巴士加強服務",
+      "summary": "運輸署總運輸主任曾以揚表示，今日除夕有多項大型跨年活動，中環及西九等地區陸續有封路安排，預計晚上有關地點的交通及人流都會多，呼籲市民和旅客盡量使用公共交通工具。 曾以揚在本台節目《千禧年代》說，為配合活動在凌晨時份完結，港鐵多條路線通宵行駛",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883485-20261231.htm",
+      "pubDate": 1798682115000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883473-20261231.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "學者稱外置充電器壽命約五年 環保署指無發脹充電器可回收",
+      "summary": "有學者提醒，外置充電器正常使用壽命一般約五年，一旦發現充電器發出異味或異常發熱，便應立即停用，並按安全指引妥善處理或回收。 理工大學建築環境及能源工程學系助理教授袁震然提醒，充電器放入手袋時要確保減少與硬物碰撞，應盡量避免充電器與化妝盒或硬",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883473-20261231.htm",
+      "pubDate": 1798676213000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883443-20261230.htm",
       "sourceId": "rthk",
@@ -121,96 +211,6 @@
       "summary": "土瓜灣炮仗街立基大廈一個單位傍晚發生火警，消防出動一條喉及一隊煙帽隊灌救，約20人自行疏散。 消防在傍晚6時41分接報，現場冒出大量濃煙，消防員開喉向起火樓層射水，救護車到場戒備。 編輯：鍾慧儀",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883429-20261230.htm",
       "pubDate": 1798630543000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883425-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "政府周五起調整骨灰龕位配額 四場地每月共增逾1500個龕位",
-      "summary": "食環署宣布，考慮到過往數月市民申請個別骨灰安置所骨灰龕位的需求，以及預期冬季前後需求較大，決定明年一月一日起動態調整個別骨灰安置所每月編配配額，以及為連續三個月申請同一骨灰安置所但未獲成功編配的申請人，增加日後中籤機會，應對未來數月的預期需",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883425-20261230.htm",
-      "pubDate": 1798628437000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883419-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "六歲男童感染甲型流感併發腦病變 情況危殆",
-      "summary": "一名過往健康良好的6歲男童感染甲型流感併發腦病變，現時情況危殆，他未有接種流感疫苗。 患者本月27日出現發燒、肌肉疼痛、疲倦、流鼻水、咳嗽和喉嚨痛，同日被帶到私家診所求醫，翌日因急性聽力受損和暈眩，被帶到伊利沙伯醫院急症室求診，入院後出現步",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883419-20261230.htm",
-      "pubDate": 1798624950000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883416-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "的士司機扔乘客行李到馬路 該的士車隊終止與其合作永不錄用",
-      "summary": "有的士司機被拍攝到早前在香港機場落客區，將乘客多件行李逐一拋到馬路地面，該段影片引起關注。 的士車隊「Amigo」聯合創辦人關俊文表示，透過車牌確認涉事的士及司機屬於旗下車隊。他強調車隊對影響乘客安全或明顯服務質素的行為「零容忍」，事後已終",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883416-20261230.htm",
-      "pubDate": 1798622893000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883411-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "金管局：銀行掃描網絡接入端點發現越來越多攻擊嘗試直接入侵系統",
-      "summary": "金管局副總裁阮國恒表示，本月中旬要求所有本地銀行全面掃描可經互聯網接觸的端點（Internet-accessible endpoints），初步發現越來越多攻擊者嘗試直接入侵銀行系統，亦有黑客企圖竊取銀行數據。 阮國恒在《匯思》發文表示，掃",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883411-20261230.htm",
-      "pubDate": 1798622480000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883412-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港鐵九龍塘站可疑行李藏兩鋰電池 消息指警方拘捕日籍留學生",
-      "summary": "港鐵九龍塘站早上發現可疑行李，據了解，警方拘捕一名28歲日籍在港留學大學生。 消息指，警員早上10時許在九龍塘港鐵站巡邏時，接獲乘客報告其中一個出口近電梯位置有可疑行李，其後傳召爆炸品處理課到場，警方期間封鎖九龍塘站多個出口。行李經檢查後確",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883412-20261230.htm",
-      "pubDate": 1798621803000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883408-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "楊淑芬冀啟德郵輪碼頭新營運商能帶來更多業務增長",
-      "summary": "政府批出啟德郵輪碼頭十年營運管理租約，2028年6月起生效。旅遊業議會總幹事楊淑芬歡迎招標結果，認為新營運商兼具本地市場經驗及國際網絡，有助改善碼頭管理；期望能帶來更多實質業務增長，進一步提升香港作為國際郵輪樞紐的競爭力，促進旅遊業長遠發展",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883408-20261230.htm",
-      "pubDate": 1798620633000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883407-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "地政總署收回49幅土地地下層建北環綫支綫",
-      "summary": "地政總署根據《鐵路條例》張貼公告，將收回49幅涉及面積約0.8公頃私人土地的地下地層，興建北環綫支綫香港段。 有關公告張貼後三個月，即明年3月31日復歸政府所有。港鐵公司在北環綫支綫的詳細設計階段，已評估擬建鐵路隧道對隧道上及附近建築物的影",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883407-20261230.htm",
-      "pubDate": 1798620339000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883403-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港股於期指結算日高收227點 汽車、消費及中資電訊股造好",
-      "summary": "港股期指結算日低開高走，恒生指數低開70點後，最多升逾300點，收報22723點，升227點，升幅1.01%。主板成交額逾1716億元。 內地繼續支持新能源車以舊換新，汽車股普遍造好，比亞迪升逾6%，是表現最好藍籌股。理想汽車亦升逾4%。 ",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883403-20261230.htm",
-      "pubDate": 1798620302000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883406-20261230.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "國泰香港往札幌航班因有乘客需緊急醫療協助降落台北桃園機場",
-      "summary": "國泰航空表示，今日由香港前往札幌的CX584航班，飛行途中因一名乘客需要緊急醫療協助，轉飛台北桃園國際機場。航機已於當地時間中午約12時半安全降落，該名乘客其後獲送往醫院治理。 發言人指，航班現已從桃園國際機場重新啟程前往札幌，預計當地時間",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883406-20261230.htm",
-      "pubDate": 1798620073000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
