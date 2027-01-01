@@ -1,17 +1,147 @@
 {
-  "updatedAt": "2027-01-01T08:03:30.443Z",
+  "updatedAt": "2027-01-01T16:37:36.563Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
+    "headline": 0,
     "mingpao": 0,
     "oncc": 0,
-    "headline": 0,
-    "stheadline": 20,
     "am730": 0,
     "hk01": 0,
+    "stheadline": 20,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883714-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "海關於機場偵破三宗涉行李藏毒販毒案 拘三名從曼谷來港內地漢",
+      "summary": "海關昨日及今日在機場偵破三宗涉及行李藏毒的販毒案件，檢獲共約18公斤懷疑大麻花，估計市值約390萬元，並分別拘捕三名從泰國曼谷來港的內地男子，其中兩人的手提行李，同時被檢獲一批未完稅香煙。 首宗案件涉及一名47歲男子，他被控一項販運危險藥物",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883714-20270101.htm",
+      "pubDate": 1798816592000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883711-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "破邊洲段今約830人爽約 7宗執法涉擅闖封閉範圍及非法露營等",
+      "summary": "漁護署表示，今日有大約2260人預約到訪萬宜水庫東壩破邊洲段，實際大約1430人到訪，約830人爽約，約530人在預約時段開始前24小時取消預約。截至下午5時，漁護署在西貢東郊野公園一共有7宗執法個案，包括擅闖封閉範圍、亂拋垃圾及非法露營等",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883711-20270101.htm",
+      "pubDate": 1798808797000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883709-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "紅磡新海濱大型無人機表演加入煙火效果 展示羚羊及舞獅圖案",
+      "summary": "紅磡新海濱晚上舉行兩場大型無人機表演，分別在晚上8時及9時舉行，主題為「紫氣東來·盛世迎新」。5000架無人機在維港上空呈現「HONG KONG 2027.01.01」、「羊羊大吉 財運亨通」以及「慶祝香港回歸祖國30周年」的字句。 首場特",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883709-20270101.htm",
+      "pubDate": 1798807026000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883703-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2027年1月1日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883703-20270101.htm",
+      "pubDate": 1798803172000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883702-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "中大醫院一男嬰在元旦零時零分出生",
+      "summary": "一名男嬰在踏入2027年凌晨零時零分零秒，在中大醫院順產出生，是蔡先生夫婦的第三胎。父母取其名為「昊峯」，其中，「昊」字的意思為廣闊的晴空，期望兒子有廣闊胸襟和大格局，「峯」則代表性格穩重、沉實，遇到困難也迎難而上。 另外，東區醫院有一名女",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883702-20270101.htm",
+      "pubDate": 1798802940000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883704-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "食環署巡視149個網購包裹阻街重點地點 發6張定額罰款通知書",
+      "summary": "食環署今日起在全港18區，展開打擊網購包裹阻街的專項執法計劃「方圓行動」，分階段處理200多個重點地點。截至下午1時，行動首日率先巡視共149個地點，大部分地點沒有發現擺放包裹的情況，情況已有明顯改善，當中6個地點問題持續，已即時採取執法行",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883704-20270101.htm",
+      "pubDate": 1798800943000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883701-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "港鐵稱採用業界最優方案防網絡入侵",
+      "summary": "港鐵公司主席金澤培在本台節目表示，港鐵一直採用業界最優的網絡安全方案，防範黑客入侵。同時，港鐵持續引入數碼化科技，包括具備預測能力的專項AI技術，令服務更高效，更可靠。金澤培指出，AI是很有用的工具，但在涉及安全的相關決定，港鐵仍會依靠專業",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883701-20270101.htm",
+      "pubDate": 1798800196000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883700-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "警方長沙灣拘一女子 檢市值約8.1萬元毒品",
+      "summary": "警方在長沙灣拘捕一名23歲本地女子，並檢獲一批毒品，總市值約81000元。 西九龍總區衝鋒隊人員早上約11時半，在長沙灣蘇屋邨近保安道對開，發現一輛私家車形跡可疑並上前截查，在車上檢獲69粒含有懷疑依托咪酯的電子煙彈、約54克懷疑海洛英及約",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883700-20270101.htm",
+      "pubDate": 1798797734000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883697-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "許正宇：將緊貼香港首個五年規劃 以金融力量支持北都和創科發展",
+      "summary": "財經事務及庫務局局長許正宇表示，展望2027年，黃金中央清算及結算系統已箭在弦上，將於今季正式運作，將在穩健的金融體系之上，開拓大宗商品生態圈這個新增長點，扎實推進人民幣國際化，加上國家持續推進人工智能發展與治理並重、綠色低碳轉型，以及AP",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883697-20270101.htm",
+      "pubDate": 1798796446000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883698-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "截至下午4時近74.6萬人次出入境 入境內地訪客近18萬人次",
+      "summary": "元旦長周末首日，截至下午4時，本港累計大約74萬6千人次出入境，當中出境佔41萬3千多人次，入境有近33萬3千人次。 離境的香港居民有近26萬人次，入境的內地訪客接近18萬人次。 羅湖為最繁忙口岸，有超過14萬4000人次出入境。 編輯：鍾",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883698-20270101.htm",
+      "pubDate": 1798796271000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883696-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "多名政策局局長社交平台發文回顧及展望新一年工作",
+      "summary": "多名政策局局長在社交平台發文，談及國家主席習近平新年賀詞，回顧去年和展望新一年工作。 財政司副司長兼署理房屋局局長黃偉綸表示，當局過去一年積極改善民生，推出簡約公屋、立法規管「簡樸房」、將公屋綜合輪候時間縮短至4.4年的10年新低，充分證明",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883696-20270101.htm",
+      "pubDate": 1798796111000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883692-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天文台：未來一兩日本港氣溫進一步下降 市區早晚相當清涼",
+      "summary": "天文台發出特別天氣提示，表示受冬季季候風影響，未來一兩日本港氣溫進一步下降。市區早晚相當清涼。星期日早上新界普遍寒冷，提醒市民注意保暖，並關顧長者及慢性病患者。 天文台說，乾燥的冬季季候風正影響華南。同時，一道廣闊雲帶覆蓋該區。下午本港大部",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883692-20270101.htm",
+      "pubDate": 1798794277000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883687-20270101.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "破邊洲段預約今明兩日已額滿 黎堅明：第三階段預約制年中推行",
+      "summary": "萬宜水庫東壩破邊洲段實施第二階段預約制，今日元旦日及明天的預約均已全日額滿。漁護署署長黎堅明早上到場了解情況。 黎堅明向傳媒表示，今日早上9時至11時期間，有約300名預約者出席，連同約100人即場登記，出席率約六成，爽約率較第一階段明顯減",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883687-20270101.htm",
+      "pubDate": 1798789521000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883684-20270101.htm",
       "sourceId": "rthk",
@@ -28,7 +158,7 @@
       "sourceName": "香港電台 RTHK",
       "sourceColor": "#64D2FF",
       "title": "芙蓉泌村斜坡倒塌事件再有多人被落案起訴 案件明日提堂",
-      "summary": "飛鵝山芙蓉泌村有私人斜坡在周一倒塌，造成一名懷疑非法勞工死亡。警方先後拘捕多人，並落案起訴。 被補人中，一名31歲內地男子、兩名28歲及30歲外籍女子被暫控一項「違反逗留條件」罪。 另外一名57歲內地男子及5名年齡介乎26歲至55歲的外籍男",
+      "summary": "飛鵝山芙蓉泌村有私人斜坡在周一倒塌，造成一名懷疑非法勞工死亡。警方先後拘捕多人，並落案起訴。 被捕人中，一名31歲內地男子、兩名28歲及30歲外籍女子被暫控一項「違反逗留條件」罪。 另外一名57歲內地男子及5名年齡介乎26歲至55歲的外籍男",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883683-20270101.htm",
       "pubDate": 1798786621000
     },
@@ -81,136 +211,6 @@
       "summary": "元旦日多名嬰兒在公立醫院出生，首名是在東區醫院、零時07分出生的女嬰，重3.19公斤。 女嬰的父親形容，女兒的到來是最好的新年禮物，他和太太都感到很開心。他說已為女兒改好名，期望女兒日後一展抱負，自由發展，不會有太大壓力，最重要健康和開心。",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883672-20270101.htm",
       "pubDate": 1798779063000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883671-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "梁進指冬至除夕餐飲業生意屬疫後最好 整體較往年增長1至2成",
-      "summary": "飲食界立法會議員梁進表示，冬至到除夕，餐飲業界生意都好，形容是疫後最好的一年，估計整體生意比往年增加一成至兩成。 梁進說，昨晚位置可以看到煙花匯演的餐廳座無虛席，西式食肆的生意相對好過中式。總結去年經營情況，他提到，中式婚宴存在挑戰，未重回",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883671-20270101.htm",
-      "pubDate": 1798778940000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883670-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "陳國基：密鑼緊鼓統籌回歸慶祝活動 陳茂波稱本港發展有目共睹",
-      "summary": "政務司司長陳國基表示，踏入回歸30周年的新起點，會在行政長官帶領下，繼續以務實、進取的態度推進各項工作，總結好回歸30周年的經驗，確保「一國兩制」實踐行穩致遠；全面對接國家「十五五」規劃，推進北部都會區發展及大學城建設；堅持守正創新、與時並",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883670-20270101.htm",
-      "pubDate": 1798778615000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883667-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "元旦起本港多項公共服務陸續調整收費",
-      "summary": "元旦起，本港多項公共服務陸續調整收費。房委會轄下停車場的收費加價，其中私家車月租車位加130至150元。電力公司方面，中電及港燈電費分別按年加1.8%和7.9%，但與上月相比，港燈電費下調 2.2%。 3間巴士公司會在後日加價，加幅7.3%",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883667-20270101.htm",
-      "pubDate": 1798777710000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883666-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "中大醫院一名男嬰凌晨零時零分零秒順產出生",
-      "summary": "踏入2027年，中大醫院迎來首名元旦嬰兒。男嬰凌晨零時零分零秒順產出生，重約3.04公斤，是蔡生蔡太的第三胎。 蔡生蔡太都是37歲、土生土長的香港人。男嬰預產期原為1月21日，蔡太在12月31日入院，由「作動」到兒子出生約4小時，她對兒子在",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883666-20270101.htm",
-      "pubDate": 1798777664000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883664-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "截至今早10時逾29萬人次出入境 抵港內地客逾5.4萬人次",
-      "summary": "元旦假期首日，截至早上10時，有29萬多人次出入境，出境有超過18萬3000人次，入境就有10萬8000多人次。 入境的內地訪客有5萬4000多人次，出境的香港居民有8萬9000多人次。 最多人經羅湖及皇崗管制站出入境，分別有6萬4000多",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883664-20270101.htm",
-      "pubDate": 1798775972000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883660-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台：受冬季季候風影響 今早各區氣溫普遍較昨日低約6度",
-      "summary": "天文台表示，冬季季候風正影響華南，同時一道雲帶覆蓋該區。本港今早各區氣溫普遍較昨日低6度左右。 天文台預測本港今日天氣清涼及乾燥。大致多雲，日間部分時間天色明朗。吹和緩至清勁偏北風，初時離岸及高地間中吹強風。 展望明日天氣清涼，大致多雲，風",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883660-20270101.htm",
-      "pubDate": 1798773828000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883657-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "內地女子凌晨於灣仔遭的士撞斃 64歲的士司機被捕",
-      "summary": "警方調查灣仔發生的致命交通意外，一名34歲內地女子死亡。64歲的士司機涉嫌危險駕駛引致他人死亡被捕，被扣留調查。 警方說，凌晨3時許，涉事的士沿告士打道西行，駛至菲林明道對開懷疑撞倒走出馬路的女子。事主頭部及四肢嚴重受傷，昏迷送往律敦治醫院",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883657-20270101.htm",
-      "pubDate": 1798772396000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883655-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港澳辦：香港回歸30年取得巨大發展成就 值得感到驕傲自豪",
-      "summary": "港澳辦發表署名「港澳平」，題為「『三十而立』 更加堅定自信」的文章，表示國家主席習近平在新年賀詞中提及「祖國是港澳長期繁榮穩定的堅實依托」，表達對港澳的深切關懷和堅定支持。文章表示，「三十而立」意味著確立立身行事的準則。在香港回歸祖國30周",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883655-20270101.htm",
-      "pubDate": 1798772147000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883654-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "去年訪港入境旅客逾5500萬人次 創疫情後新高",
-      "summary": "入境處表示，2026年總出入境人次超過3億6000萬，按年升逾9%，創新高，至於全年訪港旅客入境人次超過5500萬，創疫情後新高。 處方說，全年各口岸人流持續高企，今年會繼續全力以赴，善用科技，為香港居民和訪港旅客提供高效、便捷出入境服務，",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883654-20270101.htm",
-      "pubDate": 1798771552000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883652-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "元旦假期旅客來港消費購物 有廣州行山客準備前往鳳凰徑",
-      "summary": "元旦長周末展開，吸引旅客來港度假。 早上在西九龍高鐵站，不少旅客和一家大小完成入境手續後，帶同行李等到埗。 來自江西的旅客陳小姐表示，與朋友二人預訂了約2千元一晚的尖沙咀一間酒店過夜，留港兩日會去主題樂園和在市區景點逛街，預計合共花費約8千",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883652-20270101.htm",
-      "pubDate": 1798770754000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883647-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】2027年1月1日《社評摘要》",
-      "summary": "匯集各大報章社論及評論精華，多角度呈現各方觀點。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883647-20270101.htm",
-      "pubDate": 1798767814000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883646-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】2027年1月1日《報章摘要》",
-      "summary": "每日搜羅本港主要報章要聞，緊貼社會動態。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883646-20270101.htm",
-      "pubDate": 1798767777000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883645-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "李家超：感謝習近平對港澳關心支持 2027年對香港意義非凡",
-      "summary": "行政長官李家超表示，2027年對香港意義非凡，是香港回歸祖國30周年的歷史時刻，亦是本屆特區政府任期的收官之年，更是《香港第一個五年規劃》全面推進、更好對接國家「十五五」規劃的關鍵之年。 李家超在社交專頁說，特區政府會攜手社會各界，籌辦系列",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883645-20270101.htm",
-      "pubDate": 1798766794000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
