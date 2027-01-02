@@ -1,17 +1,77 @@
 {
-  "updatedAt": "2027-01-01T22:27:33.588Z",
+  "updatedAt": "2027-01-02T02:52:48.650Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
-    "stheadline": 20,
     "oncc": 0,
-    "headline": 0,
     "am730": 0,
+    "headline": 0,
+    "stheadline": 20,
     "hk01": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883747-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "警方呼籲市民提防偽冒反詐騙協調中心網站 勿點擊相關連結",
+      "summary": "警方發現一個偽冒警務處反詐騙協調中心的虛假網站，誘騙市民提供個人資料，呼籲市民提高警覺。反詐騙協調中心官方網址為 www.adcc.gov.hk。 警方指，偽冒反詐騙協調中心網站（hxxps://adcc18222[.]com）並非官方網站",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883747-20270102.htm",
+      "pubDate": 1798857409000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883743-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "陳國基：正籌辦慶回歸30周年活動 未來重點聚焦五個發展方向",
+      "summary": "政務司司長陳國基表示，踏入2027年，迎來香港特區成立30周年的重要歷史時刻。由他擔任主席的督導委員會正籌辦一系列活動，慶祝回歸祖國30周年，展示香港在 「一國兩制」 下的獨特優勢及璀璨前景。 陳國基接受《大公報》專訪時指出，他和特區政府團",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883743-20270102.htm",
+      "pubDate": 1798854739000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883741-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "青衣西草灣重型貨車輾過騎單車男子 昏迷送院不治",
+      "summary": "青衣西草灣路上午8時許發生致命車禍，一輛重型貨車駛至附近一間鐵廠時輾過一名騎單車的男子。 男子重傷昏迷，被送往仁濟醫院後證實不治。 編輯：潘潔平",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883741-20270102.htm",
+      "pubDate": 1798854375000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883740-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "社區藥物名冊推出數日運作暢順 張偉麟：會檢視運作及醫患經驗",
+      "summary": "社區藥物名冊周三起推出，涵蓋151項藥物。「基層醫療共同治理網絡」下的家庭醫生可以為病人處方名冊內的藥物。醫務衞生局策略採購統籌處總監張偉麟在本台節目《星期六問責》表示，根據慢病共治先導計劃的經驗，目前每月約一萬人需透過家庭醫生處方藥物。名",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883740-20270102.htm",
+      "pubDate": 1798853691000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883737-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "警方接報指青衣水泥廠起火 到場證實卸載水泥掀起塵埃",
+      "summary": "警方早上7時許接報，青衣担杆山路100號一間水泥廠懷疑發生火警，冒出大量濃煙並傳出爆炸聲，消防到場。 事後其後證實是誤會，警方表示，相信是現場卸載水泥掀起大量塵埃，事件中無人受傷。 編輯：汪溟曦",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883737-20270102.htm",
+      "pubDate": 1798849354000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883729-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "去年訪港旅客按年升一成一超預期 羅淑佩指旅遊業豐收冀再創高峰",
+      "summary": "入境處初步數字，2026年訪港旅客累計達5549萬人次，按年升11%，超過預期。 文化體育及旅遊局局長羅淑佩形容是香港旅遊業豐收的一年，當局會持續做好文體旅融合、盛事經濟和票尾經濟，期望再創高峰。 編輯：鍾慧儀",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883729-20270102.htm",
+      "pubDate": 1798842116000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883714-20270101.htm",
       "sourceId": "rthk",
@@ -151,66 +211,6 @@
       "summary": "衞生署控煙酒辦公室最近數星期進行執法行動，加強於公眾地方巡查和執法，期間就非法管有電子煙煙彈、加熱煙煙支等指明另類煙發出97張定額罰款通知書。 控煙酒辦是在去年11月15日至28日，以及12月18至31日期間展開行動，在全港各區進行約490",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883684-20270101.htm",
       "pubDate": 1798786921000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883683-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "芙蓉泌村斜坡倒塌事件再有多人被落案起訴 案件明日提堂",
-      "summary": "飛鵝山芙蓉泌村有私人斜坡在周一倒塌，造成一名懷疑非法勞工死亡。警方先後拘捕多人，並落案起訴。 被捕人中，一名31歲內地男子、兩名28歲及30歲外籍女子被暫控一項「違反逗留條件」罪。 另外一名57歲內地男子及5名年齡介乎26歲至55歲的外籍男",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883683-20270101.htm",
-      "pubDate": 1798786621000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883682-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "羅淑佩：去年訪港旅客達5549萬人次 按年升11%",
-      "summary": "文化體育及旅遊局局長羅淑佩表示，2026年是香港旅遊業豐收的一年。訪港旅客累計達5549萬人次，按年升百分之十一，高於原先估算的5380萬人次。當中內地旅客錄得4295萬人次，按年增加百分之十四。而外地旅客亦錄得百分之四增幅。 羅淑佩出席工",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883682-20270101.htm",
-      "pubDate": 1798786002000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883681-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "本港錄5宗外地傳入登革熱個案 患者曾到泰國、越南、馬爾代夫",
-      "summary": "本港錄得5宗外地傳入的登革熱感染個案，3名病人潛伏期內到過泰國，另外兩人曾分別到過馬爾代夫和越南。本港去年累計錄得55宗登革熱個案，當中53宗為外地傳入。 衞生防護中心表示，越南近月正爆發登革熱，去年錄得超過20萬宗個案；孟加拉國、柬埔寨、",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883681-20270101.htm",
-      "pubDate": 1798785729000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883680-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "解放軍駐港部隊元旦清晨舉行升國旗儀式",
-      "summary": "解放軍駐港部隊元旦清晨在中區軍用碼頭隆重舉行升國旗儀式，迎接新一年，以表達對祖國的祝願。 駐香港部隊昂船洲、石崗、槍會山等各軍營亦舉行升國旗儀式。 編輯：任順熙",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883680-20270101.htm",
-      "pubDate": 1798785042000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883673-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "去年本港平均氣溫24.8度 自1884年以來其中一個最暖年份",
-      "summary": "天文台表示，2026年全年平均氣溫達24.8度，成為本港自1884年以來其中一個最暖年份。 天文台預測，本港今年1至3月氣溫正常至偏高，雨量正常至偏多。 天文台說，受冬季季候風及廣闊雲帶影響，未來一兩日廣東沿岸漸轉寒冷，呼籲公眾注意保暖。 ",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883673-20270101.htm",
-      "pubDate": 1798780151000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883672-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "多名嬰兒元旦日在公立醫院出生",
-      "summary": "元旦日多名嬰兒在公立醫院出生，首名是在東區醫院、零時07分出生的女嬰，重3.19公斤。 女嬰的父親形容，女兒的到來是最好的新年禮物，他和太太都感到很開心。他說已為女兒改好名，期望女兒日後一展抱負，自由發展，不會有太大壓力，最重要健康和開心。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883672-20270101.htm",
-      "pubDate": 1798779063000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
