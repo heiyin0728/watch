@@ -1,17 +1,97 @@
 {
-  "updatedAt": "2027-01-02T10:01:29.523Z",
+  "updatedAt": "2027-01-02T16:53:46.607Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
     "mingpao": 0,
     "oncc": 0,
-    "am730": 0,
-    "headline": 0,
     "stheadline": 20,
+    "headline": 0,
     "hk01": 0,
+    "am730": 0,
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883802-20270103.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "三間巴士公司今日起加價 加幅由7.3%至9%不等",
+      "summary": "三間巴士公司今日起加價，加幅由7.3%至9%不等。九巴平均加7.3%；城巴加9%；大嶼山巴士加8.5%。 運輸及物流局局長陳美寶表示，加價的決定從不容易，政府在審批加價申請時，一直審慎平衡乘客負擔能力、營辦商的財務可持續性，以及維持和提升服",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883802-20270103.htm",
+      "pubDate": 1798906180000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883797-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "foodpanda香港發生資料外洩事故 涉逾6萬人個人資料",
+      "summary": "私隱專員公署上月23日接獲外賣平台foodpanda香港營運方公司的資料外洩事故通報，指上月15日偵測到一宗保安事故，涉及系統內儲存的個人資料遭未獲授權取覽，事故影響超過61600人。 初步調查發現，黑客利用foodpanda送遞員申請系統",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883797-20270102.htm",
+      "pubDate": 1798901739000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883795-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "尖沙咀諾士佛臺有酒吧起火無人傷",
+      "summary": "尖沙咀諾士佛臺有酒吧發生火警，無人受傷。 警方晚上7時許接報，指諾士佛臺地下一間酒吧廚房冒煙，當時沒有顧客。消防將火警列為二級，其後將火救熄。 編輯：陳樂謙",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883795-20270102.htm",
+      "pubDate": 1798897298000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883792-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "天后八旬婦失12萬元燕窩疑被前外傭偷走 警方列作盜竊案",
+      "summary": "一名44歲前外傭涉嫌在天后威非路道一個單位盜取燕窩，暫時未有人被捕。 警方下午近3時半接獲單位83歲女住戶報案，指有3盒共值約12萬元的燕窩懷疑被前外傭盜去。警方到場經初步調查，列作「盜竊」處理，交由東區警區刑事調查隊第二隊跟進。 編輯：陳",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883792-20270102.htm",
+      "pubDate": 1798893799000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883789-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "【重溫】2027年1月2日新聞天地",
+      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883789-20270102.htm",
+      "pubDate": 1798888886000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883786-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "專家料冬季流感或再持續4至6周 農曆新年達高峰",
+      "summary": "本港正處於流感季節，港大臨床醫學學院內科學系講座教授孔繁毅估計，冬季流感有機會再持續4至6個星期，到農曆新年到達高峰，呼籲市民盡快接種流感疫苗。 編輯：劉景輝",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883786-20270102.htm",
+      "pubDate": 1798888722000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883787-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "漁護署：破邊洲段今約750人爽約 明日預約已全日額滿",
+      "summary": "漁護署公布，今日有大約2240人預約到訪萬宜水庫東壩破邊洲段，實際約1490人到訪，約750人爽約，大約810人在預約時段開始前24小時取消預約。明日預約已全日額滿。 漁護署在社交專頁說，西貢東郊野公園內連接破邊洲段與萬宜水庫副壩的非正式山",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883787-20270102.htm",
+      "pubDate": 1798888716000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883784-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "食環署元旦日起打擊網購包裹阻街 發出14張定額罰款通知書",
+      "summary": "食環署元旦日起在全港展開「方圓行動」，分階段處理200多個重點地點，嚴厲打擊網購包裹阻街問題，行動首日共巡視162個地點，大部分地點沒有發現擺放包裹的情況，署方在12個問題持續的地點採取執法，即時發出12張各6000元的定額罰款通知書，涉及",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883784-20270102.htm",
+      "pubDate": 1798884890000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883782-20270102.htm",
       "sourceId": "rthk",
@@ -131,86 +211,6 @@
       "summary": "葵涌祖堯邨有住戶使用電暖氈時懷疑過熱導致起火，消防到場將火救熄。警方說，事件無可疑，無人受傷。 事發於清晨5時許，現場是啟恒樓一個單位，火警期間一度有70人要疏散。 編輯：汪溟曦",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883754-20270102.htm",
       "pubDate": 1798860321000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883751-20270102.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "專營巴士票價調整明日生效 陳美寶鼓勵營辦商推出更多優惠措施",
-      "summary": "新一輪專營巴士票價調整明日生效，運輸及物流局局長陳美寶表示，加價的決定從不容易，政府在審批專營巴士加價申請時，一直審慎平衡乘客負擔能力、營辦商的財務可持續性，以及維持和提升服務質素的需要。 陳美寶在網誌表示，為減輕加價對乘客的影響，會繼續推",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883751-20270102.htm",
-      "pubDate": 1798858249000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883749-20270102.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "元旦長周末首日逾130萬人次出入境 羅湖口岸最繁忙",
-      "summary": "昨日元旦長周末首日，本港有約63萬7千人次入境，其中近20萬7千人次是內地訪客。出境總人次有67萬3千多人次，其中本港居民有34萬多人次。 羅湖口岸最繁忙，有近25萬8千人次出入境。 編輯：潘潔平",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883749-20270102.htm",
-      "pubDate": 1798858054000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883748-20270102.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "孔繁毅估計冬季流感疫情仍未達最高峰 料農曆新年後才回落",
-      "summary": "港大臨床醫學學院內科學系講座教授孔繁毅表示，本港正值流感季節，有理由相信可能今年冬季流感會較長，估計現時疫情仍未達至最高峰，尤其即將開學及農曆新年假期，疫情有機會持續4至6星期才回落。 孔繁毅在一個電台節目表示，現時以H1甲型流感為主，瑪麗",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883748-20270102.htm",
-      "pubDate": 1798857712000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883747-20270102.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "警方呼籲市民提防偽冒反詐騙協調中心網站 勿點擊相關連結",
-      "summary": "警方發現一個偽冒警務處反詐騙協調中心的虛假網站，誘騙市民提供個人資料，呼籲市民提高警覺。反詐騙協調中心官方網址為 www.adcc.gov.hk。 警方指，偽冒反詐騙協調中心網站（hxxps://adcc18222[.]com）並非官方網站",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883747-20270102.htm",
-      "pubDate": 1798857409000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883743-20270102.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "陳國基：正籌辦慶回歸30周年活動 未來重點聚焦五個發展方向",
-      "summary": "政務司司長陳國基表示，踏入2027年，迎來香港特區成立30周年的重要歷史時刻。由他擔任主席的督導委員會正籌辦一系列活動，慶祝回歸祖國30周年，展示香港在 「一國兩制」 下的獨特優勢及璀璨前景。 陳國基接受《大公報》專訪時指出，他和特區政府團",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883743-20270102.htm",
-      "pubDate": 1798854739000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883741-20270102.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "青衣西草灣重型貨車輾過騎單車男子 昏迷送院不治",
-      "summary": "青衣西草灣路上午8時許發生致命車禍，一輛重型貨車駛至附近一間鐵廠時輾過一名騎單車的男子。 男子重傷昏迷，被送往仁濟醫院後證實不治。 編輯：潘潔平",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883741-20270102.htm",
-      "pubDate": 1798854375000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883740-20270102.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "社區藥物名冊推出數日運作暢順 張偉麟：會檢視運作及醫患經驗",
-      "summary": "社區藥物名冊周三起推出，涵蓋151項藥物。「基層醫療共同治理網絡」下的家庭醫生可以為病人處方名冊內的藥物。醫務衞生局策略採購統籌處總監張偉麟在本台節目《星期六問責》表示，根據慢病共治先導計劃的經驗，目前每月約一萬人需透過家庭醫生處方藥物。名",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883740-20270102.htm",
-      "pubDate": 1798853691000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883737-20270102.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "警方接報指青衣水泥廠起火 到場證實卸載水泥掀起塵埃",
-      "summary": "警方早上7時許接報，青衣担杆山路100號一間水泥廠懷疑發生火警，冒出大量濃煙並傳出爆炸聲，消防到場。 事後其後證實是誤會，警方表示，相信是現場卸載水泥掀起大量塵埃，事件中無人受傷。 編輯：汪溟曦",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883737-20270102.htm",
-      "pubDate": 1798849354000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
