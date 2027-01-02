@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T02:52:48.650Z",
+  "updatedAt": "2027-01-02T10:01:29.523Z",
   "total": 40,
   "sourceCounts": {
     "hket": 0,
@@ -12,6 +12,156 @@
     "rthk": 20
   },
   "items": [
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883782-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "石澳58歲男子騎單車疑失控撞山坡 送院後不治",
+      "summary": "一名男子在石澳騎單車時失事，送院後不治。 警方中午約12時半接報，一名58歲男子騎單車沿石澳道北行，期間據報失控撞向山坡。男子跌倒地上，頭部受傷，昏迷被送往東區醫院搶救，其後證實不治。 案件由港島總區交通部特別調查隊跟進調查。 編輯：陳樂謙",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883782-20270102.htm",
+      "pubDate": 1798881790000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883779-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "三名泰國抵港內地旅客涉藏懷疑大麻花及私煙被捕",
+      "summary": "海關在機場偵破一宗旅客販運毒品的案件，檢獲約9公斤懷疑大麻花及8支未完稅香煙，估計市值約190萬元。3名內地男旅客涉嫌販毒被捕。 3人年齡介乎31至54歲，昨日由泰國曼谷飛抵本港。海關人員清關時，分別在他們的寄艙行李及手提行李內發現懷疑大麻",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883779-20270102.htm",
+      "pubDate": 1798880569000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883778-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "劉震稱油麻地戲院對粵劇界別具意義 推展保育及傳承",
+      "summary": "有近百年歷史的油麻地戲院完成二期建築工程後重開。文化體育及旅遊局副局長劉震出席重開典禮致辭時說，油麻地戲院對香港粵劇界別具意義，不但推展粵劇保育和傳承，亦積極支援粵劇年輕從業員持續專業發展，將粵劇文化推上更高層次，深化香港成為中外文化藝術交",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883778-20270102.htm",
+      "pubDate": 1798879940000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883775-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "本港學者料特朗普趕新國會履職前襲伊朗 中東政策成本增",
+      "summary": "美國和以色列證實空襲伊朗。國際關係學者、智庫「百家塔」共同創辦人暨政策研究總監陳偉信表示，美國新一屆國會任期即將展開，總統特朗普未來兩年如要採取大型軍事行動，或會相當困難，亦可能面對軍事權力被限制，因此趕在新一屆國會任期開始前進行空襲，以鞏",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883775-20270102.htm",
+      "pubDate": 1798877959000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883770-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "葵涌工業意外兩人燒傷 煤氣公司：疑掘地誤碰電纜短路",
+      "summary": "葵涌發生工業意外，兩名工人被燒傷，清醒被送往瑪嘉烈醫院治理。 警方早上近11時接報，指兩名工人在永基路55號工作期間被燒傷。其中一名32歲工人的臉、腳及手燒傷，至於55歲工人的臉及手燒傷。 煤氣公司回應指，外判承辦商進行掘地工程時，懷疑工具",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883770-20270102.htm",
+      "pubDate": 1798875491000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883768-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "石澳男子騎單車失事 送院死亡",
+      "summary": "港島石澳有人騎單車時失事，送院後不治。 警方中午約12時半接報，一名男子騎單車駛至石澳道爛泥灣時翻側，被送往東區醫院搶救後證實不治。 編輯：汪溟曦",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883768-20270102.htm",
+      "pubDate": 1798875245000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883765-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "勞工處調查青衣致命意外 重型車司機涉危駕致死被捕",
+      "summary": "青衣西草灣路發生致命車禍，一輛重型貨車在露天倉庫內道路行駛期間，撞倒一名騎單車的男子。57歲男子頭部嚴重受傷，昏迷被送往仁濟醫院後證實不治。警方以涉嫌危險駕駛引致他人死亡，拘捕涉事48歲重型貨車司機。 事發在早上大約8時半，新界南總區交通部",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883765-20270102.htm",
+      "pubDate": 1798874182000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883764-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "麥美娟稱新一年落實惠民措施 全面照顧各階層需要",
+      "summary": "民政及青年事務局局長麥美娟表示，未來新一年會以更嚴格、更進取、更務實的使命擔當，落實推進《香港第一個五年規劃》以及《施政報告》一系列的惠民措施，包括設立「國際青年人才交流基地」、延長「『友』妳啟導」友師計劃、推出「處理大廈管理糾紛三層機制」",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883764-20270102.htm",
+      "pubDate": 1798873720000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883761-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "葵涌有工人維修氣體供應期間發生爆炸 三人送院",
+      "summary": "葵涌有工人為氣體供應進行維修期間發生爆炸，3人送院治理。 事發於早上近11時，現場是永基路嘉里貨運中心對開。 警方表示，兩名燒傷的男子送瑪嘉烈醫院救治，其中一人32歲。另一名工人懷疑受驚不適送仁濟醫院。 編輯：汪溟曦",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883761-20270102.htm",
+      "pubDate": 1798865170000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883760-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "陳家亮：續推科研保持浸大優質教育 料未來名氣會提升",
+      "summary": "浸會大學候任校長陳家亮表示，期望日後把浸大的強項歸納在一起，變成可以幫助社會發展的力量，例如中醫藥發展、傳播傳理、創意藝術，浸大都非常出色。他會繼續推動科研，保持浸大優質教育，把成果轉化為實力，貢獻社會。他又強調，一定會與各持分者加強溝通，",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883760-20270102.htm",
+      "pubDate": 1798864253000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883757-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "葵涌有工人維修氣體供應期間發生爆炸 一人燒傷送院",
+      "summary": "葵涌有工人為氣體供應進行維修期間發生爆炸，警方表示，一名32歲男子燒傷送瑪嘉烈醫院救治。另一名工人懷疑受驚不適。 事發於早上近11時，現場是永基路嘉里貨運中心對開。 編輯：汪溟曦",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883757-20270102.htm",
+      "pubDate": 1798862239000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883754-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "葵涌祖堯邨電暖氈疑過熱起火 70人一度疏散無人傷",
+      "summary": "葵涌祖堯邨有住戶使用電暖氈時懷疑過熱導致起火，消防到場將火救熄。警方說，事件無可疑，無人受傷。 事發於清晨5時許，現場是啟恒樓一個單位，火警期間一度有70人要疏散。 編輯：汪溟曦",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883754-20270102.htm",
+      "pubDate": 1798860321000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883751-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "專營巴士票價調整明日生效 陳美寶鼓勵營辦商推出更多優惠措施",
+      "summary": "新一輪專營巴士票價調整明日生效，運輸及物流局局長陳美寶表示，加價的決定從不容易，政府在審批專營巴士加價申請時，一直審慎平衡乘客負擔能力、營辦商的財務可持續性，以及維持和提升服務質素的需要。 陳美寶在網誌表示，為減輕加價對乘客的影響，會繼續推",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883751-20270102.htm",
+      "pubDate": 1798858249000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883749-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "元旦長周末首日逾130萬人次出入境 羅湖口岸最繁忙",
+      "summary": "昨日元旦長周末首日，本港有約63萬7千人次入境，其中近20萬7千人次是內地訪客。出境總人次有67萬3千多人次，其中本港居民有34萬多人次。 羅湖口岸最繁忙，有近25萬8千人次出入境。 編輯：潘潔平",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883749-20270102.htm",
+      "pubDate": 1798858054000
+    },
+    {
+      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883748-20270102.htm",
+      "sourceId": "rthk",
+      "sourceName": "香港電台 RTHK",
+      "sourceColor": "#64D2FF",
+      "title": "孔繁毅估計冬季流感疫情仍未達最高峰 料農曆新年後才回落",
+      "summary": "港大臨床醫學學院內科學系講座教授孔繁毅表示，本港正值流感季節，有理由相信可能今年冬季流感會較長，估計現時疫情仍未達至最高峰，尤其即將開學及農曆新年假期，疫情有機會持續4至6星期才回落。 孔繁毅在一個電台節目表示，現時以H1甲型流感為主，瑪麗",
+      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883748-20270102.htm",
+      "pubDate": 1798857712000
+    },
     {
       "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883747-20270102.htm",
       "sourceId": "rthk",
@@ -61,156 +211,6 @@
       "summary": "警方早上7時許接報，青衣担杆山路100號一間水泥廠懷疑發生火警，冒出大量濃煙並傳出爆炸聲，消防到場。 事後其後證實是誤會，警方表示，相信是現場卸載水泥掀起大量塵埃，事件中無人受傷。 編輯：汪溟曦",
       "link": "https://news.rthk.hk/rthk/ch/component/k2/1883737-20270102.htm",
       "pubDate": 1798849354000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883729-20270102.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "去年訪港旅客按年升一成一超預期 羅淑佩指旅遊業豐收冀再創高峰",
-      "summary": "入境處初步數字，2026年訪港旅客累計達5549萬人次，按年升11%，超過預期。 文化體育及旅遊局局長羅淑佩形容是香港旅遊業豐收的一年，當局會持續做好文體旅融合、盛事經濟和票尾經濟，期望再創高峰。 編輯：鍾慧儀",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883729-20270102.htm",
-      "pubDate": 1798842116000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883714-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "海關於機場偵破三宗涉行李藏毒販毒案 拘三名從曼谷來港內地漢",
-      "summary": "海關昨日及今日在機場偵破三宗涉及行李藏毒的販毒案件，檢獲共約18公斤懷疑大麻花，估計市值約390萬元，並分別拘捕三名從泰國曼谷來港的內地男子，其中兩人的手提行李，同時被檢獲一批未完稅香煙。 首宗案件涉及一名47歲男子，他被控一項販運危險藥物",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883714-20270101.htm",
-      "pubDate": 1798816592000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883711-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "破邊洲段今約830人爽約 7宗執法涉擅闖封閉範圍及非法露營等",
-      "summary": "漁護署表示，今日有大約2260人預約到訪萬宜水庫東壩破邊洲段，實際大約1430人到訪，約830人爽約，約530人在預約時段開始前24小時取消預約。截至下午5時，漁護署在西貢東郊野公園一共有7宗執法個案，包括擅闖封閉範圍、亂拋垃圾及非法露營等",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883711-20270101.htm",
-      "pubDate": 1798808797000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883709-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "紅磡新海濱大型無人機表演加入煙火效果 展示羚羊及舞獅圖案",
-      "summary": "紅磡新海濱晚上舉行兩場大型無人機表演，分別在晚上8時及9時舉行，主題為「紫氣東來·盛世迎新」。5000架無人機在維港上空呈現「HONG KONG 2027.01.01」、「羊羊大吉 財運亨通」以及「慶祝香港回歸祖國30周年」的字句。 首場特",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883709-20270101.htm",
-      "pubDate": 1798807026000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883703-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "【重溫】2027年1月1日新聞天地",
-      "summary": "詳盡報道本地時事、大中華消息、國際局勢等新聞，緊貼最新熱話。",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883703-20270101.htm",
-      "pubDate": 1798803172000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883702-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "中大醫院一男嬰在元旦零時零分出生",
-      "summary": "一名男嬰在踏入2027年凌晨零時零分零秒，在中大醫院順產出生，是蔡先生夫婦的第三胎。父母取其名為「昊峯」，其中，「昊」字的意思為廣闊的晴空，期望兒子有廣闊胸襟和大格局，「峯」則代表性格穩重、沉實，遇到困難也迎難而上。 另外，東區醫院有一名女",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883702-20270101.htm",
-      "pubDate": 1798802940000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883704-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "食環署巡視149個網購包裹阻街重點地點 發6張定額罰款通知書",
-      "summary": "食環署今日起在全港18區，展開打擊網購包裹阻街的專項執法計劃「方圓行動」，分階段處理200多個重點地點。截至下午1時，行動首日率先巡視共149個地點，大部分地點沒有發現擺放包裹的情況，情況已有明顯改善，當中6個地點問題持續，已即時採取執法行",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883704-20270101.htm",
-      "pubDate": 1798800943000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883701-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "港鐵稱採用業界最優方案防網絡入侵",
-      "summary": "港鐵公司主席金澤培在本台節目表示，港鐵一直採用業界最優的網絡安全方案，防範黑客入侵。同時，港鐵持續引入數碼化科技，包括具備預測能力的專項AI技術，令服務更高效，更可靠。金澤培指出，AI是很有用的工具，但在涉及安全的相關決定，港鐵仍會依靠專業",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883701-20270101.htm",
-      "pubDate": 1798800196000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883700-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "警方長沙灣拘一女子 檢市值約8.1萬元毒品",
-      "summary": "警方在長沙灣拘捕一名23歲本地女子，並檢獲一批毒品，總市值約81000元。 西九龍總區衝鋒隊人員早上約11時半，在長沙灣蘇屋邨近保安道對開，發現一輛私家車形跡可疑並上前截查，在車上檢獲69粒含有懷疑依托咪酯的電子煙彈、約54克懷疑海洛英及約",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883700-20270101.htm",
-      "pubDate": 1798797734000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883697-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "許正宇：將緊貼香港首個五年規劃 以金融力量支持北都和創科發展",
-      "summary": "財經事務及庫務局局長許正宇表示，展望2027年，黃金中央清算及結算系統已箭在弦上，將於今季正式運作，將在穩健的金融體系之上，開拓大宗商品生態圈這個新增長點，扎實推進人民幣國際化，加上國家持續推進人工智能發展與治理並重、綠色低碳轉型，以及AP",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883697-20270101.htm",
-      "pubDate": 1798796446000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883698-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "截至下午4時近74.6萬人次出入境 入境內地訪客近18萬人次",
-      "summary": "元旦長周末首日，截至下午4時，本港累計大約74萬6千人次出入境，當中出境佔41萬3千多人次，入境有近33萬3千人次。 離境的香港居民有近26萬人次，入境的內地訪客接近18萬人次。 羅湖為最繁忙口岸，有超過14萬4000人次出入境。 編輯：鍾",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883698-20270101.htm",
-      "pubDate": 1798796271000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883696-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "多名政策局局長社交平台發文回顧及展望新一年工作",
-      "summary": "多名政策局局長在社交平台發文，談及國家主席習近平新年賀詞，回顧去年和展望新一年工作。 財政司副司長兼署理房屋局局長黃偉綸表示，當局過去一年積極改善民生，推出簡約公屋、立法規管「簡樸房」、將公屋綜合輪候時間縮短至4.4年的10年新低，充分證明",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883696-20270101.htm",
-      "pubDate": 1798796111000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883692-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "天文台：未來一兩日本港氣溫進一步下降 市區早晚相當清涼",
-      "summary": "天文台發出特別天氣提示，表示受冬季季候風影響，未來一兩日本港氣溫進一步下降。市區早晚相當清涼。星期日早上新界普遍寒冷，提醒市民注意保暖，並關顧長者及慢性病患者。 天文台說，乾燥的冬季季候風正影響華南。同時，一道廣闊雲帶覆蓋該區。下午本港大部",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883692-20270101.htm",
-      "pubDate": 1798794277000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883687-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "破邊洲段預約今明兩日已額滿 黎堅明：第三階段預約制年中推行",
-      "summary": "萬宜水庫東壩破邊洲段實施第二階段預約制，今日元旦日及明天的預約均已全日額滿。漁護署署長黎堅明早上到場了解情況。 黎堅明向傳媒表示，今日早上9時至11時期間，有約300名預約者出席，連同約100人即場登記，出席率約六成，爽約率較第一階段明顯減",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883687-20270101.htm",
-      "pubDate": 1798789521000
-    },
-    {
-      "id": "rthk::https://news.rthk.hk/rthk/ch/component/k2/1883684-20270101.htm",
-      "sourceId": "rthk",
-      "sourceName": "香港電台 RTHK",
-      "sourceColor": "#64D2FF",
-      "title": "衞生署打擊非法管有指明另類煙行動 共發出97張定額罰款通知書",
-      "summary": "衞生署控煙酒辦公室最近數星期進行執法行動，加強於公眾地方巡查和執法，期間就非法管有電子煙煙彈、加熱煙煙支等指明另類煙發出97張定額罰款通知書。 控煙酒辦是在去年11月15日至28日，以及12月18至31日期間展開行動，在全港各區進行約490",
-      "link": "https://news.rthk.hk/rthk/ch/component/k2/1883684-20270101.htm",
-      "pubDate": 1798786921000
     },
     {
       "id": "stheadline::https://www.stheadline.com/society/3648695/港鐵首部多功能售票機柴灣率先用-支援現金八達通二維碼-料2028年完成全綫重鐵車站更換",
